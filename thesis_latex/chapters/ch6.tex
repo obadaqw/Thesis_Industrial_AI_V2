@@ -2,7 +2,7 @@
 \chapter{Conclusion and Future Work}\label{conclusion-and-future-work}}
 
 \hypertarget{summary-of-the-research}{%
-\section{6.1 Summary of the Research}\label{summary-of-the-research}}
+\section{Summary of the Research}\label{summary-of-the-research}}
 
 This thesis set out to determine whether injection-molding quality control could be made both interpretable and actionable using only the process parameters a molding machine already records, and --- having built a system that does so --- whether the corrective recommendations such a system produces can be trusted to the degree its own metrics suggest.
 
@@ -17,7 +17,7 @@ The classifier reached 93.81\% accuracy on 291 held-out samples with 94.59\% rec
 The independent verifier confirmed 6.43\% of them.
 
 \hypertarget{answers-to-the-research-questions}{%
-\section{6.2 Answers to the Research Questions}\label{answers-to-the-research-questions}}
+\section{Answers to the Research Questions}\label{answers-to-the-research-questions}}
 
 \hypertarget{rq1-can-a-reproducible-multi-class-classifier-for-molded-product-quality-be-established-from-machine-native-process-parameter-data-alone}{%
 \subsection{RQ1 --- Can a reproducible multi-class classifier for molded-product quality be established from machine-native process-parameter data alone?}\label{rq1-can-a-reproducible-multi-class-classifier-for-molded-product-quality-be-established-from-machine-native-process-parameter-data-alone}}
@@ -71,7 +71,7 @@ The process-capability module is the exception and the answer must be qualified 
 Two further components are demonstrations rather than deployable implementations: role separation is an interface concept with no authentication backend, and the operator notification channel routes commercially sensitive process parameters through a third-party service and would require an on-premises replacement in production.
 
 \hypertarget{contributions-revisited}{%
-\section{6.3 Contributions Revisited}\label{contributions-revisited}}
+\section{Contributions Revisited}\label{contributions-revisited}}
 
 The contributions are stated at the strength the evidence supports, and what is \emph{not} claimed is stated alongside them.
 
@@ -98,7 +98,7 @@ The contributions are stated at the strength the evidence supports, and what is 
 \textbf{C7 --- Full methodological disclosure as a reproducibility contribution.} The hyperparameter provenance document records five deviations from the reference configuration and resolves the depth ambiguity empirically rather than leaving it flagged; the artefact manifest maps every reported figure to the script and data file that produced it; the evaluation scripts write to non-overwriting, split-suffixed filenames; and the entire result set regenerates from raw data by two orchestration scripts. Reporting an inherited configuration as inherited, and reporting the test-split figure where the validation figure was more favourable, are part of this contribution rather than incidental to it.
 
 \hypertarget{future-work}{%
-\section{6.4 Future Work}\label{future-work}}
+\section{Future Work}\label{future-work}}
 
 The items below are ordered by their importance to the claims this thesis makes, not by ease of execution.
 
@@ -123,7 +123,7 @@ The stratification is the essential design feature. Without it the trial establi
 \textbf{F9 --- Cost-sensitive operating-point selection.} Both the classification threshold (§5.1.4) and the counterfactual acceptance threshold (§5.3.3) are currently set to defaults rather than chosen. Selecting either requires plant-specific cost data --- the price of an escaped non-conforming lens against the price of a scrapped compliant one, and the cost of an uncorroborated recommendation acted upon against that of a declined one. Obtaining those figures from a manufacturer and deriving the optimal operating point would convert two arbitrary defaults into justified engineering decisions.
 
 \hypertarget{concluding-remarks}{%
-\section{6.5 Concluding Remarks}\label{concluding-remarks}}
+\section{Concluding Remarks}\label{concluding-remarks}}
 
 The system built in this thesis does what it was designed to do. It predicts injection-molding quality from parameters the machine already records, to an accuracy consistent with the published benchmark. It explains each prediction with attributions that two model-free methods independently corroborate. It converts those explanations into small, bounded, directed parameter recipes and delivers them to an operator in engineering units in under half a second. It does all of this without a camera, without an in-mould sensor, and without a GPU.
 

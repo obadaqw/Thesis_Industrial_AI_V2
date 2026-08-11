@@ -8,10 +8,10 @@ The chapter is organised around a single argumentative spine. §5.1 establishes 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{interpreting-the-classification-results}{%
-\section{5.1 Interpreting the Classification Results}\label{interpreting-the-classification-results}}
+\section{Interpreting the Classification Results}\label{interpreting-the-classification-results}}
 
 \hypertarget{why-random-forest-performs-well-on-this-problem}{%
-\subsection{5.1.1 Why Random Forest Performs Well on This Problem}\label{why-random-forest-performs-well-on-this-problem}}
+\subsection{Why Random Forest Performs Well on This Problem}\label{why-random-forest-performs-well-on-this-problem}}
 
 Random Forest attained 93.81\% test accuracy and the highest cross-validation mean of the six candidates, though --- as §4.2.1 emphasised --- by a margin smaller than the cross-validation standard deviation separating it from XGBoost and Gradient Boosting. The question worth asking is not why Random Forest beat the others, since on this evidence it did not meaningfully beat the other two tree ensembles, but why \emph{tree ensembles as a class} dominate here while the multilayer perceptron and k-nearest neighbours trail by three to six percentage points.
 
@@ -26,7 +26,7 @@ Three properties of the problem account for it.
 There is a fourth consideration that matters more for this thesis than for the accuracy comparison. Of the six candidates, only the tree ensembles admit exact Shapley attribution through TreeSHAP. Had the MLP been the champion, the explanation layer would have depended on sampling-based approximation, the Tier-1 feature ranking would have been stochastic, and identical inputs could have produced different repair recipes on different runs. The choice of a tree ensemble is therefore not solely an accuracy decision; it is a determinism decision, and §4.3.3 showed that all remaining variability in the explanation layer originates in LIME precisely because SHAP contributes none.
 
 \hypertarget{agreement-with-the-reference-study}{%
-\subsection{5.1.2 Agreement with the Reference Study}\label{agreement-with-the-reference-study}}
+\subsection{Agreement with the Reference Study}\label{agreement-with-the-reference-study}}
 
 The comparison of §4.2.5 was deliberately conservative: the protocols differ, the figures are not commensurable, and no claim of parity was made. What the comparison does support is worth restating, because it is the licence for everything downstream.
 
@@ -37,7 +37,7 @@ The \textbf{per-class profile matches closely}. \emph{Waste} recall is 0.9459 in
 Taken together, these support the conclusion a reproduction should reach: \textbf{the reimplementation behaves like the thing it reimplements}, notwithstanding the five documented hyperparameter deviations of §3.4.3. That matters because the counterfactual engine traverses this model's decision surface. If the reimplementation had produced a materially different model, any finding about counterfactuals generated from it would be a finding about an idiosyncratic artefact rather than about the method.
 
 \hypertarget{what-the-shap-attributions-say-about-the-process}{%
-\subsection{5.1.3 What the SHAP Attributions Say About the Process}\label{what-the-shap-attributions-say-about-the-process}}
+\subsection{What the SHAP Attributions Say About the Process}\label{what-the-shap-attributions-say-about-the-process}}
 
 The global attribution ranking of §4.3.1 is the most substantively interesting result in the predictive half of this work, because it makes a claim about the process rather than about the model. The ranking is dominated by time-domain quantities: cycle time (0.0999), plasticizing time (0.0700) and filling time (0.0522) occupy the top three positions and together carry more attribution mass than the remaining ten parameters combined. Forces and pressures follow, temperatures come seventh and eighth, and torque and back-pressure measurements are effectively irrelevant at ranks 11 to 13.
 
@@ -52,7 +52,7 @@ That three methodologically unrelated procedures --- exact Shapley attribution o
 \textbf{A caveat that becomes central in §5.2.} The attribution ranking establishes which parameters are \emph{informative}. It does not establish which are \emph{manipulable}. Several of the highest-ranked quantities --- cycle time, plasticizing time, the torque and clamping-force peaks, screw position at end of hold --- are not machine setpoints at all but \emph{measured outcomes} of the cycle. An operator does not type a cycle time into the machine; cycle time is what results from the cooling-time setpoint, the clamping sequence, and the part's thermal behaviour. This distinction has no consequence for classification, where all that matters is whether a quantity is informative. It has a very large consequence for counterfactual recommendation, and §5.2.2 argues that it is part of the explanation for the central finding of this thesis.
 
 \hypertarget{the-error-structure-and-the-decision-threshold-question}{%
-\subsection{5.1.4 The Error Structure and the Decision-Threshold Question}\label{the-error-structure-and-the-decision-threshold-question}}
+\subsection{The Error Structure and the Decision-Threshold Question}\label{the-error-structure-and-the-decision-threshold-question}}
 
 The confusion matrix of §4.2.4 has a property that a purely accuracy-focused reading would miss: it is \textbf{block-diagonal}. All 18 test-split errors fall within \{\emph{Waste}, \emph{Acceptable}\} or within \{\emph{Target}, \emph{Inefficient}\}, and not a single sample crosses between the two blocks.
 
@@ -67,10 +67,10 @@ Two considerations complicate the recommendation, and neither is resolved by thi
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{the-circularity-problem}{%
-\section{5.2 The Circularity Problem}\label{the-circularity-problem}}
+\section{The Circularity Problem}\label{the-circularity-problem}}
 
 \hypertarget{why-self-validated-counterfactuals-overstate-resolution}{%
-\subsection{5.2.1 Why Self-Validated Counterfactuals Overstate Resolution}\label{why-self-validated-counterfactuals-overstate-resolution}}
+\subsection{Why Self-Validated Counterfactuals Overstate Resolution}\label{why-self-validated-counterfactuals-overstate-resolution}}
 
 The central result of this thesis is the pair of figures in §4.5.1: on the held-out test split, the engine resolves \textbf{95.24\%} of non-conforming cycles and an independent model confirms \textbf{6.43\%} of those resolutions. The same 140 recommendations produce both numbers.
 
@@ -87,7 +87,7 @@ This is precisely the objection Karimi et al.~{[}35{]} raise in moving from coun
 A second learned model trained on real cycles has only ever seen jointly reachable combinations. Asked about a vector that is individually plausible in every coordinate but jointly unobserved, it has no particular reason to classify it as conforming --- and mostly does not.
 
 \hypertarget{why-the-ablation-comparison-generalises-the-finding}{%
-\subsection{5.2.2 Why the Ablation Comparison Generalises the Finding}\label{why-the-ablation-comparison-generalises-the-finding}}
+\subsection{Why the Ablation Comparison Generalises the Finding}\label{why-the-ablation-comparison-generalises-the-finding}}
 
 A single engine reporting a low confirmation rate is a fact about that engine. The ablation of §3.6.7 was built to test whether the finding characterises a method class, and §4.5.3 and §4.5.4 report what it found.
 
@@ -106,7 +106,7 @@ Its explanation is structural and coherent with the mechanism of §5.2.1. The ab
 \textbf{The limits of the inference.} §3.9.4 committed in advance to stating this carefully, and the commitment is honoured here. A non-significant McNemar result does not prove equivalence. With nine discordant pairs the test was underpowered against anything but a large effect, and a genuine difference of moderate size would very likely have gone undetected. What the result licenses is the conditional statement: \emph{the independent-confirmation rates of two structurally different search strategies are statistically indistinguishable on this data}, and that indistinguishability is \textbf{consistent with} the confirmation rate being a property of the shared approach. It is evidence for the generalisation, not a demonstration of it. §5.5 records the power limitation as a threat to conclusion validity.
 
 \hypertarget{implications-for-xai-practice-in-manufacturing}{%
-\subsection{5.2.3 Implications for XAI Practice in Manufacturing}\label{implications-for-xai-practice-in-manufacturing}}
+\subsection{Implications for XAI Practice in Manufacturing}\label{implications-for-xai-practice-in-manufacturing}}
 
 If the finding holds beyond this dataset --- and §5.5 is explicit that a single dataset cannot establish that --- three consequences follow for how explainable AI is evaluated and deployed in manufacturing.
 
@@ -121,7 +121,7 @@ There is a fourth consequence that concerns deployment rather than evaluation, a
 A system that issues 140 confidently-worded parameter recipes of which nine carry independent corroboration, and does not distinguish the nine, is a system engineered for misuse. The design decisions of §3.6.6 and §3.7.5 --- surfacing the verifier's verdict in the interface, in the audit log, in the notification, and requiring the LLM shift report to state it --- are the minimum response. §5.2.5 argues they are not sufficient.
 
 \hypertarget{what-a-defensible-validation-protocol-would-require}{%
-\subsection{5.2.4 What a Defensible Validation Protocol Would Require}\label{what-a-defensible-validation-protocol-would-require}}
+\subsection{What a Defensible Validation Protocol Would Require}\label{what-a-defensible-validation-protocol-would-require}}
 
 The finding of this thesis bounds what may be claimed from a counterfactual RCA engine's self-report. It does not tell a practitioner what to do instead. This section sets out what a defensible protocol would require, ordered by increasing strength and cost, using the three-level taxonomy of §2.7.3.
 
@@ -142,7 +142,7 @@ The obstacles are real and are why this work did not perform it: access to an in
 \textbf{The recommendation this thesis makes.} Level 2 should be the \emph{minimum} standard for any published claim about counterfactual RCA performance in manufacturing, because its cost is trivial relative to the claim it qualifies. Level 3 should be required before any claim that recommendations are corrective rather than hypothetical. And no work should report a resolution rate without at least Level 1 alongside it.
 
 \hypertarget{recipes-as-hypotheses-the-practical-payload}{%
-\subsection{5.2.5 Recipes as Hypotheses: the Practical Payload}\label{recipes-as-hypotheses-the-practical-payload}}
+\subsection{Recipes as Hypotheses: the Practical Payload}\label{recipes-as-hypotheses-the-practical-payload}}
 
 The preceding sections could be read as a case against counterfactual root-cause analysis. They are not, and the distinction is the practical contribution of this thesis.
 
@@ -175,12 +175,12 @@ This position --- actionable guidance offered as hypothesis, with its epistemic 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{practical-implications-for-palestinian-manufacturing}{%
-\section{5.3 Practical Implications for Palestinian Manufacturing}\label{practical-implications-for-palestinian-manufacturing}}
+\section{Practical Implications for Palestinian Manufacturing}\label{practical-implications-for-palestinian-manufacturing}}
 
 §2.2.5 established the deployment context that motivated this work: plastics manufacturers operating with manual visual inspection, limited capital for automation, scarce specialist expertise, and --- in many cases --- customer-driven pressure toward ISO 9001 certification. This section asks what would actually be required for such a firm to adopt the framework, and is deliberately concrete about what is easy, what is hard, and what this work has not solved.
 
 \hypertarget{computational-and-capital-feasibility}{%
-\subsection{5.3.1 Computational and Capital Feasibility}\label{computational-and-capital-feasibility}}
+\subsection{Computational and Capital Feasibility}\label{computational-and-capital-feasibility}}
 
 On the cost side the picture is favourable, and this is the framework's clearest practical strength.
 
@@ -193,7 +193,7 @@ On the cost side the picture is favourable, and this is the framework's clearest
 The residual costs are integration rather than capital: extracting cycle data from the machine controller --- via OPC UA where available (§2.6.1), or via the CSV export most controllers support --- and a person able to maintain the deployment. For a firm already running a maintenance function, the second is a training cost rather than a headcount cost.
 
 \hypertarget{the-real-barrier-supervision-not-compute}{%
-\subsection{5.3.2 The Real Barrier: Supervision, Not Compute}\label{the-real-barrier-supervision-not-compute}}
+\subsection{The Real Barrier: Supervision, Not Compute}\label{the-real-barrier-supervision-not-compute}}
 
 The honest assessment is that computational feasibility is not the binding constraint, and it would be misleading for this thesis to present affordability as the principal contribution to the deployment problem.
 
@@ -208,19 +208,30 @@ Two mitigations are worth noting. First, the label need not be laboratory-grade:
 But the sequence matters, and stating it plainly is more useful to a practitioner than an optimistic summary: \textbf{a firm cannot deploy this framework and then acquire labels. It must acquire labels and then deploy the framework.}
 
 \hypertarget{choosing-an-operating-point}{%
-\subsection{5.3.3 Choosing an Operating Point}\label{choosing-an-operating-point}}
+\subsection{Choosing an Operating Point}\label{choosing-an-operating-point}}
 
 §4.6.3 established that the engine has a two-dimensional operating envelope and that the default configuration sits at its permissive corner. §5.3 is the place to say what a deployment should do about that.
 
 The choice is governed by the relative cost of two errors: an uncorroborated recommendation acted upon (a wasted intervention, potentially a disturbed process), and a declined recommendation (a defect the system could not advise on, referred to manual inspection). The exchange rate between them is a plant-specific business parameter this thesis has no data to set. What the sweep provides is the menu.
-
-\textbf{Table 5.1.} Candidate operating points on the test-split envelope, with their characteristics. Derived from Tables 4.21 and 4.23.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Candidate operating points on the test-split envelope, with their characteristics. Derived from Tables 4.21 and 4.23.}\label{tab:5-1}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Configuration
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Coverage
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Independent corroboration
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Character
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Configuration
@@ -247,7 +258,7 @@ For a \textbf{first deployment in a firm with no prior experience of AI decision
 The \textbf{iteration-budget finding of §4.6.2 is the cheapest available improvement} and deserves emphasis: reducing the budget from 150 to 10 doubles independent corroboration (6.43\% → 13.33\% on test, 11.11\% → 22.22\% on validation) at a cost of a third of coverage, and simultaneously reduces runtime. Since the results at 50 and 150 iterations are byte-identical on both splits, the default budget is at minimum three times larger than necessary and should be reduced regardless of where else on the envelope a deployment sits.
 
 \hypertarget{iso-9001-alignment-and-an-important-caveat}{%
-\subsection{5.3.4 ISO 9001 Alignment --- and an Important Caveat}\label{iso-9001-alignment-and-an-important-caveat}}
+\subsection{ISO 9001 Alignment --- and an Important Caveat}\label{iso-9001-alignment-and-an-important-caveat}}
 
 §2.6.2 argued that explainability is not only a trust property but a compliance one, and the framework's alignment with ISO 9001:2015 {[}8{]} is genuine in several respects.
 
@@ -262,7 +273,7 @@ The \textbf{iteration-budget finding of §4.6.2 is the cheapest available improv
 The module therefore demonstrates a \emph{capability-monitoring mechanism} awaiting real specification limits. A deployment must obtain the limits from the customer drawing or the internal engineering specification before any Cp/Cpk figure it produces means anything. This is a five-minute configuration change and a prerequisite for the module's output being usable at all --- and it is exactly the kind of caveat that, left unstated, would allow a reader to take ``12 of 13 parameters not capable'' as a finding about a real production line.
 
 \hypertarget{operators-training-and-knowledge-transfer}{%
-\subsection{5.3.5 Operators, Training, and Knowledge Transfer}\label{operators-training-and-knowledge-transfer}}
+\subsection{Operators, Training, and Knowledge Transfer}\label{operators-training-and-knowledge-transfer}}
 
 §2.2.5 and §2.6.2 argued that explainability serves a workforce-development function in settings where formal process expertise is scarce: an explanation that attributes a defect to a specific machine setting transfers process knowledge to the person reading it.
 
@@ -277,7 +288,7 @@ The role separation of §3.7.7 is the right structure for this --- operator, eng
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{limitations}{%
-\section{5.4 Limitations}\label{limitations}}
+\section{Limitations}\label{limitations}}
 
 This section states the limitations of the work directly and without mitigation language. They are ordered from narrowest to broadest, and the strongest is stated last.
 
@@ -312,10 +323,10 @@ This is the strongest limitation and it deserves to be stated without qualificat
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{threats-to-validity}{%
-\section{5.5 Threats to Validity}\label{threats-to-validity}}
+\section{Threats to Validity}\label{threats-to-validity}}
 
 \hypertarget{internal-validity}{%
-\subsection{5.5.1 Internal Validity}\label{internal-validity}}
+\subsection{Internal Validity}\label{internal-validity}}
 
 \textbf{Data leakage.} The principal internal threat in a study of this design is that information from the evaluation splits reaches a component that is later evaluated on them. Four specific controls address it: the scaler is fitted on the training split only; the verifier is fitted on the training split only; the Tier-2 conforming anchor pool is drawn from the training split only; and the ablation centroid is computed from the training split only. This guarantee is stated in the comparison script and holds for every result reported. The residual risk is that the validation split informed champion selection, which is why validation figures are never reported as headline results (§3.9.5) --- and §4.5.1 shows that discipline mattering, since the validation confirmation rate (11.11\%) is materially more favourable than the test figure (6.43\%).
 
@@ -326,7 +337,7 @@ This is the strongest limitation and it deserves to be stated without qualificat
 \textbf{Inherited configuration.} The champion's hyperparameters were adopted rather than tuned (L4). The deviation analysis of §3.4.3 documents each difference and resolves the depth ambiguity empirically, but it does not establish that the inherited configuration is optimal for this partition.
 
 \hypertarget{external-validity}{%
-\subsection{5.5.2 External Validity}\label{external-validity}}
+\subsection{External Validity}\label{external-validity}}
 
 \textbf{Single-context generalisation is not established.} L1 states the position: one dataset, one product, one machine, one manufacturer, one quality criterion. Every finding in this thesis is a finding about that context.
 
@@ -337,7 +348,7 @@ This is the strongest limitation and it deserves to be stated without qualificat
 \textbf{The deployment context is characterised from thin evidence.} As stated in §2.2.5, the account of Palestinian plastics manufacturing rests on a small and dated literature, and no field data were collected. The deployment discussion of §5.3 is therefore a reasoned argument from stated constraints, not an empirical finding about local factories.
 
 \hypertarget{construct-validity}{%
-\subsection{5.5.3 Construct Validity}\label{construct-validity}}
+\subsection{Construct Validity}\label{construct-validity}}
 
 \textbf{The central construct is measured by a proxy.} The construct of interest is \emph{whether a recommended parameter adjustment would move the part into the conforming band on a real machine}. The measure used is \emph{whether a second learned model classifies the counterfactual vector as conforming}. These are not the same thing, and the gap between them is L12. Everything in §4.5 should be read as measuring the proxy.
 
@@ -350,7 +361,7 @@ This is the strongest limitation and it deserves to be stated without qualificat
 \textbf{Capability indices measure the wrong thing.} As set out in §5.3.4 and L7, Cp and Cpk computed against observed data ranges are statistics about distribution shape, not about conformance to a requirement.
 
 \hypertarget{conclusion-validity}{%
-\subsection{5.5.4 Conclusion Validity}\label{conclusion-validity}}
+\subsection{Conclusion Validity}\label{conclusion-validity}}
 
 \textbf{The paired test is underpowered.} McNemar's exact test was conducted on 9 discordant pairs on the test split. A test with that many discordant observations has low power against anything but a large effect, so the non-significant result (\emph{p} = 0.180) is weak evidence of equivalence and is not treated as more (§5.2.2). The generalisation from one algorithm to a method class rests on this test plus the structural argument about what the two methods share, and the structural argument is doing much of the work.
 
@@ -365,7 +376,7 @@ This is the strongest limitation and it deserves to be stated without qualificat
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{summary}{%
-\section{5.6 Summary}\label{summary}}
+\section{Summary}\label{summary}}
 
 This chapter has argued four things.
 

@@ -2,7 +2,7 @@
 \chapter{Introduction}\label{introduction}}
 
 \hypertarget{background-and-motivation}{%
-\section{1.1 Background and Motivation}\label{background-and-motivation}}
+\section{Background and Motivation}\label{background-and-motivation}}
 
 The plastics sector occupies a substantial position in Palestinian manufacturing, supplying construction, agriculture, packaging, and household-goods markets both domestically and for export. Injection molding is among its most widely used processes, valued for its ability to produce dimensionally complex parts at high volume and low unit cost.
 
@@ -17,14 +17,14 @@ This last observation is the motivating premise of the thesis. A modern injectio
 There is a further pressure that makes this timely. Many Palestinian manufacturers pursue ISO 9001 certification, frequently because customers require it. ISO 9001:2015 specifies what must be monitored, evidenced, and corrected; it does not supply the means. A system that records what was found, why, what correction was advised, and on what basis produces precisely the audit trail the standard requires --- turning a compliance burden into a by-product of ordinary operation.
 
 \hypertarget{the-injection-molding-quality-problem}{%
-\section{1.2 The Injection Molding Quality Problem}\label{the-injection-molding-quality-problem}}
+\section{The Injection Molding Quality Problem}\label{the-injection-molding-quality-problem}}
 
 Injection molding is a cyclic process in which molten thermoplastic is plasticized in a heated barrel, injected into a mold cavity under pressure, packed to compensate for shrinkage as it solidifies, cooled to rigidity, and ejected. Part quality depends on the precise control of parameters at every stage: melt and mold temperature govern flow and shrinkage, injection pressure and speed determine how completely and uniformly the cavity fills, and packing and cooling times control dimensional stability. When these parameters are well tuned the process produces consistent parts; when they drift, characteristic defects emerge --- short shots, sink marks, warpage, flash, burn marks.
 
 Quality is difficult to control for two reasons that recur throughout this thesis. First, the parameters are strongly coupled and nonlinear in their effect: a change made to correct one defect commonly induces another, which is why the classical practice of adjusting one setting at a time and observing the next few shots is slow and unreliable. Second, the quality-relevant outcome is often not observable at the machine. In the case examined here --- injection-molded road lenses whose quality is defined by photometric general uniformity --- the measurement that defines conformance requires laboratory analysis and cannot be performed in-line at production rate. The parameters that determine quality are recorded continuously; the quality itself is not. A fuller treatment of the process, its defect modes, and the applicable standards is given in §2.2.
 
 \hypertarget{problem-statement}{%
-\section{1.3 Problem Statement}\label{problem-statement}}
+\section{Problem Statement}\label{problem-statement}}
 
 This thesis addresses two distinct problems. They are stated separately because they are of different kinds, and because the second is what distinguishes the work from a systems-integration exercise.
 
@@ -49,7 +49,7 @@ This would be harmless if trained models faithfully represented the processes th
 The consequence is that a practitioner deploying counterfactual root-cause analysis in a factory has \textbf{no basis on which to calibrate trust in its output}, because the discrepancy between what such a system reports about itself and what an independent check would confirm has never been measured in an industrial setting. Quantifying that discrepancy --- and determining whether it is a property of one algorithm or of the approach as a class --- is the methodological problem this thesis addresses.
 
 \hypertarget{research-questions}{%
-\section{1.4 Research Questions}\label{research-questions}}
+\section{Research Questions}\label{research-questions}}
 
 Five research questions follow from the two problems above.
 
@@ -66,10 +66,10 @@ Five research questions follow from the two problems above.
 RQ1 to RQ3 are questions about whether a thing can be built, and their expected answers are affirmative; the literature suggests that each component is achievable and the contribution in answering them lies in the integration and in the machine-native constraint. \textbf{RQ4 is different in kind.} It does not ask whether something can be built but whether what has been built can be believed, and its answer is not known in advance. It is flagged here as the thesis's own question because the entire methodology of Chapter 3 --- the independent verifier, the ablated baseline, the sensitivity sweep, the split discipline --- exists to make it answerable, and because its answer is the principal finding reported.
 
 \hypertarget{objectives-and-scope}{%
-\section{1.5 Objectives and Scope}\label{objectives-and-scope}}
+\section{Objectives and Scope}\label{objectives-and-scope}}
 
 \hypertarget{original-objectives-and-what-was-delivered}{%
-\subsection{1.5.1 Original Objectives and What Was Delivered}\label{original-objectives-and-what-was-delivered}}
+\subsection{Original Objectives and What Was Delivered}\label{original-objectives-and-what-was-delivered}}
 
 The research proposal on which this thesis is based set four objectives. Each is restated below with a plain statement of what was delivered against it.
 
@@ -86,7 +86,7 @@ The research proposal on which this thesis is based set four objectives. Each is
 \textbf{\emph{Not pursued.}} No new dataset was acquired and no data augmentation was performed. The work instead deepened the evaluation on the reference dataset in three directions the proposal did not anticipate: a held-out test split reserved from every selection decision, a centroid-ablation baseline permitting a controlled comparison of search strategies, and a two-dimensional sensitivity sweep characterising the engine's operating envelope. This is a genuine deviation from the proposal, and in the author's assessment the substitution strengthened the work --- the ablation study is what allows the central finding to be generalised beyond a single algorithm --- but it is a deviation, and it is stated here rather than left for a reader holding the proposal to discover.
 
 \hypertarget{correcting-the-record-on-accuracy}{%
-\subsection{1.5.2 Correcting the Record on Accuracy}\label{correcting-the-record-on-accuracy}}
+\subsection{Correcting the Record on Accuracy}\label{correcting-the-record-on-accuracy}}
 
 The proposal anticipated that the enhanced model would achieve accuracy superior to the reference baseline. \textbf{That was not achieved, and it is not the contribution of this thesis.}
 
@@ -95,7 +95,7 @@ Under a protocol that is not directly comparable, this work reports 93.81\% on a
 The contribution of this thesis lies elsewhere: in the explanation and root-cause layers built on top of that model, and above all in the finding about how the output of such layers should be validated. Accuracy improvement was never the mechanism by which this work was going to be useful, and stating that plainly here prevents the thesis being read against a benchmark it does not claim to meet.
 
 \hypertarget{scope}{%
-\subsection{1.5.3 Scope}\label{scope}}
+\subsection{Scope}\label{scope}}
 
 \textbf{In scope.} Quality classification, explanation, and counterfactual root-cause analysis from the thirteen machine-native process parameters of a single published dataset; independent verification of counterfactual output; ablation comparison and sensitivity analysis; and the supporting Quality 4.0 modules --- process capability, traceability, drift monitoring, OEE simulation, LLM reporting, operator notification, and role separation --- as infrastructure demonstrating deployment feasibility.
 
@@ -110,7 +110,7 @@ The contribution of this thesis lies elsewhere: in the explanation and root-caus
 \emph{Multi-product and multi-machine generalisation.} All results derive from one product, one machine, and one manufacturer.
 
 \hypertarget{contributions}{%
-\section{1.6 Contributions}\label{contributions}}
+\section{Contributions}\label{contributions}}
 
 The contributions are listed in order of strength. Each is stated at the level the evidence supports; §6.3 restates them alongside what is explicitly not claimed.
 
@@ -125,7 +125,7 @@ The contributions are listed in order of strength. Each is stated at the level t
 \textbf{Contribution 5 --- An integrated Quality 4.0 framework deployed as a working application, with a fully reproducible evaluation pipeline.} An eight-page application combining ISO 9001 process-capability monitoring, SQLite traceability, PSI and Page-Hinkley drift detection, OEE simulation, LLM-generated shift reporting, and operator notification, operating on commodity CPU hardware in approximately half a second per cycle. The evaluation is reproducible end to end from raw data by two orchestration scripts, with documented hyperparameter provenance including five deviations from the reference configuration and an empirical resolution of the tree-depth ambiguity.
 
 \hypertarget{thesis-organization}{%
-\section{1.7 Thesis Organization}\label{thesis-organization}}
+\section{Thesis Organization}\label{thesis-organization}}
 
 \textbf{Chapter 2} reviews the literature across five domains: the injection molding process and its quality challenges, machine learning for quality prediction, explainable AI including a detailed treatment of counterfactual explanation and its desiderata, root-cause analysis in smart manufacturing, and Quality 4.0. Its pivotal section (§2.7) surveys how explanations are actually validated in practice and establishes that validation against the generating model is the norm --- the gap that motivates RQ4.
 

@@ -8,7 +8,7 @@ Peripheral modules --- the Streamlit pages, the LLM wrapper, the notification tr
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{e.1-counterfactual-rca-engine-configuration-and-contract}{%
-\section{E.1 Counterfactual RCA Engine --- Configuration and Contract}\label{e.1-counterfactual-rca-engine-configuration-and-contract}}
+\section{Counterfactual RCA Engine --- Configuration and Contract}\label{e.1-counterfactual-rca-engine-configuration-and-contract}}
 
 \texttt{src/counterfactual\_rca.py}, module header and hyperparameters.
 
@@ -52,7 +52,7 @@ LIME_SAMPLES         = 2000     # LIME perturbation budget
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{e.2-acceptance-criterion-and-the-independent-verifier}{%
-\section{E.2 Acceptance Criterion and the Independent Verifier}\label{e.2-acceptance-criterion-and-the-independent-verifier}}
+\section{Acceptance Criterion and the Independent Verifier}\label{e.2-acceptance-criterion-and-the-independent-verifier}}
 
 \texttt{src/counterfactual\_rca.py}, acceptance and verification helpers.
 
@@ -91,7 +91,7 @@ Verifier construction, from \texttt{CounterfactualRCA.\_\_init\_\_}:
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{e.3-tier-1-shap-selected-lime-directed-search}{%
-\section{E.3 Tier 1 --- SHAP-Selected, LIME-Directed Search}\label{e.3-tier-1-shap-selected-lime-directed-search}}
+\section{Tier 1 --- SHAP-Selected, LIME-Directed Search}\label{e.3-tier-1-shap-selected-lime-directed-search}}
 
 \texttt{src/counterfactual\_rca.py}.
 
@@ -135,7 +135,7 @@ Three design decisions from §3.6.2 are visible. Feature selection is by absolut
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{e.4-tier-2-nearest-neighbour-anchored-search}{%
-\section{E.4 Tier 2 --- Nearest-Neighbour Anchored Search}\label{e.4-tier-2-nearest-neighbour-anchored-search}}
+\section{Tier 2 --- Nearest-Neighbour Anchored Search}\label{e.4-tier-2-nearest-neighbour-anchored-search}}
 
 \texttt{src/counterfactual\_rca.py}.
 
@@ -166,7 +166,7 @@ The anchor is the mean of the fifteen nearest \textbf{real conforming training s
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{e.5-tier-cascade-and-public-contract}{%
-\section{E.5 Tier Cascade and Public Contract}\label{e.5-tier-cascade-and-public-contract}}
+\section{Tier Cascade and Public Contract}\label{e.5-tier-cascade-and-public-contract}}
 
 \texttt{src/counterfactual\_rca.py}, \texttt{analyze()}, abridged: the Tier-1 and Tier-2 result branches are structurally identical and only Tier 1 is shown.
 
@@ -245,7 +245,7 @@ Adjustments are converted back to engineering units before return:
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{e.6-centroid-ablation-baseline}{%
-\section{E.6 Centroid-Ablation Baseline}\label{e.6-centroid-ablation-baseline}}
+\section{Centroid-Ablation Baseline}\label{e.6-centroid-ablation-baseline}}
 
 \texttt{src/greedy\_rca.py}, module header.
 
@@ -284,7 +284,7 @@ The matched constants are the experimental control (§3.6.7): identical acceptan
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{e.7-comparison-harness-and-statistical-test}{%
-\section{E.7 Comparison Harness and Statistical Test}\label{e.7-comparison-harness-and-statistical-test}}
+\section{Comparison Harness and Statistical Test}\label{e.7-comparison-harness-and-statistical-test}}
 
 \texttt{scripts/compare\_rca\_methods.py}, metric definitions and the paired test.
 
@@ -332,7 +332,7 @@ Leakage guarantee: the MLP validator, the Tier-2 good-sample pool, and the greed
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{e.8-tests-encoding-methodological-claims}{%
-\section{E.8 Tests Encoding Methodological Claims}\label{e.8-tests-encoding-methodological-claims}}
+\section{Tests Encoding Methodological Claims}\label{e.8-tests-encoding-methodological-claims}}
 
 Selected assertions from \texttt{tests/}. These exist so that a change violating a claim made in Chapter 3 fails the build rather than silently invalidating a reported result.
 

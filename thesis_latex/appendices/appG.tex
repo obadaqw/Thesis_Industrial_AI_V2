@@ -8,7 +8,7 @@ Submitted in accordance with the Palestine Polytechnic University 2025 policy on
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{g.1-summary-statement}{%
-\section{G.1 Summary Statement}\label{g.1-summary-statement}}
+\section{Summary Statement}\label{g.1-summary-statement}}
 
 Generative artificial intelligence tools were used substantially throughout this project, in software development, literature verification, analysis interpretation, and the drafting of this document. This appendix records that use in full.
 
@@ -17,9 +17,7 @@ The research questions, the design decisions, the experimental configuration, th
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{g.2-tools-used}{%
-\section{G.2 Tools Used}\label{g.2-tools-used}}
-
-\textbf{Table G.1.} Artificial intelligence tools used during the project.
+\section{Tools Used}\label{g.2-tools-used}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
@@ -27,6 +25,21 @@ The research questions, the design decisions, the experimental configuration, th
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption{Artificial intelligence tools used during the project.}\label{tab:g-1}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Tool
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Provider
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Interface
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Period of use
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Purpose
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Tool
@@ -54,10 +67,10 @@ Groq inference API (Llama-3.3-70B) & Groq / Meta & API, embedded in the artefact
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{g.3-uses-by-category}{%
-\section{G.3 Uses by Category}\label{g.3-uses-by-category}}
+\section{Uses by Category}\label{g.3-uses-by-category}}
 
 \hypertarget{g.3.1-software-development}{%
-\subsection{G.3.1 Software Development}\label{g.3.1-software-development}}
+\subsection{Software Development}\label{g.3.1-software-development}}
 
 Claude Code was used for repository-level software development across the implementation described in Chapter 3. This included generating initial module implementations, refactoring existing modules, authoring the pytest suite, writing the evaluation and export scripts, and producing the orchestration scripts.
 
@@ -66,19 +79,19 @@ All generated code was executed, tested, and reviewed by the author before being
 \textbf{Statement on characterisation of the development process.} The implementation was produced through an iterative process of specification, generation, execution, testing, and correction, with the author specifying requirements, reviewing output against them, and directing revision. Every module in the repository was executed and its behaviour verified against its specification before it contributed to any result reported in this thesis.
 
 \hypertarget{g.3.2-code-review-and-correction}{%
-\subsection{G.3.2 Code Review and Correction}\label{g.3.2-code-review-and-correction}}
+\subsection{Code Review and Correction}\label{g.3.2-code-review-and-correction}}
 
 A substantial portion of the AI-assisted development effort was corrective rather than generative. Multiple review passes were conducted over the repository in which AI assistance was used to identify defects, inconsistencies, and unsupported claims in code, documentation, and comments. §G.5 records specific defects identified and corrected through this process, including several introduced by earlier AI-assisted work.
 
 \hypertarget{g.3.3-literature-review-and-reference-verification}{%
-\subsection{G.3.3 Literature Review and Reference Verification}\label{g.3.3-literature-review-and-reference-verification}}
+\subsection{Literature Review and Reference Verification}\label{g.3.3-literature-review-and-reference-verification}}
 
 AI assistance was used to identify candidate literature, to summarise identified sources, and --- critically --- to verify bibliographic details against publisher records via web search.
 
 The verification step was necessary because generative models produce plausible but fabricated citations. §G.5 records four such defects found and corrected in the reference list of an earlier draft of Chapter 2. \textbf{All 91 references in the consolidated list were subject to review, and a subset was verified directly against publisher records; those not individually verified are identified in the author's working records.} Any reference the author could not confirm was either verified independently or removed.
 
 \hypertarget{g.3.4-analysis-and-interpretation}{%
-\subsection{G.3.4 Analysis and Interpretation}\label{g.3.4-analysis-and-interpretation}}
+\subsection{Analysis and Interpretation}\label{g.3.4-analysis-and-interpretation}}
 
 AI assistance was used to interpret computed results, to identify relationships between results and the reviewed literature, and to propose explanatory mechanisms.
 
@@ -87,7 +100,7 @@ AI assistance was used to interpret computed results, to identify relationships 
 Two derived statistics in §5.2.2 and §5.4 (approximate Wilson confidence intervals) were computed from counts already reported by the evaluation scripts and are identified in the text as derived rather than as script outputs.
 
 \hypertarget{g.3.5-document-drafting}{%
-\subsection{G.3.5 Document Drafting}\label{g.3.5-document-drafting}}
+\subsection{Document Drafting}\label{g.3.5-document-drafting}}
 
 \textbf{This is the most extensive category of use and is declared without qualification.} AI assistance was used in drafting the text of this thesis. The process was iterative: the author specified the required structure, content, evidence base, and argumentative position for each section; AI assistance produced draft prose against that specification; the author reviewed, corrected, and revised the result.
 
@@ -106,14 +119,14 @@ Specifically:
 \end{itemize}
 
 \hypertarget{g.3.6-translation}{%
-\subsection{G.3.6 Translation}\label{g.3.6-translation}}
+\subsection{Translation}\label{g.3.6-translation}}
 
 \emph{{[}If any source material was translated with AI assistance, or if the expert evaluation instrument was translated into Arabic for administration, record that here, together with the review procedure applied to the translation.{]}}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{g.4-representative-prompts}{%
-\section{G.4 Representative Prompts}\label{g.4-representative-prompts}}
+\section{Representative Prompts}\label{g.4-representative-prompts}}
 
 The following are representative of the prompts issued during the project. The complete interaction log is retained by the author and can be supplied to the examining committee on request.
 
@@ -160,7 +173,7 @@ The following are representative of the prompts issued during the project. The c
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{g.5-errors-in-ai-generated-material-identified-and-corrected}{%
-\section{G.5 Errors in AI-Generated Material Identified and Corrected}\label{g.5-errors-in-ai-generated-material-identified-and-corrected}}
+\section{Errors in AI-Generated Material Identified and Corrected}\label{g.5-errors-in-ai-generated-material-identified-and-corrected}}
 
 This section is included because a declaration that records only that AI was used, without recording that its output required correction, would understate both the risk and the review effort. The following defects in AI-generated material were identified by the author and corrected. All are recorded in the project's revision history.
 
@@ -222,7 +235,7 @@ This section is included because a declaration that records only that AI was use
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{g.6-artificial-intelligence-as-an-object-of-study}{%
-\section{G.6 Artificial Intelligence as an Object of Study}\label{g.6-artificial-intelligence-as-an-object-of-study}}
+\section{Artificial Intelligence as an Object of Study}\label{g.6-artificial-intelligence-as-an-object-of-study}}
 
 A distinction is drawn between AI tools used \emph{to conduct} this research and AI components that form part of the \emph{system being studied}. The latter are not research aids and their behaviour is a subject of the thesis rather than a contribution to its production:
 
@@ -237,7 +250,7 @@ A distinction is drawn between AI tools used \emph{to conduct} this research and
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{g.7-verification-procedures-applied-to-ai-generated-material}{%
-\section{G.7 Verification Procedures Applied to AI-Generated Material}\label{g.7-verification-procedures-applied-to-ai-generated-material}}
+\section{Verification Procedures Applied to AI-Generated Material}\label{g.7-verification-procedures-applied-to-ai-generated-material}}
 
 The following checks were applied.
 
@@ -262,11 +275,12 @@ Methodological statements & Cross-checked against the implementation; one error 
 Drafted prose & Reviewed and revised by the author; all figures cross-checked against artefact files \\
 Arabic abstract & \emph{{[}Record the review procedure and reviewer{]}} \\
 \end{longtable}
+\addtocounter{table}{-1}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{g.8-statement-of-authorship-and-responsibility}{%
-\section{G.8 Statement of Authorship and Responsibility}\label{g.8-statement-of-authorship-and-responsibility}}
+\section{Statement of Authorship and Responsibility}\label{g.8-statement-of-authorship-and-responsibility}}
 
 The intellectual contributions of this thesis --- the identification of the research gap, the decision to build an independent verifier and an ablated baseline in order to make the central question answerable, the choice to report the held-out test figure where the validation figure was more favourable, the interpretation of the results, and the conclusions drawn --- are the author's own.
 

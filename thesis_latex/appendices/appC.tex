@@ -6,7 +6,7 @@ This appendix reproduces the instrument designed for the expert evaluation sub-s
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{c.1-administration-notes-not-shown-to-participants}{%
-\section{C.1 Administration Notes (not shown to participants)}\label{c.1-administration-notes-not-shown-to-participants}}
+\section{Administration Notes (not shown to participants)}\label{c.1-administration-notes-not-shown-to-participants}}
 
 \textbf{Purpose.} To assess whether the system's explanations and corrective recommendations are intelligible and credible to people with domain expertise in injection molding or industrial quality control.
 
@@ -23,7 +23,7 @@ This appendix reproduces the instrument designed for the expert evaluation sub-s
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{c.2-participant-information-and-consent}{%
-\section{C.2 Participant Information and Consent}\label{c.2-participant-information-and-consent}}
+\section{Participant Information and Consent}\label{c.2-participant-information-and-consent}}
 
 \begin{quote}
 \textbf{Study title:} Evaluating the interpretability of an AI-based quality control system for injection molding
@@ -51,7 +51,7 @@ $\square$ I have read and understood the above, and I agree to take part.
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{c.3-section-1-background-3-items}{%
-\section{C.3 Section 1 --- Background (3 items)}\label{c.3-section-1-background-3-items}}
+\section{Section 1 --- Background (3 items)}\label{c.3-section-1-background-3-items}}
 
 \textbf{B1.} Which best describes your current role?
 $\square$ Process engineer $\square$ Quality manager or quality engineer $\square$ Machine operator or technician $\square$ Production manager $\square$ Academic or researcher $\square$ Other: \_\_\_\_\_\_
@@ -65,7 +65,7 @@ $\square$ None $\square$ Have read about them $\square$ Have used one $\square$ 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{c.4-section-2-case-presentation}{%
-\section{C.4 Section 2 --- Case Presentation}\label{c.4-section-2-case-presentation}}
+\section{Section 2 --- Case Presentation}\label{c.4-section-2-case-presentation}}
 
 \emph{Each case is presented on its own page in the following format. The two cases are drawn from the held-out test split of the road-lens dataset and are reproduced exactly as the system generated them.}
 
@@ -95,6 +95,7 @@ Parameter & Current & Suggested & Change & Direction \\
 \endlastfoot
 \emph{{[}five rows, engineering units{]}} & & & & \\
 \end{longtable}
+\addtocounter{table}{-1}
 
 \textbf{System confidence after the recommended adjustments:} \emph{{[}e.g.~74.3\%{]}}
 \end{quote}
@@ -104,16 +105,25 @@ Parameter & Current & Suggested & Change & Direction \\
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{c.5-section-3-rating-items-per-case}{%
-\section{C.5 Section 3 --- Rating Items (per case)}\label{c.5-section-3-rating-items-per-case}}
+\section{Section 3 --- Rating Items (per case)}\label{c.5-section-3-rating-items-per-case}}
 
 \emph{Each item is answered on a five-point scale: 1 = Strongly disagree, 2 = Disagree, 3 = Neither agree nor disagree, 4 = Agree, 5 = Strongly agree.}
-
-\textbf{Table C.1.} Likert constructs and their items.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Likert constructs and their items.}\label{tab:c-1}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Code
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Construct
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Item wording
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Code
@@ -149,7 +159,7 @@ Two further per-case items:
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{c.6-section-4-overall-items-asked-once-after-both-cases}{%
-\section{C.6 Section 4 --- Overall Items (asked once, after both cases)}\label{c.6-section-4-overall-items-asked-once-after-both-cases}}
+\section{Section 4 --- Overall Items (asked once, after both cases)}\label{c.6-section-4-overall-items-asked-once-after-both-cases}}
 
 \textbf{O1.} Considering both cases, which of the two sets of recommendations did you find more credible?
 $\square$ Case A $\square$ Case B $\square$ About the same $\square$ Neither was credible
@@ -172,7 +182,7 @@ $\square$ Other: \_\_\_\_\_\_
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{c.7-response-recording-template}{%
-\section{C.7 Response Recording Template}\label{c.7-response-recording-template}}
+\section{Response Recording Template}\label{c.7-response-recording-template}}
 
 \begin{longtable}[]{@{}ll@{}}
 \toprule\noalign{}
@@ -190,11 +200,12 @@ C5, C6 per case & Free text \\
 O1--O5 & --- \\
 Date of completion & --- \\
 \end{longtable}
+\addtocounter{table}{-1}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{c.8-known-limitations-of-the-instrument}{%
-\section{C.8 Known Limitations of the Instrument}\label{c.8-known-limitations-of-the-instrument}}
+\section{Known Limitations of the Instrument}\label{c.8-known-limitations-of-the-instrument}}
 
 These are stated here, and again in §4.8.4, so that the instrument is not read as stronger than it is.
 

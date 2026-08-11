@@ -2,10 +2,10 @@
 \chapter{Methodology and System Design}\label{methodology-and-system-design}}
 
 \hypertarget{research-design}{%
-\section{3.1 Research Design}\label{research-design}}
+\section{Research Design}\label{research-design}}
 
 \hypertarget{design-science-framing}{%
-\subsection{3.1.1 Design-Science Framing}\label{design-science-framing}}
+\subsection{Design-Science Framing}\label{design-science-framing}}
 
 This research produces and evaluates an artefact: a software framework that predicts injection-molding quality from machine-native process parameters, explains each prediction, converts that explanation into a corrective parameter recommendation, and subjects the recommendation to an independent check. The appropriate methodological frame for work of this shape is design science, which Hevner et al.~{[}77{]} characterise as the creation and evaluation of purposeful IT artefacts intended to solve identified organisational problems, and which Peffers et al.~{[}78{]} operationalise as a six-activity process: problem identification, definition of objectives, design and development, demonstration, evaluation, and communication.
 
@@ -13,12 +13,21 @@ Design science is the right frame here for a specific reason rather than a gener
 
 Table 3.1 maps the design-science activities of Peffers et al.~onto the structure of this thesis.
 
-\textbf{Table 3.1.} Design-science activities mapped to thesis structure.
-
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Design-science activities mapped to thesis structure.}\label{tab:3-1}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Activity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Instantiation in this work
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Location
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Activity
@@ -40,7 +49,7 @@ Communication & This thesis; public repository & --- \\
 \end{longtable}
 
 \hypertarget{research-questions-and-their-methodological-consequences}{%
-\subsection{3.1.2 Research Questions and Their Methodological Consequences}\label{research-questions-and-their-methodological-consequences}}
+\subsection{Research Questions and Their Methodological Consequences}\label{research-questions-and-their-methodological-consequences}}
 
 Four research questions drive the design, and each imposes a specific requirement on the method.
 
@@ -55,7 +64,7 @@ Four research questions drive the design, and each imposes a specific requiremen
 \textbf{RQ5 --- How do the resulting artefacts integrate into a Quality 4.0 framework aligned with ISO 9001?} This requires the supporting modules of §3.7 to be specified and their claims bounded: process capability against real rather than assumed limits, traceability adequate to the standard's corrective-action clauses, drift detection usable without labels, and operator-facing delivery. It is addressed in §3.7 and evaluated in §4.7 and §5.3.4.
 
 \hypertarget{justification-of-the-quantitative-artefact-centred-approach}{%
-\subsection{3.1.3 Justification of the Quantitative, Artefact-Centred Approach}\label{justification-of-the-quantitative-artefact-centred-approach}}
+\subsection{Justification of the Quantitative, Artefact-Centred Approach}\label{justification-of-the-quantitative-artefact-centred-approach}}
 
 Three alternatives were considered and rejected.
 
@@ -70,10 +79,10 @@ What remains is a quantitative, artefact-centred design in which the artefact is
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{dataset}{%
-\section{3.2 Dataset}\label{dataset}}
+\section{Dataset}\label{dataset}}
 
 \hypertarget{source-and-provenance}{%
-\subsection{3.2.1 Source and Provenance}\label{source-and-provenance}}
+\subsection{Source and Provenance}\label{source-and-provenance}}
 
 The dataset is the road-lens production dataset released by Polenta et al.~{[}5{]} alongside their comparison of machine learning techniques for quality classification of molded products. It comprises 1,451 samples, each corresponding to one injection-molded road lens produced by iGuzzini Illuminazione on an Engel E-MAC 310/100 machine, collected across multiple production days. Each sample is a vector of 13 process parameters recorded by the machine's own control system for that cycle, paired with a quality label obtained by laboratory photometric analysis of the resulting lens.
 
@@ -88,11 +97,9 @@ Third, it is \textbf{fully reproducible}. Both the data and the comparison sourc
 The dataset is used here without modification. No samples were removed, no features engineered, and no synthetic augmentation applied. The raw file is stored at \texttt{data/raw/raw\_data.csv} in the project repository.
 
 \hypertarget{the-thirteen-process-parameters}{%
-\subsection{3.2.2 The Thirteen Process Parameters}\label{the-thirteen-process-parameters}}
+\subsection{The Thirteen Process Parameters}\label{the-thirteen-process-parameters}}
 
 Table 3.2 lists the 13 parameters, their units, and their physical meaning. Column names are given exactly as they appear in the dataset and in the implementation, because several use the machine manufacturer's abbreviation codes and consistency between thesis and code matters for reproducibility.
-
-\textbf{Table 3.2.} The thirteen machine-native process parameters.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
@@ -100,6 +107,21 @@ Table 3.2 lists the 13 parameters, their units, and their physical meaning. Colu
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption{The thirteen machine-native process parameters.}\label{tab:3-2}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\#
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Parameter (dataset column)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Unit
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Physical meaning
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Process stage
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 \#
@@ -134,13 +156,11 @@ Process stage
 The parameters span all five process stages identified in §2.2.1, which is important for the counterfactual application: a corrective recommendation can in principle address a fault originating at any stage of the cycle rather than being confined to one subsystem. Descriptive statistics for each parameter (minimum, maximum, mean, median, standard deviation, computed over the full raw dataset) are exported to \texttt{thesis\_assets/data/feature\_specification.json} and tabulated in Appendix B; the Pearson correlation structure across the 13 parameters, computed on the training split, is exported to \texttt{thesis\_assets/data/correlation\_matrix.csv} and shown as a heatmap in Chapter 4.
 
 \hypertarget{quality-classes-and-the-conformance-definition}{%
-\subsection{3.2.3 Quality Classes and the Conformance Definition}\label{quality-classes-and-the-conformance-definition}}
+\subsection{Quality Classes and the Conformance Definition}\label{quality-classes-and-the-conformance-definition}}
 
 The dataset carries a four-valued quality label derived from photometric general uniformity U\textsubscript{0}, as set out in §2.2.4. Two mappings must be stated precisely here, because they are used throughout the remainder of the thesis and any inconsistency between them would invalidate the reported results.
 
 \textbf{Label shift.} The raw dataset encodes quality with 1-based labels 1--4. scikit-learn estimators require 0-based class indices. The pipeline therefore applies a uniform shift of −1. Table 3.3 gives the complete mapping.
-
-\textbf{Table 3.3.} Quality class mapping and conformance definition.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
@@ -148,6 +168,21 @@ The dataset carries a four-valued quality label derived from photometric general
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption{Quality class mapping and conformance definition.}\label{tab:3-3}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Raw label
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Model class
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Class name
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Photometric criterion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Conforming?
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Raw label
@@ -187,7 +222,7 @@ Two aspects of this definition require justification, since a reader might reaso
 A consequence of this definition, which is stated here so that it is not mistaken for a defect later, is that the non-conforming population comprises both \emph{Waste} (under-performing) and \emph{Inefficient} (over-performing) cycles. These require corrections in opposite directions. A counterfactual engine operating on this dataset must therefore be capable of bidirectional correction, and the design in §3.6 reflects that.
 
 \hypertarget{class-distribution-and-balance}{%
-\subsection{3.2.4 Class Distribution and Balance}\label{class-distribution-and-balance}}
+\subsection{Class Distribution and Balance}\label{class-distribution-and-balance}}
 
 The full dataset is relatively balanced across the four classes: 370 \emph{Waste} (25.5\%), 406 \emph{Acceptable} (28.0\%), 310 \emph{Target} (21.4\%), and 360 \emph{Inefficient} (24.8\%). No class constitutes less than a fifth or more than three-tenths of the data.
 
@@ -198,7 +233,7 @@ Grouping by conformance: 716 conforming cycles (49.3\%) and 735 non-conforming (
 Per-split class counts and proportions are exported to \texttt{thesis\_assets/data/class\_distribution.json} and tabulated in \texttt{tbl\_ch3\_class\_distribution}.
 
 \hypertarget{ethical-considerations-and-data-licensing}{%
-\subsection{3.2.5 Ethical Considerations and Data Licensing}\label{ethical-considerations-and-data-licensing}}
+\subsection{Ethical Considerations and Data Licensing}\label{ethical-considerations-and-data-licensing}}
 
 The dataset contains no personal data. Each record describes a machine cycle: temperatures, pressures, times, forces, and a photometric measurement of the resulting part. There are no human subjects, no identifiers, and no information about individual operators. The research therefore raises no data-protection or informed-consent issues at the dataset level, and no ethics approval was required for the dataset component of the work.
 
@@ -215,7 +250,7 @@ The expert evaluation sub-study (§3.9.6) does involve human participants. Its c
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{preprocessing-pipeline}{%
-\section{3.3 Preprocessing Pipeline}\label{preprocessing-pipeline}}
+\section{Preprocessing Pipeline}\label{preprocessing-pipeline}}
 
 The preprocessing pipeline is implemented in \texttt{src/data\_pipeline.py} and executes four steps. It is deliberately minimal: the fewer transformations applied, the more directly a counterfactual expressed in the transformed space can be translated back into a machine setting an operator can dial in.
 
@@ -244,10 +279,10 @@ Artefacts written: the six split CSVs under \texttt{data/processed/}, the fitted
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{model-selection}{%
-\section{3.4 Model Selection}\label{model-selection}}
+\section{Model Selection}\label{model-selection}}
 
 \hypertarget{candidate-algorithms}{%
-\subsection{3.4.1 Candidate Algorithms}\label{candidate-algorithms}}
+\subsection{Candidate Algorithms}\label{candidate-algorithms}}
 
 Six algorithms were trained and compared, implemented in \texttt{src/model\_factory.py} behind a common interface so that each is trained, cross-validated, and recorded identically:
 
@@ -274,7 +309,7 @@ The candidate set spans four distinct inductive biases --- bagged ensembles, boo
 Five of the six use scikit-learn {[}81{]}; XGBoost uses its own library with the scikit-learn API.
 
 \hypertarget{selection-protocol}{%
-\subsection{3.4.2 Selection Protocol}\label{selection-protocol}}
+\subsection{Selection Protocol}\label{selection-protocol}}
 
 Each candidate is fitted on the training split (n = 870) and evaluated by \textbf{stratified five-fold cross-validation within that split}, yielding a mean and standard deviation of fold accuracy. Each is additionally scored once on the validation split (n = 290). Both figures are written to \texttt{models/experiments.json} by \texttt{src/experiment\_tracker.py}, which maintains an append-only record of every training run.
 
@@ -283,17 +318,28 @@ The champion is selected by the \textbf{highest cross-validation mean accuracy},
 Cross-validation is confined to the training split rather than run over the full dataset. This differs from the reference study's protocol, which cross-validates over all 1,451 samples, and the difference is deliberate: the present work needs a held-out test split that has never participated in any selection decision, which is incompatible with cross-validating over everything. §4.2.5 states the resulting non-comparability of the two accuracy figures explicitly, and §3.4.3 records it as a documented deviation.
 
 \hypertarget{hyperparameter-provenance-and-deviation-analysis}{%
-\subsection{3.4.3 Hyperparameter Provenance and Deviation Analysis}\label{hyperparameter-provenance-and-deviation-analysis}}
+\subsection{Hyperparameter Provenance and Deviation Analysis}\label{hyperparameter-provenance-and-deviation-analysis}}
 
 \textbf{The champion's hyperparameters are adopted from Polenta et al.~{[}5{]}, Table 5. They are not tuned in this work.} This is stated plainly because the alternative --- presenting adopted values as though they were the product of a search conducted here --- would misrepresent the work. The full mapping, with each deviation classified and justified, is maintained in \texttt{docs/hyperparameter\_provenance.md} and reproduced as Table 3.4.
-
-\textbf{Table 3.4.} Champion Random Forest hyperparameter provenance.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Champion Random Forest hyperparameter provenance.}\label{tab:3-4}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Hyperparameter
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Polenta et al.~(2022)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+This implementation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Status
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Hyperparameter
@@ -323,9 +369,12 @@ Evaluation protocol & 5-fold CV, full dataset & Single held-out split & Deviatio
 
 \textbf{Deviation §2 --- Maximum depth.} The two relevant rows of the paper's Table 5 specify max\_depth 79 (gain ratio) and 140 (information gain). This implementation combines \texttt{criterion=\textquotesingle{}entropy\textquotesingle{}} from the second row with \texttt{max\_depth=79} from the first, so the two parameters originate from different rows. Rather than leave this as an unresolved inconsistency, it was tested empirically. \texttt{scripts/check\_tree\_depth.py} measures the realised depth of all 151 fitted estimators; the results, stored in \texttt{models/tree\_depth.json}, are given in Table 3.5.
 
-\textbf{Table 3.5.} Configured versus realised tree depth, champion Random Forest.
-
 \begin{longtable}[]{@{}ll@{}}
+\caption{Configured versus realised tree depth, champion Random Forest.}\label{tab:3-5}\\
+\toprule\noalign{}
+Statistic & Value \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 Statistic & Value \\
 \midrule\noalign{}
@@ -351,13 +400,16 @@ No tree approaches either bound. With 870 training samples, \texttt{min\_samples
 Hyperparameters for the five non-champion candidates are scikit-learn or XGBoost defaults except where the reference paper specifies otherwise. Since none is selected as champion, their configurations affect only the ranking, and the ranking's purpose is to justify the champion rather than to establish a definitive algorithm comparison.
 
 \hypertarget{why-cross-validation-mean-rather-than-single-split-accuracy}{%
-\subsection{3.4.4 Why Cross-Validation Mean Rather Than Single-Split Accuracy}\label{why-cross-validation-mean-rather-than-single-split-accuracy}}
+\subsection{Why Cross-Validation Mean Rather Than Single-Split Accuracy}\label{why-cross-validation-mean-rather-than-single-split-accuracy}}
 
 The selection criterion warrants its own justification, because the two available criteria disagree on this dataset. Table 3.6 gives the full comparison.
 
-\textbf{Table 3.6.} Six-algorithm comparison. CV statistics from stratified five-fold cross-validation within the training split; validation accuracy on n = 290. Source: \texttt{models/experiments.json}.
-
 \begin{longtable}[]{@{}llll@{}}
+\caption{Six-algorithm comparison. CV statistics from stratified five-fold cross-validation within the training split; validation accuracy on n = 290. Source: \texttt{models/experiments.json}.}\label{tab:3-6}\\
+\toprule\noalign{}
+Algorithm & CV mean & CV std & Validation accuracy \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 Algorithm & CV mean & CV std & Validation accuracy \\
 \midrule\noalign{}
@@ -389,12 +441,12 @@ A caveat worth stating: this reasoning justifies the \emph{criterion}, not a cla
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{explanation-layer}{%
-\section{3.5 Explanation Layer}\label{explanation-layer}}
+\section{Explanation Layer}\label{explanation-layer}}
 
 The explanation layer is implemented in \texttt{src/xai\_engine.py} as a single class, \texttt{XAIEngine}, that exposes both global and local explanation capabilities over the champion model. It serves two consumers: the operator-facing XAI page, where explanations are the product, and the counterfactual engine of §3.6, where explanations are an input to the search. The second consumer imposes requirements the first does not, and the design reflects that.
 
 \hypertarget{shap-treeexplainer-global-and-local-attribution}{%
-\subsection{3.5.1 SHAP TreeExplainer --- Global and Local Attribution}\label{shap-treeexplainer-global-and-local-attribution}}
+\subsection{SHAP TreeExplainer --- Global and Local Attribution}\label{shap-treeexplainer-global-and-local-attribution}}
 
 Attribution uses SHAP {[}25{]} via the \texttt{TreeExplainer} implementation {[}26{]}, which computes exact Shapley values for tree ensembles in polynomial time. Exactness matters here for a reason specific to this application: the counterfactual engine's Tier-1 feature selection depends on the \emph{rank order} of attributions, and a sampling-based approximation would make that ranking stochastic, so identical inputs could yield different repair recipes on different runs. TreeSHAP removes that source of non-determinism entirely.
 
@@ -405,14 +457,14 @@ Global importance is obtained by aggregating mean absolute SHAP values across th
 The engine additionally exposes a \textbf{differential diagnosis} method, which computes the element-wise absolute difference between the SHAP attributions of a defective cycle and those of a golden reference cycle, ranked by the magnitude of that difference. This answers a question an operator actually asks --- \emph{what is different about this part compared with a good one?} --- rather than the more abstract question of what the model weighted.
 
 \hypertarget{lime-tabular-local-surrogate-explanations}{%
-\subsection{3.5.2 LIME Tabular --- Local Surrogate Explanations}\label{lime-tabular-local-surrogate-explanations}}
+\subsection{LIME Tabular --- Local Surrogate Explanations}\label{lime-tabular-local-surrogate-explanations}}
 
 Local surrogate explanations use LIME {[}27{]} in its tabular form, fitted on the training split. For a given cycle, LIME perturbs the instance, queries the champion model, and fits a weighted sparse linear model in the neighbourhood, returning a signed coefficient per feature. A perturbation budget of \textbf{2,000 samples} is used, chosen as a compromise between coefficient stability and the latency budget of an interactive application; the empirical stability of the resulting explanations is measured across ten repeated runs on a fixed sample in Chapter 4.
 
 Coefficients are extracted for the same target class (label 2, \emph{Target}), with the sign carrying the operative meaning: a positive coefficient indicates that increasing the feature raises the probability of the target class, a negative coefficient that decreasing it does. LIME returns feature identifiers as human-readable interval expressions rather than bare names, so the engine performs a matching step to map each returned expression back to its source feature. Features that LIME omits from its sparse explanation are returned with a coefficient of 0.0, and the caller is expected to fall back to the SHAP sign --- a fallback that §3.6.2 makes explicit.
 
 \hypertarget{rationale-for-the-hybrid-approach}{%
-\subsection{3.5.3 Rationale for the Hybrid Approach}\label{rationale-for-the-hybrid-approach}}
+\subsection{Rationale for the Hybrid Approach}\label{rationale-for-the-hybrid-approach}}
 
 The two methods are not used redundantly. They occupy complementary roles, and the division is the central design decision of the explanation layer:
 
@@ -427,7 +479,7 @@ A LIME coefficient is the slope of a local linear surrogate. Its sign is a state
 Combining them uses each method for the quantity it estimates most reliably and neither for a quantity it does not estimate at all. It also yields a built-in consistency check: where SHAP and LIME disagree about the direction implied for a feature, that disagreement is visible rather than hidden, and §4.3.3 reports the observed level of agreement across test cycles. Given the disagreement problem documented in the literature {[}73{]} and observed in injection molding specifically {[}47{]}, a hybrid whose components can be seen to agree or disagree is preferable to a single method whose errors are invisible.
 
 \hypertarget{caching-and-computational-cost}{%
-\subsection{3.5.4 Caching and Computational Cost}\label{caching-and-computational-cost}}
+\subsection{Caching and Computational Cost}\label{caching-and-computational-cost}}
 
 TreeSHAP is fast for a 151-tree ensemble on 13 features; LIME is not, because each explanation requires 2,000 model queries plus a weighted regression. Since the counterfactual engine requests LIME directions for every non-conforming cycle it analyses, and the sensitivity sweep re-analyses the same 147 cycles under eight configurations, uncached LIME would dominate total runtime.
 
@@ -440,12 +492,12 @@ Measured SHAP and LIME wall-clock timings and the realised cache hit rate are ex
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{counterfactual-root-cause-analysis-engine}{%
-\section{3.6 Counterfactual Root-Cause Analysis Engine}\label{counterfactual-root-cause-analysis-engine}}
+\section{Counterfactual Root-Cause Analysis Engine}\label{counterfactual-root-cause-analysis-engine}}
 
 This section describes the central artefact of the thesis. It is implemented in \texttt{src/counterfactual\_rca.py} as the class \texttt{CounterfactualRCA}, with the ablated comparison method in \texttt{src/greedy\_rca.py}.
 
 \hypertarget{problem-formulation-and-acceptance-criterion}{%
-\subsection{3.6.1 Problem Formulation and Acceptance Criterion}\label{problem-formulation-and-acceptance-criterion}}
+\subsection{Problem Formulation and Acceptance Criterion}\label{problem-formulation-and-acceptance-criterion}}
 
 Given a non-conforming cycle \textbf{x} described in physical units, the engine seeks a modified parameter vector \textbf{x}\textquotesingle{} such that the champion model classifies \textbf{x}\textquotesingle{} as conforming, subject to \textbf{x}\textquotesingle{} remaining within physical bounds and differing from \textbf{x} in as few parameters and by as little as possible. This is the formulation of Wachter et al.~{[}28{]} specialised to a process-control setting, with the distance and sparsity objectives pursued through the structure of the search rather than through an explicit penalised loss.
 
@@ -470,7 +522,7 @@ The margin is deliberately modest. It is not claimed that 0.55 is optimal, and n
 \textbf{Bidirectional correction.} Because the non-conforming set contains both \emph{Waste} and \emph{Inefficient} cycles (§3.2.3), the criterion is symmetric with respect to the direction of correction: it asks for movement into the conforming band from either side. No separate logic is required for the two cases, since the direction is supplied per-cycle by the local explanation rather than by a fixed rule.
 
 \hypertarget{tier-1-shap-selected-lime-directed-local-search}{%
-\subsection{3.6.2 Tier 1 --- SHAP-Selected, LIME-Directed Local Search}\label{tier-1-shap-selected-lime-directed-local-search}}
+\subsection{Tier 1 --- SHAP-Selected, LIME-Directed Local Search}\label{tier-1-shap-selected-lime-directed-local-search}}
 
 Tier 1 is the primary mechanism and implements the hybrid design of §3.5.3.
 
@@ -485,7 +537,7 @@ The maximum achievable movement in any feature is therefore 150 × 0.02 = 3.0 sc
 Simultaneous rather than coordinate-wise movement is used because the process parameters are coupled (§2.2.2) and because a coordinate-wise search would produce a path-dependent recipe whose composition depended on the order in which features were considered.
 
 \hypertarget{tier-2-nearest-neighbour-anchored-search}{%
-\subsection{3.6.3 Tier 2 --- Nearest-Neighbour Anchored Search}\label{tier-2-nearest-neighbour-anchored-search}}
+\subsection{Tier 2 --- Nearest-Neighbour Anchored Search}\label{tier-2-nearest-neighbour-anchored-search}}
 
 Tier 2 addresses cycles for which the explanation-guided local search fails. Its design responds directly to the plausibility concern raised in §2.4.4 and §2.7.2: rather than following the model's local geometry, it moves toward a region where conforming cycles are known to have actually occurred.
 
@@ -498,7 +550,7 @@ Tier 2 addresses cycles for which the explanation-guided local search fails. Its
 The tier is anchored to \textbf{real conforming training samples}, not to a synthetic optimum. Its target is therefore a point on the observed conforming manifold by construction --- which is the property Keane et al.~{[}36{]} and Laugel et al.~{[}62{]} argue counterfactual methods generally lack.
 
 \hypertarget{tier-3-escalation-and-non-resolution-reporting}{%
-\subsection{3.6.4 Tier 3 --- Escalation and Non-Resolution Reporting}\label{tier-3-escalation-and-non-resolution-reporting}}
+\subsection{Tier 3 --- Escalation and Non-Resolution Reporting}\label{tier-3-escalation-and-non-resolution-reporting}}
 
 If both tiers fail, the engine returns tier 3 with status \texttt{escalate}, an empty adjustment list, and the message that no parameter adjustment can resolve the defect within physical bounds, indicating a structural root cause requiring manual inspection.
 
@@ -509,7 +561,7 @@ A \textbf{Tier 0} short-circuit precedes the cascade: if the incoming cycle alre
 \textbf{Tier activation as an operating envelope.} At the default configuration the cascade resolves through Tier 1 alone, with Tiers 2 and 3 unactivated on both splits. This does not make them decorative. The sensitivity sweep of §4.6 shows both activating substantially as the acceptance threshold rises --- Tier 2 first appearing at threshold 0.65 on the validation split and 0.75 on the test split, and Tier 3 accounting for the majority of cases at 0.85 and above --- and also under a reduced iteration budget. The cascade is therefore an \textbf{active operating envelope} whose tiers engage as a function of how conservatively the engine is configured, not a set of unexercised fallbacks. §4.6 characterises the envelope across the swept configurations, and §5.3 discusses which operating point a deployment should choose.
 
 \hypertarget{physical-bound-enforcement}{%
-\subsection{3.6.5 Physical Bound Enforcement}\label{physical-bound-enforcement}}
+\subsection{Physical Bound Enforcement}\label{physical-bound-enforcement}}
 
 Every candidate vector is clipped to {[}−1, 1{]} in scaled space after every iteration of every tier.
 
@@ -520,7 +572,7 @@ This is a deliberately conservative form of bound enforcement, and the trade-off
 What the clip does \emph{not} guarantee is that a recommendation is jointly plausible. Each parameter individually lies within its observed range, but the combination may be one the process has never produced. This is exactly the residual risk that motivates the nearest-neighbour distance metric (§3.9.2) and the independent verifier (§3.6.6), and it is why the bound enforcement is presented here as a necessary condition rather than a sufficient one.
 
 \hypertarget{the-independent-mlp-verifier}{%
-\subsection{3.6.6 The Independent MLP Verifier}\label{the-independent-mlp-verifier}}
+\subsection{The Independent MLP Verifier}\label{the-independent-mlp-verifier}}
 
 The verifier is the component that makes RQ4 answerable, and its independence properties are therefore specified precisely.
 
@@ -545,7 +597,7 @@ The verifier is the component that makes RQ4 answerable, and its independence pr
 \textbf{What the verifier does and does not establish.} Confirmation by the verifier is evidence that the counterfactual satisfies a model that did not construct it, and therefore that its acceptance does not depend on one model's idiosyncratic boundary geometry. It is \emph{not} evidence that the recommendation would work on the machine. Both models were trained on the same 870 samples and share whatever biases that data carries; agreement bounds the risk of a model-specific artefact but cannot exclude a shared one. In the taxonomy of §2.7.3, this is second-model verification --- stronger than self-report, weaker than process verification, and honestly positioned as such. The verifier's own training accuracy is reported at initialisation and in §4.5.1, so that its agreement rate can be read against its competence rather than in isolation.
 
 \hypertarget{the-centroid-ablation-baseline}{%
-\subsection{3.6.7 The Centroid-Ablation Baseline}\label{the-centroid-ablation-baseline}}
+\subsection{The Centroid-Ablation Baseline}\label{the-centroid-ablation-baseline}}
 
 A single engine reporting a low confirmation rate is a fact about that engine. To establish whether the finding characterises a \emph{method class}, a structurally different search must be shown to behave the same way. That is the purpose of the ablation, implemented as \texttt{GreedyCounterfactual} in \texttt{src/greedy\_rca.py}.
 
@@ -562,12 +614,12 @@ Matching the acceptance criterion is a \textbf{design requirement, not a conveni
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{quality-4.0-supporting-modules}{%
-\section{3.7 Quality 4.0 Supporting Modules}\label{quality-4.0-supporting-modules}}
+\section{Quality 4.0 Supporting Modules}\label{quality-4.0-supporting-modules}}
 
 The modules in this section support the framework's deployment as a working quality system. They are \textbf{infrastructure, not contributions}. Each is described at the level of detail needed to establish what it does, how it is implemented, and --- where relevant --- what its results can and cannot be taken to demonstrate. They are treated proportionately to that status; the substantive contribution of this thesis is §3.6 and the evaluation built on it.
 
 \hypertarget{iso-9001-process-capability-dashboard}{%
-\subsection{3.7.1 ISO 9001 Process Capability Dashboard}\label{iso-9001-process-capability-dashboard}}
+\subsection{ISO 9001 Process Capability Dashboard}\label{iso-9001-process-capability-dashboard}}
 
 Implemented in \texttt{src/iso9001\_metrics.py}, this module computes the classical process capability indices {[}66{]} for each of the 13 parameters:
 
@@ -580,7 +632,7 @@ Cp measures whether the process spread fits inside the specification window; Cpk
 \textbf{An honest limitation, stated prominently because it affects how these numbers may be used.} The specification limits are read from \texttt{config/constraints.yaml}, which that file's own header records as auto-generated from \texttt{raw\_data.csv} --- the USL and LSL values are the \textbf{observed minimum and maximum of the historical dataset, not sourced customer or engineering specification limits}. Capability indices computed against observed bounds are not capability indices in the ISO sense, because the specification window is not independent of the data being assessed. Every export of these figures is labelled ASSUMED, and Chapter 5 treats the module as a demonstration of a capability-monitoring mechanism awaiting real specification limits, not as a capability assessment of the iGuzzini process. Obtaining real limits requires the manufacturer's drawings and is outside the access available to this work.
 
 \hypertarget{sqlite-traceability-and-audit-log}{%
-\subsection{3.7.2 SQLite Traceability and Audit Log}\label{sqlite-traceability-and-audit-log}}
+\subsection{SQLite Traceability and Audit Log}\label{sqlite-traceability-and-audit-log}}
 
 Implemented in \texttt{src/cycle\_store.py}, this module persists one record per analysed cycle to a local SQLite database: timestamp, cycle identifier, predicted class, model confidence, RCA tier, RCA status, counterfactual confidence, and the verifier's verdict. It exposes recent-record retrieval and aggregate statistics including first-pass yield and tier counts, which feed the landing dashboard.
 
@@ -591,7 +643,7 @@ The schema records only cycle and outcome fields; it contains no operator identi
 \textbf{Provenance note.} The demonstration audit records exported for the thesis were produced by replaying genuine, already-computed RCA outcomes from \texttt{models/rca\_results\_test.csv} through the real \texttt{log\_cycle()} and \texttt{get\_recent()} functions against a throwaway database file, because no interactive session had populated the production database at export time. This is recorded in the exported artefact itself. No audit-trail values were fabricated.
 
 \hypertarget{drift-monitoring-psi-and-page-hinkley}{%
-\subsection{3.7.3 Drift Monitoring --- PSI and Page-Hinkley}\label{drift-monitoring-psi-and-page-hinkley}}
+\subsection{Drift Monitoring --- PSI and Page-Hinkley}\label{drift-monitoring-psi-and-page-hinkley}}
 
 Implemented in \texttt{src/drift\_detector.py}, this module addresses the concept-drift problem of §2.6.3 with two complementary detectors.
 
@@ -604,14 +656,14 @@ Implemented in \texttt{src/drift\_detector.py}, this module addresses the concep
 To establish that the mechanism works, \texttt{scripts/drift\_validation.py} performs a controlled sensitivity study: for each of the 13 features and each shift magnitude k $\in$ \{0, 1, 2, 3\}, the validation set is copied, the selected feature shifted by k × σ\_train and clipped to the scaled bounds, and the PSI recomputed against the training reference. This establishes at what magnitude of injected shift the detector crosses each threshold --- a statement about detector sensitivity, which is what can legitimately be claimed. The same injection capability is exposed interactively in the application. Results appear in §4.7.
 
 \hypertarget{oee-digital-twin}{%
-\subsection{3.7.4 OEE Digital Twin}\label{oee-digital-twin}}
+\subsection{OEE Digital Twin}\label{oee-digital-twin}}
 
 Implemented in \texttt{src/digital\_twin.py}, this module replays cycles through the champion model and maintains a running Overall Equipment Effectiveness estimate as the product of its three conventional components, OEE = Availability × Performance × Quality, with the quality component driven by the model's classification of each replayed cycle as conforming or not. The application streams cycles at a configurable rate, updates gauges live, and issues a notification when OEE first falls below a configurable threshold.
 
 The module is a \textbf{simulation over recorded data}, not a connection to a live machine. Availability and performance are modelled rather than measured, since the dataset records neither downtime nor cycle-rate deviation. Its function in this thesis is to demonstrate that per-cycle classification output can drive a plant-level KPI that management already uses --- connecting the model's output to an existing decision vocabulary --- not to report the OEE of the iGuzzini line.
 
 \hypertarget{llm-generated-shift-reporting}{%
-\subsection{3.7.5 LLM-Generated Shift Reporting}\label{llm-generated-shift-reporting}}
+\subsection{LLM-Generated Shift Reporting}\label{llm-generated-shift-reporting}}
 
 Implemented in \texttt{src/llm\_wrapper.py}, this module generates a narrative shift report from structured system state using Llama-3.3-70B via the Groq inference API. The prompt is assembled from the z-score component-health summary, the current OEE, the list of critical sensor anomalies, and --- where a counterfactual analysis is available --- the tier, the ranked parameter adjustments in physical units, and \textbf{the verifier's confirmation status}. The model is instructed to produce an executive summary, three technical corrective actions grounded in the supplied adjustments, and an explicit statement of verification status.
 
@@ -624,7 +676,7 @@ Second, the verifier's verdict is \textbf{included in the prompt and required in
 If no API key is configured, the wrapper degrades to a deterministic mock mode rather than failing, so that the application remains usable without a third-party dependency. The single shift-report exhibit reproduced in the thesis is a verbatim generated output for a specific test cycle; where no API key was available at export time, the export script recorded that fact rather than fabricating a report.
 
 \hypertarget{operator-notification}{%
-\subsection{3.7.6 Operator Notification}\label{operator-notification}}
+\subsection{Operator Notification}\label{operator-notification}}
 
 Implemented in \texttt{src/telegram\_notifier.py}, this module pushes formatted alerts to a Telegram chat: RCA completion (with tier, counterfactual confidence, verification status, and the top adjustments), OEE threshold breach, process-capability alert, and shift report delivery. Telegram is used because it requires no additional client software on a device an operator already carries, and no plant network integration.
 
@@ -633,7 +685,7 @@ The design rationale connects to gap G3 of §2.8: the RCA literature's weakest p
 \textbf{Deployment caveat.} As noted in §3.2.5, process parameters are commercially sensitive, and this channel transmits them through a third-party service. For research use on a public benchmark dataset this is unproblematic. For a production deployment it would not be, and an on-premises messaging transport should replace it. The module's interface is transport-agnostic, so this is a substitution rather than a redesign.
 
 \hypertarget{role-based-access-control}{%
-\subsection{3.7.7 Role-Based Access Control}\label{role-based-access-control}}
+\subsection{Role-Based Access Control}\label{role-based-access-control}}
 
 Implemented in \texttt{src/role\_manager.py}, the application defines three roles reflecting the distinct stakeholders identified in §2.4.5: \textbf{Operator} (Digital Twin, Smart Reports, Cycle History), \textbf{AI Engineer} (Model Forge, XAI Lab, RCA Investigator, Drift Monitor, Cycle History --- the only role permitted to train), and \textbf{Quality Manager} (ISO 9001 Dashboard, Smart Reports, RCA Investigator, Drift Monitor, Cycle History). The active role is selected in the sidebar and each page renders an access gate on load.
 
@@ -644,10 +696,10 @@ The purpose is to demonstrate that the same underlying analysis serves three dif
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{implementation}{%
-\section{3.8 Implementation}\label{implementation}}
+\section{Implementation}\label{implementation}}
 
 \hypertarget{architecture-overview}{%
-\subsection{3.8.1 Architecture Overview}\label{architecture-overview}}
+\subsection{Architecture Overview}\label{architecture-overview}}
 
 The system is a layered application. A Streamlit presentation layer of eight pages sits above a core library of fourteen modules, which sits above a persistence layer of model checkpoints, processed data, JSON experiment and result records, and the SQLite audit database. Two external services --- Groq for report generation and Telegram for notification --- are optional, and the system degrades gracefully without either.
 
@@ -658,7 +710,7 @@ Figure 3.1 shows the architecture and the principal data flows.
 The path that matters for the contribution runs: a cycle in physical units → scaler → champion Random Forest → prediction and probability vector → if non-conforming, XAI engine for SHAP selection and LIME direction → tier cascade → accepted counterfactual → \textbf{independent verifier} → adjustments inverse-transformed to physical units → simultaneously to the operator interface, the audit log, the shift report, and the notification channel. The verifier sits on this path such that no output reaches an operator without carrying its verdict.
 
 \hypertarget{technology-stack}{%
-\subsection{3.8.2 Technology Stack}\label{technology-stack}}
+\subsection{Technology Stack}\label{technology-stack}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
@@ -692,9 +744,10 @@ Notification & Telegram Bot API & Operator alerts \\
 Packaging & Docker, docker-compose & Reproducible runtime \\
 CI & GitHub Actions & Automated test execution \\
 \end{longtable}
+\addtocounter{table}{-1}
 
 \hypertarget{reproducibility}{%
-\subsection{3.8.3 Reproducibility}\label{reproducibility}}
+\subsection{Reproducibility}\label{reproducibility}}
 
 Reproducibility is treated as a requirement rather than an aspiration, because the central finding of this thesis is a number that a sceptical reader should be able to regenerate.
 
@@ -711,7 +764,7 @@ Reproducibility is treated as a requirement rather than an aspiration, because t
 The consequence of this arrangement is that every number in Chapter 4 traces to a named file, and every such file traces to a named script and a named input.
 
 \hypertarget{testing-strategy}{%
-\subsection{3.8.4 Testing Strategy}\label{testing-strategy}}
+\subsection{Testing Strategy}\label{testing-strategy}}
 
 The test suite uses pytest with two markers: \texttt{unit} for tests requiring no model or data loading (fast, approximately six seconds) and \texttt{integration} for tests that load trained artefacts (approximately fourteen seconds). Both run in CI on every push.
 
@@ -736,10 +789,10 @@ The suite's function in this work goes beyond defect detection: several tests \t
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{evaluation-design}{%
-\section{3.9 Evaluation Design}\label{evaluation-design}}
+\section{Evaluation Design}\label{evaluation-design}}
 
 \hypertarget{classification-metrics-and-the-priority-of-waste-recall}{%
-\subsection{3.9.1 Classification Metrics and the Priority of Waste Recall}\label{classification-metrics-and-the-priority-of-waste-recall}}
+\subsection{Classification Metrics and the Priority of Waste Recall}\label{classification-metrics-and-the-priority-of-waste-recall}}
 
 Classification performance is reported as overall accuracy, weighted and macro F1, a full 4 × 4 confusion matrix, and per-class precision, recall and support, all on the held-out test split (n = 291). Accuracy is a meaningful headline here because the classes are near-balanced (§3.2.4).
 
@@ -752,7 +805,7 @@ Two figures are therefore reported alongside overall accuracy: per-class recall 
 Per-class results are additionally compared against the Random Forest row of the reference study's Table 10, with the protocol-difference caveat of §3.4.3 attached at the point of comparison. No claim of parity or superiority is made from that comparison; the figures are directionally indicative only.
 
 \hypertarget{counterfactual-metrics}{%
-\subsection{3.9.2 Counterfactual Metrics}\label{counterfactual-metrics}}
+\subsection{Counterfactual Metrics}\label{counterfactual-metrics}}
 
 Five metrics characterise counterfactual quality, computed for every resolved case and averaged. Each corresponds to a desideratum established in §2.4.4, and the correspondence is stated so that no metric appears in Chapter 4 without a literature grounding.
 
@@ -781,6 +834,7 @@ Mean proximity & Mean L2 distance between original and counterfactual in scaled 
 Mean sparsity & Mean count of features with abs(delta) \textgreater{} 1 × $10^{-4}$ & Sparsity {[}28{]} & Lower better \\
 Mean NN distance & Mean L2 distance from the counterfactual to its nearest conforming training sample, in scaled space & Plausibility / out-of-distribution {[}36{]}, {[}62{]} & Lower better \\
 \end{longtable}
+\addtocounter{table}{-1}
 
 Three points about this metric set.
 
@@ -791,7 +845,7 @@ Three points about this metric set.
 \textbf{Mean nearest-neighbour distance replaces an earlier plausibility measure.} An initial implementation used a metric that proved vacuous --- it could not distinguish counterfactuals of materially different quality. It was replaced with distance to the nearest conforming training sample, which is the out-of-distribution style of measure that Keane et al.~{[}36{]} recommend reporting alongside proximity and sparsity, and which operationalises the connectedness-to-data criterion of Laugel et al.~{[}62{]}. Its structural bias toward centroid-seeking methods is stated in advance in §3.6.7 and again where results are reported.
 
 \hypertarget{independent-validation-protocol}{%
-\subsection{3.9.3 Independent Validation Protocol}\label{independent-validation-protocol}}
+\subsection{Independent Validation Protocol}\label{independent-validation-protocol}}
 
 The protocol is as follows. For every non-conforming cycle in the evaluation split, the engine is run to termination. For every case it resolves, the verifier is queried once. The verifier's verdict is recorded per sample, not merely in aggregate, which is what permits the paired statistical test of §3.9.4.
 
@@ -804,7 +858,7 @@ Two conventions must be stated because they determine how the reported rates are
 \textbf{What this protocol establishes and what it does not.} Per §3.6.6, verifier confirmation establishes that a counterfactual satisfies a model of a different family, different seed, and no involvement in its generation. It does not establish that the recommendation would work on a machine. The two models share training data and therefore share whatever biases that data carries. The protocol is second-model verification in the terms of §2.7.3 --- a substantial strengthening over self-report, and a substantial weakening relative to physical trial. Chapter 4 reports its results in those terms, and Chapter 6 identifies physical validation as the necessary next step rather than as an optional extension.
 
 \hypertarget{statistical-testing}{%
-\subsection{3.9.4 Statistical Testing}\label{statistical-testing}}
+\subsection{Statistical Testing}\label{statistical-testing}}
 
 The comparison between the three-tier engine and the centroid ablation concerns \textbf{paired binary outcomes}: each non-conforming cycle is analysed by both methods, and each method's result for that cycle is either confirmed or not. The observations are paired by construction, so an unpaired test of two proportions would discard the pairing and misstate the variance.
 
@@ -825,7 +879,7 @@ Significance is assessed at α = 0.05. The full 2 × 2 contingency table is repo
 \textbf{Interpretation of a non-significant result.} This requires care, and the care is exercised in advance rather than retrofitted. A non-significant McNemar result does not prove the two methods equivalent; absence of evidence for a difference is not evidence of absence, particularly at these sample sizes. What it licenses is a conditional statement: \emph{the observed confirmation rates of two structurally different search strategies are statistically indistinguishable on this data}. Combined with the ablation framing of §3.6.7 --- the two methods share an acceptance criterion, a champion model, and a search paradigm, and differ in feature selection and directional guidance --- that indistinguishability is consistent with the confirmation rate being a property of the shared approach rather than of either implementation. §4.5.4 and §5.2 state the conclusion in precisely those terms, and §5.5 records the statistical-power limitation.
 
 \hypertarget{split-discipline}{%
-\subsection{3.9.5 Split Discipline}\label{split-discipline}}
+\subsection{Split Discipline}\label{split-discipline}}
 
 The three splits have separate, non-overlapping functions, and the discipline governing them is stated as a rule because the credibility of the headline result depends on it having been followed.
 
@@ -840,7 +894,7 @@ The three splits have separate, non-overlapping functions, and the discipline go
 This rule is the operational form of the argument in §3.4.4 and in Cawley and Talbot {[}84{]}: a figure computed on data that informed a choice is a measure of that choice's fit to those data as much as of generalisation. Applying the rule in the direction that makes the thesis's central number less flattering rather than more is the point of having the rule at all.
 
 \hypertarget{expert-evaluation-sub-study}{%
-\subsection{3.9.6 Expert Evaluation Sub-Study}\label{expert-evaluation-sub-study}}
+\subsection{Expert Evaluation Sub-Study}\label{expert-evaluation-sub-study}}
 
 A secondary sub-study assesses whether the system's outputs are intelligible and credible to people with domain expertise --- a question none of the quantitative measures above addresses, and one that Nauta et al.~{[}70{]} and Keane et al.~{[}36{]} both identify as chronically neglected in the XAI literature (only one XAI paper in five conducts any user evaluation; only 21\% of counterfactual methods have been user-tested).
 
@@ -853,7 +907,7 @@ A secondary sub-study assesses whether the system's outputs are intelligible and
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{summary}{%
-\section{3.10 Summary}\label{summary}}
+\section{Summary}\label{summary}}
 
 This chapter has specified a design-science methodology built around an instrumented artefact.
 

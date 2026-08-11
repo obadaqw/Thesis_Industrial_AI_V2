@@ -8,18 +8,25 @@ The chapter proceeds from the least contentious result to the most. §4.2 establ
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{experimental-setup}{%
-\section{4.1 Experimental Setup}\label{experimental-setup}}
+\section{Experimental Setup}\label{experimental-setup}}
 
 \hypertarget{computing-environment}{%
-\subsection{4.1.1 Computing Environment}\label{computing-environment}}
+\subsection{Computing Environment}\label{computing-environment}}
 
 All experiments were executed on CPU. No GPU acceleration was used at any stage, which is itself a relevant result for the deployment context of §2.2.5: the entire pipeline, including the counterfactual engine and both sensitivity sweeps, runs on commodity hardware of the kind a small manufacturer already owns.
-
-\textbf{Table 4.1.} Execution environment and software versions.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\caption{Execution environment and software versions.}\label{tab:4-1}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Component
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Specification
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Component
@@ -38,14 +45,23 @@ scikit-learn, XGBoost, SHAP, LIME, statsmodels & Versions pinned in \texttt{requ
 \end{longtable}
 
 \hypertarget{runtimes}{%
-\subsection{4.1.2 Runtimes}\label{runtimes}}
-
-\textbf{Table 4.2.} Wall-clock runtime of the principal evaluation stages. Source: \texttt{models/tier\_sensitivity\_\{val,test\}.json}, \texttt{scripts/run\_all\_evaluations.sh}.
+\subsection{Runtimes}\label{runtimes}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Wall-clock runtime of the principal evaluation stages. Source: \texttt{models/tier\_sensitivity\_\{val,test\}.json}, \texttt{scripts/run\_all\_evaluations.sh}.}\label{tab:4-2}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Stage
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Split
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Runtime
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Stage
@@ -72,23 +88,26 @@ Full pipeline, end to end & all & \textasciitilde3--4 h \\
 Two observations. First, the default operating point is fast: 147 non-conforming cycles are analysed in roughly 71 seconds, or approximately 0.48 s per cycle including SHAP attribution, LIME explanation, iterative search, and verification. This is comfortably within the cycle time of an injection molding machine, so per-cycle analysis in production is computationally feasible. Second, runtime rises steeply with the acceptance threshold --- from 71 s at 0.55 to 1,084 s at 0.95 on the test split --- because a stricter criterion forces the search through more iterations and more frequently into Tier 2 before terminating. The cost of demanding a more confident counterfactual is paid in compute as well as in coverage.
 
 \hypertarget{artefact-provenance}{%
-\subsection{4.1.3 Artefact Provenance}\label{artefact-provenance}}
+\subsection{Artefact Provenance}\label{artefact-provenance}}
 
 A complete index mapping each result file to the table or figure it supports is maintained in \texttt{models/ARTIFACTS.md} and \texttt{thesis\_assets/MANIFEST.md}, and reproduced in Appendix D. The full set of results in this chapter is regenerated from raw data by \texttt{scripts/run\_all\_evaluations.sh} followed by \texttt{scripts/build\_thesis\_assets.sh}.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{classifier-performance}{%
-\section{4.2 Classifier Performance}\label{classifier-performance}}
+\section{Classifier Performance}\label{classifier-performance}}
 
 \hypertarget{algorithm-comparison}{%
-\subsection{4.2.1 Algorithm Comparison}\label{algorithm-comparison}}
+\subsection{Algorithm Comparison}\label{algorithm-comparison}}
 
 Six candidate algorithms were trained on the training split (n = 870) and evaluated by stratified five-fold cross-validation within that split, as specified in §3.4.2.
 
-\textbf{Table 4.3.} Six-algorithm comparison, ranked by cross-validation mean accuracy. CV statistics from stratified five-fold cross-validation within the training split; validation accuracy and F1 on the validation split (n = 290). Source: \texttt{models/experiments.json}.
-
 \begin{longtable}[]{@{}llll@{}}
+\caption{Six-algorithm comparison, ranked by cross-validation mean accuracy. CV statistics from stratified five-fold cross-validation within the training split; validation accuracy and F1 on the validation split (n = 290). Source: \texttt{models/experiments.json}.}\label{tab:4-3}\\
+\toprule\noalign{}
+Algorithm & CV mean & CV std & Validation accuracy \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 Algorithm & CV mean & CV std & Validation accuracy \\
 \midrule\noalign{}
@@ -121,11 +140,9 @@ The \textbf{two criteria disagree}, exactly as §3.4.4 anticipated. XGBoost atta
 kNN's very low CV standard deviation (0.0043) is worth a note: it is the most \emph{consistent} model and the least \emph{accurate}, a reminder that stability and performance are separate properties.
 
 \hypertarget{champion-performance-on-the-held-out-test-split}{%
-\subsection{4.2.2 Champion Performance on the Held-Out Test Split}\label{champion-performance-on-the-held-out-test-split}}
+\subsection{Champion Performance on the Held-Out Test Split}\label{champion-performance-on-the-held-out-test-split}}
 
 The champion Random Forest was evaluated once on the held-out test split, which participated in no selection decision.
-
-\textbf{Table 4.4.} Champion model performance on the held-out test split. Source: \texttt{models/test\_evaluation.json}.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
@@ -135,6 +152,25 @@ The champion Random Forest was evaluated once on the held-out test split, which 
   >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\caption{Champion model performance on the held-out test split. Source: \texttt{models/test\_evaluation.json}.}\label{tab:4-4}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Model
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+N samples
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Accuracy
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+F1 (weighted)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+F1 (macro)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Non-conformance precision
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Non-conformance recall
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Model
@@ -165,11 +201,14 @@ Test accuracy (93.81\%) is 0.90 percentage points below the cross-validation mea
 \textbf{Non-conformance recall is 94.56\%.} This is the operationally central figure identified in §3.9.1: of all genuinely non-conforming cycles in the test split, the model correctly identifies 94.56\% as non-conforming. Non-conformance precision is 93.29\%, so the screening function is roughly symmetric in its error profile.
 
 \hypertarget{per-class-precision-and-recall}{%
-\subsection{4.2.3 Per-Class Precision and Recall}\label{per-class-precision-and-recall}}
-
-\textbf{Table 4.5.} Per-class precision, recall, and support on the held-out test split (n = 291). Source: \texttt{models/test\_evaluation.json}.
+\subsection{Per-Class Precision and Recall}\label{per-class-precision-and-recall}}
 
 \begin{longtable}[]{@{}llll@{}}
+\caption{Per-class precision, recall, and support on the held-out test split (n = 291). Source: \texttt{models/test\_evaluation.json}.}\label{tab:4-5}\\
+\toprule\noalign{}
+Class & Precision & Recall & Support \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 Class & Precision & Recall & Support \\
 \midrule\noalign{}
@@ -189,9 +228,7 @@ The weakest cell in the table is \textbf{recall on \emph{Target} (90.32\%)}, the
 Precision on \emph{Inefficient} (92.00\%) is the lowest precision figure and is the mirror image of the same phenomenon: the class absorbs the six misrouted \emph{Target} cycles.
 
 \hypertarget{confusion-matrix}{%
-\subsection{4.2.4 Confusion Matrix}\label{confusion-matrix}}
-
-\textbf{Table 4.6.} Confusion matrix on the held-out test split (n = 291), with row and column totals. Rows are true classes, columns predicted. Source: \texttt{models/test\_evaluation.json}.
+\subsection{Confusion Matrix}\label{confusion-matrix}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
@@ -200,6 +237,23 @@ Precision on \emph{Inefficient} (92.00\%) is the lowest precision figure and is 
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\caption{Confusion matrix on the held-out test split (n = 291), with row and column totals. Rows are true classes, columns predicted. Source: \texttt{models/test\_evaluation.json}.}\label{tab:4-6}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+True ~Predicted
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Waste
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Acceptable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Target
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Inefficient
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Row total
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 True ~Predicted
@@ -239,9 +293,7 @@ This means the model's errors follow the ordinal structure of the underlying pho
 The safety-critical cell is the \emph{Waste} → \emph{Acceptable} off-diagonal: \textbf{4 of 291 test cycles (1.37\%)} are non-compliant lenses that the model would pass. The mirror cell, \emph{Acceptable} → \emph{Waste}, is also 4, so 4 compliant lenses would be scrapped unnecessarily. The two error types are exactly balanced at this operating point, which is a consequence of the model's calibration on a balanced dataset rather than of any deliberate cost weighting. §5.1 discusses whether a production deployment should shift this balance by adjusting the decision threshold in favour of \emph{Waste} recall, accepting more spurious scrap in exchange for fewer escapes.
 
 \hypertarget{comparison-with-the-reference-benchmark}{%
-\subsection{4.2.5 Comparison with the Reference Benchmark}\label{comparison-with-the-reference-benchmark}}
-
-\textbf{Table 4.7.} Per-class comparison against Polenta et al.~{[}5{]}, Table 10, Random Forest row. \textbf{Protocol difference:} this work reports a single held-out test split (n = 291); the reference reports samples summed across the five folds of stratified five-fold cross-validation over the full 1,451-sample dataset. The two are not a like-for-like comparison. Source: \texttt{models/test\_evaluation.json} and the \texttt{POLENTA\_TABLE10\_RF} constant.
+\subsection{Comparison with the Reference Benchmark}\label{comparison-with-the-reference-benchmark}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
@@ -249,6 +301,21 @@ The safety-critical cell is the \emph{Waste} → \emph{Acceptable} off-diagonal:
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption{Per-class comparison against Polenta et al.~{[}5{]}, Table 10, Random Forest row. \textbf{Protocol difference:} this work reports a single held-out test split (n = 291); the reference reports samples summed across the five folds of stratified five-fold cross-validation over the full 1,451-sample dataset. The two are not a like-for-like comparison. Source: \texttt{models/test\_evaluation.json} and the \texttt{POLENTA\_TABLE10\_RF} constant.}\label{tab:4-7}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Class
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+This work: precision (test, n = 291)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Reference: precision (5-fold CV, n = 1451)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+This work: recall (test, n = 291)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Reference: recall (5-fold CV, n = 1451)
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Class
@@ -289,16 +356,19 @@ This is the appropriate conclusion for a reproduction: not that the result was m
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{explanation-layer-results}{%
-\section{4.3 Explanation Layer Results}\label{explanation-layer-results}}
+\section{Explanation Layer Results}\label{explanation-layer-results}}
 
 \hypertarget{global-shap-feature-importance}{%
-\subsection{4.3.1 Global SHAP Feature Importance}\label{global-shap-feature-importance}}
+\subsection{Global SHAP Feature Importance}\label{global-shap-feature-importance}}
 
 Global attributions were computed by TreeSHAP over the full training split and aggregated as mean absolute SHAP value per feature across all four classes.
 
-\textbf{Table 4.8.} All 13 process parameters ranked by mean absolute SHAP value, aggregated across classes, training split. Source: \texttt{thesis\_assets/data/shap\_global\_importance.json}.
-
 \begin{longtable}[]{@{}lll@{}}
+\caption{All 13 process parameters ranked by mean absolute SHAP value, aggregated across classes, training split. Source: \texttt{thesis\_assets/data/shap\_global\_importance.json}.}\label{tab:4-8}\\
+\toprule\noalign{}
+Rank & Parameter & Mean \textbar SHAP\textbar{} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 Rank & Parameter & Mean \textbar SHAP\textbar{} \\
 \midrule\noalign{}
@@ -339,11 +409,9 @@ The ranking is dominated by \textbf{time-domain parameters}. The top three --- c
 This is a substantive statement about the process rather than an artefact of the model, and §5.1 develops its physical interpretation. Its immediate consequence for the present chapter is that the Tier-1 counterfactual search, which selects the top five features by local \textbar SHAP\textbar, will predominantly be adjusting timings --- which is precisely what §4.4.3 shows.
 
 \hypertarget{agreement-with-independent-importance-methods}{%
-\subsection{4.3.2 Agreement with Independent Importance Methods}\label{agreement-with-independent-importance-methods}}
+\subsection{Agreement with Independent Importance Methods}\label{agreement-with-independent-importance-methods}}
 
 Because §2.7 argues that a model's endorsement of its own explanation is weak evidence, the global ranking was compared against three other importance methods: the model's own impurity-based importances, and the Relief and ANOVA filter weights reported by the reference study for the same dataset.
-
-\textbf{Table 4.9.} Importance comparison across four methods for all 13 parameters, with Spearman rank correlations. Relief and ANOVA weights reproduced from Polenta et al.~{[}5{]}, Figures 2--3; they are reference constants, not values computed in this work. Source: \texttt{thesis\_assets/data/shap\_vs\_impurity.json}, \texttt{shap\_vs\_filters.json}.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
@@ -352,6 +420,23 @@ Because §2.7 argues that a model's endorsement of its own explanation is weak e
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\caption{Importance comparison across four methods for all 13 parameters, with Spearman rank correlations. Relief and ANOVA weights reproduced from Polenta et al.~{[}5{]}, Figures 2--3; they are reference constants, not values computed in this work. Source: \texttt{thesis\_assets/data/shap\_vs\_impurity.json}, \texttt{shap\_vs\_filters.json}.}\label{tab:4-9}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Parameter (reference name)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Column
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SHAP
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Impurity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Relief
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+ANOVA
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Parameter (reference name)
@@ -406,7 +491,7 @@ Three findings, of decreasing strength.
 The disagreements are also informative and should not be smoothed over. Relief ranks filling time second (0.5749) where SHAP ranks it third and ANOVA ranks it fourth. More strikingly, both filter methods assign melt temperature a weight of exactly 0.0 --- no univariate discriminative power at all --- while SHAP places it eighth of thirteen with a non-trivial attribution. The most plausible explanation is that melt temperature carries information only in interaction with other parameters, which a univariate filter cannot see and a tree ensemble can. This is a small illustration of the disagreement problem documented by Krishna et al.~{[}73{]} and observed in injection molding by Muaz et al.~{[}47{]}, and it is exactly why §3.9.2 requires reporting agreement rather than asserting correctness.
 
 \hypertarget{local-explanations-and-shaplime-agreement}{%
-\subsection{4.3.3 Local Explanations and SHAP--LIME Agreement}\label{local-explanations-and-shaplime-agreement}}
+\subsection{Local Explanations and SHAP--LIME Agreement}\label{local-explanations-and-shaplime-agreement}}
 
 Local explanations were computed for three worked test-split cases, chosen as one correctly classified instance of each outcome of interest: a \emph{Waste} cycle (test index 8), an \emph{Inefficient} cycle (test index 5), and a \emph{Target} cycle (test index 0).
 
@@ -426,11 +511,18 @@ Local explanations were computed for three worked test-split cases, chosen as on
 
 Because the counterfactual engine depends on SHAP and LIME performing different jobs on the same cycle (§3.5.3), the degree to which they agree is a precondition for the design being coherent. Agreement was measured over 50 randomly drawn test-split cycles by ranking all 13 parameters under each method and computing the Spearman rank correlation, together with the overlap of the two top-five sets.
 
-\textbf{Table 4.10.} SHAP--LIME rank agreement over 50 randomly drawn test-split cycles. Source: \texttt{thesis\_assets/data/shap\_lime\_agreement.json}.
-
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\caption{SHAP--LIME rank agreement over 50 randomly drawn test-split cycles. Source: \texttt{thesis\_assets/data/shap\_lime\_agreement.json}.}\label{tab:4-10}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Measure
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Value
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Measure
@@ -449,11 +541,18 @@ Std. dev. of top-5 overlap & \emph{{[}Insert \texttt{top5\_overlap\_std}{]}} \\
 
 LIME's repeatability was assessed separately by re-running the explainer ten times on a single fixed test cycle, deliberately bypassing the result cache so that each run performs fresh stochastic perturbation sampling.
 
-\textbf{Table 4.11.} LIME repeatability across ten independent runs on one fixed test-split cycle. Source: \texttt{thesis\_assets/data/lime\_stability.json}.
-
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\caption{LIME repeatability across ten independent runs on one fixed test-split cycle. Source: \texttt{thesis\_assets/data/lime\_stability.json}.}\label{tab:4-11}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Measure
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Value
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Measure
@@ -476,11 +575,14 @@ The \textbf{stability of the top-five set is the property the engine actually de
 \textbf{TreeSHAP contributes no stochastic variation at all.} Because it computes exact Shapley values rather than sampling them, repeated attribution of the same cycle returns bit-identical results. All variability in the explanation layer originates in LIME. This asymmetry is the practical justification for the division of labour: the component responsible for \emph{which} parameters to touch is deterministic, and only the component responsible for \emph{which way} is stochastic.
 
 \hypertarget{computational-cost}{%
-\subsection{4.3.4 Computational Cost}\label{computational-cost}}
-
-\textbf{Table 4.12.} Explanation-layer wall-clock cost, measured on 15 unique test-split cycles with a freshly constructed engine so that the cache begins empty. Each cycle is queried twice in sequence, simulating an operator re-opening a previously viewed cycle. Source: \texttt{thesis\_assets/data/xai\_timing.json}.
+\subsection{Computational Cost}\label{computational-cost}}
 
 \begin{longtable}[]{@{}ll@{}}
+\caption{Explanation-layer wall-clock cost, measured on 15 unique test-split cycles with a freshly constructed engine so that the cache begins empty. Each cycle is queried twice in sequence, simulating an operator re-opening a previously viewed cycle. Source: \texttt{thesis\_assets/data/xai\_timing.json}.}\label{tab:4-12}\\
+\toprule\noalign{}
+Measure & Value \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 Measure & Value \\
 \midrule\noalign{}
@@ -504,14 +606,12 @@ Even at the uncached figure, the practical conclusion is unchanged: a full expla
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{counterfactual-root-cause-analysis-results}{%
-\section{4.4 Counterfactual Root-Cause Analysis Results}\label{counterfactual-root-cause-analysis-results}}
+\section{Counterfactual Root-Cause Analysis Results}\label{counterfactual-root-cause-analysis-results}}
 
 This section reports what the engine does at its default operating point (acceptance threshold 0.55, iteration budget 150). §4.5 then reports what happens when those results are independently checked.
 
 \hypertarget{resolution-rates}{%
-\subsection{4.4.1 Resolution Rates}\label{resolution-rates}}
-
-\textbf{Table 4.13.} RCA tier counts, resolution rate, and validator agreement on both splits at the default configuration (threshold = 0.55, max\_iter = 150). Source: \texttt{models/rca\_evaluation\_\{val,test\}.json}.
+\subsection{Resolution Rates}\label{resolution-rates}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
@@ -522,6 +622,27 @@ This section reports what the engine does at its default operating point (accept
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}@{}}
+\caption{RCA tier counts, resolution rate, and validator agreement on both splits at the default configuration (threshold = 0.55, max\_iter = 150). Source: \texttt{models/rca\_evaluation\_\{val,test\}.json}.}\label{tab:4-13}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Split
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+N non-conforming
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tier 1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tier 2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tier 3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resolution rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Validator confirmed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Validator rate
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Split
@@ -554,13 +675,24 @@ Read on its own, this is a strong result, and it is the result that a convention
 
 \textbf{The seven unresolved cases are not search failures.} This requires stating precisely at the point the figure appears, because the natural reading of 140/147 is that the search failed seven times, and that reading is wrong.
 
-\textbf{Table 4.14.} Disposition of the seven test-split cycles excluded from the resolved count. Source: \texttt{thesis\_assets/data/unresolved\_analysis.json}.
-
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Disposition of the seven test-split cycles excluded from the resolved count. Source: \texttt{thesis\_assets/data/unresolved\_analysis.json}.}\label{tab:4-14}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Disposition
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Count
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tier
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Explanation
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Disposition
@@ -585,7 +717,7 @@ All seven are \textbf{Tier-0 short-circuits}. Each carries a ground-truth label 
 The consequence for interpretation is that \textbf{the test split contains zero Tier-3 escalations at the default configuration}. Every cycle the engine actually attempted to correct, it corrected. The resolution rate of 95.24\% understates the search's success rate on the population it was asked about (140/140 = 100\%) and correctly reports its coverage of the non-conforming population as a whole. Both readings are given here because Chapter 5 uses the second and a reader might otherwise reconstruct the first.
 
 \hypertarget{tier-activation-distribution}{%
-\subsection{4.4.2 Tier Activation Distribution}\label{tier-activation-distribution}}
+\subsection{Tier Activation Distribution}\label{tier-activation-distribution}}
 
 At the default configuration, \textbf{all 140 resolutions on the test split are Tier 1}, and all 144 on the validation split. Tier 2 and Tier 3 do not activate on either split.
 
@@ -594,7 +726,7 @@ This warrants care, because it would be easy to read it as evidence that Tiers 2
 What the default-point result does establish is that \textbf{the explanation-guided local search of Tier 1 is sufficient for this dataset at a 0.55 acceptance threshold}. The nearest-neighbour anchor is not needed, because SHAP-selected, LIME-directed movement finds an accepted point in every case it is given.
 
 \hypertarget{most-frequently-adjusted-parameters}{%
-\subsection{4.4.3 Most Frequently Adjusted Parameters}\label{most-frequently-adjusted-parameters}}
+\subsection{Most Frequently Adjusted Parameters}\label{most-frequently-adjusted-parameters}}
 
 \begin{figure}[htbp]
 \centering
@@ -603,9 +735,12 @@ What the default-point result does establish is that \textbf{the explanation-gui
 \label{fig:ch4-top-adjusted-features}
 \end{figure}
 
-\textbf{Table 4.15.} Adjustment frequency of the five most frequently selected parameters, test split. Source: \texttt{models/rca\_evaluation\_test.json} → \texttt{top\_adjusted\_features}.
-
 \begin{longtable}[]{@{}ll@{}}
+\caption{Adjustment frequency of the five most frequently selected parameters, test split. Source: \texttt{models/rca\_evaluation\_test.json} → \texttt{top\_adjusted\_features}.}\label{tab:4-15}\\
+\toprule\noalign{}
+Parameter & Times selected as top-adjusted feature \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 Parameter & Times selected as top-adjusted feature \\
 \midrule\noalign{}
@@ -624,13 +759,16 @@ The distribution is expected to track the global SHAP ranking of §4.3.1, since 
 Mean sparsity across resolved test-split cases is \textbf{4.88 features} of a possible five (§4.5.3), so the engine is using nearly its full Tier-1 budget on almost every cycle. Recipes with four rather than five adjustments occur where a selected feature's LIME coefficient produced no net movement before acceptance.
 
 \hypertarget{worked-counterfactual-example}{%
-\subsection{4.4.4 Worked Counterfactual Example}\label{worked-counterfactual-example}}
+\subsection{Worked Counterfactual Example}\label{worked-counterfactual-example}}
 
 Table 4.16 gives a complete worked case: test-split index 39, a cycle with ground-truth label \emph{Waste} that the engine resolved at Tier 1 \textbf{and that the independent verifier confirmed} --- one of the nine confirmed cases on the test split.
 
-\textbf{Table 4.16.} Validator-confirmed worked counterfactual case, test-split index 39, in engineering units. Source: \texttt{thesis\_assets/data/counterfactual\_case\_table.csv}, \texttt{counterfactual\_cases.json}.
-
 \begin{longtable}[]{@{}lllll@{}}
+\caption{Validator-confirmed worked counterfactual case, test-split index 39, in engineering units. Source: \texttt{thesis\_assets/data/counterfactual\_case\_table.csv}, \texttt{counterfactual\_cases.json}.}\label{tab:4-16}\\
+\toprule\noalign{}
+Parameter & Original & Suggested & Δ & Direction \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 Parameter & Original & Suggested & Δ & Direction \\
 \midrule\noalign{}
@@ -669,6 +807,7 @@ P(Inefficient) & 0.0066 & 0.1511 \\
 \textbf{Conforming confidence P(Acc) + P(Target)} & \textbf{0.1567} & \textbf{0.7429} \\
 Independent verifier & --- & \textbf{\checkmark Confirmed} \\
 \end{longtable}
+\addtocounter{table}{-1}
 
 The original cycle is classified \emph{Waste} with 83.66\% probability and carries only 15.67\% conforming confidence. The recommended recipe adjusts five parameters and lifts conforming confidence to 74.29\%, with the probability mass moving decisively to \emph{Target} (62.93\%).
 
@@ -685,14 +824,12 @@ A second worked case, test index 5, is reported in \texttt{thesis\_assets/data/c
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{independent-validation-and-the-circularity-finding}{%
-\section{4.5 Independent Validation and the Circularity Finding}\label{independent-validation-and-the-circularity-finding}}
+\section{Independent Validation and the Circularity Finding}\label{independent-validation-and-the-circularity-finding}}
 
 This section reports the central result of the thesis. §4.4 established that the engine resolves 95.24\% of the non-conforming cycles it is given. This section asks what fraction of those resolutions survives a check by a model that played no part in producing them.
 
 \hypertarget{validator-confirmation-rates}{%
-\subsection{4.5.1 Validator Confirmation Rates}\label{validator-confirmation-rates}}
-
-\textbf{Table 4.17.} Self-reported resolution against independently confirmed resolution, both splits, default configuration. Source: \texttt{models/rca\_evaluation\_\{val,test\}.json}.
+\subsection{Validator Confirmation Rates}\label{validator-confirmation-rates}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
@@ -701,6 +838,23 @@ This section reports the central result of the thesis. §4.4 established that th
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\caption{Self-reported resolution against independently confirmed resolution, both splits, default configuration. Source: \texttt{models/rca\_evaluation\_\{val,test\}.json}.}\label{tab:4-17}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Split
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+N non-conforming
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resolved
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resolution rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Validator confirmed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Validator rate
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Split
@@ -734,7 +888,7 @@ Stated operationally: at the default configuration, the system issues 140 correc
 The verifier's own competence is not in question as an explanation. Its training accuracy is reported at initialisation, and the MLP family achieved 0.9218 cross-validation mean accuracy and 0.8931 validation accuracy as a standalone candidate in Table 4.3. A model that classifies real cycles at roughly 90\% accuracy is not failing to recognise conforming parameter vectors in general. It is declining to accept these particular ones.
 
 \hypertarget{characterising-the-gap}{%
-\subsection{4.5.2 Characterising the Gap}\label{characterising-the-gap}}
+\subsection{Characterising the Gap}\label{characterising-the-gap}}
 
 Several explanations for a discrepancy of this size are available, and they are not equally supported.
 
@@ -751,11 +905,9 @@ The distribution of nearest-neighbour distances supports this reading. Mean NN d
 \textbf{What this does not mean.} It does not mean the recommendations are wrong. A counterfactual can be unconfirmed by the verifier and still be a correct process intervention; the verifier is a second learned model, not the machine. The finding bounds what may be claimed from a counterfactual RCA engine's self-report --- it does not establish the truth or falsity of any individual recipe. §5.2.4 develops the resulting position: counterfactual recipes should be presented to operators as \textbf{hypotheses for evaluation}, not as verified corrective actions.
 
 \hypertarget{comparison-against-the-centroid-ablation}{%
-\subsection{4.5.3 Comparison Against the Centroid Ablation}\label{comparison-against-the-centroid-ablation}}
+\subsection{Comparison Against the Centroid Ablation}\label{comparison-against-the-centroid-ablation}}
 
 A single engine reporting a low confirmation rate is a fact about that engine. The ablation of §3.6.7 tests whether the finding generalises to the method class by removing SHAP feature selection and LIME directional guidance while holding the acceptance criterion, step size, iteration budget, champion model, and verifier constant.
-
-\textbf{Table 4.18.} All five counterfactual metrics for both methods on both splits, with the corresponding McNemar exact-test p-value. Source: \texttt{models/rca\_comparison\_\{val,test\}.json}.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
@@ -766,6 +918,27 @@ A single engine reporting a low confirmation rate is a fact about that engine. T
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}@{}}
+\caption{All five counterfactual metrics for both methods on both splits, with the corresponding McNemar exact-test p-value. Source: \texttt{models/rca\_comparison\_\{val,test\}.json}.}\label{tab:4-18}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Split
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Method
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resolution rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Validator rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mean proximity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mean sparsity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mean NN distance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+McNemar \emph{p}
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Split
@@ -817,13 +990,16 @@ This is not the result the engine's design would predict, and it is reported her
 The third observation is that \textbf{both rates are low.} 6.43\% and 10.00\% are both far from anything that would license describing either method's output as verified. Whatever separates the two methods is small relative to what they have in common, and what they have in common is a confirmation rate in the single digits to low tens of percent.
 
 \hypertarget{statistical-significance}{%
-\subsection{4.5.4 Statistical Significance}\label{statistical-significance}}
+\subsection{Statistical Significance}\label{statistical-significance}}
 
 The comparison concerns paired binary outcomes --- each non-conforming cycle is analysed by both methods, and each method's result for that cycle is either confirmed or not --- so McNemar's exact two-sided test was applied per §3.9.4.
 
-\textbf{Table 4.19.} McNemar contingency table, test split, per-sample verifier outcomes for the two methods. Source: \texttt{models/rca\_comparison\_test.json}.
-
 \begin{longtable}[]{@{}llll@{}}
+\caption{McNemar contingency table, test split, per-sample verifier outcomes for the two methods. Source: \texttt{models/rca\_comparison\_test.json}.}\label{tab:4-19}\\
+\toprule\noalign{}
+& Ablation confirmed & Ablation not confirmed & Row total \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 & Ablation confirmed & Ablation not confirmed & Row total \\
 \midrule\noalign{}
@@ -854,11 +1030,9 @@ Combined with the ablation framing of §3.6.7 --- the two methods share an accep
 This is the argument by which the finding of §4.5.1 is generalised from one algorithm to a method class. It is an argument from a non-significant test on a small sample, and it is stated at that strength --- as evidence consistent with a claim, not as a demonstration of it.
 
 \hypertarget{where-each-method-wins}{%
-\subsection{4.5.5 Where Each Method Wins}\label{where-each-method-wins}}
+\subsection{Where Each Method Wins}\label{where-each-method-wins}}
 
 The two methods differ sharply on three of the five metrics, and the differences are systematic rather than incidental.
-
-\textbf{Table 4.20.} Metric-by-metric comparison, test split, with the structural explanation for each difference.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
@@ -866,6 +1040,21 @@ The two methods differ sharply on three of the five metrics, and the differences
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption{Metric-by-metric comparison, test split, with the structural explanation for each difference.}\label{tab:4-20}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Metric
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+3-tier
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Ablation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Winner
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Explanation
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Metric
@@ -900,16 +1089,14 @@ The overall picture is a clean instance of the desiderata conflict established i
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{tier-cascade-sensitivity}{%
-\section{4.6 Tier Cascade Sensitivity}\label{tier-cascade-sensitivity}}
+\section{Tier Cascade Sensitivity}\label{tier-cascade-sensitivity}}
 
 §4.5 established a gap between self-reported and independently confirmed resolution at the default operating point. This section asks whether that gap is a fixed property of the engine or a function of how it is configured. The answer is the second, and it is the most practically consequential result in the chapter.
 
 Two sweeps were run on both splits: the \textbf{acceptance threshold} across \{0.55, 0.65, 0.75, 0.85, 0.95\} with the iteration budget fixed at 150, and the \textbf{iteration budget} across \{10, 25, 50, 150\} with the threshold fixed at 0.55.
 
 \hypertarget{threshold-sweep}{%
-\subsection{4.6.1 Threshold Sweep}\label{threshold-sweep}}
-
-\textbf{Table 4.21.} Acceptance-threshold sweep, test split (n = 147 non-conforming cycles per configuration), iteration budget fixed at 150. Source: \texttt{models/tier\_sensitivity\_test.json}.
+\subsection{Threshold Sweep}\label{threshold-sweep}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
@@ -921,6 +1108,29 @@ Two sweeps were run on both splits: the \textbf{acceptance threshold} across \{0
   >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}@{}}
+\caption{Acceptance-threshold sweep, test split (n = 147 non-conforming cycles per configuration), iteration budget fixed at 150. Source: \texttt{models/tier\_sensitivity\_test.json}.}\label{tab:4-21}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Threshold
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tier 1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tier 2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tier 3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resolved
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resolution rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Confirmed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Validator rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Runtime (s)
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Threshold
@@ -952,8 +1162,6 @@ Runtime (s)
 0.95 & 1 & 6 & 137 & 7 & \textbf{4.76\%} & 6 & \textbf{85.71\%} & 1,084 \\
 \end{longtable}
 
-\textbf{Table 4.22.} Acceptance-threshold sweep, validation split (n = 147), iteration budget fixed at 150. Source: \texttt{models/tier\_sensitivity\_val.json}.
-
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
@@ -964,6 +1172,29 @@ Runtime (s)
   >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}@{}}
+\caption{Acceptance-threshold sweep, validation split (n = 147), iteration budget fixed at 150. Source: \texttt{models/tier\_sensitivity\_val.json}.}\label{tab:4-22}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Threshold
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tier 1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tier 2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tier 3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resolved
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resolution rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Confirmed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Validator rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Runtime (s)
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Threshold
@@ -1026,9 +1257,7 @@ This settles the question left open in §3.6.4. The tiers are not dormant fallba
 There is also a computational cost to the strict end: runtime rises from 71 s to 1,084 s on test, a factor of 15, because failed Tier-1 searches run their full iteration budget before Tier 2 begins.
 
 \hypertarget{iteration-budget-sweep}{%
-\subsection{4.6.2 Iteration-Budget Sweep}\label{iteration-budget-sweep}}
-
-\textbf{Table 4.23.} Iteration-budget sweep, threshold fixed at 0.55, both splits. Source: \texttt{models/tier\_sensitivity\_\{val,test\}.json}.
+\subsection{Iteration-Budget Sweep}\label{iteration-budget-sweep}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
@@ -1039,6 +1268,27 @@ There is also a computational cost to the strict end: runtime rises from 71 s to
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}@{}}
+\caption{Iteration-budget sweep, threshold fixed at 0.55, both splits. Source: \texttt{models/tier\_sensitivity\_\{val,test\}.json}.}\label{tab:4-23}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Split
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Max iter
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tier 1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tier 2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Tier 3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Resolution rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Confirmed
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Validator rate
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Split
@@ -1087,7 +1337,7 @@ The mechanism is the one §2.4.4 and §2.7.2 describe. A counterfactual reached 
 \textbf{Saturation occurs by 50 iterations.} The results at 50 and 150 are identical on both splits --- same tier counts, same resolution, same confirmations. The additional 100 iterations change nothing, because every search that succeeds does so within 50 steps and every search that fails would fail at any budget. The default budget of 150 is therefore three times larger than necessary at this threshold, and reducing it to 50 would cut runtime with no effect on results. §5.3 takes up whether it should be reduced further, to a regime where the trade-off is actively used.
 
 \hypertarget{implications-for-the-operating-point}{%
-\subsection{4.6.3 Implications for the Operating Point}\label{implications-for-the-operating-point}}
+\subsection{Implications for the Operating Point}\label{implications-for-the-operating-point}}
 
 Taken together, the two sweeps show that the engine has a \textbf{two-dimensional operating envelope} and that the default configuration sits at the permissive corner of it: the lowest threshold and an iteration budget three times past saturation. That corner maximises coverage and minimises independent corroboration.
 
@@ -1096,13 +1346,11 @@ Nothing in this chapter establishes which point on the envelope a deployment sho
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{drift-detection-validation}{%
-\section{4.7 Drift Detection Validation}\label{drift-detection-validation}}
+\section{Drift Detection Validation}\label{drift-detection-validation}}
 
 Per §3.7.3, the reference and current windows both derive from the same stratified split of the same dataset, so no genuine temporal drift is present and none is reported. What is reported is \textbf{detector sensitivity to controlled synthetic perturbation}, which is the claim the available data supports.
 
 For each of the 13 parameters and each shift magnitude k $\in$ \{0, 1, 2, 3\}, the validation set was copied, the selected parameter shifted by k × σ\_train and clipped to the scaled bounds, and PSI recomputed against the training reference.
-
-\textbf{Table 4.24.} PSI response to synthetic distribution shift, selected parameters. Full table for all 13 parameters at all four magnitudes in Appendix D. Thresholds: PSI \textless{} 0.10 stable, 0.10--0.20 moderate, \textgreater{} 0.20 critical. Source: \texttt{models/drift\_validation.json}.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
@@ -1111,6 +1359,23 @@ For each of the 13 parameters and each shift magnitude k $\in$ \{0, 1, 2, 3\}, t
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\caption{PSI response to synthetic distribution shift, selected parameters. Full table for all 13 parameters at all four magnitudes in Appendix D. Thresholds: PSI \textless{} 0.10 stable, 0.10--0.20 moderate, \textgreater{} 0.20 critical. Source: \texttt{models/drift\_validation.json}.}\label{tab:4-24}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Parameter
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+σ\_train
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+PSI at k = 0
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+PSI at k = 1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+PSI at k = 2
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+PSI at k = 3
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Parameter
@@ -1163,19 +1428,19 @@ The correct conclusion is that \textbf{PSI magnitude beyond the trigger point is
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{expert-evaluation-sub-study}{%
-\section{4.8 Expert Evaluation Sub-Study}\label{expert-evaluation-sub-study}}
+\section{Expert Evaluation Sub-Study}\label{expert-evaluation-sub-study}}
 
 \emph{{[}This section is a placeholder pending collection of expert responses. The instrument is complete and reproduced in Appendix C. If responses are not collected before submission, this section should be removed and the sub-study described in §6.4 as planned work --- a study that was designed but not run must not be reported as though it were run.{]}}
 
 \hypertarget{participants-and-procedure}{%
-\subsection{4.8.1 Participants and Procedure}\label{participants-and-procedure}}
+\subsection{Participants and Procedure}\label{participants-and-procedure}}
 
 \emph{{[}Insert: number of participants; role distribution (process engineer, quality manager, machine operator, academic); experience bands; recruitment route; whether the instrument was administered in person or remotely; date range of collection; language of administration and whether translation was required.{]}}
 
 \emph{{[}Insert consent statement: participation voluntary and informed; responses recorded without identifying information beyond coarse role and experience band; results reported in aggregate only.{]}}
 
 \hypertarget{instrument-design}{%
-\subsection{4.8.2 Instrument Design}\label{instrument-design}}
+\subsection{Instrument Design}\label{instrument-design}}
 
 The questionnaire presents each participant with RCA cases drawn from the held-out test split, including at least one verifier-confirmed case (test index 39, reproduced in Table 4.16) and at least one unconfirmed case (test index 5). For each case, participants see the cycle's 13 parameters in engineering units, the model's classification and confidence, the SHAP and LIME explanation, and the recommended adjustments --- \textbf{without} being told the verifier's verdict, so that judgements are not anchored by it.
 
@@ -1199,11 +1464,12 @@ C2 --- Recommendation plausibility & The recommended adjustments are plausible a
 C3 --- Behavioural intention & I would act on this recommendation on a running machine. \\
 C4 --- System trust & I would trust a system of this kind as a decision-support tool in quality control. \\
 \end{longtable}
+\addtocounter{table}{-1}
 
 Each item is followed by a free-text field for reasoning. The full instrument, including the case presentations and the demographic items, is reproduced in Appendix C.
 
 \hypertarget{results}{%
-\subsection{4.8.3 Results}\label{results}}
+\subsection{Results}\label{results}}
 
 \emph{{[}Insert: per-construct mean, median, and distribution across participants; comparison of ratings between the confirmed and unconfirmed cases --- the analytically central comparison, since it tests whether expert judgement distinguishes the cases the independent verifier distinguishes; representative free-text responses, translated where necessary.{]}}
 
@@ -1212,7 +1478,7 @@ Each item is followed by a free-text field for reasoning. The full instrument, i
 \emph{{[}Figure 4.16 placeholder: diverging stacked bar chart of Likert responses by construct.{]}}
 
 \hypertarget{threats-to-validity-given-sample-size}{%
-\subsection{4.8.4 Threats to Validity Given Sample Size}\label{threats-to-validity-given-sample-size}}
+\subsection{Threats to Validity Given Sample Size}\label{threats-to-validity-given-sample-size}}
 
 \emph{{[}Insert once n is known.{]}} The sub-study is \textbf{descriptive rather than inferential} and no significance testing is performed on its results, for the reasons given in §3.9.6: the expert pool available in the local industrial context is small, and inferential statistics on a handful of respondents would convey a precision the design cannot support.
 
@@ -1227,15 +1493,26 @@ Three threats apply regardless of the realised sample size and are stated here s
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{summary-of-findings}{%
-\section{4.9 Summary of Findings}\label{summary-of-findings}}
-
-\textbf{Table 4.26.} Research questions mapped to results and supporting artefacts. All headline figures are test-split unless stated.
+\section{Summary of Findings}\label{summary-of-findings}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Research questions mapped to results and supporting artefacts. All headline figures are test-split unless stated.}\label{tab:4-26}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+RQ
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Question
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Result
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Supporting artefact
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 RQ
@@ -1262,7 +1539,7 @@ Supporting artefact
 \end{longtable}
 
 \hypertarget{the-result-in-one-paragraph}{%
-\subsection{4.9.1 The Result in One Paragraph}\label{the-result-in-one-paragraph}}
+\subsection{The Result in One Paragraph}\label{the-result-in-one-paragraph}}
 
 On a held-out test split of 291 real injection-molding cycles, a Random Forest classifies quality at 93.81\% accuracy with 94.59\% recall on the safety-critical \emph{Waste} class, and its predictions are explained by attributions that three independent importance methods corroborate. A three-tier counterfactual engine converts those explanations into bounded corrective recipes for 95.24\% of non-conforming cycles, averaging 4.88 parameter adjustments each, every one within the machine's observed operating range. An independently trained multilayer perceptron, of a different model family and different seed, taking no part in generating those recipes, confirms \textbf{6.43\%} of them. A structurally different search with the explanation components removed confirms 10.00\%, a difference McNemar's exact test cannot distinguish from chance. Raising the acceptance threshold to 0.95 lifts confirmation to 85.71\% and collapses coverage to 4.76\%.
 

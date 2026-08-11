@@ -2,17 +2,17 @@
 \chapter{Literature Review}\label{literature-review}}
 
 \hypertarget{review-approach}{%
-\section{2.1 Review Approach}\label{review-approach}}
+\section{Review Approach}\label{review-approach}}
 
 \hypertarget{rationale-for-a-scoping-review}{%
-\subsection{2.1.1 Rationale for a Scoping Review}\label{rationale-for-a-scoping-review}}
+\subsection{Rationale for a Scoping Review}\label{rationale-for-a-scoping-review}}
 
 This chapter situates the present research within the existing body of knowledge spanning five intersecting domains: machine learning (ML) for injection molding quality prediction, explainable artificial intelligence (XAI), counterfactual explanation, root-cause analysis (RCA), and the emerging paradigm of Quality 4.0. A scoping review approach is adopted rather than a full systematic review. Arksey and O'Malley {[}1{]} characterise scoping studies as appropriate where the aim is to map the key concepts underpinning a research area and the main sources of evidence available, particularly where the area is complex or has not previously been reviewed comprehensively. Both conditions hold here. The research problem is inherently multidisciplinary, and the specific intersection it occupies --- interpretable, machine-native, counterfactual root-cause analysis with independent verification --- has no dedicated review literature of its own. Rather than examining a single technique in isolation, this review maps the state of each contributing domain, evaluates representative studies critically, and isolates the specific gaps that the proposed framework addresses.
 
 An important consequence of this choice should be stated at the outset. A scoping review favours breadth of coverage over exhaustive enumeration and does not attempt formal quality appraisal of every included study. The claims of absence made in this chapter --- most importantly, the claim in Section 2.7 that independent validation of counterfactual explanations is rare --- are therefore claims about what a structured search of the major databases surfaces, not proofs of non-existence. They are stated in those terms throughout.
 
 \hypertarget{search-protocol}{%
-\subsection{2.1.2 Search Protocol}\label{search-protocol}}
+\subsection{Search Protocol}\label{search-protocol}}
 
 The literature was gathered through structured searches of four academic databases --- IEEE Xplore, ScienceDirect, SpringerLink, and MDPI --- supplemented by the ACM Digital Library for the explainability and counterfactual literature, by forward and backward citation tracing from key papers, and by targeted searches of Google Scholar for grey literature relevant to the Palestinian industrial context.
 
@@ -23,40 +23,49 @@ Studies were included if they applied data-driven or interpretable methods to ma
 Screening counts are not reported. The search was iterative and interleaved with the design of the artefact rather than executed as a single frozen protocol, so a PRISMA-style flow diagram would impose a false retrospective precision on the process. The protocol is therefore described in prose, and the review is presented as a scoping map rather than an auditable systematic review.
 
 \hypertarget{structure-of-the-chapter}{%
-\subsection{2.1.3 Structure of the Chapter}\label{structure-of-the-chapter}}
+\subsection{Structure of the Chapter}\label{structure-of-the-chapter}}
 
 The chapter builds a cumulative argument. Section 2.2 establishes the injection molding process, the parameters that govern part quality, the defect modes that arise when those parameters drift, and the industrial reality of Palestinian and comparable manufacturers. Section 2.3 surveys machine learning for quality prediction, examines in detail the benchmark study on which this thesis builds, and argues that the field's evaluation practice stops at predictive accuracy. Section 2.4 covers XAI foundations, develops the counterfactual explanation literature and its desiderata in depth, and shows that explainability remains almost absent from injection molding practice. Section 2.5 reviews RCA from classical tools to data-driven methods and positions counterfactual reasoning as a route to actionable diagnosis. Section 2.6 frames the discussion within Quality 4.0, statistical process capability, and concept drift. Section 2.7 --- the pivot of the chapter --- surveys how explanations and counterfactuals are actually validated in the literature and establishes that validation against the generating model is the norm and independent validation the exception. Section 2.8 consolidates the gaps and states how each is addressed.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{injection-molding-and-quality-challenges}{%
-\section{2.2 Injection Molding and Quality Challenges}\label{injection-molding-and-quality-challenges}}
+\section{Injection Molding and Quality Challenges}\label{injection-molding-and-quality-challenges}}
 
 \hypertarget{process-fundamentals}{%
-\subsection{2.2.1 Process Fundamentals}\label{process-fundamentals}}
+\subsection{Process Fundamentals}\label{process-fundamentals}}
 
 Injection molding is a cyclic manufacturing process in which molten thermoplastic is shaped into solid parts through five sequential stages: plasticizing, injection, packing, cooling, and ejection. During plasticizing, pellets are melted in a heated barrel by a rotating screw. During injection, the screw advances to force the melt into the mold cavity under high pressure. The packing phase then maintains pressure to compensate for volumetric shrinkage as the material begins to solidify. The cooling phase allows the part to gain sufficient rigidity for handling, and finally the mold opens for ejection before the next cycle begins. Cycle times range from seconds to minutes depending on part geometry, wall thickness, and material, which makes the process highly efficient for mass production of dimensionally consistent parts {[}2{]}, {[}3{]}.
 
 The process is best understood as a sequence of energy and material transfers, each of which is instrumented on a modern machine. The screw's rotation and back pressure govern melting; its forward velocity and the resulting hydraulic or specific injection pressure govern cavity filling; the clamping unit resists the separating force generated inside the cavity; and the thermal circuits of barrel and mold govern solidification. Every one of these quantities is measured by the machine's own control system as a matter of ordinary operation, a fact that becomes central to the argument of this thesis.
 
 \hypertarget{process-parameters-and-their-effect-on-part-quality}{%
-\subsection{2.2.2 Process Parameters and Their Effect on Part Quality}\label{process-parameters-and-their-effect-on-part-quality}}
+\subsection{Process Parameters and Their Effect on Part Quality}\label{process-parameters-and-their-effect-on-part-quality}}
 
 Part quality depends critically on the precise control of process parameters at each stage. Melt and mold temperature govern flow behaviour, crystallinity, and shrinkage. Injection pressure and speed determine how completely and how uniformly the cavity fills, and how much molecular orientation is frozen into the part. Packing (hold) pressure and hold time determine how much additional material is fed into the cavity to compensate for contraction. Cooling time and mold temperature determine dimensional stability and residual stress at ejection. Zhao et al.~{[}4{]}, in a review of sensing, optimization, and control for intelligent injection molding, characterise these relationships as strongly nonlinear and mutually coupled: a change made to correct one defect commonly induces another, which is precisely why single-parameter trial-and-error adjustment is slow and unreliable in practice.
 
 Two properties of this parameter--quality mapping matter for the present work. First, it is direct: the parameters are not proxies for quality-relevant physics, they \emph{are} the quality-relevant physics, which is what makes machine-native data a legitimate basis for quality prediction rather than a compromise. Second, it is coupled: because parameters interact, a corrective recommendation that adjusts several parameters simultaneously is not merely a convenience but a requirement, and the correctness of such a multi-parameter recommendation cannot be established by inspecting each parameter in isolation. This second property anticipates the validation problem developed in Section 2.7.
 
 \hypertarget{common-defect-modes}{%
-\subsection{2.2.3 Common Defect Modes}\label{common-defect-modes}}
+\subsection{Common Defect Modes}\label{common-defect-modes}}
 
 Even within a controlled process, injection-molded parts exhibit recurring defects whose causes span material, machine, and environmental factors. Table 2.1 summarises the most common defects and their principal causes, synthesised from established process and mold-design references {[}2{]}, {[}3{]}, {[}4{]}.
-
-\textbf{Table 2.1.} Common injection molding defects and their principal causes.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Common injection molding defects and their principal causes.}\label{tab:2-1}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Defect
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Principal causes
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Defect
@@ -83,7 +92,7 @@ These causes fall into three broad groups: material-related (resin grade, moistu
 Critically for this thesis, the machine- and process-related group is precisely the group captured directly by an injection molding machine's own sensors. A substantial fraction of defect causes is therefore, in principle, diagnosable from machine-native data alone, without recourse to vision systems or laboratory measurement. The corollary is equally important and is stated here so that Chapter 5 can return to it: causes in the material and environmental groups are \emph{not} represented in machine-parameter data, and no method operating on that data alone can be expected to diagnose them. A residue of cases that resist parameter-based correction is therefore anticipated by the physics of the process, not merely by the limitations of any particular algorithm.
 
 \hypertarget{quality-standards-for-the-reference-product}{%
-\subsection{2.2.4 Quality Standards for the Reference Product}\label{quality-standards-for-the-reference-product}}
+\subsection{Quality Standards for the Reference Product}\label{quality-standards-for-the-reference-product}}
 
 The dataset used in this thesis concerns injection-molded road lenses produced by iGuzzini Illuminazione, and its quality labels derive from a photometric standard rather than from visual defect inspection. Polenta et al.~{[}5{]} label each lens by measuring its general uniformity, U\textsubscript{0}, under laboratory photometric analysis, and define four classes with reference to the requirement in UNI EN 13201-2:2016 {[}6{]} that M1-class lenses for motorised roads achieve U\textsubscript{0} greater than 0.4:
 
@@ -104,7 +113,7 @@ This labelling scheme has two features that shape the whole thesis and must be u
 The reliance on a laboratory photometric measurement also explains why the quality label is expensive to obtain and why predicting it from process data has industrial value: the measurement that defines quality here cannot be performed in-line at production rate.
 
 \hypertarget{industrial-reality-in-palestine-and-comparable-ecosystems}{%
-\subsection{2.2.5 Industrial Reality in Palestine and Comparable Ecosystems}\label{industrial-reality-in-palestine-and-comparable-ecosystems}}
+\subsection{Industrial Reality in Palestine and Comparable Ecosystems}\label{industrial-reality-in-palestine-and-comparable-ecosystems}}
 
 The quality challenges above take on a particular character in developing industrial ecosystems. A study of the Palestinian plastics sector reports that most manufacturers continue to rely on traditional processes with limited investment in modern automation, prioritising immediate cost reduction over digital adoption {[}7{]}. In such settings, quality inspection is typically manual: operators visually check parts, an approach limited by fatigue, inconsistent training, and low throughput, and one that cannot detect internal or parametric deviations at all. As production volumes grow, manual inspection becomes a throughput bottleneck as well as a reliability one.
 
@@ -117,10 +126,10 @@ A caveat is warranted. The empirical basis for characterising the Palestinian se
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{machine-learning-for-quality-prediction-in-injection-molding}{%
-\section{2.3 Machine Learning for Quality Prediction in Injection Molding}\label{machine-learning-for-quality-prediction-in-injection-molding}}
+\section{Machine Learning for Quality Prediction in Injection Molding}\label{machine-learning-for-quality-prediction-in-injection-molding}}
 
 \hypertarget{classification-approaches-and-reported-performance}{%
-\subsection{2.3.1 Classification Approaches and Reported Performance}\label{classification-approaches-and-reported-performance}}
+\subsection{Classification Approaches and Reported Performance}\label{classification-approaches-and-reported-performance}}
 
 Before deep learning became prevalent, classical models --- support vector machines (SVM), k-nearest neighbours (kNN), decision trees, and ensemble methods --- dominated injection molding quality prediction, valued for their tractability on small tabular datasets and their computational efficiency. Ribeiro {[}9{]} trained SVM classifiers on process features to detect fault conditions in a plastic injection molding process, reporting high accuracies and outperforming a contemporary neural network. The result is frequently cited as evidence of SVM viability, but it should be read with caution: the study used a single machine and a modest, defect-specific dataset, so its figures establish feasibility rather than transferability to the multi-machine, imbalanced conditions typical of SME production.
 
@@ -129,7 +138,7 @@ Subsequent work has broadened both the algorithm set and the data basis. Párizs
 The consistent finding across these studies is that ensembles outperform single learners while retaining tractable feature-importance information. This justifies the selection of a tree ensemble as the predictive core of an interpretable framework. Classical models thus offer a favourable balance of accuracy, speed, and transparency --- but, as Section 2.3.4 argues, the literature evaluates them almost exclusively on predictive accuracy, leaving their explanatory potential largely unexploited.
 
 \hypertarget{the-polenta-et-al.-2022-benchmark}{%
-\subsection{2.3.2 The Polenta et al.~(2022) Benchmark}\label{the-polenta-et-al.-2022-benchmark}}
+\subsection{The Polenta et al.~(2022) Benchmark}\label{the-polenta-et-al.-2022-benchmark}}
 
 One study warrants detailed treatment because it supplies both the dataset and the performance baseline for this thesis. Polenta et al.~{[}5{]} compared six classifiers --- kNN, decision tree, random forest, gradient-boosted trees (GBT), SVM, and a multilayer perceptron (MLP) --- on 1,451 injection-molded road lenses produced by iGuzzini Illuminazione on an Engel E-MAC 310/100 machine, described by 13 process parameters and labelled into the four photometric quality classes set out in Section 2.2.4.
 
@@ -142,7 +151,7 @@ One study warrants detailed treatment because it supplies both the dataset and t
 \textbf{Significance and limitation.} The study's principal strength, and the reason it is adopted as the baseline here, is reproducibility: both the dataset and the comparison source code were publicly released, making it one of very few fully reproducible benchmarks in this domain. Its principal limitation is that it stops at prediction. It ranks classifiers and reports which features the models find relevant, but it does not translate a prediction into a corrective action, and it makes no attempt to explain individual predictions. The gap between ``this lens will be waste'' and ``reduce melt temperature by 6 °C and increase plasticizing time by 0.2 s'' is exactly the gap this thesis sets out to close.
 
 \hypertarget{deep-learning-and-multi-sensor-approaches}{%
-\subsection{2.3.3 Deep Learning and Multi-Sensor Approaches}\label{deep-learning-and-multi-sensor-approaches}}
+\subsection{Deep Learning and Multi-Sensor Approaches}\label{deep-learning-and-multi-sensor-approaches}}
 
 With richer datasets, researchers have turned to deep learning, particularly convolutional neural networks (CNNs) for image-based defect detection. Hu et al.~{[}13{]} adapted a simplified VGG16 network for molding fault diagnosis, reporting 96.67\% accuracy against a weaker baseline network. The reported gain was achieved only after substantial architectural simplification to combat overfitting on a small dataset, illustrating a recurring tension: deep models demand either large data volumes or careful, expertise-intensive tuning, neither of which is readily available in under-digitized facilities.
 
@@ -151,7 +160,7 @@ A distinct strand treats the molding machine as a cyber-physical system and fuse
 These approaches are powerful, but they share a precondition: they assume the availability of in-mold or retrofit sensors and the infrastructure to stream and store their output at cycle rate. That assumption is exactly the barrier that under-digitized SMEs cannot clear. It reframes the question this thesis addresses --- whether comparable diagnostic value can be extracted from the machine's existing native parameters alone, with no additional sensing. Tercan et al.~{[}18{]} also expose a second brittleness: a purely predictive model tied to one product geometry must be replaced or adapted when the product changes, and offers no interpretable account of \emph{why} its prediction shifted.
 
 \hypertarget{limitations-of-accuracy-only-evaluation}{%
-\subsection{2.3.4 Limitations of Accuracy-Only Evaluation}\label{limitations-of-accuracy-only-evaluation}}
+\subsection{Limitations of Accuracy-Only Evaluation}\label{limitations-of-accuracy-only-evaluation}}
 
 Read together, the studies above share an evaluation posture that this thesis treats as a limitation rather than a neutral convention. Performance is reported as accuracy, F1, precision, and recall; models are ranked on those numbers; and the paper ends. Three consequences follow.
 
@@ -162,7 +171,7 @@ Second, accuracy-only evaluation cannot distinguish models that have learned pro
 Third, and most consequentially for this thesis, the evaluation vocabulary of the field contains no term for the correctness of a prescription. There is a well-established answer to ``was the classification right?'' and, as Section 2.7 shows, a much weaker one to ``was the recommended correction right?'' The field's metrics were designed for the first question and have been carried over, largely unexamined, to work that is implicitly asking the second.
 
 \hypertarget{vision-based-inspection-versus-machine-parameter-prediction}{%
-\subsection{2.3.5 Vision-Based Inspection versus Machine-Parameter Prediction}\label{vision-based-inspection-versus-machine-parameter-prediction}}
+\subsection{Vision-Based Inspection versus Machine-Parameter Prediction}\label{vision-based-inspection-versus-machine-parameter-prediction}}
 
 A final contrast completes the picture. In advanced factories, vision-based inspection has become the standard for molding quality control, capturing part images and classifying defects with CNNs or feature-based pipelines. Reported performance is high: Asadi et al.~{[}19{]} achieved an F-score of 96.7\% with a local-binary-pattern and SVM pipeline; Muresan et al.~{[}20{]} reported 94\% to 99\% accuracy for bushing-placement classification in automotive components; Zhang et al.~{[}21{]} report further gains using multiplicative feature fusion and attention mechanisms for molded-part defect detection; and the broader review by Chen et al.~{[}22{]} documents the maturity of surface-defect detection across industrial products generally.
 
@@ -173,12 +182,12 @@ There is also a deeper limitation that cost alone does not capture. Vision inspe
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{explainable-artificial-intelligence}{%
-\section{2.4 Explainable Artificial Intelligence}\label{explainable-artificial-intelligence}}
+\section{Explainable Artificial Intelligence}\label{explainable-artificial-intelligence}}
 
 Having established that the most accurate quality models are also the least transparent, and that the field's evaluation vocabulary stops short of assessing prescriptions, this section examines the techniques developed to interpret model behaviour and their application to manufacturing.
 
 \hypertarget{taxonomy-of-explanation-methods}{%
-\subsection{2.4.1 Taxonomy of Explanation Methods}\label{taxonomy-of-explanation-methods}}
+\subsection{Taxonomy of Explanation Methods}\label{taxonomy-of-explanation-methods}}
 
 XAI methods are conventionally organised along three axes {[}23{]}.
 
@@ -189,21 +198,21 @@ The second axis is \textbf{model-agnostic versus model-specific}. Agnostic metho
 The third axis is \textbf{global versus local scope}. Global explanations characterise overall model behaviour --- which parameters matter across the whole process --- whereas local explanations justify a single prediction. Root-cause analysis is inherently a local task: the question is never ``what causes waste in general'' but ``what caused \emph{this} cycle to produce waste.''
 
 \hypertarget{shap-and-treeshap}{%
-\subsection{2.4.2 SHAP and TreeSHAP}\label{shap-and-treeshap}}
+\subsection{SHAP and TreeSHAP}\label{shap-and-treeshap}}
 
 SHAP (SHapley Additive exPlanations) attributes a prediction to its input features using Shapley values from cooperative game theory {[}25{]}. A SHAP value expresses how much a feature moves a prediction above or below the model's expected output, in the model's own output space, and the attributions satisfy local accuracy, missingness, and consistency. Lundberg et al.~{[}26{]} subsequently introduced TreeSHAP, which computes exact Shapley values for tree ensembles in polynomial rather than exponential time, making the method practical for random forests of realistic size and removing the sampling variance that afflicts model-agnostic approximation.
 
 Two properties of SHAP are important for what follows. It is \emph{additive and signed}, so attributions can be aggregated across samples to yield a stable global ranking. But it is \emph{not a statement about intervention}: a SHAP value quantifies a feature's contribution to a prediction given the model and the background distribution, and it does not assert that changing the feature by a given amount will change the outcome by a corresponding amount. Treating SHAP magnitudes as adjustment magnitudes is a category error, and one that the design in Chapter 3 explicitly avoids by using SHAP for feature \emph{selection} only.
 
 \hypertarget{lime-and-local-surrogate-models}{%
-\subsection{2.4.3 LIME and Local Surrogate Models}\label{lime-and-local-surrogate-models}}
+\subsection{LIME and Local Surrogate Models}\label{lime-and-local-surrogate-models}}
 
 LIME (Local Interpretable Model-agnostic Explanations) {[}27{]} takes a different route. It perturbs the instance being explained, queries the model on the perturbed samples, weights them by proximity to the original, and fits a sparse linear surrogate to that weighted neighbourhood. The surrogate's coefficients indicate the local direction and strength of each feature's influence.
 
 The distinction from SHAP matters directly for root-cause work. SHAP excels at stable, theoretically grounded feature ranking, but its values are not physical adjustment directions. LIME's local slope, by contrast, maps naturally onto the notion of moving a parameter: a negative coefficient on melt temperature in the neighbourhood of a defective cycle is a statement, however local and however approximate, that reducing melt temperature moves the prediction toward the desired class. This complementarity --- SHAP for \emph{which} parameters, LIME for \emph{which way} --- is exploited directly in the proposed framework. Its weakness is equally relevant: LIME's surrogate is fitted on synthetic perturbations that may lie far from the data manifold, so its directional guidance is only as trustworthy as the model's behaviour in a region where no real production cycles were ever observed. This is the same concern that Section 2.7 develops at length.
 
 \hypertarget{counterfactual-explanations-and-their-desiderata}{%
-\subsection{2.4.4 Counterfactual Explanations and Their Desiderata}\label{counterfactual-explanations-and-their-desiderata}}
+\subsection{Counterfactual Explanations and Their Desiderata}\label{counterfactual-explanations-and-their-desiderata}}
 
 \textbf{The formulation.} A counterfactual explanation answers a different question from an attribution method. Rather than asking ``which features drove this prediction?'', it asks ``what would have had to be different for the prediction to have been the desired one?'' Wachter et al.~{[}28{]} introduced the formulation in the context of automated decision-making under the GDPR, defining a counterfactual as the closest point to the original instance that receives the desired classification, obtained by minimising a loss of the form
 
@@ -236,14 +245,14 @@ The appeal for process control is immediate and is worth stating explicitly, bec
 \textbf{The tension among the desiderata.} These properties are in direct conflict, and recognising this is essential to reading the results of this thesis. Minimising proximity pushes the counterfactual toward the decision boundary, where the model is least confident and most likely to be reflecting an idiosyncratic boundary shape rather than a genuine process regularity. Maximising plausibility pulls it toward dense regions of observed data, which are typically further away. Maximising sparsity constrains the search to a low-dimensional subspace and can force larger movements in the few features that remain free. There is no configuration that optimises all simultaneously, which is why an honest evaluation must report the full set rather than the single metric on which a method happens to perform best.
 
 \hypertarget{xai-in-industrial-quality-control}{%
-\subsection{2.4.5 XAI in Industrial Quality Control}\label{xai-in-industrial-quality-control}}
+\subsection{XAI in Industrial Quality Control}\label{xai-in-industrial-quality-control}}
 
 Interest in applying XAI to quality control is growing, motivated chiefly by operator trust and by regulatory traceability. Müller et al.~{[}37{]} describe an interactive system combining machine learning with knowledge-based reasoning so that experts can validate the rationale behind each defect classification, arguing that transparency is decisive for operator acceptance. Hoffmann and Reich {[}38{]}, in a systematic review of AI for visual quality assurance in manufacturing, find that although relatively few studies incorporate explainability, those that do report clearer actionable insight and greater user trust. Saadallah et al.~{[}39{]} apply explainable deep learning to predictive quality inspection in electronics manufacturing, and Ettalibi et al.~{[}40{]} survey real-time vision-based quality control with attention to interpretability. Carletti et al.~{[}41{]} take a step closer to the present concern, using feature importance derived from isolation forests explicitly to \emph{enable} root-cause analysis in anomaly detection.
 
 A consistent theme is that explainability converts AI from an opaque alarm into a decision-support instrument. Yet the same literature surfaces obstacles directly relevant to this thesis. Manufacturing data are noisy, so explanations may latch onto spurious variation. Many XAI methods are computationally heavy relative to cycle time. High-dimensional inputs can produce explanations as overwhelming as the raw data, which is why an effective system must distil explanations to a small number of influential, physically meaningful parameters --- an objective that directly informs the feature-selection design of the proposed RCA layer.
 
 \hypertarget{xai-in-injection-molding-the-identified-gap}{%
-\subsection{2.4.6 XAI in Injection Molding --- the Identified Gap}\label{xai-in-injection-molding-the-identified-gap}}
+\subsection{XAI in Injection Molding --- the Identified Gap}\label{xai-in-injection-molding-the-identified-gap}}
 
 Within injection molding specifically, explainable AI remains underdeveloped, though less so than it was when this project began. Most quality-prediction studies --- whether using SVM {[}9{]}, neural networks, or hybrid optimisers {[}10{]} --- treat the model as a black box and report accuracy alone. The review by Selvaraj et al.~{[}42{]} surveys a broad range of ML and optimisation techniques for molding and makes no substantive mention of interpretability, confirming that the field has historically prioritised performance over transparency.
 
@@ -260,17 +269,17 @@ The field therefore still lacks an interpretable framework that (i) operates on 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{root-cause-analysis-in-smart-manufacturing}{%
-\section{2.5 Root-Cause Analysis in Smart Manufacturing}\label{root-cause-analysis-in-smart-manufacturing}}
+\section{Root-Cause Analysis in Smart Manufacturing}\label{root-cause-analysis-in-smart-manufacturing}}
 
 \hypertarget{classical-rca}{%
-\subsection{2.5.1 Classical RCA}\label{classical-rca}}
+\subsection{Classical RCA}\label{classical-rca}}
 
 Root-cause analysis seeks the underlying causes of defects rather than their symptoms. Classical tools --- the Ishikawa (fishbone) diagram, the five-whys technique, Failure Mode and Effects Analysis, Fault Tree Analysis, and Pareto analysis --- remain staples of quality engineering {[}49{]}, complemented by statistical methods such as ANOVA, correlation analysis, and designed experiments that introduce objectivity.
 
 These approaches are intuitive and operator-friendly, but their limits are well documented. As Papageorgiou et al.~{[}50{]} observe in the principal systematic review of the area, qualitative tools depend heavily on individual expertise, are vulnerable to bias, and do not systematically capture or reuse knowledge: the reasoning lives in the analyst rather than in the organisation. Statistical methods generally assume low-dimensional, largely additive relationships. Both under-utilise the high-dimensional data streams that modern machines generate as a matter of course. Solé et al.~{[}51{]} provide a complementary taxonomy that organises RCA techniques by their treatment of causality, distinguishing deterministic from probabilistic approaches, and e Oliveira et al.~{[}52{]} conceptualise automatic RCA in manufacturing as a distinct problem class.
 
 \hypertarget{data-driven-and-probabilistic-rca}{%
-\subsection{2.5.2 Data-Driven and Probabilistic RCA}\label{data-driven-and-probabilistic-rca}}
+\subsection{Data-Driven and Probabilistic RCA}\label{data-driven-and-probabilistic-rca}}
 
 Papageorgiou et al.~{[}50{]} surveyed thirty studies published between 2017 and 2022 and found the field comparatively under-explored, with no consensus method. Their quantitative findings are useful as a map of the terrain: deterministic models (classical ML, deep learning, neural networks) account for roughly 90\% of the reviewed work and probabilistic models --- chiefly Bayesian networks --- for roughly 10\%.
 
@@ -281,7 +290,7 @@ Within the deterministic strand, tree ensembles and clustering are favoured beca
 The trajectory is clear: ML-based RCA is moving from prediction toward transparent, actionable explanation. Two observations about how this literature evaluates itself will matter in Section 2.7. Most of these systems are validated by comparing identified causes against labelled ground-truth causes where such labels exist, or against expert judgement where they do not. Neither option is available in the setting of this thesis, where the data records process parameters and a photometric outcome but contains no annotated causal attribution --- a condition that is the norm rather than the exception in real production data.
 
 \hypertarget{counterfactual-reasoning-as-root-cause-analysis}{%
-\subsection{2.5.3 Counterfactual Reasoning as Root-Cause Analysis}\label{counterfactual-reasoning-as-root-cause-analysis}}
+\subsection{Counterfactual Reasoning as Root-Cause Analysis}\label{counterfactual-reasoning-as-root-cause-analysis}}
 
 Counterfactual explanation and root-cause analysis converge naturally in a process-control setting, and the argument for the convergence is stronger here than in the domains where counterfactual methods were developed.
 
@@ -294,7 +303,7 @@ But the two are not identical, and the difference is the crux of this thesis. Cl
 Despite the natural fit, counterfactual reasoning has rarely been applied to injection molding root-cause analysis on machine-native parameters. The structured searches conducted for this review surfaced no study that generates bounded counterfactual parameter recommendations from an injection molding quality classifier and then tests those recommendations against anything other than the classifier itself.
 
 \hypertarget{root-cause-analysis-in-injection-molding-practice}{%
-\subsection{2.5.4 Root-Cause Analysis in Injection Molding Practice}\label{root-cause-analysis-in-injection-molding-practice}}
+\subsection{Root-Cause Analysis in Injection Molding Practice}\label{root-cause-analysis-in-injection-molding-practice}}
 
 In injection molding, RCA has historically been manual and experience-driven: technicians troubleshoot defects by adjusting one setting at a time and observing the next few shots. Quality detection and cause identification have remained disconnected. Statistical control charts or vision systems may flag a defect {[}21{]}, but determining why it occurred is left to offline human analysis.
 
@@ -303,7 +312,7 @@ Efforts to bridge the gap remain partial. Gim and Rhee {[}44{]} and Gim et al.~{
 Across these works, RCA is either externally sensed, offline, or symptom-focused. None delivers an embedded, machine-native, cause-explaining capability whose output is checked before it reaches an operator.
 
 \hypertarget{limitations-of-existing-rca-approaches}{%
-\subsection{2.5.5 Limitations of Existing RCA Approaches}\label{limitations-of-existing-rca-approaches}}
+\subsection{Limitations of Existing RCA Approaches}\label{limitations-of-existing-rca-approaches}}
 
 Four limitations recur across the RCA literature and together define the opening for this thesis. They are summarised here and revisited in the consolidated gap analysis of Section 2.8.
 
@@ -322,17 +331,17 @@ Four limitations recur across the RCA literature and together define the opening
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{quality-4.0}{%
-\section{2.6 Quality 4.0}\label{quality-4.0}}
+\section{Quality 4.0}\label{quality-4.0}}
 
 \hypertarget{concept-and-dimensions}{%
-\subsection{2.6.1 Concept and Dimensions}\label{concept-and-dimensions}}
+\subsection{Concept and Dimensions}\label{concept-and-dimensions}}
 
 Quality 4.0 denotes the integration of traditional quality management with Industry 4.0 technologies --- industrial big data, the Industrial Internet of Things, and artificial intelligence --- to enable real-time, data-driven quality decisions. Escobar and Morales-Menendez {[}63{]} characterise it as the next wave of the quality movement and propose Learning Quality Control as the successor to Statistical Quality Control, addressing complex problems through empirical learning and real-time analysis rather than through periodic sampling. In an earlier review, Escobar et al.~{[}64{]} catalogue the big-data challenges that deployment must overcome in manufacturing settings.
 
 In practice Quality 4.0 couples analytics with data streams and cyber-physical control loops so that sensor data feeds models whose outputs inform machine adjustments. Injection molding is a natural setting: modern presses expose temperature, pressure, screw-position, and cycle-time data through standardised interfaces, and Bibow et al.~{[}65{]} demonstrate a model-driven digital twin for an injection molding machine connected to the physical press via OPC UA, capable of setting machine parameters and orchestrating designed experiments between cycles. These developments confirm that the data substrate for intelligent quality control already exists on many machines. The unresolved question --- the focus of this thesis --- is how to convert that data into interpretable, verified, operator-ready corrective guidance without the additional sensing that current implementations typically presuppose.
 
 \hypertarget{iso-9001-and-statistical-process-capability}{%
-\subsection{2.6.2 ISO 9001 and Statistical Process Capability}\label{iso-9001-and-statistical-process-capability}}
+\subsection{ISO 9001 and Statistical Process Capability}\label{iso-9001-and-statistical-process-capability}}
 
 Two elements of the classical quality apparatus remain directly relevant and are used in the artefact built in this thesis.
 
@@ -347,7 +356,7 @@ Cp = (USL − LSL) / 6σ and Cpk = min{[}(USL − μ)/3σ, (μ − LSL)/3σ{]}
 These indices condense a process's ability to meet specification into a single interpretable number, and they remain the language in which plant engineers and auditors discuss process health. Their limitation in the present context is that they describe aggregate behaviour over a window of production and say nothing about an individual cycle --- which is precisely the complementary role that per-cycle classification and per-cycle root-cause analysis fill.
 
 \hypertarget{concept-drift-in-production-monitoring}{%
-\subsection{2.6.3 Concept Drift in Production Monitoring}\label{concept-drift-in-production-monitoring}}
+\subsection{Concept Drift in Production Monitoring}\label{concept-drift-in-production-monitoring}}
 
 A model deployed on a production machine faces a problem that a model evaluated on a static dataset does not: the process it was trained on changes. Tool wear, resin lot variation, ambient temperature swings, maintenance events, and operator practice all shift the joint distribution of process parameters over time.
 
@@ -360,12 +369,12 @@ Drift monitoring also carries a specific implication for the counterfactual mach
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{the-validation-of-explanations-an-under-addressed-problem}{%
-\section{2.7 The Validation of Explanations --- an Under-Addressed Problem}\label{the-validation-of-explanations-an-under-addressed-problem}}
+\section{The Validation of Explanations --- an Under-Addressed Problem}\label{the-validation-of-explanations-an-under-addressed-problem}}
 
 The preceding sections established that counterfactual explanation is the natural bridge from quality prediction to corrective action in injection molding, and that the desiderata for a good counterfactual are well characterised. This section examines a question that the same literature treats far more lightly: how does anyone know whether a counterfactual explanation is \emph{right}?
 
 \hypertarget{how-explanations-are-evaluated-in-practice}{%
-\subsection{2.7.1 How Explanations Are Evaluated in Practice}\label{how-explanations-are-evaluated-in-practice}}
+\subsection{How Explanations Are Evaluated in Practice}\label{how-explanations-are-evaluated-in-practice}}
 
 The most comprehensive evidence on this question comes from Nauta et al.~{[}70{]}, who reviewed the evaluation practices of more than 300 papers introducing XAI methods, published over seven years at twelve flagship computer-science venues. They organise explanation quality into twelve conceptual properties (the Co-12 framework) and assess how each is evaluated in practice. Their headline findings are stark: one paper in three evaluates its method \emph{exclusively} with anecdotal evidence --- a handful of illustrative examples presented for the reader's visual inspection --- and only one in five conducts any evaluation with users. Their explicit conclusion is a call for objective, quantifiable evaluation methods to replace the prevailing practice.
 
@@ -374,7 +383,7 @@ The counterfactual sub-literature has been audited in similar terms. Keane et al
 Guidotti {[}31{]} reaches a compatible conclusion from a different direction, benchmarking counterfactual explainers against one another and documenting how strongly reported performance depends on the metric chosen and the dataset used.
 
 \hypertarget{the-circularity-of-model-referential-validation}{%
-\subsection{2.7.2 The Circularity of Model-Referential Validation}\label{the-circularity-of-model-referential-validation}}
+\subsection{The Circularity of Model-Referential Validation}\label{the-circularity-of-model-referential-validation}}
 
 Beneath the evaluation-practice problem lies a structural one. Consider what the validity criterion actually asserts. A counterfactual \textbf{x}\textquotesingle{} is generated by searching the decision surface of a trained model \emph{f} for a point classified as the desired class. It is then declared valid because \emph{f}(\textbf{x}\textquotesingle{}) = \emph{y}\textquotesingle{}.
 
@@ -389,7 +398,7 @@ Related evidence reinforces the concern from other angles. Rudin {[}24{]} argues
 The cumulative implication is that the model's endorsement of an explanation is weak evidence. Doshi-Velez and Kim {[}75{]} anticipated this in their framework for rigorous interpretability research, distinguishing functionally-grounded evaluation (a proxy metric, no humans, no task), human-grounded evaluation (real humans, simplified task), and application-grounded evaluation (real humans, real task), and observing that the field concentrates overwhelmingly at the cheapest end of that hierarchy. Self-reported validity is functionally-grounded evaluation of the least demanding kind.
 
 \hypertarget{toward-independent-verification}{%
-\subsection{2.7.3 Toward Independent Verification}\label{toward-independent-verification}}
+\subsection{Toward Independent Verification}\label{toward-independent-verification}}
 
 A smaller body of work moves beyond model-referential validation, and it is useful to distinguish three levels of independence, since they are not equivalent.
 
@@ -400,7 +409,7 @@ A smaller body of work moves beyond model-referential validation, and it is usef
 \textbf{Process verification.} The definitive test is to enact the recommendation on the machine and measure the resulting part. No study identified in this review performs this for machine-parameter counterfactuals in injection molding, and the reason is not oversight: it requires production time on a running machine, physical measurement of the resulting parts, and tolerance for producing scrap during the trial. Chapter 6 identifies this as the principal item of future work.
 
 \hypertarget{the-unquantified-gap}{%
-\subsection{2.7.4 The Unquantified Gap}\label{the-unquantified-gap}}
+\subsection{The Unquantified Gap}\label{the-unquantified-gap}}
 
 The gap this thesis addresses can now be stated precisely. The literature contains: a well-developed set of counterfactual generation methods {[}28{]}, {[}29{]}, {[}32{]}, {[}33{]}; a well-characterised set of desiderata {[}30{]}, {[}31{]}; documented evidence that evaluation practice is weak and predominantly self-referential {[}36{]}, {[}70{]}; and specific demonstrations that model-endorsed explanations can be artefacts {[}62{]}, {[}72{]}, {[}74{]}.
 
@@ -413,10 +422,10 @@ Without this quantification, practitioners deploying counterfactual RCA in manuf
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{research-gap-and-positioning}{%
-\section{2.8 Research Gap and Positioning}\label{research-gap-and-positioning}}
+\section{Research Gap and Positioning}\label{research-gap-and-positioning}}
 
 \hypertarget{synthesis}{%
-\subsection{2.8.1 Synthesis}\label{synthesis}}
+\subsection{Synthesis}\label{synthesis}}
 
 The reviewed literature establishes five points that together define the contribution of this thesis.
 
@@ -431,11 +440,9 @@ Fourth, the dominant vision-based and multi-sensor solutions presuppose infrastr
 Fifth, and most importantly, counterfactual explanations in this domain are validated against the models that generate them. The critical literature establishes that this is unsound in principle; no study quantifies how unsound it is in practice for industrial process control (Section 2.7).
 
 \hypertarget{positioning-against-surveyed-work}{%
-\subsection{2.8.2 Positioning Against Surveyed Work}\label{positioning-against-surveyed-work}}
+\subsection{Positioning Against Surveyed Work}\label{positioning-against-surveyed-work}}
 
 Table 2.2 maps the most closely related studies against five criteria: whether the approach is explainable, whether it performs root-cause analysis rather than detection alone, whether it operates on machine-native parameters without added sensing, whether any independent validation of its output is performed, and whether it is deployed as an operator-facing system.
-
-\textbf{Table 2.2.} Positioning of the present work against closely related studies.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
@@ -444,6 +451,23 @@ Table 2.2 maps the most closely related studies against five criteria: whether t
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\caption{Positioning of the present work against closely related studies.}\label{tab:2-2}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Study
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Explainable
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Performs RCA
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Machine-native only
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Independent validation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Operator-facing deployment
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Study
@@ -480,14 +504,23 @@ Wang et al.~{[}55{]} & Yes & Yes & N/A (other domain) & No & No \\
 The table's final column of substance is the fourth. Every surveyed study that produces a cause or a corrective recommendation reports it without an independent check, and the one study that comes closest --- Muaz et al.~{[}47{]} --- establishes agreement \emph{between explanation methods} applied to the same models, which addresses inconsistency rather than correctness.
 
 \hypertarget{identified-gaps-and-the-response-of-the-proposed-framework}{%
-\subsection{2.8.3 Identified Gaps and the Response of the Proposed Framework}\label{identified-gaps-and-the-response-of-the-proposed-framework}}
-
-\textbf{Table 2.3.} Identified research gaps and the corresponding response of the proposed framework.
+\subsection{Identified Gaps and the Response of the Proposed Framework}\label{identified-gaps-and-the-response-of-the-proposed-framework}}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Identified research gaps and the corresponding response of the proposed framework.}\label{tab:2-3}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Gap
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Identified limitation in the literature
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Response of the proposed framework
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Gap
@@ -508,7 +541,7 @@ G4 & Most solutions depend on costly vision or in-mold sensing, infeasible for u
 \end{longtable}
 
 \hypertarget{statement-of-contribution}{%
-\subsection{2.8.4 Statement of Contribution}\label{statement-of-contribution}}
+\subsection{Statement of Contribution}\label{statement-of-contribution}}
 
 To the best of the author's knowledge, and on the basis of the searches described in Section 2.1.2, no existing study integrates explainable, counterfactual root-cause analysis with machine-parameter-only quality prediction in a single deployable framework \emph{and} subjects the resulting recommendations to a model-independent verification whose disagreement rate is reported.
 
