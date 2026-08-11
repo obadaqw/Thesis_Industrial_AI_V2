@@ -33,3 +33,6 @@ papers_latex/*.fdb_latexmk
 papers_latex/*.synctex.gz
 papers_latex/*.bbl
 papers_latex/*.blg
+thesis_latex/frontmatter/*.aux
+thesis_latex/frontmatter/*.log
+thesis_latex/frontmatter/abstract_ar_source.pdf

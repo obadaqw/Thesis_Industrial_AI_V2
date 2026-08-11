@@ -1,0 +1,61 @@
+% ============================================================
+%  abstract_ar_source.tex — standalone source for the Arabic abstract page
+% ============================================================
+%  This is a SEPARATE, independently-compiled document, not \input by the
+%  main thesis. It exists only to (re)generate frontmatter/abstract_ar.pdf,
+%  which main.tex embeds via \includepdf (see abstract_ar.tex).
+%
+%  Why standalone rather than typesetting natively inside the thesis: native
+%  Arabic needs polyglossia+bidi, which imposes a strict package load order
+%  on the *whole* preamble (documented in preamble.tex). Compiling the
+%  Arabic page in its own tiny document sidesteps that entirely — nothing
+%  about the main thesis's preamble, packages, or build changes.
+%
+%  Build (from thesis_latex/frontmatter/):
+%    xelatex abstract_ar_source.tex
+%    xelatex abstract_ar_source.tex   (second pass settles nothing here,
+%                                       but is harmless and matches habit)
+%  Then rename/copy abstract_ar_source.pdf -> abstract_ar.pdf.
+%
+%  To revise the Arabic wording later: edit the text below and rebuild.
+%  Numbers/percentages are wrapped in \textenglish{...} rather than left
+%  bare or wrapped in bidi's raw \LR{...}: bidi's own \LR primitive did not
+%  correctly order digit+percent runs with this polyglossia/bidi/Amiri
+%  combination (tested directly — \LR{93.81\%} rendered as "81%.93"),
+%  while polyglossia's \textenglish{} (which also does font-switching)
+%  rendered every case correctly. Keep using \textenglish{} for any new
+%  numeric value added here.
+% ============================================================
+\documentclass[12pt]{article}
+\usepackage[paperwidth=8.5in,paperheight=11in,margin=1in]{geometry}
+% Letter page size to match the ORIGINAL abstract_ar.pdf this replaces
+% (the main thesis is A4, but \includepdf scales the embedded page to fit
+% automatically, exactly as it already did before this rebuild).
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{arabic}
+\setotherlanguage{english}
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.05]{Amiri}
+
+\usepackage{xcolor}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+
+\begin{document}
+
+{\Huge\bfseries\raggedleft الملخص\par}
+\vspace{1.5em}
+
+\begin{Arabic}
+لا يزال ضبط الجودة في عمليات الحقن البلاستيكي في البيئات الصناعية محدودة التحوّل الرقمي يعتمد في معظمه على الفحص اليدوي، في حين أن أساليب تعلّم الآلة التي يمكن أن تحلّ محلّه تبقى غامضة بالنسبة للمشغّلين ولا تقدّم إرشاداً تصحيحياً. تطوّر هذه الأطروحة إطار عمل قابلاً للتفسير لضبط الجودة وتحليل الأسباب الجذرية يعتمد حصرياً على معاملات التشغيل التي تسجّلها الماكينة ذاتها، وتعرض نتيجة منهجية تتعلّق بكيفية التحقّق من صحّة مخرجات مثل هذه الأنظمة.
+
+جرت مقارنة ستة مصنّفات على \textenglish{1451} عدسة طريق مصنّعة بالحقن، موصوفة بثلاثة عشر معامل تشغيل. وقد حقّق نموذج الغابة العشوائية، الذي جرى اختياره بناءً على متوسط التحقّق المتقاطع الطبقي لا على دقّة تقسيم واحد، دقّة بلغت \textenglish{93.81\%} على مجموعة اختبار محجوزة (ن = \textenglish{291})، مع استدعاء بلغ \textenglish{94.59\%} لفئة ”الهدر“ الحرجة من حيث السلامة، وبنية أخطاء محصورة كلياً بين الدرجات الضوئية المتجاورة. وتستخدم طبقة التفسير الهجينة إسناد TreeSHAP الدقيق لتحديد المعاملات الواجب تعديلها، وطريقة LIME لتحديد اتجاه التعديل؛ ويتّفق الترتيب العالمي الناتج مع طريقتين لقياس الأهمية لا تعتمدان على النموذج (معامل ارتباط سبيرمان \textenglish{0.659} و\textenglish{0.604})، وتضع الطرق الثلاث جميعها ”زمن الدورة“ في المرتبة الأولى. ويحوّل محرّك مضاد للواقع ثلاثي المستويات هذه التفسيرات إلى وصفات تصحيحية مقيّدة للمعاملات، فيعالج \textenglish{95.24\%} من الدورات غير المطابقة في مجموعة الاختبار بمتوسط \textenglish{4.88} معامل معدّل، مع بقاء كل توصية ضمن نطاق التشغيل المرصود للماكينة.
+
+غير أنّ شبكة إدراك متعدّدة الطبقات مدرَّبة بصورة مستقلّة — من عائلة نماذج مختلفة، وببذرة عشوائية مختلفة، ولا تشارك إطلاقاً في توليد التوصيات — لا تؤكّد سوى \textenglish{6.43\%} من تلك التوصيات. كما حقّق نموذج أساس مبتور يعتمد على مركز الثقل، بعد إزالة مكوّني SHAP وLIME، نسبة \textenglish{10.00\%} لا يمكن تمييزها إحصائياً (اختبار مكنمار الدقيق، ع = \textenglish{0.180})، ما يشير إلى أن هذا التباين خاصية لفئة المنهج ككلٍّ لا لاستراتيجية بحث بعينها. ويبيّن تحليل الحساسية أن الفجوة قابلة للضبط لا ثابتة: فرفع عتبة القبول ينقل نسبة المعالجة من \textenglish{95.24\%} إلى \textenglish{4.76\%}، ونسبة التأكيد المستقلّ من \textenglish{6.43\%} إلى \textenglish{85.71\%}.
+
+تخلص الأطروحة إلى أن الوصفات المضادة للواقع ينبغي أن تُعرض بوصفها فرضيات لتقييم المشغّل لا بوصفها إجراءات تصحيحية مؤكّدة، وتقترح بروتوكولاً متدرّجاً للتحقّق من صحّة تحليل الأسباب الجذرية المضاد للواقع في التصنيع.
+\end{Arabic}
+
+\end{document}
