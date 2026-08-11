@@ -113,3 +113,14 @@
 % ---- Table caption style ----------------------------------------------------
 \usepackage{caption}
 \captionsetup{font=small,labelfont=bf,skip=6pt}
+
+% ---- Yellow highlight for outstanding pre-submission items -------------------
+% \needsdone{...} marks text that still needs author action before submission
+% (missing data, a value to insert, a section awaiting content, etc.). Uses
+% soul's \hl rather than \colorbox because several marked passages are full
+% paragraphs that must still wrap normally across lines; \colorbox would
+% instead overflow off the page. soul is loaded last, after hyperref/cleveref,
+% which is the load order it wants.
+\usepackage{soul}
+\sethlcolor{yellow}
+\newcommand{\needsdone}[1]{\hl{#1}}

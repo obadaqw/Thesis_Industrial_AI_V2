@@ -705,7 +705,7 @@ The system is a layered application. A Streamlit presentation layer of eight pag
 
 Figure 3.1 shows the architecture and the principal data flows.
 
-\textbf{Figure 3.1.} System architecture. \emph{{[}Figure to be inserted: layered diagram showing Streamlit pages → core modules → persistence, with the RCA path highlighted --- raw cycle → scaler → champion RF → XAI engine (SHAP/LIME) → three-tier counterfactual search → independent MLP verifier → operator output, audit log, and notification.{]}}
+\textbf{Figure 3.1.} System architecture. \needsdone{\emph{{[}Figure to be inserted: layered diagram showing Streamlit pages → core modules → persistence, with the RCA path highlighted --- raw cycle → scaler → champion RF → XAI engine (SHAP/LIME) → three-tier counterfactual search → independent MLP verifier → operator output, audit log, and notification.{]}}}
 
 The path that matters for the contribution runs: a cycle in physical units → scaler → champion Random Forest → prediction and probability vector → if non-conforming, XAI engine for SHAP selection and LIME direction → tier cascade → accepted counterfactual → \textbf{independent verifier} → adjustments inverse-transformed to physical units → simultaneously to the operator interface, the audit log, the shift report, and the notification channel. The verifier sits on this path such that no output reaches an operator without carrying its verdict.
 

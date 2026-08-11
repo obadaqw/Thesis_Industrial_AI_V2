@@ -12,7 +12,7 @@ This appendix documents the deployed application described in §3.8, which demon
 
 \textbf{Role:} AI Engineer \emph{(the only role permitted to train)}
 
-\emph{{[}Insert screenshot: \texttt{fig\_appendix\_model\_forge.png}{]}}
+\needsdone{\emph{{[}Insert screenshot: \texttt{fig\_appendix\_model\_forge.png}{]}}}
 
 \textbf{Figure F.1.} The Model Forge page, showing the six-algorithm training and comparison view. The capture should display the cross-validation mean and standard deviation for all six candidates, with Random Forest identified as champion, corresponding to Table 4.3.
 
@@ -23,7 +23,7 @@ This appendix documents the deployed application described in §3.8, which demon
 
 \textbf{Role:} AI Engineer
 
-\emph{{[}Insert screenshot: \texttt{fig\_appendix\_xai\_lab.png}{]}}
+\needsdone{\emph{{[}Insert screenshot: \texttt{fig\_appendix\_xai\_lab.png}{]}}}
 
 \textbf{Figure F.2.} The XAI Lab page, showing a SHAP attribution and a LIME explanation for a single selected cycle. The capture should show both explanations for the same cycle so that the division of labour described in §3.5.3 --- SHAP selecting which parameters, LIME determining direction --- is visible in a single frame.
 
@@ -34,7 +34,7 @@ This appendix documents the deployed application described in §3.8, which demon
 
 \textbf{Role:} AI Engineer · Quality Manager
 
-\emph{{[}Insert screenshot: \texttt{fig\_appendix\_rca\_investigator.png}{]}}
+\needsdone{\emph{{[}Insert screenshot: \texttt{fig\_appendix\_rca\_investigator.png}{]}}}
 
 \textbf{Figure F.3.} The RCA Investigator page, showing a resolved three-tier counterfactual result. \textbf{The capture must include the validator confirmation badge}, since the visibility of that badge to the operator is a design claim made in §3.6.6 and §5.2.5 and should be evidenced rather than asserted. The repair recipe table in engineering units and the tier indicator should also be visible.
 
@@ -47,7 +47,7 @@ This appendix documents the deployed application described in §3.8, which demon
 
 \textbf{Role:} Operator
 
-\emph{{[}Insert screenshot: \texttt{fig\_appendix\_digital\_twin.png}{]}}
+\needsdone{\emph{{[}Insert screenshot: \texttt{fig\_appendix\_digital\_twin.png}{]}}}
 
 \textbf{Figure F.4.} The Digital Twin page during a running simulation, showing the OEE gauge with its availability, performance and quality components, and the live cycle stream. §3.7.4 records that this is a simulation over recorded data, not a connection to a live machine.
 
@@ -58,7 +58,7 @@ This appendix documents the deployed application described in §3.8, which demon
 
 \textbf{Role:} Operator · Quality Manager
 
-\emph{{[}Insert screenshot: \texttt{fig\_appendix\_smart\_reports.png}{]}}
+\needsdone{\emph{{[}Insert screenshot: \texttt{fig\_appendix\_smart\_reports.png}{]}}}
 
 \textbf{Figure F.5.} The Smart Reports page, showing a generated shift report. The capture should show a report for a cycle on which counterfactual analysis was run, so that the corrective adjustments and the verification status appear in the narrative --- the requirement stated in §3.7.5 that the verifier's verdict be carried through to the report rather than dropped at the presentation layer.
 
@@ -69,7 +69,7 @@ This appendix documents the deployed application described in §3.8, which demon
 
 \textbf{Role:} Quality Manager
 
-\emph{{[}Insert screenshot: \texttt{fig\_appendix\_iso9001\_dashboard.png}{]}}
+\needsdone{\emph{{[}Insert screenshot: \texttt{fig\_appendix\_iso9001\_dashboard.png}{]}}}
 
 \textbf{Figure F.6.} The ISO 9001 Dashboard, showing the process-capability view with Cp and Cpk per parameter, first-pass yield, and the non-conformance summary. \textbf{The caption in the thesis body must repeat the qualification of §5.3.4:} the specification limits are the observed range of the historical dataset, not sourced engineering limits, so the capability verdicts displayed are not capability assessments of the reference process.
 
@@ -80,7 +80,7 @@ This appendix documents the deployed application described in §3.8, which demon
 
 \textbf{Role:} AI Engineer · Quality Manager
 
-\emph{{[}Insert screenshot: \texttt{fig\_appendix\_drift\_monitor.png}{]}}
+\needsdone{\emph{{[}Insert screenshot: \texttt{fig\_appendix\_drift\_monitor.png}{]}}}
 
 \textbf{Figure F.7.} The Drift Monitor page showing a triggered PSI alert. The alert should be produced using the synthetic drift-injection control in the sidebar, at a shift of at least 1σ on one or more parameters, consistent with the sensitivity result of §4.7. The baseline note displayed on the page --- that near-zero PSI is the expected result when both windows derive from the same split --- should be legible in the capture, since it is the honest framing the module carries in the interface as well as in the thesis.
 
@@ -91,7 +91,7 @@ This appendix documents the deployed application described in §3.8, which demon
 
 \textbf{Role:} AI Engineer · Quality Manager · Operator
 
-\emph{{[}Insert screenshot: \texttt{fig\_appendix\_cycle\_history.png}{]}}
+\needsdone{\emph{{[}Insert screenshot: \texttt{fig\_appendix\_cycle\_history.png}{]}}}
 
 \textbf{Figure F.8.} The Cycle History page showing the SQLite audit trail with several logged cycles. The capture should show the columns that carry the ISO 9001 traceability argument of §3.7.2 and §5.3.4: timestamp, cycle identifier, prediction, confidence, RCA tier, and \textbf{verification status} --- the field that allows an auditor to distinguish corroborated from uncorroborated advice after the fact.
 

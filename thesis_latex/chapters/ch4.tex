@@ -37,9 +37,9 @@ Specification
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Processor & \emph{{[}Insert CPU model and core count from the machine used for the final run{]}} \\
-Memory & \emph{{[}Insert RAM{]}} \\
-Operating system & \emph{{[}Insert OS and version{]}} \\
+Processor & \needsdone{\emph{{[}Insert CPU model and core count from the machine used for the final run{]}}} \\
+Memory & \needsdone{\emph{{[}Insert RAM{]}}} \\
+Operating system & \needsdone{\emph{{[}Insert OS and version{]}}} \\
 Python & 3.11 (as pinned in \texttt{Dockerfile}) \\
 scikit-learn, XGBoost, SHAP, LIME, statsmodels & Versions pinned in \texttt{requirements.txt}; reproduced in Appendix D \\
 \end{longtable}
@@ -533,10 +533,10 @@ Value
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Mean Spearman r (SHAP rank vs.~LIME rank) & \emph{{[}Insert \texttt{spearman\_r\_mean} from artefact{]}} \\
-Std. dev. of Spearman r & \emph{{[}Insert \texttt{spearman\_r\_std}{]}} \\
-Mean top-5 overlap (of 5) & \emph{{[}Insert \texttt{top5\_overlap\_mean}{]}} \\
-Std. dev. of top-5 overlap & \emph{{[}Insert \texttt{top5\_overlap\_std}{]}} \\
+Mean Spearman r (SHAP rank vs.~LIME rank) & \needsdone{\emph{{[}Insert \texttt{spearman\_r\_mean} from artefact{]}}} \\
+Std. dev. of Spearman r & \needsdone{\emph{{[}Insert \texttt{spearman\_r\_std}{]}}} \\
+Mean top-5 overlap (of 5) & \needsdone{\emph{{[}Insert \texttt{top5\_overlap\_mean}{]}}} \\
+Std. dev. of top-5 overlap & \needsdone{\emph{{[}Insert \texttt{top5\_overlap\_std}{]}}} \\
 \end{longtable}
 
 LIME's repeatability was assessed separately by re-running the explainer ten times on a single fixed test cycle, deliberately bypassing the result cache so that each run performs fresh stochastic perturbation sampling.
@@ -564,8 +564,8 @@ Value
 \bottomrule\noalign{}
 \endlastfoot
 Number of runs & 10 \\
-Mean top-5 overlap with first run (of 5) & \emph{{[}Insert \texttt{top5\_overlap\_with\_first\_run\_mean}{]}} \\
-Largest per-feature coefficient standard deviation & \emph{{[}Insert max of \texttt{coefficient\_std\_by\_feature}{]}} \\
+Mean top-5 overlap with first run (of 5) & \needsdone{\emph{{[}Insert \texttt{top5\_overlap\_with\_first\_run\_mean}{]}}} \\
+Largest per-feature coefficient standard deviation & \needsdone{\emph{{[}Insert max of \texttt{coefficient\_std\_by\_feature}{]}}} \\
 \end{longtable}
 
 Two things matter about these measurements, whichever way the numbers fall.
@@ -747,11 +747,11 @@ Parameter & Times selected as top-adjusted feature \\
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\emph{{[}Insert rank 1 parameter{]}} & \emph{{[}Insert count{]}} \\
-\emph{{[}Insert rank 2 parameter{]}} & \emph{{[}Insert count{]}} \\
-\emph{{[}Insert rank 3 parameter{]}} & \emph{{[}Insert count{]}} \\
-\emph{{[}Insert rank 4 parameter{]}} & \emph{{[}Insert count{]}} \\
-\emph{{[}Insert rank 5 parameter{]}} & \emph{{[}Insert count{]}} \\
+\needsdone{\emph{{[}Insert rank 1 parameter{]}}} & \needsdone{\emph{{[}Insert count{]}}} \\
+\needsdone{\emph{{[}Insert rank 2 parameter{]}}} & \needsdone{\emph{{[}Insert count{]}}} \\
+\needsdone{\emph{{[}Insert rank 3 parameter{]}}} & \needsdone{\emph{{[}Insert count{]}}} \\
+\needsdone{\emph{{[}Insert rank 4 parameter{]}}} & \needsdone{\emph{{[}Insert count{]}}} \\
+\needsdone{\emph{{[}Insert rank 5 parameter{]}}} & \needsdone{\emph{{[}Insert count{]}}} \\
 \end{longtable}
 
 The distribution is expected to track the global SHAP ranking of §4.3.1, since Tier 1 selects features by local \textbar SHAP\textbar{} and the local rankings aggregate toward the global one. The interpretive question, addressed in §5.1, is whether the parameters the engine most often reaches for are the ones a process engineer would reach for --- the timings that dominate the SHAP ranking, or the temperatures and pressures that dominate conventional molding troubleshooting practice.
@@ -1013,7 +1013,7 @@ The comparison concerns paired binary outcomes --- each non-conforming cycle is 
 
 \textbf{McNemar exact test, test split: statistic = 2.0, \emph{p} = 0.1797.} Not significant at α = 0.05.
 
-\textbf{McNemar exact test, validation split: \emph{p} = 0.625.} Not significant at α = 0.05. \emph{{[}Insert the validation contingency table from \texttt{models/rca\_comparison\_val.json} → \texttt{mcnemar\_test.contingency}.{]}}
+\textbf{McNemar exact test, validation split: \emph{p} = 0.625.} Not significant at α = 0.05. \needsdone{\emph{{[}Insert the validation contingency table from \texttt{models/rca\_comparison\_val.json} → \texttt{mcnemar\_test.contingency}.{]}}}
 
 \textbf{Convention used.} The test operates on the raw per-sample verifier flag. The seven Tier-0 already-conforming cycles carry a positive flag for \textbf{both} methods, because the engine returns \texttt{validator\_ok\ =\ True} for a cycle it declines to modify. They therefore contribute to the concordant ``both confirmed'' cell (14) and do not enter either discordant cell. Since McNemar conditions only on the discordant cells, these seven cases have \textbf{no effect on the statistic or the p-value}. The aggregate confirmation rates of §4.5.1 and Table 4.18, by contrast, are computed over resolved cases only and exclude them --- which is why the row totals here (16 and 21) exceed the confirmed counts reported there (9 and 14) by exactly seven.
 
@@ -1400,7 +1400,7 @@ time\_to\_fill & 0.6478 & 0.0195 & 7.6032 & 7.5715 & 7.6140 \\
 ZDx -- Plasticizing time & 0.2353 & 0.0512 & 2.9142 & 7.6622 & 8.2924 \\
 ZUx -- Cycle time & 0.8592 & 0.0362 & 6.0487 & 5.7814 & 8.1222 \\
 SKx -- Closing force & 0.4291 & 0.0573 & 1.5497 & 4.2614 & 7.3632 \\
-SKs -- Clamping force peak & 0.4200 & 0.0133 & 2.9266 & 3.9492 & \emph{{[}see artefact{]}} \\
+SKs -- Clamping force peak & 0.4200 & 0.0133 & 2.9266 & 3.9492 & \needsdone{\emph{{[}see artefact{]}}} \\
 APVs -- Spec. inj. pressure peak & 0.3592 & 0.0257 & 1.9440 & 4.2252 & 4.8287 \\
 CPn -- Screw position & 0.3198 & 0.0321 & 1.4790 & 3.7901 & 4.8616 \\
 SVo -- Shot volume & 0.3090 & 0.0183 & 1.6420 & 4.8940 & 7.1315 \\
@@ -1430,14 +1430,14 @@ The correct conclusion is that \textbf{PSI magnitude beyond the trigger point is
 \hypertarget{expert-evaluation-sub-study}{%
 \section{Expert Evaluation Sub-Study}\label{expert-evaluation-sub-study}}
 
-\emph{{[}This section is a placeholder pending collection of expert responses. The instrument is complete and reproduced in Appendix C. If responses are not collected before submission, this section should be removed and the sub-study described in §6.4 as planned work --- a study that was designed but not run must not be reported as though it were run.{]}}
+\needsdone{\emph{{[}This section is a placeholder pending collection of expert responses. The instrument is complete and reproduced in Appendix C. If responses are not collected before submission, this section should be removed and the sub-study described in §6.4 as planned work --- a study that was designed but not run must not be reported as though it were run.{]}}}
 
 \hypertarget{participants-and-procedure}{%
 \subsection{Participants and Procedure}\label{participants-and-procedure}}
 
-\emph{{[}Insert: number of participants; role distribution (process engineer, quality manager, machine operator, academic); experience bands; recruitment route; whether the instrument was administered in person or remotely; date range of collection; language of administration and whether translation was required.{]}}
+\needsdone{\emph{{[}Insert: number of participants; role distribution (process engineer, quality manager, machine operator, academic); experience bands; recruitment route; whether the instrument was administered in person or remotely; date range of collection; language of administration and whether translation was required.{]}}}
 
-\emph{{[}Insert consent statement: participation voluntary and informed; responses recorded without identifying information beyond coarse role and experience band; results reported in aggregate only.{]}}
+\needsdone{\emph{{[}Insert consent statement: participation voluntary and informed; responses recorded without identifying information beyond coarse role and experience band; results reported in aggregate only.{]}}}
 
 \hypertarget{instrument-design}{%
 \subsection{Instrument Design}\label{instrument-design}}
@@ -1471,16 +1471,16 @@ Each item is followed by a free-text field for reasoning. The full instrument, i
 \hypertarget{results}{%
 \subsection{Results}\label{results}}
 
-\emph{{[}Insert: per-construct mean, median, and distribution across participants; comparison of ratings between the confirmed and unconfirmed cases --- the analytically central comparison, since it tests whether expert judgement distinguishes the cases the independent verifier distinguishes; representative free-text responses, translated where necessary.{]}}
+\needsdone{\emph{{[}Insert: per-construct mean, median, and distribution across participants; comparison of ratings between the confirmed and unconfirmed cases --- the analytically central comparison, since it tests whether expert judgement distinguishes the cases the independent verifier distinguishes; representative free-text responses, translated where necessary.{]}}}
 
-\emph{{[}Table 4.25 placeholder: Likert response distribution by construct.{]}}
+\needsdone{\emph{{[}Table 4.25 placeholder: Likert response distribution by construct.{]}}}
 
-\emph{{[}Figure 4.16 placeholder: diverging stacked bar chart of Likert responses by construct.{]}}
+\needsdone{\emph{{[}Figure 4.16 placeholder: diverging stacked bar chart of Likert responses by construct.{]}}}
 
 \hypertarget{threats-to-validity-given-sample-size}{%
 \subsection{Threats to Validity Given Sample Size}\label{threats-to-validity-given-sample-size}}
 
-\emph{{[}Insert once n is known.{]}} The sub-study is \textbf{descriptive rather than inferential} and no significance testing is performed on its results, for the reasons given in §3.9.6: the expert pool available in the local industrial context is small, and inferential statistics on a handful of respondents would convey a precision the design cannot support.
+\needsdone{\emph{{[}Insert once n is known.{]}}} The sub-study is \textbf{descriptive rather than inferential} and no significance testing is performed on its results, for the reasons given in §3.9.6: the expert pool available in the local industrial context is small, and inferential statistics on a handful of respondents would convey a precision the design cannot support.
 
 Three threats apply regardless of the realised sample size and are stated here so that the section is not read as stronger than it is.
 
