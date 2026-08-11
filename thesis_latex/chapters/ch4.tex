@@ -51,7 +51,7 @@ scikit-learn, XGBoost, SHAP, LIME, statsmodels & Versions pinned in \texttt{requ
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
-\caption{Wall-clock runtime of the principal evaluation stages. Source: \texttt{models/tier\_sensitivity\_\{val,test\}.json}, \texttt{scripts/run\_all\_evaluations.sh}.}\label{tab:4-2}\\
+\caption{Wall-clock runtime of the principal evaluation stages.}\label{tab:4-2}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Stage
@@ -103,7 +103,7 @@ A complete index mapping each result file to the table or figure it supports is 
 Six candidate algorithms were trained on the training split (n = 870) and evaluated by stratified five-fold cross-validation within that split, as specified in §3.4.2.
 
 \begin{longtable}[]{@{}llll@{}}
-\caption{Six-algorithm comparison, ranked by cross-validation mean accuracy. CV statistics from stratified five-fold cross-validation within the training split; validation accuracy and F1 on the validation split (n = 290). Source: \texttt{models/experiments.json}.}\label{tab:4-3}\\
+\caption{Six-algorithm comparison, ranked by cross-validation mean accuracy. CV statistics from stratified five-fold cross-validation within the training split; validation accuracy and F1 on the validation split (n = 290).}\label{tab:4-3}\\
 \toprule\noalign{}
 Algorithm & CV mean & CV std & Validation accuracy \\
 \midrule\noalign{}
@@ -125,7 +125,7 @@ k-Nearest Neighbours & 0.8839 & 0.0043 & 0.8828 \\
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/ch4/fig_ch4_algorithm_comparison.pdf}
-\caption{Five-fold stratified cross-validation mean accuracy (± one standard deviation) for the six candidate algorithms, training split, ranked by CV mean. Source: \texttt{figures/ch4/fig\_ch4\_algorithm\_comparison}.}
+\caption{Five-fold stratified cross-validation mean accuracy (± one standard deviation) for the six candidate algorithms, training split, ranked by CV mean.}
 \label{fig:ch4-algorithm-comparison}
 \end{figure}
 
@@ -152,7 +152,7 @@ The champion Random Forest was evaluated once on the held-out test split, which 
   >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}@{}}
-\caption{Champion model performance on the held-out test split. Source: \texttt{models/test\_evaluation.json}.}\label{tab:4-4}\\
+\caption{Champion model performance on the held-out test split.}\label{tab:4-4}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Model
@@ -204,7 +204,7 @@ Test accuracy (93.81\%) is 0.90 percentage points below the cross-validation mea
 \subsection{Per-Class Precision and Recall}\label{per-class-precision-and-recall}}
 
 \begin{longtable}[]{@{}llll@{}}
-\caption{Per-class precision, recall, and support on the held-out test split (n = 291). Source: \texttt{models/test\_evaluation.json}.}\label{tab:4-5}\\
+\caption{Per-class precision, recall, and support on the held-out test split (n = 291).}\label{tab:4-5}\\
 \toprule\noalign{}
 Class & Precision & Recall & Support \\
 \midrule\noalign{}
@@ -237,7 +237,7 @@ Precision on \emph{Inefficient} (92.00\%) is the lowest precision figure and is 
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
-\caption{Confusion matrix on the held-out test split (n = 291), with row and column totals. Rows are true classes, columns predicted. Source: \texttt{models/test\_evaluation.json}.}\label{tab:4-6}\\
+\caption{Confusion matrix on the held-out test split (n = 291), with row and column totals. Rows are true classes, columns predicted.}\label{tab:4-6}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 True ~Predicted
@@ -282,7 +282,7 @@ Row total
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.75\textwidth]{figures/ch4/fig_ch4_confusion_matrix_test.pdf}
-\caption{Confusion matrix of the champion model on the held-out test split (n = 291), annotated with raw counts and row-normalised percentages. Source: \texttt{figures/ch4/fig\_ch4\_confusion\_matrix\_test}.}
+\caption{Confusion matrix of the champion model on the held-out test split (n = 291), annotated with raw counts and row-normalised percentages.}
 \label{fig:ch4-confusion-matrix-test}
 \end{figure}
 
@@ -301,7 +301,7 @@ The safety-critical cell is the \emph{Waste} → \emph{Acceptable} off-diagonal:
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
-\caption{Per-class comparison against Polenta et al.~{[}5{]}, Table 10, Random Forest row. \textbf{Protocol difference:} this work reports a single held-out test split (n = 291); the reference reports samples summed across the five folds of stratified five-fold cross-validation over the full 1,451-sample dataset. The two are not a like-for-like comparison. Source: \texttt{models/test\_evaluation.json} and the \texttt{POLENTA\_TABLE10\_RF} constant.}\label{tab:4-7}\\
+\caption{Per-class comparison against Polenta et al.~{[}5{]}, Table 10, Random Forest row. \textbf{Protocol difference:} this work reports a single held-out test split (n = 291); the reference reports samples summed across the five folds of stratified five-fold cross-validation over the full 1,451-sample dataset. The two are not a like-for-like comparison.}\label{tab:4-7}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Class
@@ -341,7 +341,7 @@ Inefficient & 0.9200 & 0.9342 & 0.9452 & 0.9736 \\
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/ch4/fig_ch4_per_class_vs_baseline.pdf}
-\caption{Per-class precision and recall on this work's held-out test split against the Random Forest row of the reference study. Protocol difference noted in the figure. Source: \texttt{figures/ch4/fig\_ch4\_per\_class\_vs\_baseline}.}
+\caption{Per-class precision and recall on this work's held-out test split against the Random Forest row of the reference study. Protocol difference noted in the figure.}
 \label{fig:ch4-per-class-vs-baseline}
 \end{figure}
 
@@ -364,7 +364,7 @@ This is the appropriate conclusion for a reproduction: not that the result was m
 Global attributions were computed by TreeSHAP over the full training split and aggregated as mean absolute SHAP value per feature across all four classes.
 
 \begin{longtable}[]{@{}lll@{}}
-\caption{All 13 process parameters ranked by mean absolute SHAP value, aggregated across classes, training split. Source: \texttt{thesis\_assets/data/shap\_global\_importance.json}.}\label{tab:4-8}\\
+\caption{All 13 process parameters ranked by mean absolute SHAP value, aggregated across classes, training split.}\label{tab:4-8}\\
 \toprule\noalign{}
 Rank & Parameter & Mean \textbar SHAP\textbar{} \\
 \midrule\noalign{}
@@ -393,14 +393,14 @@ Rank & Parameter & Mean \textbar SHAP\textbar{} \\
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/ch4/fig_ch4_shap_global_bar.pdf}
-\caption{Global feature importance from SHAP TreeExplainer, mean absolute SHAP value per parameter over the full training split, aggregated across all four classes. Source: \texttt{figures/ch4/fig\_ch4\_shap\_global\_bar}.}
+\caption{Global feature importance from SHAP TreeExplainer, mean absolute SHAP value per parameter over the full training split, aggregated across all four classes.}
 \label{fig:ch4-shap-global-bar}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/ch4/fig_ch4_shap_beeswarm.pdf}
-\caption{SHAP summary (beeswarm) plot for the \emph{Target} class, computed on a 200-sample random draw from the training split (seed 42). Colour encodes feature value; horizontal position encodes signed SHAP contribution. Source: \texttt{figures/ch4/fig\_ch4\_shap\_beeswarm}.}
+\caption{SHAP summary (beeswarm) plot for the \emph{Target} class, computed on a 200-sample random draw from the training split (seed 42). Colour encodes feature value; horizontal position encodes signed SHAP contribution.}
 \label{fig:ch4-shap-beeswarm}
 \end{figure}
 
@@ -420,7 +420,7 @@ Because §2.7 argues that a model's endorsement of its own explanation is weak e
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
-\caption{Importance comparison across four methods for all 13 parameters, with Spearman rank correlations. Relief and ANOVA weights reproduced from Polenta et al.~{[}5{]}, Figures 2--3; they are reference constants, not values computed in this work. Source: \texttt{thesis\_assets/data/shap\_vs\_impurity.json}, \texttt{shap\_vs\_filters.json}.}\label{tab:4-9}\\
+\caption{Importance comparison across four methods for all 13 parameters, with Spearman rank correlations. Relief and ANOVA weights reproduced from Polenta et al.~{[}5{]}, Figures 2--3; they are reference constants, not values computed in this work.}\label{tab:4-9}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Parameter (reference name)
@@ -476,7 +476,7 @@ specific back pressure & APSs -- Spec. back pressure peak & 0.00331 & 0.00998 & 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/ch4/fig_ch4_importance_method_comparison.pdf}
-\caption{Rank comparison of the 13 parameters across SHAP (this work, training split) and the Relief and ANOVA filter rankings reported in the reference study. Source: \texttt{figures/ch4/fig\_ch4\_importance\_method\_comparison}.}
+\caption{Rank comparison of the 13 parameters across SHAP (this work, training split) and the Relief and ANOVA filter rankings reported in the reference study.}
 \label{fig:ch4-importance-method-comparison}
 \end{figure}
 
@@ -498,14 +498,14 @@ Local explanations were computed for three worked test-split cases, chosen as on
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/ch4/fig_ch4_shap_local_waterfall.pdf}
-\caption{Local SHAP explanations for the three worked test-split cases, decomposing the predicted-class probability from the SHAP expected value to the realised prediction, largest contributions first. Source: \texttt{figures/ch4/fig\_ch4\_shap\_local\_waterfall}, \texttt{thesis\_assets/data/local\_explanations.json}.}
+\caption{Local SHAP explanations for the three worked test-split cases, decomposing the predicted-class probability from the SHAP expected value to the realised prediction, largest contributions first.}
 \label{fig:ch4-shap-local-waterfall}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/ch4/fig_ch4_lime_local.pdf}
-\caption{LIME local linear coefficients for the same three cases, for direct comparison on identical cycles. Source: \texttt{figures/ch4/fig\_ch4\_lime\_local}.}
+\caption{LIME local linear coefficients for the same three cases, for direct comparison on identical cycles.}
 \label{fig:ch4-lime-local}
 \end{figure}
 
@@ -514,7 +514,7 @@ Because the counterfactual engine depends on SHAP and LIME performing different 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
-\caption{SHAP--LIME rank agreement over 50 randomly drawn test-split cycles. Source: \texttt{thesis\_assets/data/shap\_lime\_agreement.json}.}\label{tab:4-10}\\
+\caption{SHAP--LIME rank agreement over 50 randomly drawn test-split cycles.}\label{tab:4-10}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Measure
@@ -544,7 +544,7 @@ LIME's repeatability was assessed separately by re-running the explainer ten tim
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
-\caption{LIME repeatability across ten independent runs on one fixed test-split cycle. Source: \texttt{thesis\_assets/data/lime\_stability.json}.}\label{tab:4-11}\\
+\caption{LIME repeatability across ten independent runs on one fixed test-split cycle.}\label{tab:4-11}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Measure
@@ -578,7 +578,7 @@ The \textbf{stability of the top-five set is the property the engine actually de
 \subsection{Computational Cost}\label{computational-cost}}
 
 \begin{longtable}[]{@{}ll@{}}
-\caption{Explanation-layer wall-clock cost, measured on 15 unique test-split cycles with a freshly constructed engine so that the cache begins empty. Each cycle is queried twice in sequence, simulating an operator re-opening a previously viewed cycle. Source: \texttt{thesis\_assets/data/xai\_timing.json}.}\label{tab:4-12}\\
+\caption{Explanation-layer wall-clock cost, measured on 15 unique test-split cycles with a freshly constructed engine so that the cache begins empty. Each cycle is queried twice in sequence, simulating an operator re-opening a previously viewed cycle.}\label{tab:4-12}\\
 \toprule\noalign{}
 Measure & Value \\
 \midrule\noalign{}
@@ -622,7 +622,7 @@ This section reports what the engine does at its default operating point (accept
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}@{}}
-\caption{RCA tier counts, resolution rate, and validator agreement on both splits at the default configuration (threshold = 0.55, max\_iter = 150). Source: \texttt{models/rca\_evaluation\_\{val,test\}.json}.}\label{tab:4-13}\\
+\caption{RCA tier counts, resolution rate, and validator agreement on both splits at the default configuration (threshold = 0.55, max\_iter = 150).}\label{tab:4-13}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Split
@@ -680,7 +680,7 @@ Read on its own, this is a strong result, and it is the result that a convention
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
-\caption{Disposition of the seven test-split cycles excluded from the resolved count. Source: \texttt{thesis\_assets/data/unresolved\_analysis.json}.}\label{tab:4-14}\\
+\caption{Disposition of the seven test-split cycles excluded from the resolved count.}\label{tab:4-14}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Disposition
@@ -731,12 +731,12 @@ What the default-point result does establish is that \textbf{the explanation-gui
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/ch4/fig_ch4_top_adjusted_features.pdf}
-\caption{The five process parameters most frequently selected as the top-adjusted feature by the three-tier engine across all resolved test-split cases. Source: \texttt{figures/ch4/fig\_ch4\_top\_adjusted\_features}, \texttt{models/rca\_evaluation\_test.json}.}
+\caption{The five process parameters most frequently selected as the top-adjusted feature by the three-tier engine across all resolved test-split cases.}
 \label{fig:ch4-top-adjusted-features}
 \end{figure}
 
 \begin{longtable}[]{@{}ll@{}}
-\caption{Adjustment frequency of the five most frequently selected parameters, test split. Source: \texttt{models/rca\_evaluation\_test.json} → \texttt{top\_adjusted\_features}.}\label{tab:4-15}\\
+\caption{Adjustment frequency of the five most frequently selected parameters, test split.}\label{tab:4-15}\\
 \toprule\noalign{}
 Parameter & Times selected as top-adjusted feature \\
 \midrule\noalign{}
@@ -764,7 +764,7 @@ Mean sparsity across resolved test-split cases is \textbf{4.88 features} of a po
 Table 4.16 gives a complete worked case: test-split index 39, a cycle with ground-truth label \emph{Waste} that the engine resolved at Tier 1 \textbf{and that the independent verifier confirmed} --- one of the nine confirmed cases on the test split.
 
 \begin{longtable}[]{@{}lllll@{}}
-\caption{Validator-confirmed worked counterfactual case, test-split index 39, in engineering units. Source: \texttt{thesis\_assets/data/counterfactual\_case\_table.csv}, \texttt{counterfactual\_cases.json}.}\label{tab:4-16}\\
+\caption{Validator-confirmed worked counterfactual case, test-split index 39, in engineering units.}\label{tab:4-16}\\
 \toprule\noalign{}
 Parameter & Original & Suggested & Δ & Direction \\
 \midrule\noalign{}
@@ -838,7 +838,7 @@ This section reports the central result of the thesis. §4.4 established that th
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
-\caption{Self-reported resolution against independently confirmed resolution, both splits, default configuration. Source: \texttt{models/rca\_evaluation\_\{val,test\}.json}.}\label{tab:4-17}\\
+\caption{Self-reported resolution against independently confirmed resolution, both splits, default configuration.}\label{tab:4-17}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Split
@@ -918,7 +918,7 @@ A single engine reporting a low confirmation rate is a fact about that engine. T
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}@{}}
-\caption{All five counterfactual metrics for both methods on both splits, with the corresponding McNemar exact-test p-value. Source: \texttt{models/rca\_comparison\_\{val,test\}.json}.}\label{tab:4-18}\\
+\caption{All five counterfactual metrics for both methods on both splits, with the corresponding McNemar exact-test p-value.}\label{tab:4-18}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Split
@@ -970,14 +970,14 @@ val & Centroid ablation & 0.9796 & 0.1250 & 0.6583 & 12.40 & 0.6805 & 0.625 \\
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/ch4/fig_ch4_method_comparison_metrics.pdf}
-\caption{Mean proximity, sparsity, and nearest-conforming-neighbour distance for the three-tier engine versus the centroid-ablation baseline, test split. Source: \texttt{figures/ch4/fig\_ch4\_method\_comparison\_metrics}.}
+\caption{Mean proximity, sparsity, and nearest-conforming-neighbour distance for the three-tier engine versus the centroid-ablation baseline, test split.}
 \label{fig:ch4-method-comparison-metrics}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/ch4/fig_ch4_validator_by_split_method.pdf}
-\caption{Independent-validator agreement rate for both methods on both splits, with the McNemar exact-test p-value annotated for each split. Source: \texttt{figures/ch4/fig\_ch4\_validator\_by\_split\_method}.}
+\caption{Independent-validator agreement rate for both methods on both splits, with the McNemar exact-test p-value annotated for each split.}
 \label{fig:ch4-validator-by-split-method}
 \end{figure}
 
@@ -995,7 +995,7 @@ The third observation is that \textbf{both rates are low.} 6.43\% and 10.00\% ar
 The comparison concerns paired binary outcomes --- each non-conforming cycle is analysed by both methods, and each method's result for that cycle is either confirmed or not --- so McNemar's exact two-sided test was applied per §3.9.4.
 
 \begin{longtable}[]{@{}llll@{}}
-\caption{McNemar contingency table, test split, per-sample verifier outcomes for the two methods. Source: \texttt{models/rca\_comparison\_test.json}.}\label{tab:4-19}\\
+\caption{McNemar contingency table, test split, per-sample verifier outcomes for the two methods.}\label{tab:4-19}\\
 \toprule\noalign{}
 & Ablation confirmed & Ablation not confirmed & Row total \\
 \midrule\noalign{}
@@ -1108,7 +1108,7 @@ Two sweeps were run on both splits: the \textbf{acceptance threshold} across \{0
   >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}@{}}
-\caption{Acceptance-threshold sweep, test split (n = 147 non-conforming cycles per configuration), iteration budget fixed at 150. Source: \texttt{models/tier\_sensitivity\_test.json}.}\label{tab:4-21}\\
+\caption{Acceptance-threshold sweep, test split (n = 147 non-conforming cycles per configuration), iteration budget fixed at 150.}\label{tab:4-21}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Threshold
@@ -1172,7 +1172,7 @@ Runtime (s)
   >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}@{}}
-\caption{Acceptance-threshold sweep, validation split (n = 147), iteration budget fixed at 150. Source: \texttt{models/tier\_sensitivity\_val.json}.}\label{tab:4-22}\\
+\caption{Acceptance-threshold sweep, validation split (n = 147), iteration budget fixed at 150.}\label{tab:4-22}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Threshold
@@ -1229,14 +1229,14 @@ Runtime (s)
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/ch4/fig_ch4_tradeoff_resolution_validator.pdf}
-\caption{\textbf{Central result figure.} Resolution rate (falling) and independent-validator agreement rate (rising) as functions of the acceptance-confidence threshold, test split, with the default operating point annotated and raw counts labelled at every marker. Source: \texttt{figures/ch4/fig\_ch4\_tradeoff\_resolution\_validator}.}
+\caption{\textbf{Central result figure.} Resolution rate (falling) and independent-validator agreement rate (rising) as functions of the acceptance-confidence threshold, test split, with the default operating point annotated and raw counts labelled at every marker.}
 \label{fig:ch4-tradeoff-resolution-validator}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/ch4/fig_ch4_tier_distribution.pdf}
-\caption{Distribution of RCA outcomes (Tier 1, Tier 2, Tier 3, already-acceptable) across the five swept thresholds, test split. Source: \texttt{figures/ch4/fig\_ch4\_tier\_distribution}.}
+\caption{Distribution of RCA outcomes (Tier 1, Tier 2, Tier 3, already-acceptable) across the five swept thresholds, test split.}
 \label{fig:ch4-tier-distribution}
 \end{figure}
 
@@ -1268,7 +1268,7 @@ There is also a computational cost to the strict end: runtime rises from 71 s to
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}@{}}
-\caption{Iteration-budget sweep, threshold fixed at 0.55, both splits. Source: \texttt{models/tier\_sensitivity\_\{val,test\}.json}.}\label{tab:4-23}\\
+\caption{Iteration-budget sweep, threshold fixed at 0.55, both splits.}\label{tab:4-23}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Split
@@ -1324,7 +1324,7 @@ val & 150 & 144 & 0 & 0 & 97.96\% & 16 & 11.11\% \\
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/ch4/fig_ch4_tradeoff_maxiter.pdf}
-\caption{Resolution rate and validator agreement as functions of the iteration budget, threshold fixed at 0.55, test split. Source: \texttt{figures/ch4/fig\_ch4\_tradeoff\_maxiter}.}
+\caption{Resolution rate and validator agreement as functions of the iteration budget, threshold fixed at 0.55, test split.}
 \label{fig:ch4-tradeoff-maxiter}
 \end{figure}
 
@@ -1359,7 +1359,7 @@ For each of the 13 parameters and each shift magnitude k $\in$ \{0, 1, 2, 3\}, t
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
-\caption{PSI response to synthetic distribution shift, selected parameters. Full table for all 13 parameters at all four magnitudes in Appendix D. Thresholds: PSI \textless{} 0.10 stable, 0.10--0.20 moderate, \textgreater{} 0.20 critical. Source: \texttt{models/drift\_validation.json}.}\label{tab:4-24}\\
+\caption{PSI response to synthetic distribution shift, selected parameters. Full table for all 13 parameters at all four magnitudes in Appendix D. Thresholds: PSI \textless{} 0.10 stable, 0.10--0.20 moderate, \textgreater{} 0.20 critical.}\label{tab:4-24}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Parameter
@@ -1409,7 +1409,7 @@ SVo -- Shot volume & 0.3090 & 0.0183 & 1.6420 & 4.8940 & 7.1315 \\
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\textwidth]{figures/ch4/fig_ch4_psi_sensitivity.pdf}
-\caption{PSI for each of the 13 parameters under synthetic shifts of magnitude k·σ, with the moderate (0.10) and critical (0.20) thresholds marked. Source: \texttt{figures/ch4/fig\_ch4\_psi\_sensitivity}.}
+\caption{PSI for each of the 13 parameters under synthetic shifts of magnitude k·σ, with the moderate (0.10) and critical (0.20) thresholds marked.}
 \label{fig:ch4-psi-sensitivity}
 \end{figure}
 

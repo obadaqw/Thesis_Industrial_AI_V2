@@ -95,7 +95,7 @@ Two rows of the source's Table 5 are relevant: the gain ratio row specifies \tex
 Rather than leaving this as an unresolved inconsistency, it was tested empirically. \texttt{scripts/check\_tree\_depth.py} trains the champion and measures the realised depth of each of its 151 estimators.
 
 \begin{longtable}[]{@{}ll@{}}
-\caption{Configured versus realised tree depth. Source: \texttt{models/tree\_depth.json}.}\label{tab:b-2}\\
+\caption{Configured versus realised tree depth.}\label{tab:b-2}\\
 \toprule\noalign{}
 Statistic & Value \\
 \midrule\noalign{}
@@ -160,7 +160,7 @@ The source reports mean test accuracy from \textbf{stratified five-fold cross-va
 The champion is selected by the highest stratified five-fold cross-validation mean accuracy among all six candidates, implemented in \texttt{get\_champion()} in \texttt{src/experiment\_tracker.py}, which ranks on \texttt{cv\_mean} rather than single-split \texttt{val\_acc}.
 
 \begin{longtable}[]{@{}llll@{}}
-\caption{Six-algorithm comparison. Source: \texttt{models/experiments.json}.}\label{tab:b-3}\\
+\caption{Six-algorithm comparison.}\label{tab:b-3}\\
 \toprule\noalign{}
 Algorithm & CV mean & CV std & Validation accuracy \\
 \midrule\noalign{}
