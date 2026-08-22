@@ -24,6 +24,15 @@ of each of the 13 process parameters over the full raw dataset (n=1451),
 shown as box plots to allow direct comparison of scale and spread across
 parameters measured in different physical units. Source: `data/raw/raw_data.csv`.
 
+**fig_ch3_system_architecture** — Fig. 3.1. Structural diagram, not derived
+from measured data. (a) The layered application: eight Streamlit pages over
+fourteen `src/` modules over the persistence layer, with the two optional
+external services (Groq, Telegram) shown dashed. (b) The root-cause-analysis
+critical path for a single cycle, from raw parameters through the champion
+classifier, the SHAP/LIME-guided tier cascade, and the independent MLP
+verifier, with the circularity boundary marked at the point the verifier is
+consulted. Source: `scripts/generate_architecture_figure.py`.
+
 ## Chapter 3 Tables
 
 **tbl_ch3_feature_specification** — [Table X.Y]. The 13 process parameters

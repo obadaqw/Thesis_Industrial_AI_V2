@@ -19,6 +19,7 @@ hand-authored, not script-generated, and are NOT recreated by
 | `figures/ch3/fig_ch3_class_distribution.{png,pdf}` | Figure | 3.x Dataset | Grouped bar of class counts across train/val/test | `generate_thesis_figures.py` | `thesis_assets/data/class_distribution.json` | all | |
 | `figures/ch3/fig_ch3_correlation_heatmap.{png,pdf}` | Figure | 3.x Dataset | 13x13 annotated Pearson correlation heatmap | `generate_thesis_figures.py` | `thesis_assets/data/correlation_matrix.csv` | train | |
 | `figures/ch3/fig_ch3_feature_ranges.{png,pdf}` | Figure | 3.x Dataset | Standardised box plot of the 13 process parameters | `generate_thesis_figures.py` | `data/raw/raw_data.csv` | full | |
+| `figures/ch3/fig_ch3_system_architecture.{png,pdf}` | Figure | 3.8 Implementation | Structural diagram (no measured values): (a) layered application — 8 Streamlit pages / 14 `src/` modules / persistence, with optional external services; (b) RCA critical path from raw cycle to operator output, with the independent verifier's circularity boundary marked | `generate_architecture_figure.py` | n/a (structural, not data-derived) | n/a | Fig. 3.1 |
 
 ### Tables
 
