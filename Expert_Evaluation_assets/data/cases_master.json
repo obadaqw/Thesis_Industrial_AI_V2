@@ -1,0 +1,1246 @@
+{
+ "provenance": "Reimplementation of the thesis RCA engine on the real AIRTLab dataset. Replace with the thesis repo's own RCA output before printing cards for real participants.",
+ "rca_summary": {
+  "non_conforming": 147,
+  "resolved": 114,
+  "resolution_rate": 0.7755,
+  "confirmed": 14,
+  "confirmation_rate": 0.1228,
+  "test_accuracy": 0.9347079037800687,
+  "test_macro_f1": 0.9331077159690682,
+  "verifier_test_accuracy": 0.9209621993127147,
+  "n_train": 870,
+  "n_val": 290,
+  "n_test": 291
+ },
+ "pairs": [
+  {
+   "pair": 1,
+   "confirmed_index": 7,
+   "unconfirmed_index": 190,
+   "match_distance": 0.0132,
+   "same_class": true,
+   "confirmed_class": "Inefficient",
+   "unconfirmed_class": "Inefficient"
+  },
+  {
+   "pair": 2,
+   "confirmed_index": 8,
+   "unconfirmed_index": 140,
+   "match_distance": 0.0,
+   "same_class": true,
+   "confirmed_class": "Waste",
+   "unconfirmed_class": "Waste"
+  },
+  {
+   "pair": 3,
+   "confirmed_index": 19,
+   "unconfirmed_index": 251,
+   "match_distance": 0.086,
+   "same_class": true,
+   "confirmed_class": "Waste",
+   "unconfirmed_class": "Waste"
+  },
+  {
+   "pair": 4,
+   "confirmed_index": 50,
+   "unconfirmed_index": 262,
+   "match_distance": 0.0926,
+   "same_class": true,
+   "confirmed_class": "Waste",
+   "unconfirmed_class": "Waste"
+  },
+  {
+   "pair": 5,
+   "confirmed_index": 54,
+   "unconfirmed_index": 158,
+   "match_distance": 0.0396,
+   "same_class": true,
+   "confirmed_class": "Waste",
+   "unconfirmed_class": "Waste"
+  },
+  {
+   "pair": 6,
+   "confirmed_index": 100,
+   "unconfirmed_index": 215,
+   "match_distance": 0.0594,
+   "same_class": true,
+   "confirmed_class": "Waste",
+   "unconfirmed_class": "Waste"
+  }
+ ],
+ "cards": [
+  {
+   "uid": "C1",
+   "status": "confirmed",
+   "pair": 1,
+   "repeat_of": null,
+   "case": {
+    "index": 7,
+    "tier": 1,
+    "status": "resolved",
+    "true_label": "Inefficient",
+    "predicted_label": "Inefficient",
+    "original_values": {
+     "Melt temperature": 106.108,
+     "Mold temperature": 81.462,
+     "time_to_fill": 6.084,
+     "ZDx - Plasticizing time": 2.85,
+     "ZUx - Cycle time": 75.64,
+     "SKx - Closing force": 904.0,
+     "SKs - Clamping force peak value": 921.5,
+     "Ms - Torque peak value current cycle": 114.2,
+     "Mm - Torque mean value current cycle": 105.8,
+     "APSs - Specific back pressure peak value": 146.2,
+     "APVs - Specific injection pressure peak value": 915.5,
+     "CPn - Screw position at the end of hold pressure": 8.95,
+     "SVo - Shot volume": 18.62
+    },
+    "original_proba": {
+     "Waste": 0.0,
+     "Acceptable": 0.0,
+     "Target": 0.0464,
+     "Inefficient": 0.9536
+    },
+    "original_conforming_confidence": 0.0464,
+    "adjustments": [
+     {
+      "feature": "ZDx - Plasticizing time",
+      "unit": "s",
+      "current": 2.85,
+      "suggested": 3.1569,
+      "delta": 0.3069,
+      "direction": "↑",
+      "shap": 0.1879
+     },
+     {
+      "feature": "ZUx - Cycle time",
+      "unit": "s",
+      "current": 75.64,
+      "suggested": 75.5289,
+      "delta": -0.1111,
+      "direction": "↓",
+      "shap": 0.16586
+     },
+     {
+      "feature": "Mold temperature",
+      "unit": "°C",
+      "current": 81.462,
+      "suggested": 81.1004,
+      "delta": -0.3616,
+      "direction": "↓",
+      "shap": 0.08779
+     },
+     {
+      "feature": "SKx - Closing force",
+      "unit": "N",
+      "current": 904.0,
+      "suggested": 909.742,
+      "delta": 5.742,
+      "direction": "↑",
+      "shap": 0.05927
+     },
+     {
+      "feature": "SVo - Shot volume",
+      "unit": "cm³",
+      "current": 18.62,
+      "suggested": 18.6882,
+      "delta": 0.0682,
+      "direction": "↑",
+      "shap": 0.05066
+     }
+    ],
+    "cf_proba": {
+     "Waste": 0.0927,
+     "Acceptable": 0.1656,
+     "Target": 0.4172,
+     "Inefficient": 0.3245
+    },
+    "cf_conforming_confidence": 0.5828,
+    "nn_distance": 0.4374,
+    "validator_ok": true
+   }
+  },
+  {
+   "uid": "U1",
+   "status": "unconfirmed",
+   "pair": 1,
+   "repeat_of": null,
+   "case": {
+    "index": 190,
+    "tier": 1,
+    "status": "resolved",
+    "true_label": "Inefficient",
+    "predicted_label": "Inefficient",
+    "original_values": {
+     "Melt temperature": 106.175,
+     "Mold temperature": 81.953,
+     "time_to_fill": 11.128,
+     "ZDx - Plasticizing time": 2.96,
+     "ZUx - Cycle time": 75.65,
+     "SKx - Closing force": 900.1,
+     "SKs - Clamping force peak value": 916.2,
+     "Ms - Torque peak value current cycle": 115.7,
+     "Mm - Torque mean value current cycle": 104.8,
+     "APSs - Specific back pressure peak value": 146.5,
+     "APVs - Specific injection pressure peak value": 898.0,
+     "CPn - Screw position at the end of hold pressure": 8.92,
+     "SVo - Shot volume": 18.65
+    },
+    "original_proba": {
+     "Waste": 0.0,
+     "Acceptable": 0.0,
+     "Target": 0.0464,
+     "Inefficient": 0.9536
+    },
+    "original_conforming_confidence": 0.0464,
+    "adjustments": [
+     {
+      "feature": "ZDx - Plasticizing time",
+      "unit": "s",
+      "current": 2.96,
+      "suggested": 3.4064,
+      "delta": 0.4464,
+      "direction": "↑",
+      "shap": 0.20586
+     },
+     {
+      "feature": "ZUx - Cycle time",
+      "unit": "s",
+      "current": 75.65,
+      "suggested": 75.4884,
+      "delta": -0.1616,
+      "direction": "↓",
+      "shap": 0.16463
+     },
+     {
+      "feature": "Mold temperature",
+      "unit": "°C",
+      "current": 81.953,
+      "suggested": 81.4271,
+      "delta": -0.5259,
+      "direction": "↓",
+      "shap": 0.13863
+     },
+     {
+      "feature": "SKx - Closing force",
+      "unit": "N",
+      "current": 900.1,
+      "suggested": 891.748,
+      "delta": -8.352,
+      "direction": "↓",
+      "shap": 0.04448
+     },
+     {
+      "feature": "SKs - Clamping force peak value",
+      "unit": "N",
+      "current": 916.2,
+      "suggested": 908.024,
+      "delta": -8.176,
+      "direction": "↓",
+      "shap": 0.03713
+     }
+    ],
+    "cf_proba": {
+     "Waste": 0.1126,
+     "Acceptable": 0.3113,
+     "Target": 0.2649,
+     "Inefficient": 0.3113
+    },
+    "cf_conforming_confidence": 0.5762,
+    "nn_distance": 0.8374,
+    "validator_ok": false
+   }
+  },
+  {
+   "uid": "C2",
+   "status": "confirmed",
+   "pair": 2,
+   "repeat_of": null,
+   "case": {
+    "index": 8,
+    "tier": 1,
+    "status": "resolved",
+    "true_label": "Waste",
+    "predicted_label": "Waste",
+    "original_values": {
+     "Melt temperature": 106.2752,
+     "Mold temperature": 80.617,
+     "time_to_fill": 6.864,
+     "ZDx - Plasticizing time": 3.16,
+     "ZUx - Cycle time": 74.83,
+     "SKx - Closing force": 919.9112,
+     "SKs - Clamping force peak value": 919.9,
+     "Ms - Torque peak value current cycle": 120.5,
+     "Mm - Torque mean value current cycle": 107.3,
+     "APSs - Specific back pressure peak value": 145.8,
+     "APVs - Specific injection pressure peak value": 920.2,
+     "CPn - Screw position at the end of hold pressure": 8.81,
+     "SVo - Shot volume": 18.72
+    },
+    "original_proba": {
+     "Waste": 0.9404,
+     "Acceptable": 0.0596,
+     "Target": 0.0,
+     "Inefficient": 0.0
+    },
+    "original_conforming_confidence": 0.0596,
+    "adjustments": [
+     {
+      "feature": "ZUx - Cycle time",
+      "unit": "s",
+      "current": 74.83,
+      "suggested": 74.8906,
+      "delta": 0.0606,
+      "direction": "↑",
+      "shap": 0.15071
+     },
+     {
+      "feature": "SKs - Clamping force peak value",
+      "unit": "N",
+      "current": 919.9,
+      "suggested": 922.966,
+      "delta": 3.066,
+      "direction": "↑",
+      "shap": 0.14375
+     },
+     {
+      "feature": "time_to_fill",
+      "unit": "s",
+      "current": 6.864,
+      "suggested": 7.1729,
+      "delta": 0.3089,
+      "direction": "↑",
+      "shap": 0.11717
+     },
+     {
+      "feature": "Mold temperature",
+      "unit": "°C",
+      "current": 80.617,
+      "suggested": 80.8142,
+      "delta": 0.1972,
+      "direction": "↑",
+      "shap": 0.08045
+     },
+     {
+      "feature": "ZDx - Plasticizing time",
+      "unit": "s",
+      "current": 3.16,
+      "suggested": 2.9926,
+      "delta": -0.1674,
+      "direction": "↓",
+      "shap": 0.07812
+     }
+    ],
+    "cf_proba": {
+     "Waste": 0.1921,
+     "Acceptable": 0.2053,
+     "Target": 0.3642,
+     "Inefficient": 0.2384
+    },
+    "cf_conforming_confidence": 0.5695,
+    "nn_distance": 0.4379,
+    "validator_ok": true
+   }
+  },
+  {
+   "uid": "U2",
+   "status": "unconfirmed",
+   "pair": 2,
+   "repeat_of": null,
+   "case": {
+    "index": 140,
+    "tier": 1,
+    "status": "resolved",
+    "true_label": "Waste",
+    "predicted_label": "Waste",
+    "original_values": {
+     "Melt temperature": 106.2737,
+     "Mold temperature": 81.471,
+     "time_to_fill": 6.864,
+     "ZDx - Plasticizing time": 3.2,
+     "ZUx - Cycle time": 74.82,
+     "SKx - Closing force": 901.6,
+     "SKs - Clamping force peak value": 926.3,
+     "Ms - Torque peak value current cycle": 120.5,
+     "Mm - Torque mean value current cycle": 106.2,
+     "APSs - Specific back pressure peak value": 146.1,
+     "APVs - Specific injection pressure peak value": 937.7,
+     "CPn - Screw position at the end of hold pressure": 8.85,
+     "SVo - Shot volume": 18.73
+    },
+    "original_proba": {
+     "Waste": 0.9272,
+     "Acceptable": 0.053,
+     "Target": 0.0066,
+     "Inefficient": 0.0132
+    },
+    "original_conforming_confidence": 0.0596,
+    "adjustments": [
+     {
+      "feature": "ZUx - Cycle time",
+      "unit": "s",
+      "current": 74.82,
+      "suggested": 74.9917,
+      "delta": 0.1717,
+      "direction": "↑",
+      "shap": 0.16131
+     },
+     {
+      "feature": "APVs - Specific injection pressure peak value",
+      "unit": "bar",
+      "current": 937.7,
+      "suggested": 913.696,
+      "delta": -24.004,
+      "direction": "↓",
+      "shap": 0.15057
+     },
+     {
+      "feature": "ZDx - Plasticizing time",
+      "unit": "s",
+      "current": 3.2,
+      "suggested": 3.6743,
+      "delta": 0.4743,
+      "direction": "↑",
+      "shap": 0.10468
+     },
+     {
+      "feature": "time_to_fill",
+      "unit": "s",
+      "current": 6.864,
+      "suggested": 6.084,
+      "delta": -0.78,
+      "direction": "↓",
+      "shap": 0.10202
+     },
+     {
+      "feature": "SKx - Closing force",
+      "unit": "N",
+      "current": 901.6,
+      "suggested": 910.474,
+      "delta": 8.874,
+      "direction": "↑",
+      "shap": 0.10151
+     }
+    ],
+    "cf_proba": {
+     "Waste": 0.245,
+     "Acceptable": 0.3576,
+     "Target": 0.2119,
+     "Inefficient": 0.1854
+    },
+    "cf_conforming_confidence": 0.5695,
+    "nn_distance": 0.6107,
+    "validator_ok": false
+   }
+  },
+  {
+   "uid": "C3",
+   "status": "confirmed",
+   "pair": 3,
+   "repeat_of": null,
+   "case": {
+    "index": 19,
+    "tier": 1,
+    "status": "resolved",
+    "true_label": "Waste",
+    "predicted_label": "Waste",
+    "original_values": {
+     "Melt temperature": 105.944,
+     "Mold temperature": 81.362,
+     "time_to_fill": 6.968,
+     "ZDx - Plasticizing time": 3.1861,
+     "ZUx - Cycle time": 74.81,
+     "SKx - Closing force": 920.2143,
+     "SKs - Clamping force peak value": 926.3,
+     "Ms - Torque peak value current cycle": 104.6,
+     "Mm - Torque mean value current cycle": 107.8,
+     "APSs - Specific back pressure peak value": 146.1,
+     "APVs - Specific injection pressure peak value": 937.7,
+     "CPn - Screw position at the end of hold pressure": 8.8,
+     "SVo - Shot volume": 18.73
+    },
+    "original_proba": {
+     "Waste": 0.6887,
+     "Acceptable": 0.3113,
+     "Target": 0.0,
+     "Inefficient": 0.0
+    },
+    "original_conforming_confidence": 0.3113,
+    "adjustments": [
+     {
+      "feature": "APVs - Specific injection pressure peak value",
+      "unit": "bar",
+      "current": 937.7,
+      "suggested": 929.228,
+      "delta": -8.472,
+      "direction": "↓",
+      "shap": 0.18659
+     },
+     {
+      "feature": "ZUx - Cycle time",
+      "unit": "s",
+      "current": 74.81,
+      "suggested": 74.8706,
+      "delta": 0.0606,
+      "direction": "↑",
+      "shap": 0.1166
+     },
+     {
+      "feature": "Ms - Torque peak value current cycle",
+      "unit": "N·m",
+      "current": 104.6,
+      "suggested": 106.766,
+      "delta": 2.166,
+      "direction": "↑",
+      "shap": 0.06489
+     },
+     {
+      "feature": "ZDx - Plasticizing time",
+      "unit": "s",
+      "current": 3.1861,
+      "suggested": 3.0187,
+      "delta": -0.1674,
+      "direction": "↓",
+      "shap": 0.05881
+     },
+     {
+      "feature": "SKx - Closing force",
+      "unit": "N",
+      "current": 920.2143,
+      "suggested": 917.0823,
+      "delta": -3.132,
+      "direction": "↓",
+      "shap": -0.04445
+     }
+    ],
+    "cf_proba": {
+     "Waste": 0.2848,
+     "Acceptable": 0.2252,
+     "Target": 0.3444,
+     "Inefficient": 0.1457
+    },
+    "cf_conforming_confidence": 0.5695,
+    "nn_distance": 0.5631,
+    "validator_ok": true
+   }
+  },
+  {
+   "uid": "U3",
+   "status": "unconfirmed",
+   "pair": 3,
+   "repeat_of": null,
+   "case": {
+    "index": 251,
+    "tier": 1,
+    "status": "resolved",
+    "true_label": "Waste",
+    "predicted_label": "Waste",
+    "original_values": {
+     "Melt temperature": 105.791,
+     "Mold temperature": 80.5,
+     "time_to_fill": 6.968,
+     "ZDx - Plasticizing time": 4.06,
+     "ZUx - Cycle time": 74.82,
+     "SKx - Closing force": 917.7,
+     "SKs - Clamping force peak value": 931.0,
+     "Ms - Torque peak value current cycle": 113.0,
+     "Mm - Torque mean value current cycle": 91.4,
+     "APSs - Specific back pressure peak value": 146.0,
+     "APVs - Specific injection pressure peak value": 858.7,
+     "CPn - Screw position at the end of hold pressure": 8.63,
+     "SVo - Shot volume": 18.94
+    },
+    "original_proba": {
+     "Waste": 0.6689,
+     "Acceptable": 0.3046,
+     "Target": 0.0265,
+     "Inefficient": 0.0
+    },
+    "original_conforming_confidence": 0.3311,
+    "adjustments": [
+     {
+      "feature": "ZUx - Cycle time",
+      "unit": "s",
+      "current": 74.82,
+      "suggested": 74.8705,
+      "delta": 0.0505,
+      "direction": "↑",
+      "shap": 0.14612
+     },
+     {
+      "feature": "ZDx - Plasticizing time",
+      "unit": "s",
+      "current": 4.06,
+      "suggested": 3.9205,
+      "delta": -0.1395,
+      "direction": "↓",
+      "shap": 0.11022
+     },
+     {
+      "feature": "Mold temperature",
+      "unit": "°C",
+      "current": 80.5,
+      "suggested": 80.6643,
+      "delta": 0.1643,
+      "direction": "↑",
+      "shap": 0.04888
+     },
+     {
+      "feature": "Mm - Torque mean value current cycle",
+      "unit": "N·m",
+      "current": 91.4,
+      "suggested": 89.84,
+      "delta": -1.56,
+      "direction": "↓",
+      "shap": 0.04366
+     },
+     {
+      "feature": "time_to_fill",
+      "unit": "s",
+      "current": 6.968,
+      "suggested": 7.2254,
+      "delta": 0.2574,
+      "direction": "↑",
+      "shap": 0.04284
+     }
+    ],
+    "cf_proba": {
+     "Waste": 0.3775,
+     "Acceptable": 0.1921,
+     "Target": 0.3907,
+     "Inefficient": 0.0397
+    },
+    "cf_conforming_confidence": 0.5828,
+    "nn_distance": 0.82,
+    "validator_ok": false
+   }
+  },
+  {
+   "uid": "C4",
+   "status": "confirmed",
+   "pair": 4,
+   "repeat_of": null,
+   "case": {
+    "index": 50,
+    "tier": 1,
+    "status": "resolved",
+    "true_label": "Waste",
+    "predicted_label": "Waste",
+    "original_values": {
+     "Melt temperature": 105.902,
+     "Mold temperature": 81.027,
+     "time_to_fill": 6.864,
+     "ZDx - Plasticizing time": 3.1895,
+     "ZUx - Cycle time": 74.81,
+     "SKx - Closing force": 908.6,
+     "SKs - Clamping force peak value": 926.3,
+     "Ms - Torque peak value current cycle": 107.3,
+     "Mm - Torque mean value current cycle": 104.3,
+     "APSs - Specific back pressure peak value": 147.0,
+     "APVs - Specific injection pressure peak value": 923.9,
+     "CPn - Screw position at the end of hold pressure": 8.8,
+     "SVo - Shot volume": 18.75
+    },
+    "original_proba": {
+     "Waste": 0.8477,
+     "Acceptable": 0.1523,
+     "Target": 0.0,
+     "Inefficient": 0.0
+    },
+    "original_conforming_confidence": 0.1523,
+    "adjustments": [
+     {
+      "feature": "APVs - Specific injection pressure peak value",
+      "unit": "bar",
+      "current": 923.9,
+      "suggested": 916.84,
+      "delta": -7.06,
+      "direction": "↓",
+      "shap": 0.1503
+     },
+     {
+      "feature": "ZUx - Cycle time",
+      "unit": "s",
+      "current": 74.81,
+      "suggested": 74.8605,
+      "delta": 0.0505,
+      "direction": "↑",
+      "shap": 0.13108
+     },
+     {
+      "feature": "time_to_fill",
+      "unit": "s",
+      "current": 6.864,
+      "suggested": 6.6066,
+      "delta": -0.2574,
+      "direction": "↓",
+      "shap": 0.12596
+     },
+     {
+      "feature": "ZDx - Plasticizing time",
+      "unit": "s",
+      "current": 3.1895,
+      "suggested": 3.05,
+      "delta": -0.1395,
+      "direction": "↓",
+      "shap": 0.06888
+     },
+     {
+      "feature": "Ms - Torque peak value current cycle",
+      "unit": "N·m",
+      "current": 107.3,
+      "suggested": 109.105,
+      "delta": 1.805,
+      "direction": "↑",
+      "shap": 0.04532
+     }
+    ],
+    "cf_proba": {
+     "Waste": 0.2384,
+     "Acceptable": 0.3974,
+     "Target": 0.3046,
+     "Inefficient": 0.0596
+    },
+    "cf_conforming_confidence": 0.702,
+    "nn_distance": 0.381,
+    "validator_ok": true
+   }
+  },
+  {
+   "uid": "U4",
+   "status": "unconfirmed",
+   "pair": 4,
+   "repeat_of": null,
+   "case": {
+    "index": 262,
+    "tier": 1,
+    "status": "resolved",
+    "true_label": "Waste",
+    "predicted_label": "Waste",
+    "original_values": {
+     "Melt temperature": 106.4609,
+     "Mold temperature": 81.343,
+     "time_to_fill": 6.864,
+     "ZDx - Plasticizing time": 3.2,
+     "ZUx - Cycle time": 74.83,
+     "SKx - Closing force": 879.7714,
+     "SKs - Clamping force peak value": 919.9,
+     "Ms - Torque peak value current cycle": 120.5,
+     "Mm - Torque mean value current cycle": 104.3,
+     "APSs - Specific back pressure peak value": 146.7,
+     "APVs - Specific injection pressure peak value": 874.6,
+     "CPn - Screw position at the end of hold pressure": 8.83,
+     "SVo - Shot volume": 18.98
+    },
+    "original_proba": {
+     "Waste": 0.8477,
+     "Acceptable": 0.1325,
+     "Target": 0.0066,
+     "Inefficient": 0.0132
+    },
+    "original_conforming_confidence": 0.1391,
+    "adjustments": [
+     {
+      "feature": "ZUx - Cycle time",
+      "unit": "s",
+      "current": 74.83,
+      "suggested": 74.8906,
+      "delta": 0.0606,
+      "direction": "↑",
+      "shap": 0.1874
+     },
+     {
+      "feature": "time_to_fill",
+      "unit": "s",
+      "current": 6.864,
+      "suggested": 6.5551,
+      "delta": -0.3089,
+      "direction": "↓",
+      "shap": 0.14656
+     },
+     {
+      "feature": "ZDx - Plasticizing time",
+      "unit": "s",
+      "current": 3.2,
+      "suggested": 3.3674,
+      "delta": 0.1674,
+      "direction": "↑",
+      "shap": 0.08952
+     },
+     {
+      "feature": "SKx - Closing force",
+      "unit": "N",
+      "current": 879.7714,
+      "suggested": 882.9034,
+      "delta": 3.132,
+      "direction": "↑",
+      "shap": 0.04789
+     },
+     {
+      "feature": "SKs - Clamping force peak value",
+      "unit": "N",
+      "current": 919.9,
+      "suggested": 916.834,
+      "delta": -3.066,
+      "direction": "↓",
+      "shap": 0.03432
+     }
+    ],
+    "cf_proba": {
+     "Waste": 0.1325,
+     "Acceptable": 0.0861,
+     "Target": 0.6424,
+     "Inefficient": 0.1391
+    },
+    "cf_conforming_confidence": 0.7285,
+    "nn_distance": 1.0883,
+    "validator_ok": false
+   }
+  },
+  {
+   "uid": "C5",
+   "status": "confirmed",
+   "pair": 5,
+   "repeat_of": null,
+   "case": {
+    "index": 54,
+    "tier": 1,
+    "status": "resolved",
+    "true_label": "Waste",
+    "predicted_label": "Waste",
+    "original_values": {
+     "Melt temperature": 106.2762,
+     "Mold temperature": 81.437,
+     "time_to_fill": 6.864,
+     "ZDx - Plasticizing time": 3.188,
+     "ZUx - Cycle time": 74.83,
+     "SKx - Closing force": 885.3152,
+     "SKs - Clamping force peak value": 902.1263,
+     "Ms - Torque peak value current cycle": 127.3,
+     "Mm - Torque mean value current cycle": 107.3,
+     "APSs - Specific back pressure peak value": 147.0,
+     "APVs - Specific injection pressure peak value": 917.5,
+     "CPn - Screw position at the end of hold pressure": 8.84,
+     "SVo - Shot volume": 18.77
+    },
+    "original_proba": {
+     "Waste": 0.8609,
+     "Acceptable": 0.1391,
+     "Target": 0.0,
+     "Inefficient": 0.0
+    },
+    "original_conforming_confidence": 0.1391,
+    "adjustments": [
+     {
+      "feature": "ZUx - Cycle time",
+      "unit": "s",
+      "current": 74.83,
+      "suggested": 74.8906,
+      "delta": 0.0606,
+      "direction": "↑",
+      "shap": 0.15698
+     },
+     {
+      "feature": "time_to_fill",
+      "unit": "s",
+      "current": 6.864,
+      "suggested": 6.5551,
+      "delta": -0.3089,
+      "direction": "↓",
+      "shap": 0.13031
+     },
+     {
+      "feature": "ZDx - Plasticizing time",
+      "unit": "s",
+      "current": 3.188,
+      "suggested": 3.3554,
+      "delta": 0.1674,
+      "direction": "↑",
+      "shap": 0.08888
+     },
+     {
+      "feature": "SKx - Closing force",
+      "unit": "N",
+      "current": 885.3152,
+      "suggested": 888.4472,
+      "delta": 3.132,
+      "direction": "↑",
+      "shap": 0.07408
+     },
+     {
+      "feature": "SKs - Clamping force peak value",
+      "unit": "N",
+      "current": 902.1263,
+      "suggested": 899.0603,
+      "delta": -3.066,
+      "direction": "↓",
+      "shap": 0.05633
+     }
+    ],
+    "cf_proba": {
+     "Waste": 0.2715,
+     "Acceptable": 0.1656,
+     "Target": 0.4503,
+     "Inefficient": 0.1126
+    },
+    "cf_conforming_confidence": 0.6159,
+    "nn_distance": 0.4249,
+    "validator_ok": true
+   }
+  },
+  {
+   "uid": "U5",
+   "status": "unconfirmed",
+   "pair": 5,
+   "repeat_of": null,
+   "case": {
+    "index": 158,
+    "tier": 1,
+    "status": "resolved",
+    "true_label": "Waste",
+    "predicted_label": "Waste",
+    "original_values": {
+     "Melt temperature": 105.944,
+     "Mold temperature": 81.343,
+     "time_to_fill": 6.968,
+     "ZDx - Plasticizing time": 3.1877,
+     "ZUx - Cycle time": 74.83,
+     "SKx - Closing force": 920.04,
+     "SKs - Clamping force peak value": 902.3469,
+     "Ms - Torque peak value current cycle": 113.9,
+     "Mm - Torque mean value current cycle": 107.3,
+     "APSs - Specific back pressure peak value": 145.9,
+     "APVs - Specific injection pressure peak value": 874.6,
+     "CPn - Screw position at the end of hold pressure": 8.8,
+     "SVo - Shot volume": 18.73
+    },
+    "original_proba": {
+     "Waste": 0.8477,
+     "Acceptable": 0.1457,
+     "Target": 0.0066,
+     "Inefficient": 0.0
+    },
+    "original_conforming_confidence": 0.1523,
+    "adjustments": [
+     {
+      "feature": "ZUx - Cycle time",
+      "unit": "s",
+      "current": 74.83,
+      "suggested": 74.9108,
+      "delta": 0.0808,
+      "direction": "↑",
+      "shap": 0.15844
+     },
+     {
+      "feature": "SKs - Clamping force peak value",
+      "unit": "N",
+      "current": 902.3469,
+      "suggested": 906.4349,
+      "delta": 4.088,
+      "direction": "↑",
+      "shap": 0.13907
+     },
+     {
+      "feature": "ZDx - Plasticizing time",
+      "unit": "s",
+      "current": 3.1877,
+      "suggested": 3.4109,
+      "delta": 0.2232,
+      "direction": "↑",
+      "shap": 0.09839
+     },
+     {
+      "feature": "APVs - Specific injection pressure peak value",
+      "unit": "bar",
+      "current": 874.6,
+      "suggested": 885.896,
+      "delta": 11.296,
+      "direction": "↑",
+      "shap": 0.08473
+     },
+     {
+      "feature": "time_to_fill",
+      "unit": "s",
+      "current": 6.968,
+      "suggested": 6.5562,
+      "delta": -0.4118,
+      "direction": "↓",
+      "shap": 0.04784
+     }
+    ],
+    "cf_proba": {
+     "Waste": 0.1854,
+     "Acceptable": 0.1457,
+     "Target": 0.4702,
+     "Inefficient": 0.1987
+    },
+    "cf_conforming_confidence": 0.6159,
+    "nn_distance": 0.9533,
+    "validator_ok": false
+   }
+  },
+  {
+   "uid": "C6",
+   "status": "confirmed",
+   "pair": 6,
+   "repeat_of": null,
+   "case": {
+    "index": 100,
+    "tier": 1,
+    "status": "resolved",
+    "true_label": "Waste",
+    "predicted_label": "Waste",
+    "original_values": {
+     "Melt temperature": 105.944,
+     "Mold temperature": 80.411,
+     "time_to_fill": 6.864,
+     "ZDx - Plasticizing time": 3.16,
+     "ZUx - Cycle time": 74.81,
+     "SKx - Closing force": 920.8398,
+     "SKs - Clamping force peak value": 926.3,
+     "Ms - Torque peak value current cycle": 120.5,
+     "Mm - Torque mean value current cycle": 104.3,
+     "APSs - Specific back pressure peak value": 145.9,
+     "APVs - Specific injection pressure peak value": 920.2,
+     "CPn - Screw position at the end of hold pressure": 8.68,
+     "SVo - Shot volume": 18.77
+    },
+    "original_proba": {
+     "Waste": 0.8146,
+     "Acceptable": 0.1854,
+     "Target": 0.0,
+     "Inefficient": 0.0
+    },
+    "original_conforming_confidence": 0.1854,
+    "adjustments": [
+     {
+      "feature": "Mold temperature",
+      "unit": "°C",
+      "current": 80.411,
+      "suggested": 80.6411,
+      "delta": 0.2301,
+      "direction": "↑",
+      "shap": 0.12469
+     },
+     {
+      "feature": "ZUx - Cycle time",
+      "unit": "s",
+      "current": 74.81,
+      "suggested": 74.8807,
+      "delta": 0.0707,
+      "direction": "↑",
+      "shap": 0.1243
+     },
+     {
+      "feature": "time_to_fill",
+      "unit": "s",
+      "current": 6.864,
+      "suggested": 7.2244,
+      "delta": 0.3604,
+      "direction": "↑",
+      "shap": 0.12054
+     },
+     {
+      "feature": "CPn - Screw position at the end of hold pressure",
+      "unit": "cm",
+      "current": 8.68,
+      "suggested": 8.7234,
+      "delta": 0.0434,
+      "direction": "↑",
+      "shap": 0.07129
+     },
+     {
+      "feature": "ZDx - Plasticizing time",
+      "unit": "s",
+      "current": 3.16,
+      "suggested": 2.9647,
+      "delta": -0.1953,
+      "direction": "↓",
+      "shap": 0.06397
+     }
+    ],
+    "cf_proba": {
+     "Waste": 0.2583,
+     "Acceptable": 0.2384,
+     "Target": 0.3576,
+     "Inefficient": 0.1457
+    },
+    "cf_conforming_confidence": 0.596,
+    "nn_distance": 0.6377,
+    "validator_ok": true
+   }
+  },
+  {
+   "uid": "U6",
+   "status": "unconfirmed",
+   "pair": 6,
+   "repeat_of": null,
+   "case": {
+    "index": 215,
+    "tier": 1,
+    "status": "resolved",
+    "true_label": "Waste",
+    "predicted_label": "Waste",
+    "original_values": {
+     "Melt temperature": 106.434,
+     "Mold temperature": 81.522,
+     "time_to_fill": 6.968,
+     "ZDx - Plasticizing time": 3.17,
+     "ZUx - Cycle time": 74.83,
+     "SKx - Closing force": 880.0,
+     "SKs - Clamping force peak value": 900.7,
+     "Ms - Torque peak value current cycle": 122.0,
+     "Mm - Torque mean value current cycle": 106.0,
+     "APSs - Specific back pressure peak value": 146.2,
+     "APVs - Specific injection pressure peak value": 921.9,
+     "CPn - Screw position at the end of hold pressure": 8.82,
+     "SVo - Shot volume": 18.75
+    },
+    "original_proba": {
+     "Waste": 0.8212,
+     "Acceptable": 0.1656,
+     "Target": 0.0,
+     "Inefficient": 0.0132
+    },
+    "original_conforming_confidence": 0.1656,
+    "adjustments": [
+     {
+      "feature": "ZUx - Cycle time",
+      "unit": "s",
+      "current": 74.83,
+      "suggested": 74.8704,
+      "delta": 0.0404,
+      "direction": "↑",
+      "shap": 0.14907
+     },
+     {
+      "feature": "ZDx - Plasticizing time",
+      "unit": "s",
+      "current": 3.17,
+      "suggested": 3.2816,
+      "delta": 0.1116,
+      "direction": "↑",
+      "shap": 0.10526
+     },
+     {
+      "feature": "APVs - Specific injection pressure peak value",
+      "unit": "bar",
+      "current": 921.9,
+      "suggested": 916.252,
+      "delta": -5.648,
+      "direction": "↓",
+      "shap": 0.10368
+     },
+     {
+      "feature": "SKx - Closing force",
+      "unit": "N",
+      "current": 880.0,
+      "suggested": 878.4,
+      "delta": -1.6,
+      "direction": "↓",
+      "shap": 0.07399
+     },
+     {
+      "feature": "SKs - Clamping force peak value",
+      "unit": "N",
+      "current": 900.7,
+      "suggested": 898.656,
+      "delta": -2.044,
+      "direction": "↓",
+      "shap": 0.06572
+     }
+    ],
+    "cf_proba": {
+     "Waste": 0.3179,
+     "Acceptable": 0.3974,
+     "Target": 0.1987,
+     "Inefficient": 0.0861
+    },
+    "cf_conforming_confidence": 0.596,
+    "nn_distance": 0.3086,
+    "validator_ok": false
+   }
+  }
+ ],
+ "booklet_versions": {
+  "A": [
+   "C6",
+   "C5",
+   "U6",
+   "U3",
+   "C3",
+   "C1",
+   "U4",
+   "U5",
+   "C2",
+   "U2",
+   "C4",
+   "U1"
+  ],
+  "B": [
+   "U2",
+   "U5",
+   "C1",
+   "C2",
+   "U3",
+   "C6",
+   "U1",
+   "C3",
+   "C4",
+   "U6",
+   "C5",
+   "U4"
+  ],
+  "C": [
+   "C5",
+   "U4",
+   "U1",
+   "C3",
+   "C4",
+   "U3",
+   "C1",
+   "U2",
+   "U6",
+   "C2",
+   "U5",
+   "C6"
+  ]
+ },
+ "arabic_names": {
+  "Melt temperature": "درجة حرارة المصهور",
+  "Mold temperature": "درجة حرارة القالب",
+  "time_to_fill": "زمن الملء",
+  "ZDx - Plasticizing time": "زمن اللدونة",
+  "ZUx - Cycle time": "زمن الدورة",
+  "SKx - Closing force": "قوة الغلق",
+  "SKs - Clamping force peak value": "ذروة قوة التثبيت",
+  "Ms - Torque peak value current cycle": "ذروة عزم الدوران",
+  "Mm - Torque mean value current cycle": "متوسط عزم الدوران",
+  "APSs - Specific back pressure peak value": "ذروة الضغط الخلفي النوعي",
+  "APVs - Specific injection pressure peak value": "ذروة ضغط الحقن النوعي",
+  "CPn - Screw position at the end of hold pressure": "موضع اللولب عند نهاية الضغط",
+  "SVo - Shot volume": "حجم الحقنة"
+ },
+ "units": {
+  "Melt temperature": "°C",
+  "Mold temperature": "°C",
+  "time_to_fill": "s",
+  "ZDx - Plasticizing time": "s",
+  "ZUx - Cycle time": "s",
+  "SKx - Closing force": "N",
+  "SKs - Clamping force peak value": "N",
+  "Ms - Torque peak value current cycle": "N·m",
+  "Mm - Torque mean value current cycle": "N·m",
+  "APSs - Specific back pressure peak value": "bar",
+  "APVs - Specific injection pressure peak value": "bar",
+  "CPn - Screw position at the end of hold pressure": "cm",
+  "SVo - Shot volume": "cm³"
+ },
+ "arabic_classes": {
+  "Waste": "هالك",
+  "Acceptable": "مقبول",
+  "Target": "مستهدف",
+  "Inefficient": "غير اقتصادي"
+ }
+}

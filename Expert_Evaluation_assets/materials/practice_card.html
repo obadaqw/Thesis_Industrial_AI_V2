@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Practice Card</title><style>
+@page { size: A4; margin: 12mm; }
+* { box-sizing: border-box; }
+body { font-family: "DejaVu Sans", Arial, sans-serif; margin:0; color:#111; }
+.card { page-break-after: always; border:2px solid #222; padding:0; height:265mm;
+        display:flex; flex-direction:column; }
+.card:last-child { page-break-after: auto; }
+.hdr { background:#222; color:#fff; padding:6px 10px; display:flex;
+       justify-content:space-between; font-size:15pt; font-weight:bold; }
+.blk { border-top:1px solid #999; padding:6px 10px; }
+.blk h3 { margin:0 0 4px; font-size:9.5pt; letter-spacing:.06em; color:#444;
+          text-transform:uppercase; display:flex; justify-content:space-between; }
+table { width:100%; border-collapse:collapse; font-size:8.6pt; }
+td, th { padding:1.6px 4px; border-bottom:1px solid #eee; }
+th { background:#f4f4f4; text-align:left; font-size:8pt; }
+.num { text-align:right; font-variant-numeric:tabular-nums; }
+.ar { direction:rtl; color:#555; font-size:8pt; }
+.two { display:flex; gap:10px; }
+.two > div { flex:1; }
+.cls { font-size:15pt; font-weight:bold; }
+.conf { font-size:9pt; color:#444; }
+.bar { height:11px; background:#c62828; display:inline-block; vertical-align:middle; }
+.bar.pos { background:#c62828; } .bar.neg { background:#1565c0; }
+.axis { position:relative; height:13px; }
+.mid { position:absolute; left:50%; top:0; bottom:0; border-left:1px dotted #999; }
+.adj th { background:#e8e8e8; }
+.adj .d { font-weight:bold; }
+.proj { display:flex; gap:14px; align-items:baseline; }
+.note { font-size:7.5pt; color:#666; padding:4px 10px; }
+.plain { font-size:8.4pt; color:#333; margin-top:3px; line-height:1.35; }
+</style></head><body>
+<div class="card">
+  <div class="hdr"><span>PRACTICE CARD — not scored</span><span class="ar">بطاقة تدريبية — غير محتسبة</span></div>
+  <div class="blk"><h3><span>1 — Measured cycle</span><span class="ar">دورة الإنتاج المقاسة</span></h3><div class="two"><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Melt temperature<br><span class="ar">درجة حرارة المصهور</span></td><td class="num">106.276 °C</td></tr><tr><td>Mold temperature<br><span class="ar">درجة حرارة القالب</span></td><td class="num">81.437 °C</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td class="num">6.864 s</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">3.188 s</td></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">74.83 s</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td class="num">885.315 N</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td class="num">902.126 N</td></tr></table></div><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Ms - Torque peak value current cycle<br><span class="ar">ذروة عزم الدوران</span></td><td class="num">127.3 N·m</td></tr><tr><td>Mm - Torque mean value current cycle<br><span class="ar">متوسط عزم الدوران</span></td><td class="num">107.3 N·m</td></tr><tr><td>APSs - Specific back pressure peak value<br><span class="ar">ذروة الضغط الخلفي النوعي</span></td><td class="num">147 bar</td></tr><tr><td>APVs - Specific injection pressure peak value<br><span class="ar">ذروة ضغط الحقن النوعي</span></td><td class="num">917.5 bar</td></tr><tr><td>CPn - Screw position at the end of hold pressure<br><span class="ar">موضع اللولب عند نهاية الضغط</span></td><td class="num">8.84 cm</td></tr><tr><td>SVo - Shot volume<br><span class="ar">حجم الحقنة</span></td><td class="num">18.77 cm³</td></tr></table></div></div></div>
+  <div class="blk"><h3><span>2 — System classification</span><span class="ar">تصنيف النظام</span></h3>
+    <div class="proj"><span class="cls">Acceptable / مقبول</span>
+    <span class="conf">Conforming confidence: <b>96.7%</b></span></div></div>
+  <div class="blk"><h3><span>3 — Why</span><span class="ar">السبب</span></h3>
+    <div class="plain">This cycle already meets the quality threshold, so the system
+    makes no recommendation. Cards in the study will all carry a recommendation.
+    <br><span class="ar">هذه الدورة تحقق عتبة الجودة أصلاً، لذا لا يقدّم النظام أي توصية.
+    أما بطاقات الدراسة فستتضمن جميعها توصيات.</span></div></div>
+  <div class="blk"><h3><span>4 — Recommended adjustments</span><span class="ar">التعديلات</span></h3>
+    <div class="plain">— none —</div></div>
+  <div class="note">Use this card only to get familiar with the layout.</div>
+</div></body></html>

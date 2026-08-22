@@ -1,0 +1,52 @@
+{
+  "H0_no_effect": {
+    "delta": 0.0,
+    "n_simulations": 400,
+    "participant_level_reject_rate": 0.475,
+    "pair_level_reject_rate": 0.0,
+    "mixed_model_reject_rate": 0.0
+  },
+  "H1_delta_0.55": {
+    "delta": 0.55,
+    "n_simulations": 400,
+    "participant_level_reject_rate": 0.94,
+    "pair_level_reject_rate": 0.0,
+    "mixed_model_reject_rate": 0.0
+  },
+  "type_I_vs_case_heterogeneity": [
+    {
+      "sd_case": 0.0,
+      "participant_level": 0.02,
+      "pair_level": 0.0,
+      "mixed": 0.0
+    },
+    {
+      "sd_case": 0.15,
+      "participant_level": 0.17,
+      "pair_level": 0.0,
+      "mixed": 0.0
+    },
+    {
+      "sd_case": 0.35,
+      "participant_level": 0.47,
+      "pair_level": 0.0,
+      "mixed": 0.0
+    },
+    {
+      "sd_case": 0.6,
+      "participant_level": 0.705,
+      "pair_level": 0.0,
+      "mixed": 0.0
+    }
+  ],
+  "VERDICT": "The participant-level Wilcoxon of run protocol \u00a76.4 does not hold its nominal 5% error rate when all participants view one shared card set: case-level idiosyncrasy is perfectly confounded with verifier status. Analyse at the level of the matched pair, or with crossed random effects, or report descriptively only.",
+  "intra_rater_threshold": {
+    "consistent_rater_mean_abs_delta": 0.687,
+    "consistent_rater_p90": 1.0,
+    "consistent_rater_p95": 1.2,
+    "false_flag_rate_at_1.0": 0.079,
+    "false_flag_rate_at_1.5": 0.005,
+    "recommended_threshold": 1.5,
+    "note": "The protocol's >1.0 threshold flags a large share of perfectly ordinary raters as noise. Raise it to 1.5, or report the distribution and flag no one."
+  }
+}

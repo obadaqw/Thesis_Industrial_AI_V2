@@ -1,0 +1,35 @@
+{
+  "WARNING": "SIMULATED DATA \u2014 no human participants. Never report as findings.",
+  "seed": 2026,
+  "n_participants": 12,
+  "scenarios": {
+    "A": {
+      "delta": 0.0,
+      "meaning": "experts cannot distinguish confirmed from unconfirmed (thesis prediction)"
+    },
+    "B": {
+      "delta": 0.55,
+      "meaning": "experts rate confirmed higher"
+    }
+  },
+  "mu": 3.4,
+  "sd_participant": 0.45,
+  "sd_case": 0.35,
+  "sd_noise": 0.6,
+  "sd_retest_extra": 0.35,
+  "item_effects": {
+    "c1": 0.0,
+    "c2": 0.45,
+    "c3": -0.1,
+    "c4": -0.55,
+    "c5": -0.25
+  },
+  "missing_rate": 0.03,
+  "deliberate_features": [
+    "P07 completed only 10 of 12 cards (session overran)",
+    "P07 and P11 simulated as inconsistent raters (extra noise)",
+    "3% of Likert items left blank",
+    "mild fatigue drift across card positions",
+    "T1-T3 stored RAW as distrust items and must be reverse-scored"
+  ]
+}

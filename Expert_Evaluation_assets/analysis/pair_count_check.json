@@ -1,0 +1,64 @@
+{
+  "WARNING": "Simulation-based design check. No human data involved.",
+  "n_simulations": 1500,
+  "alpha": 0.05,
+  "max_pairs_available": 9,
+  "assumed_effect": 0.55,
+  "rows": [
+    {
+      "n_pairs": 4,
+      "cards_per_session": 8,
+      "est_session_minutes": 49,
+      "min_attainable_p": 0.125,
+      "test_possible": false,
+      "false_positive_rate": 0.0,
+      "power_at_delta_0_55": 0.0
+    },
+    {
+      "n_pairs": 5,
+      "cards_per_session": 10,
+      "est_session_minutes": 55,
+      "min_attainable_p": 0.0625,
+      "test_possible": false,
+      "false_positive_rate": 0.0,
+      "power_at_delta_0_55": 0.0
+    },
+    {
+      "n_pairs": 6,
+      "cards_per_session": 12,
+      "est_session_minutes": 61,
+      "min_attainable_p": 0.0312,
+      "test_possible": true,
+      "false_positive_rate": 0.0247,
+      "power_at_delta_0_55": 0.338
+    },
+    {
+      "n_pairs": 7,
+      "cards_per_session": 14,
+      "est_session_minutes": 67,
+      "min_attainable_p": 0.0156,
+      "test_possible": true,
+      "false_positive_rate": 0.0293,
+      "power_at_delta_0_55": 0.5747
+    },
+    {
+      "n_pairs": 8,
+      "cards_per_session": 16,
+      "est_session_minutes": 73,
+      "min_attainable_p": 0.0078,
+      "test_possible": true,
+      "false_positive_rate": 0.0393,
+      "power_at_delta_0_55": 0.6927
+    },
+    {
+      "n_pairs": 9,
+      "cards_per_session": 18,
+      "est_session_minutes": 79,
+      "min_attainable_p": 0.0039,
+      "test_possible": true,
+      "false_positive_rate": 0.0427,
+      "power_at_delta_0_55": 0.748
+    }
+  ],
+  "VERDICT": "Only 9 verifier-confirmed cases exist on the test split, so 9 matched pairs is the hard ceiling. Even at that ceiling the correctly specified pair-level test does not reach conventional power for a half-point effect. The design supports DESCRIPTION, not inference. The thesis's original \u00a73.9.6 position \u2014 no significance testing \u2014 is the correct one; the exploratory Wilcoxon proposed in the run protocol \u00a76.4 should be withdrawn."
+}

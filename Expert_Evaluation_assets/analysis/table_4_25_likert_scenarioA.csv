@@ -1,0 +1,11 @@
+item,status,n,median,mean,n_1,n_2,n_3,n_4,n_5
+C1 Technically sound,confirmed,70,4.0,3.557,0,7,23,34,6
+C1 Technically sound,unconfirmed,68,3.0,3.25,1,9,34,20,4
+C2 Implementable,confirmed,69,4.0,3.928,0,3,16,33,17
+C2 Implementable,unconfirmed,65,4.0,3.708,0,2,26,26,11
+C3 Change size appropriate,confirmed,71,4.0,3.535,0,6,28,30,7
+C3 Change size appropriate,unconfirmed,70,3.0,3.229,0,10,36,22,2
+C4 Right parameters,confirmed,69,3.0,2.768,5,20,32,10,2
+C4 Right parameters,unconfirmed,69,3.0,2.681,7,21,30,9,2
+C5 Would fix the defect,confirmed,68,3.0,3.382,2,5,32,23,6
+C5 Would fix the defect,unconfirmed,70,3.0,2.957,0,17,39,14,0

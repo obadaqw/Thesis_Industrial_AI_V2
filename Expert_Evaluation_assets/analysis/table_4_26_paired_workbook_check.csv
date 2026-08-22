@@ -1,0 +1,6 @@
+item,n_participants,mean_diff,median_diff,n_positive,n_negative,n_zero
+C1 Technically sound,12,0.279,0.3,8,3,1
+C2 Implementable,12,0.225,0.208,7,5,0
+C3 Change size appropriate,12,0.3,0.167,8,3,1
+C4 Right parameters,12,0.119,0.167,7,5,0
+C5 Would fix the defect,12,0.428,0.467,11,0,1

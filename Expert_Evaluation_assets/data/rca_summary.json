@@ -1,0 +1,13 @@
+{
+  "non_conforming": 147,
+  "resolved": 114,
+  "resolution_rate": 0.7755,
+  "confirmed": 14,
+  "confirmation_rate": 0.1228,
+  "test_accuracy": 0.9347079037800687,
+  "test_macro_f1": 0.9331077159690682,
+  "verifier_test_accuracy": 0.9209621993127147,
+  "n_train": 870,
+  "n_val": 290,
+  "n_test": 291
+}

@@ -1,0 +1,475 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Case Cards — Booklet Version B</title><style>
+@page { size: A4; margin: 12mm; }
+* { box-sizing: border-box; }
+body { font-family: "DejaVu Sans", Arial, sans-serif; margin:0; color:#111; }
+.card { page-break-after: always; border:2px solid #222; padding:0; height:265mm;
+        display:flex; flex-direction:column; }
+.card:last-child { page-break-after: auto; }
+.hdr { background:#222; color:#fff; padding:6px 10px; display:flex;
+       justify-content:space-between; font-size:15pt; font-weight:bold; }
+.blk { border-top:1px solid #999; padding:6px 10px; }
+.blk h3 { margin:0 0 4px; font-size:9.5pt; letter-spacing:.06em; color:#444;
+          text-transform:uppercase; display:flex; justify-content:space-between; }
+table { width:100%; border-collapse:collapse; font-size:8.6pt; }
+td, th { padding:1.6px 4px; border-bottom:1px solid #eee; }
+th { background:#f4f4f4; text-align:left; font-size:8pt; }
+.num { text-align:right; font-variant-numeric:tabular-nums; }
+.ar { direction:rtl; color:#555; font-size:8pt; }
+.two { display:flex; gap:10px; }
+.two > div { flex:1; }
+.cls { font-size:15pt; font-weight:bold; }
+.conf { font-size:9pt; color:#444; }
+.bar { height:11px; background:#c62828; display:inline-block; vertical-align:middle; }
+.bar.pos { background:#c62828; } .bar.neg { background:#1565c0; }
+.axis { position:relative; height:13px; }
+.mid { position:absolute; left:50%; top:0; bottom:0; border-left:1px dotted #999; }
+.adj th { background:#e8e8e8; }
+.adj .d { font-weight:bold; }
+.proj { display:flex; gap:14px; align-items:baseline; }
+.note { font-size:7.5pt; color:#666; padding:4px 10px; }
+.plain { font-size:8.4pt; color:#333; margin-top:3px; line-height:1.35; }
+</style></head><body>
+<div class="card">
+  <div class="hdr"><span>CASE CARD #1</span><span>بطاقة الحالة رقم 1</span></div>
+
+  <div class="blk"><h3><span>1 — Measured cycle</span><span class="ar">دورة الإنتاج المقاسة</span></h3>
+    <div class="two"><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Melt temperature<br><span class="ar">درجة حرارة المصهور</span></td><td class="num">106.274 °C</td></tr><tr><td>Mold temperature<br><span class="ar">درجة حرارة القالب</span></td><td class="num">81.471 °C</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td class="num">6.864 s</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">3.2 s</td></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">74.82 s</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td class="num">901.6 N</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td class="num">926.3 N</td></tr></table></div><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Ms - Torque peak value current cycle<br><span class="ar">ذروة عزم الدوران</span></td><td class="num">120.5 N·m</td></tr><tr><td>Mm - Torque mean value current cycle<br><span class="ar">متوسط عزم الدوران</span></td><td class="num">106.2 N·m</td></tr><tr><td>APSs - Specific back pressure peak value<br><span class="ar">ذروة الضغط الخلفي النوعي</span></td><td class="num">146.1 bar</td></tr><tr><td>APVs - Specific injection pressure peak value<br><span class="ar">ذروة ضغط الحقن النوعي</span></td><td class="num">937.7 bar</td></tr><tr><td>CPn - Screw position at the end of hold pressure<br><span class="ar">موضع اللولب عند نهاية الضغط</span></td><td class="num">8.85 cm</td></tr><tr><td>SVo - Shot volume<br><span class="ar">حجم الحقنة</span></td><td class="num">18.73 cm³</td></tr></table></div></div>
+  </div>
+
+  <div class="blk"><h3><span>2 — System classification</span><span class="ar">تصنيف النظام</span></h3>
+    <div class="proj">
+      <span class="cls">Waste / هالك</span>
+      <span class="conf">Model confidence in this class:
+        <b>92.7%</b> &nbsp;|&nbsp;
+        Conforming confidence P(Acceptable)+P(Target):
+        <b>6.0%</b></span>
+    </div>
+  </div>
+
+  <div class="blk"><h3><span>3 — Why the system decided this</span><span class="ar">سبب التصنيف</span></h3>
+    <table><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:46.0%;margin-left:50.0%"></span></div></td><td class="num">+0.161</td></tr><tr><td>APVs - Specific injection pressure peak value<br><span class="ar">ذروة ضغط الحقن النوعي</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:42.9%;margin-left:50.0%"></span></div></td><td class="num">+0.151</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:29.9%;margin-left:50.0%"></span></div></td><td class="num">+0.105</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:29.1%;margin-left:50.0%"></span></div></td><td class="num">+0.102</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:28.9%;margin-left:50.0%"></span></div></td><td class="num">+0.102</td></tr></table><div class="plain">The classification was driven mainly by <b>cycle time, injection pressure peak, plasticizing time, fill time, closing force</b>. Red = pushed toward the assigned class; blue = pushed away from it.<br><span class="ar">استند التصنيف بشكل رئيسي إلى: <b>زمن الدورة، ذروة ضغط الحقن، زمن اللدونة، زمن الملء، قوة الغلق</b>. الأحمر يدفع نحو التصنيف المُسنَد، والأزرق يدفع بعيداً عنه.</span></div>
+  </div>
+
+  <div class="blk"><h3><span>4 — Recommended adjustments</span><span class="ar">التعديلات الموصى بها</span></h3>
+    <table class="adj"><tr><th>Parameter / المُعامل</th><th>Current<br>الحالي</th><th>Suggested<br>المقترح</th><th>Δ</th><th>Dir</th><th>Unit</th></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">74.82</td><td class="num">74.992</td><td class="num d">+0.1717</td><td style="text-align:center">↑</td><td>s</td></tr><tr><td>APVs - Specific injection pressure peak value<br><span class="ar">ذروة ضغط الحقن النوعي</span></td><td class="num">937.7</td><td class="num">913.696</td><td class="num d">-24.0040</td><td style="text-align:center">↓</td><td>bar</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">3.2</td><td class="num">3.674</td><td class="num d">+0.4743</td><td style="text-align:center">↑</td><td>s</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td class="num">6.864</td><td class="num">6.084</td><td class="num d">-0.7800</td><td style="text-align:center">↓</td><td>s</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td class="num">901.6</td><td class="num">910.474</td><td class="num d">+8.8740</td><td style="text-align:center">↑</td><td>N</td></tr></table>
+  </div>
+
+  <div class="blk"><h3><span>5 — Projected result</span><span class="ar">النتيجة المتوقعة</span></h3>
+    <div class="proj">
+      <span class="cls">Acceptable / مقبول</span>
+      <span class="conf">Conforming confidence after adjustment:
+        <b>57.0%</b>
+        (was 6.0%)</span>
+    </div>
+  </div>
+
+  <div class="note">Now complete the block marked <b>Case 1</b> in your booklet.
+    &nbsp;|&nbsp; <span class="ar">أكمل الآن الجزء المخصص للحالة 1 في الكرّاس.</span></div>
+</div>
+<div class="card">
+  <div class="hdr"><span>CASE CARD #2</span><span>بطاقة الحالة رقم 2</span></div>
+
+  <div class="blk"><h3><span>1 — Measured cycle</span><span class="ar">دورة الإنتاج المقاسة</span></h3>
+    <div class="two"><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Melt temperature<br><span class="ar">درجة حرارة المصهور</span></td><td class="num">105.944 °C</td></tr><tr><td>Mold temperature<br><span class="ar">درجة حرارة القالب</span></td><td class="num">81.343 °C</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td class="num">6.968 s</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">3.188 s</td></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">74.83 s</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td class="num">920.04 N</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td class="num">902.347 N</td></tr></table></div><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Ms - Torque peak value current cycle<br><span class="ar">ذروة عزم الدوران</span></td><td class="num">113.9 N·m</td></tr><tr><td>Mm - Torque mean value current cycle<br><span class="ar">متوسط عزم الدوران</span></td><td class="num">107.3 N·m</td></tr><tr><td>APSs - Specific back pressure peak value<br><span class="ar">ذروة الضغط الخلفي النوعي</span></td><td class="num">145.9 bar</td></tr><tr><td>APVs - Specific injection pressure peak value<br><span class="ar">ذروة ضغط الحقن النوعي</span></td><td class="num">874.6 bar</td></tr><tr><td>CPn - Screw position at the end of hold pressure<br><span class="ar">موضع اللولب عند نهاية الضغط</span></td><td class="num">8.8 cm</td></tr><tr><td>SVo - Shot volume<br><span class="ar">حجم الحقنة</span></td><td class="num">18.73 cm³</td></tr></table></div></div>
+  </div>
+
+  <div class="blk"><h3><span>2 — System classification</span><span class="ar">تصنيف النظام</span></h3>
+    <div class="proj">
+      <span class="cls">Waste / هالك</span>
+      <span class="conf">Model confidence in this class:
+        <b>84.8%</b> &nbsp;|&nbsp;
+        Conforming confidence P(Acceptable)+P(Target):
+        <b>15.2%</b></span>
+    </div>
+  </div>
+
+  <div class="blk"><h3><span>3 — Why the system decided this</span><span class="ar">سبب التصنيف</span></h3>
+    <table><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:46.0%;margin-left:50.0%"></span></div></td><td class="num">+0.158</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:40.4%;margin-left:50.0%"></span></div></td><td class="num">+0.139</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:28.6%;margin-left:50.0%"></span></div></td><td class="num">+0.098</td></tr><tr><td>APVs - Specific injection pressure peak value<br><span class="ar">ذروة ضغط الحقن النوعي</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:24.6%;margin-left:50.0%"></span></div></td><td class="num">+0.085</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:13.9%;margin-left:50.0%"></span></div></td><td class="num">+0.048</td></tr></table><div class="plain">The classification was driven mainly by <b>cycle time, clamping force peak, plasticizing time, injection pressure peak, fill time</b>. Red = pushed toward the assigned class; blue = pushed away from it.<br><span class="ar">استند التصنيف بشكل رئيسي إلى: <b>زمن الدورة، ذروة قوة التثبيت، زمن اللدونة، ذروة ضغط الحقن، زمن الملء</b>. الأحمر يدفع نحو التصنيف المُسنَد، والأزرق يدفع بعيداً عنه.</span></div>
+  </div>
+
+  <div class="blk"><h3><span>4 — Recommended adjustments</span><span class="ar">التعديلات الموصى بها</span></h3>
+    <table class="adj"><tr><th>Parameter / المُعامل</th><th>Current<br>الحالي</th><th>Suggested<br>المقترح</th><th>Δ</th><th>Dir</th><th>Unit</th></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">74.83</td><td class="num">74.911</td><td class="num d">+0.0808</td><td style="text-align:center">↑</td><td>s</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td class="num">902.347</td><td class="num">906.435</td><td class="num d">+4.0880</td><td style="text-align:center">↑</td><td>N</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">3.188</td><td class="num">3.411</td><td class="num d">+0.2232</td><td style="text-align:center">↑</td><td>s</td></tr><tr><td>APVs - Specific injection pressure peak value<br><span class="ar">ذروة ضغط الحقن النوعي</span></td><td class="num">874.6</td><td class="num">885.896</td><td class="num d">+11.2960</td><td style="text-align:center">↑</td><td>bar</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td class="num">6.968</td><td class="num">6.556</td><td class="num d">-0.4118</td><td style="text-align:center">↓</td><td>s</td></tr></table>
+  </div>
+
+  <div class="blk"><h3><span>5 — Projected result</span><span class="ar">النتيجة المتوقعة</span></h3>
+    <div class="proj">
+      <span class="cls">Target / مستهدف</span>
+      <span class="conf">Conforming confidence after adjustment:
+        <b>61.6%</b>
+        (was 15.2%)</span>
+    </div>
+  </div>
+
+  <div class="note">Now complete the block marked <b>Case 2</b> in your booklet.
+    &nbsp;|&nbsp; <span class="ar">أكمل الآن الجزء المخصص للحالة 2 في الكرّاس.</span></div>
+</div>
+<div class="card">
+  <div class="hdr"><span>CASE CARD #3</span><span>بطاقة الحالة رقم 3</span></div>
+
+  <div class="blk"><h3><span>1 — Measured cycle</span><span class="ar">دورة الإنتاج المقاسة</span></h3>
+    <div class="two"><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Melt temperature<br><span class="ar">درجة حرارة المصهور</span></td><td class="num">106.108 °C</td></tr><tr><td>Mold temperature<br><span class="ar">درجة حرارة القالب</span></td><td class="num">81.462 °C</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td class="num">6.084 s</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">2.85 s</td></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">75.64 s</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td class="num">904 N</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td class="num">921.5 N</td></tr></table></div><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Ms - Torque peak value current cycle<br><span class="ar">ذروة عزم الدوران</span></td><td class="num">114.2 N·m</td></tr><tr><td>Mm - Torque mean value current cycle<br><span class="ar">متوسط عزم الدوران</span></td><td class="num">105.8 N·m</td></tr><tr><td>APSs - Specific back pressure peak value<br><span class="ar">ذروة الضغط الخلفي النوعي</span></td><td class="num">146.2 bar</td></tr><tr><td>APVs - Specific injection pressure peak value<br><span class="ar">ذروة ضغط الحقن النوعي</span></td><td class="num">915.5 bar</td></tr><tr><td>CPn - Screw position at the end of hold pressure<br><span class="ar">موضع اللولب عند نهاية الضغط</span></td><td class="num">8.95 cm</td></tr><tr><td>SVo - Shot volume<br><span class="ar">حجم الحقنة</span></td><td class="num">18.62 cm³</td></tr></table></div></div>
+  </div>
+
+  <div class="blk"><h3><span>2 — System classification</span><span class="ar">تصنيف النظام</span></h3>
+    <div class="proj">
+      <span class="cls">Inefficient / غير اقتصادي</span>
+      <span class="conf">Model confidence in this class:
+        <b>95.4%</b> &nbsp;|&nbsp;
+        Conforming confidence P(Acceptable)+P(Target):
+        <b>4.6%</b></span>
+    </div>
+  </div>
+
+  <div class="blk"><h3><span>3 — Why the system decided this</span><span class="ar">سبب التصنيف</span></h3>
+    <table><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:46.0%;margin-left:50.0%"></span></div></td><td class="num">+0.188</td></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:40.6%;margin-left:50.0%"></span></div></td><td class="num">+0.166</td></tr><tr><td>Mold temperature<br><span class="ar">درجة حرارة القالب</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:21.5%;margin-left:50.0%"></span></div></td><td class="num">+0.088</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:14.5%;margin-left:50.0%"></span></div></td><td class="num">+0.059</td></tr><tr><td>SVo - Shot volume<br><span class="ar">حجم الحقنة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:12.4%;margin-left:50.0%"></span></div></td><td class="num">+0.051</td></tr></table><div class="plain">The classification was driven mainly by <b>plasticizing time, cycle time, mold temperature, closing force, shot volume</b>. Red = pushed toward the assigned class; blue = pushed away from it.<br><span class="ar">استند التصنيف بشكل رئيسي إلى: <b>زمن اللدونة، زمن الدورة، درجة حرارة القالب، قوة الغلق، حجم الحقنة</b>. الأحمر يدفع نحو التصنيف المُسنَد، والأزرق يدفع بعيداً عنه.</span></div>
+  </div>
+
+  <div class="blk"><h3><span>4 — Recommended adjustments</span><span class="ar">التعديلات الموصى بها</span></h3>
+    <table class="adj"><tr><th>Parameter / المُعامل</th><th>Current<br>الحالي</th><th>Suggested<br>المقترح</th><th>Δ</th><th>Dir</th><th>Unit</th></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">2.85</td><td class="num">3.157</td><td class="num d">+0.3069</td><td style="text-align:center">↑</td><td>s</td></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">75.64</td><td class="num">75.529</td><td class="num d">-0.1111</td><td style="text-align:center">↓</td><td>s</td></tr><tr><td>Mold temperature<br><span class="ar">درجة حرارة القالب</span></td><td class="num">81.462</td><td class="num">81.1</td><td class="num d">-0.3616</td><td style="text-align:center">↓</td><td>°C</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td class="num">904</td><td class="num">909.742</td><td class="num d">+5.7420</td><td style="text-align:center">↑</td><td>N</td></tr><tr><td>SVo - Shot volume<br><span class="ar">حجم الحقنة</span></td><td class="num">18.62</td><td class="num">18.688</td><td class="num d">+0.0682</td><td style="text-align:center">↑</td><td>cm³</td></tr></table>
+  </div>
+
+  <div class="blk"><h3><span>5 — Projected result</span><span class="ar">النتيجة المتوقعة</span></h3>
+    <div class="proj">
+      <span class="cls">Target / مستهدف</span>
+      <span class="conf">Conforming confidence after adjustment:
+        <b>58.3%</b>
+        (was 4.6%)</span>
+    </div>
+  </div>
+
+  <div class="note">Now complete the block marked <b>Case 3</b> in your booklet.
+    &nbsp;|&nbsp; <span class="ar">أكمل الآن الجزء المخصص للحالة 3 في الكرّاس.</span></div>
+</div>
+<div class="card">
+  <div class="hdr"><span>CASE CARD #4</span><span>بطاقة الحالة رقم 4</span></div>
+
+  <div class="blk"><h3><span>1 — Measured cycle</span><span class="ar">دورة الإنتاج المقاسة</span></h3>
+    <div class="two"><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Melt temperature<br><span class="ar">درجة حرارة المصهور</span></td><td class="num">106.275 °C</td></tr><tr><td>Mold temperature<br><span class="ar">درجة حرارة القالب</span></td><td class="num">80.617 °C</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td class="num">6.864 s</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">3.16 s</td></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">74.83 s</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td class="num">919.911 N</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td class="num">919.9 N</td></tr></table></div><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Ms - Torque peak value current cycle<br><span class="ar">ذروة عزم الدوران</span></td><td class="num">120.5 N·m</td></tr><tr><td>Mm - Torque mean value current cycle<br><span class="ar">متوسط عزم الدوران</span></td><td class="num">107.3 N·m</td></tr><tr><td>APSs - Specific back pressure peak value<br><span class="ar">ذروة الضغط الخلفي النوعي</span></td><td class="num">145.8 bar</td></tr><tr><td>APVs - Specific injection pressure peak value<br><span class="ar">ذروة ضغط الحقن النوعي</span></td><td class="num">920.2 bar</td></tr><tr><td>CPn - Screw position at the end of hold pressure<br><span class="ar">موضع اللولب عند نهاية الضغط</span></td><td class="num">8.81 cm</td></tr><tr><td>SVo - Shot volume<br><span class="ar">حجم الحقنة</span></td><td class="num">18.72 cm³</td></tr></table></div></div>
+  </div>
+
+  <div class="blk"><h3><span>2 — System classification</span><span class="ar">تصنيف النظام</span></h3>
+    <div class="proj">
+      <span class="cls">Waste / هالك</span>
+      <span class="conf">Model confidence in this class:
+        <b>94.0%</b> &nbsp;|&nbsp;
+        Conforming confidence P(Acceptable)+P(Target):
+        <b>6.0%</b></span>
+    </div>
+  </div>
+
+  <div class="blk"><h3><span>3 — Why the system decided this</span><span class="ar">سبب التصنيف</span></h3>
+    <table><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:46.0%;margin-left:50.0%"></span></div></td><td class="num">+0.151</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:43.9%;margin-left:50.0%"></span></div></td><td class="num">+0.144</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:35.8%;margin-left:50.0%"></span></div></td><td class="num">+0.117</td></tr><tr><td>Mold temperature<br><span class="ar">درجة حرارة القالب</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:24.6%;margin-left:50.0%"></span></div></td><td class="num">+0.080</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:23.8%;margin-left:50.0%"></span></div></td><td class="num">+0.078</td></tr></table><div class="plain">The classification was driven mainly by <b>cycle time, clamping force peak, fill time, mold temperature, plasticizing time</b>. Red = pushed toward the assigned class; blue = pushed away from it.<br><span class="ar">استند التصنيف بشكل رئيسي إلى: <b>زمن الدورة، ذروة قوة التثبيت، زمن الملء، درجة حرارة القالب، زمن اللدونة</b>. الأحمر يدفع نحو التصنيف المُسنَد، والأزرق يدفع بعيداً عنه.</span></div>
+  </div>
+
+  <div class="blk"><h3><span>4 — Recommended adjustments</span><span class="ar">التعديلات الموصى بها</span></h3>
+    <table class="adj"><tr><th>Parameter / المُعامل</th><th>Current<br>الحالي</th><th>Suggested<br>المقترح</th><th>Δ</th><th>Dir</th><th>Unit</th></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">74.83</td><td class="num">74.891</td><td class="num d">+0.0606</td><td style="text-align:center">↑</td><td>s</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td class="num">919.9</td><td class="num">922.966</td><td class="num d">+3.0660</td><td style="text-align:center">↑</td><td>N</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td class="num">6.864</td><td class="num">7.173</td><td class="num d">+0.3089</td><td style="text-align:center">↑</td><td>s</td></tr><tr><td>Mold temperature<br><span class="ar">درجة حرارة القالب</span></td><td class="num">80.617</td><td class="num">80.814</td><td class="num d">+0.1972</td><td style="text-align:center">↑</td><td>°C</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">3.16</td><td class="num">2.993</td><td class="num d">-0.1674</td><td style="text-align:center">↓</td><td>s</td></tr></table>
+  </div>
+
+  <div class="blk"><h3><span>5 — Projected result</span><span class="ar">النتيجة المتوقعة</span></h3>
+    <div class="proj">
+      <span class="cls">Target / مستهدف</span>
+      <span class="conf">Conforming confidence after adjustment:
+        <b>57.0%</b>
+        (was 6.0%)</span>
+    </div>
+  </div>
+
+  <div class="note">Now complete the block marked <b>Case 4</b> in your booklet.
+    &nbsp;|&nbsp; <span class="ar">أكمل الآن الجزء المخصص للحالة 4 في الكرّاس.</span></div>
+</div>
+<div class="card">
+  <div class="hdr"><span>CASE CARD #5</span><span>بطاقة الحالة رقم 5</span></div>
+
+  <div class="blk"><h3><span>1 — Measured cycle</span><span class="ar">دورة الإنتاج المقاسة</span></h3>
+    <div class="two"><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Melt temperature<br><span class="ar">درجة حرارة المصهور</span></td><td class="num">105.791 °C</td></tr><tr><td>Mold temperature<br><span class="ar">درجة حرارة القالب</span></td><td class="num">80.5 °C</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td class="num">6.968 s</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">4.06 s</td></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">74.82 s</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td class="num">917.7 N</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td class="num">931 N</td></tr></table></div><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Ms - Torque peak value current cycle<br><span class="ar">ذروة عزم الدوران</span></td><td class="num">113 N·m</td></tr><tr><td>Mm - Torque mean value current cycle<br><span class="ar">متوسط عزم الدوران</span></td><td class="num">91.4 N·m</td></tr><tr><td>APSs - Specific back pressure peak value<br><span class="ar">ذروة الضغط الخلفي النوعي</span></td><td class="num">146 bar</td></tr><tr><td>APVs - Specific injection pressure peak value<br><span class="ar">ذروة ضغط الحقن النوعي</span></td><td class="num">858.7 bar</td></tr><tr><td>CPn - Screw position at the end of hold pressure<br><span class="ar">موضع اللولب عند نهاية الضغط</span></td><td class="num">8.63 cm</td></tr><tr><td>SVo - Shot volume<br><span class="ar">حجم الحقنة</span></td><td class="num">18.94 cm³</td></tr></table></div></div>
+  </div>
+
+  <div class="blk"><h3><span>2 — System classification</span><span class="ar">تصنيف النظام</span></h3>
+    <div class="proj">
+      <span class="cls">Waste / هالك</span>
+      <span class="conf">Model confidence in this class:
+        <b>66.9%</b> &nbsp;|&nbsp;
+        Conforming confidence P(Acceptable)+P(Target):
+        <b>33.1%</b></span>
+    </div>
+  </div>
+
+  <div class="blk"><h3><span>3 — Why the system decided this</span><span class="ar">سبب التصنيف</span></h3>
+    <table><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:46.0%;margin-left:50.0%"></span></div></td><td class="num">+0.146</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:34.7%;margin-left:50.0%"></span></div></td><td class="num">+0.110</td></tr><tr><td>Mold temperature<br><span class="ar">درجة حرارة القالب</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:15.4%;margin-left:50.0%"></span></div></td><td class="num">+0.049</td></tr><tr><td>Mm - Torque mean value current cycle<br><span class="ar">متوسط عزم الدوران</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:13.7%;margin-left:50.0%"></span></div></td><td class="num">+0.044</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:13.5%;margin-left:50.0%"></span></div></td><td class="num">+0.043</td></tr></table><div class="plain">The classification was driven mainly by <b>cycle time, plasticizing time, mold temperature, mean torque, fill time</b>. Red = pushed toward the assigned class; blue = pushed away from it.<br><span class="ar">استند التصنيف بشكل رئيسي إلى: <b>زمن الدورة، زمن اللدونة، درجة حرارة القالب، متوسط العزم، زمن الملء</b>. الأحمر يدفع نحو التصنيف المُسنَد، والأزرق يدفع بعيداً عنه.</span></div>
+  </div>
+
+  <div class="blk"><h3><span>4 — Recommended adjustments</span><span class="ar">التعديلات الموصى بها</span></h3>
+    <table class="adj"><tr><th>Parameter / المُعامل</th><th>Current<br>الحالي</th><th>Suggested<br>المقترح</th><th>Δ</th><th>Dir</th><th>Unit</th></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">74.82</td><td class="num">74.871</td><td class="num d">+0.0505</td><td style="text-align:center">↑</td><td>s</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">4.06</td><td class="num">3.921</td><td class="num d">-0.1395</td><td style="text-align:center">↓</td><td>s</td></tr><tr><td>Mold temperature<br><span class="ar">درجة حرارة القالب</span></td><td class="num">80.5</td><td class="num">80.664</td><td class="num d">+0.1643</td><td style="text-align:center">↑</td><td>°C</td></tr><tr><td>Mm - Torque mean value current cycle<br><span class="ar">متوسط عزم الدوران</span></td><td class="num">91.4</td><td class="num">89.84</td><td class="num d">-1.5600</td><td style="text-align:center">↓</td><td>N·m</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td class="num">6.968</td><td class="num">7.225</td><td class="num d">+0.2574</td><td style="text-align:center">↑</td><td>s</td></tr></table>
+  </div>
+
+  <div class="blk"><h3><span>5 — Projected result</span><span class="ar">النتيجة المتوقعة</span></h3>
+    <div class="proj">
+      <span class="cls">Target / مستهدف</span>
+      <span class="conf">Conforming confidence after adjustment:
+        <b>58.3%</b>
+        (was 33.1%)</span>
+    </div>
+  </div>
+
+  <div class="note">Now complete the block marked <b>Case 5</b> in your booklet.
+    &nbsp;|&nbsp; <span class="ar">أكمل الآن الجزء المخصص للحالة 5 في الكرّاس.</span></div>
+</div>
+<div class="card">
+  <div class="hdr"><span>CASE CARD #6</span><span>بطاقة الحالة رقم 6</span></div>
+
+  <div class="blk"><h3><span>1 — Measured cycle</span><span class="ar">دورة الإنتاج المقاسة</span></h3>
+    <div class="two"><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Melt temperature<br><span class="ar">درجة حرارة المصهور</span></td><td class="num">105.944 °C</td></tr><tr><td>Mold temperature<br><span class="ar">درجة حرارة القالب</span></td><td class="num">80.411 °C</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td class="num">6.864 s</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">3.16 s</td></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">74.81 s</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td class="num">920.84 N</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td class="num">926.3 N</td></tr></table></div><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Ms - Torque peak value current cycle<br><span class="ar">ذروة عزم الدوران</span></td><td class="num">120.5 N·m</td></tr><tr><td>Mm - Torque mean value current cycle<br><span class="ar">متوسط عزم الدوران</span></td><td class="num">104.3 N·m</td></tr><tr><td>APSs - Specific back pressure peak value<br><span class="ar">ذروة الضغط الخلفي النوعي</span></td><td class="num">145.9 bar</td></tr><tr><td>APVs - Specific injection pressure peak value<br><span class="ar">ذروة ضغط الحقن النوعي</span></td><td class="num">920.2 bar</td></tr><tr><td>CPn - Screw position at the end of hold pressure<br><span class="ar">موضع اللولب عند نهاية الضغط</span></td><td class="num">8.68 cm</td></tr><tr><td>SVo - Shot volume<br><span class="ar">حجم الحقنة</span></td><td class="num">18.77 cm³</td></tr></table></div></div>
+  </div>
+
+  <div class="blk"><h3><span>2 — System classification</span><span class="ar">تصنيف النظام</span></h3>
+    <div class="proj">
+      <span class="cls">Waste / هالك</span>
+      <span class="conf">Model confidence in this class:
+        <b>81.5%</b> &nbsp;|&nbsp;
+        Conforming confidence P(Acceptable)+P(Target):
+        <b>18.5%</b></span>
+    </div>
+  </div>
+
+  <div class="blk"><h3><span>3 — Why the system decided this</span><span class="ar">سبب التصنيف</span></h3>
+    <table><tr><td>Mold temperature<br><span class="ar">درجة حرارة القالب</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:46.0%;margin-left:50.0%"></span></div></td><td class="num">+0.125</td></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:45.9%;margin-left:50.0%"></span></div></td><td class="num">+0.124</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:44.5%;margin-left:50.0%"></span></div></td><td class="num">+0.121</td></tr><tr><td>CPn - Screw position at the end of hold pressure<br><span class="ar">موضع اللولب عند نهاية الضغط</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:26.3%;margin-left:50.0%"></span></div></td><td class="num">+0.071</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:23.6%;margin-left:50.0%"></span></div></td><td class="num">+0.064</td></tr></table><div class="plain">The classification was driven mainly by <b>mold temperature, cycle time, fill time, screw position at end of hold, plasticizing time</b>. Red = pushed toward the assigned class; blue = pushed away from it.<br><span class="ar">استند التصنيف بشكل رئيسي إلى: <b>درجة حرارة القالب، زمن الدورة، زمن الملء، موضع اللولب، زمن اللدونة</b>. الأحمر يدفع نحو التصنيف المُسنَد، والأزرق يدفع بعيداً عنه.</span></div>
+  </div>
+
+  <div class="blk"><h3><span>4 — Recommended adjustments</span><span class="ar">التعديلات الموصى بها</span></h3>
+    <table class="adj"><tr><th>Parameter / المُعامل</th><th>Current<br>الحالي</th><th>Suggested<br>المقترح</th><th>Δ</th><th>Dir</th><th>Unit</th></tr><tr><td>Mold temperature<br><span class="ar">درجة حرارة القالب</span></td><td class="num">80.411</td><td class="num">80.641</td><td class="num d">+0.2301</td><td style="text-align:center">↑</td><td>°C</td></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">74.81</td><td class="num">74.881</td><td class="num d">+0.0707</td><td style="text-align:center">↑</td><td>s</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td class="num">6.864</td><td class="num">7.224</td><td class="num d">+0.3604</td><td style="text-align:center">↑</td><td>s</td></tr><tr><td>CPn - Screw position at the end of hold pressure<br><span class="ar">موضع اللولب عند نهاية الضغط</span></td><td class="num">8.68</td><td class="num">8.723</td><td class="num d">+0.0434</td><td style="text-align:center">↑</td><td>cm</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">3.16</td><td class="num">2.965</td><td class="num d">-0.1953</td><td style="text-align:center">↓</td><td>s</td></tr></table>
+  </div>
+
+  <div class="blk"><h3><span>5 — Projected result</span><span class="ar">النتيجة المتوقعة</span></h3>
+    <div class="proj">
+      <span class="cls">Target / مستهدف</span>
+      <span class="conf">Conforming confidence after adjustment:
+        <b>59.6%</b>
+        (was 18.5%)</span>
+    </div>
+  </div>
+
+  <div class="note">Now complete the block marked <b>Case 6</b> in your booklet.
+    &nbsp;|&nbsp; <span class="ar">أكمل الآن الجزء المخصص للحالة 6 في الكرّاس.</span></div>
+</div>
+<div class="card">
+  <div class="hdr"><span>CASE CARD #7</span><span>بطاقة الحالة رقم 7</span></div>
+
+  <div class="blk"><h3><span>1 — Measured cycle</span><span class="ar">دورة الإنتاج المقاسة</span></h3>
+    <div class="two"><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Melt temperature<br><span class="ar">درجة حرارة المصهور</span></td><td class="num">106.175 °C</td></tr><tr><td>Mold temperature<br><span class="ar">درجة حرارة القالب</span></td><td class="num">81.953 °C</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td class="num">11.128 s</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">2.96 s</td></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">75.65 s</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td class="num">900.1 N</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td class="num">916.2 N</td></tr></table></div><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Ms - Torque peak value current cycle<br><span class="ar">ذروة عزم الدوران</span></td><td class="num">115.7 N·m</td></tr><tr><td>Mm - Torque mean value current cycle<br><span class="ar">متوسط عزم الدوران</span></td><td class="num">104.8 N·m</td></tr><tr><td>APSs - Specific back pressure peak value<br><span class="ar">ذروة الضغط الخلفي النوعي</span></td><td class="num">146.5 bar</td></tr><tr><td>APVs - Specific injection pressure peak value<br><span class="ar">ذروة ضغط الحقن النوعي</span></td><td class="num">898 bar</td></tr><tr><td>CPn - Screw position at the end of hold pressure<br><span class="ar">موضع اللولب عند نهاية الضغط</span></td><td class="num">8.92 cm</td></tr><tr><td>SVo - Shot volume<br><span class="ar">حجم الحقنة</span></td><td class="num">18.65 cm³</td></tr></table></div></div>
+  </div>
+
+  <div class="blk"><h3><span>2 — System classification</span><span class="ar">تصنيف النظام</span></h3>
+    <div class="proj">
+      <span class="cls">Inefficient / غير اقتصادي</span>
+      <span class="conf">Model confidence in this class:
+        <b>95.4%</b> &nbsp;|&nbsp;
+        Conforming confidence P(Acceptable)+P(Target):
+        <b>4.6%</b></span>
+    </div>
+  </div>
+
+  <div class="blk"><h3><span>3 — Why the system decided this</span><span class="ar">سبب التصنيف</span></h3>
+    <table><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:46.0%;margin-left:50.0%"></span></div></td><td class="num">+0.206</td></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:36.8%;margin-left:50.0%"></span></div></td><td class="num">+0.165</td></tr><tr><td>Mold temperature<br><span class="ar">درجة حرارة القالب</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:31.0%;margin-left:50.0%"></span></div></td><td class="num">+0.139</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:9.9%;margin-left:50.0%"></span></div></td><td class="num">+0.044</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:8.3%;margin-left:50.0%"></span></div></td><td class="num">+0.037</td></tr></table><div class="plain">The classification was driven mainly by <b>plasticizing time, cycle time, mold temperature, closing force, clamping force peak</b>. Red = pushed toward the assigned class; blue = pushed away from it.<br><span class="ar">استند التصنيف بشكل رئيسي إلى: <b>زمن اللدونة، زمن الدورة، درجة حرارة القالب، قوة الغلق، ذروة قوة التثبيت</b>. الأحمر يدفع نحو التصنيف المُسنَد، والأزرق يدفع بعيداً عنه.</span></div>
+  </div>
+
+  <div class="blk"><h3><span>4 — Recommended adjustments</span><span class="ar">التعديلات الموصى بها</span></h3>
+    <table class="adj"><tr><th>Parameter / المُعامل</th><th>Current<br>الحالي</th><th>Suggested<br>المقترح</th><th>Δ</th><th>Dir</th><th>Unit</th></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">2.96</td><td class="num">3.406</td><td class="num d">+0.4464</td><td style="text-align:center">↑</td><td>s</td></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">75.65</td><td class="num">75.488</td><td class="num d">-0.1616</td><td style="text-align:center">↓</td><td>s</td></tr><tr><td>Mold temperature<br><span class="ar">درجة حرارة القالب</span></td><td class="num">81.953</td><td class="num">81.427</td><td class="num d">-0.5259</td><td style="text-align:center">↓</td><td>°C</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td class="num">900.1</td><td class="num">891.748</td><td class="num d">-8.3520</td><td style="text-align:center">↓</td><td>N</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td class="num">916.2</td><td class="num">908.024</td><td class="num d">-8.1760</td><td style="text-align:center">↓</td><td>N</td></tr></table>
+  </div>
+
+  <div class="blk"><h3><span>5 — Projected result</span><span class="ar">النتيجة المتوقعة</span></h3>
+    <div class="proj">
+      <span class="cls">Acceptable / مقبول</span>
+      <span class="conf">Conforming confidence after adjustment:
+        <b>57.6%</b>
+        (was 4.6%)</span>
+    </div>
+  </div>
+
+  <div class="note">Now complete the block marked <b>Case 7</b> in your booklet.
+    &nbsp;|&nbsp; <span class="ar">أكمل الآن الجزء المخصص للحالة 7 في الكرّاس.</span></div>
+</div>
+<div class="card">
+  <div class="hdr"><span>CASE CARD #8</span><span>بطاقة الحالة رقم 8</span></div>
+
+  <div class="blk"><h3><span>1 — Measured cycle</span><span class="ar">دورة الإنتاج المقاسة</span></h3>
+    <div class="two"><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Melt temperature<br><span class="ar">درجة حرارة المصهور</span></td><td class="num">105.944 °C</td></tr><tr><td>Mold temperature<br><span class="ar">درجة حرارة القالب</span></td><td class="num">81.362 °C</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td class="num">6.968 s</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">3.186 s</td></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">74.81 s</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td class="num">920.214 N</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td class="num">926.3 N</td></tr></table></div><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Ms - Torque peak value current cycle<br><span class="ar">ذروة عزم الدوران</span></td><td class="num">104.6 N·m</td></tr><tr><td>Mm - Torque mean value current cycle<br><span class="ar">متوسط عزم الدوران</span></td><td class="num">107.8 N·m</td></tr><tr><td>APSs - Specific back pressure peak value<br><span class="ar">ذروة الضغط الخلفي النوعي</span></td><td class="num">146.1 bar</td></tr><tr><td>APVs - Specific injection pressure peak value<br><span class="ar">ذروة ضغط الحقن النوعي</span></td><td class="num">937.7 bar</td></tr><tr><td>CPn - Screw position at the end of hold pressure<br><span class="ar">موضع اللولب عند نهاية الضغط</span></td><td class="num">8.8 cm</td></tr><tr><td>SVo - Shot volume<br><span class="ar">حجم الحقنة</span></td><td class="num">18.73 cm³</td></tr></table></div></div>
+  </div>
+
+  <div class="blk"><h3><span>2 — System classification</span><span class="ar">تصنيف النظام</span></h3>
+    <div class="proj">
+      <span class="cls">Waste / هالك</span>
+      <span class="conf">Model confidence in this class:
+        <b>68.9%</b> &nbsp;|&nbsp;
+        Conforming confidence P(Acceptable)+P(Target):
+        <b>31.1%</b></span>
+    </div>
+  </div>
+
+  <div class="blk"><h3><span>3 — Why the system decided this</span><span class="ar">سبب التصنيف</span></h3>
+    <table><tr><td>APVs - Specific injection pressure peak value<br><span class="ar">ذروة ضغط الحقن النوعي</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:46.0%;margin-left:50.0%"></span></div></td><td class="num">+0.187</td></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:28.7%;margin-left:50.0%"></span></div></td><td class="num">+0.117</td></tr><tr><td>Ms - Torque peak value current cycle<br><span class="ar">ذروة عزم الدوران</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:16.0%;margin-left:50.0%"></span></div></td><td class="num">+0.065</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:14.5%;margin-left:50.0%"></span></div></td><td class="num">+0.059</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar neg" style="width:11.0%;margin-left:39.0%"></span></div></td><td class="num">-0.044</td></tr></table><div class="plain">The classification was driven mainly by <b>injection pressure peak, cycle time, torque peak, plasticizing time, closing force</b>. Red = pushed toward the assigned class; blue = pushed away from it.<br><span class="ar">استند التصنيف بشكل رئيسي إلى: <b>ذروة ضغط الحقن، زمن الدورة، ذروة العزم، زمن اللدونة، قوة الغلق</b>. الأحمر يدفع نحو التصنيف المُسنَد، والأزرق يدفع بعيداً عنه.</span></div>
+  </div>
+
+  <div class="blk"><h3><span>4 — Recommended adjustments</span><span class="ar">التعديلات الموصى بها</span></h3>
+    <table class="adj"><tr><th>Parameter / المُعامل</th><th>Current<br>الحالي</th><th>Suggested<br>المقترح</th><th>Δ</th><th>Dir</th><th>Unit</th></tr><tr><td>APVs - Specific injection pressure peak value<br><span class="ar">ذروة ضغط الحقن النوعي</span></td><td class="num">937.7</td><td class="num">929.228</td><td class="num d">-8.4720</td><td style="text-align:center">↓</td><td>bar</td></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">74.81</td><td class="num">74.871</td><td class="num d">+0.0606</td><td style="text-align:center">↑</td><td>s</td></tr><tr><td>Ms - Torque peak value current cycle<br><span class="ar">ذروة عزم الدوران</span></td><td class="num">104.6</td><td class="num">106.766</td><td class="num d">+2.1660</td><td style="text-align:center">↑</td><td>N·m</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">3.186</td><td class="num">3.019</td><td class="num d">-0.1674</td><td style="text-align:center">↓</td><td>s</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td class="num">920.214</td><td class="num">917.082</td><td class="num d">-3.1320</td><td style="text-align:center">↓</td><td>N</td></tr></table>
+  </div>
+
+  <div class="blk"><h3><span>5 — Projected result</span><span class="ar">النتيجة المتوقعة</span></h3>
+    <div class="proj">
+      <span class="cls">Target / مستهدف</span>
+      <span class="conf">Conforming confidence after adjustment:
+        <b>57.0%</b>
+        (was 31.1%)</span>
+    </div>
+  </div>
+
+  <div class="note">Now complete the block marked <b>Case 8</b> in your booklet.
+    &nbsp;|&nbsp; <span class="ar">أكمل الآن الجزء المخصص للحالة 8 في الكرّاس.</span></div>
+</div>
+<div class="card">
+  <div class="hdr"><span>CASE CARD #9</span><span>بطاقة الحالة رقم 9</span></div>
+
+  <div class="blk"><h3><span>1 — Measured cycle</span><span class="ar">دورة الإنتاج المقاسة</span></h3>
+    <div class="two"><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Melt temperature<br><span class="ar">درجة حرارة المصهور</span></td><td class="num">105.902 °C</td></tr><tr><td>Mold temperature<br><span class="ar">درجة حرارة القالب</span></td><td class="num">81.027 °C</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td class="num">6.864 s</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">3.189 s</td></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">74.81 s</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td class="num">908.6 N</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td class="num">926.3 N</td></tr></table></div><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Ms - Torque peak value current cycle<br><span class="ar">ذروة عزم الدوران</span></td><td class="num">107.3 N·m</td></tr><tr><td>Mm - Torque mean value current cycle<br><span class="ar">متوسط عزم الدوران</span></td><td class="num">104.3 N·m</td></tr><tr><td>APSs - Specific back pressure peak value<br><span class="ar">ذروة الضغط الخلفي النوعي</span></td><td class="num">147 bar</td></tr><tr><td>APVs - Specific injection pressure peak value<br><span class="ar">ذروة ضغط الحقن النوعي</span></td><td class="num">923.9 bar</td></tr><tr><td>CPn - Screw position at the end of hold pressure<br><span class="ar">موضع اللولب عند نهاية الضغط</span></td><td class="num">8.8 cm</td></tr><tr><td>SVo - Shot volume<br><span class="ar">حجم الحقنة</span></td><td class="num">18.75 cm³</td></tr></table></div></div>
+  </div>
+
+  <div class="blk"><h3><span>2 — System classification</span><span class="ar">تصنيف النظام</span></h3>
+    <div class="proj">
+      <span class="cls">Waste / هالك</span>
+      <span class="conf">Model confidence in this class:
+        <b>84.8%</b> &nbsp;|&nbsp;
+        Conforming confidence P(Acceptable)+P(Target):
+        <b>15.2%</b></span>
+    </div>
+  </div>
+
+  <div class="blk"><h3><span>3 — Why the system decided this</span><span class="ar">سبب التصنيف</span></h3>
+    <table><tr><td>APVs - Specific injection pressure peak value<br><span class="ar">ذروة ضغط الحقن النوعي</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:46.0%;margin-left:50.0%"></span></div></td><td class="num">+0.150</td></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:40.1%;margin-left:50.0%"></span></div></td><td class="num">+0.131</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:38.6%;margin-left:50.0%"></span></div></td><td class="num">+0.126</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:21.1%;margin-left:50.0%"></span></div></td><td class="num">+0.069</td></tr><tr><td>Ms - Torque peak value current cycle<br><span class="ar">ذروة عزم الدوران</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:13.9%;margin-left:50.0%"></span></div></td><td class="num">+0.045</td></tr></table><div class="plain">The classification was driven mainly by <b>injection pressure peak, cycle time, fill time, plasticizing time, torque peak</b>. Red = pushed toward the assigned class; blue = pushed away from it.<br><span class="ar">استند التصنيف بشكل رئيسي إلى: <b>ذروة ضغط الحقن، زمن الدورة، زمن الملء، زمن اللدونة، ذروة العزم</b>. الأحمر يدفع نحو التصنيف المُسنَد، والأزرق يدفع بعيداً عنه.</span></div>
+  </div>
+
+  <div class="blk"><h3><span>4 — Recommended adjustments</span><span class="ar">التعديلات الموصى بها</span></h3>
+    <table class="adj"><tr><th>Parameter / المُعامل</th><th>Current<br>الحالي</th><th>Suggested<br>المقترح</th><th>Δ</th><th>Dir</th><th>Unit</th></tr><tr><td>APVs - Specific injection pressure peak value<br><span class="ar">ذروة ضغط الحقن النوعي</span></td><td class="num">923.9</td><td class="num">916.84</td><td class="num d">-7.0600</td><td style="text-align:center">↓</td><td>bar</td></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">74.81</td><td class="num">74.861</td><td class="num d">+0.0505</td><td style="text-align:center">↑</td><td>s</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td class="num">6.864</td><td class="num">6.607</td><td class="num d">-0.2574</td><td style="text-align:center">↓</td><td>s</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">3.189</td><td class="num">3.05</td><td class="num d">-0.1395</td><td style="text-align:center">↓</td><td>s</td></tr><tr><td>Ms - Torque peak value current cycle<br><span class="ar">ذروة عزم الدوران</span></td><td class="num">107.3</td><td class="num">109.105</td><td class="num d">+1.8050</td><td style="text-align:center">↑</td><td>N·m</td></tr></table>
+  </div>
+
+  <div class="blk"><h3><span>5 — Projected result</span><span class="ar">النتيجة المتوقعة</span></h3>
+    <div class="proj">
+      <span class="cls">Acceptable / مقبول</span>
+      <span class="conf">Conforming confidence after adjustment:
+        <b>70.2%</b>
+        (was 15.2%)</span>
+    </div>
+  </div>
+
+  <div class="note">Now complete the block marked <b>Case 9</b> in your booklet.
+    &nbsp;|&nbsp; <span class="ar">أكمل الآن الجزء المخصص للحالة 9 في الكرّاس.</span></div>
+</div>
+<div class="card">
+  <div class="hdr"><span>CASE CARD #10</span><span>بطاقة الحالة رقم 10</span></div>
+
+  <div class="blk"><h3><span>1 — Measured cycle</span><span class="ar">دورة الإنتاج المقاسة</span></h3>
+    <div class="two"><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Melt temperature<br><span class="ar">درجة حرارة المصهور</span></td><td class="num">106.434 °C</td></tr><tr><td>Mold temperature<br><span class="ar">درجة حرارة القالب</span></td><td class="num">81.522 °C</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td class="num">6.968 s</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">3.17 s</td></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">74.83 s</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td class="num">880 N</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td class="num">900.7 N</td></tr></table></div><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Ms - Torque peak value current cycle<br><span class="ar">ذروة عزم الدوران</span></td><td class="num">122 N·m</td></tr><tr><td>Mm - Torque mean value current cycle<br><span class="ar">متوسط عزم الدوران</span></td><td class="num">106 N·m</td></tr><tr><td>APSs - Specific back pressure peak value<br><span class="ar">ذروة الضغط الخلفي النوعي</span></td><td class="num">146.2 bar</td></tr><tr><td>APVs - Specific injection pressure peak value<br><span class="ar">ذروة ضغط الحقن النوعي</span></td><td class="num">921.9 bar</td></tr><tr><td>CPn - Screw position at the end of hold pressure<br><span class="ar">موضع اللولب عند نهاية الضغط</span></td><td class="num">8.82 cm</td></tr><tr><td>SVo - Shot volume<br><span class="ar">حجم الحقنة</span></td><td class="num">18.75 cm³</td></tr></table></div></div>
+  </div>
+
+  <div class="blk"><h3><span>2 — System classification</span><span class="ar">تصنيف النظام</span></h3>
+    <div class="proj">
+      <span class="cls">Waste / هالك</span>
+      <span class="conf">Model confidence in this class:
+        <b>82.1%</b> &nbsp;|&nbsp;
+        Conforming confidence P(Acceptable)+P(Target):
+        <b>16.6%</b></span>
+    </div>
+  </div>
+
+  <div class="blk"><h3><span>3 — Why the system decided this</span><span class="ar">سبب التصنيف</span></h3>
+    <table><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:46.0%;margin-left:50.0%"></span></div></td><td class="num">+0.149</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:32.5%;margin-left:50.0%"></span></div></td><td class="num">+0.105</td></tr><tr><td>APVs - Specific injection pressure peak value<br><span class="ar">ذروة ضغط الحقن النوعي</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:32.0%;margin-left:50.0%"></span></div></td><td class="num">+0.104</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:22.8%;margin-left:50.0%"></span></div></td><td class="num">+0.074</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:20.3%;margin-left:50.0%"></span></div></td><td class="num">+0.066</td></tr></table><div class="plain">The classification was driven mainly by <b>cycle time, plasticizing time, injection pressure peak, closing force, clamping force peak</b>. Red = pushed toward the assigned class; blue = pushed away from it.<br><span class="ar">استند التصنيف بشكل رئيسي إلى: <b>زمن الدورة، زمن اللدونة، ذروة ضغط الحقن، قوة الغلق، ذروة قوة التثبيت</b>. الأحمر يدفع نحو التصنيف المُسنَد، والأزرق يدفع بعيداً عنه.</span></div>
+  </div>
+
+  <div class="blk"><h3><span>4 — Recommended adjustments</span><span class="ar">التعديلات الموصى بها</span></h3>
+    <table class="adj"><tr><th>Parameter / المُعامل</th><th>Current<br>الحالي</th><th>Suggested<br>المقترح</th><th>Δ</th><th>Dir</th><th>Unit</th></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">74.83</td><td class="num">74.87</td><td class="num d">+0.0404</td><td style="text-align:center">↑</td><td>s</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">3.17</td><td class="num">3.282</td><td class="num d">+0.1116</td><td style="text-align:center">↑</td><td>s</td></tr><tr><td>APVs - Specific injection pressure peak value<br><span class="ar">ذروة ضغط الحقن النوعي</span></td><td class="num">921.9</td><td class="num">916.252</td><td class="num d">-5.6480</td><td style="text-align:center">↓</td><td>bar</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td class="num">880</td><td class="num">878.4</td><td class="num d">-1.6000</td><td style="text-align:center">↓</td><td>N</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td class="num">900.7</td><td class="num">898.656</td><td class="num d">-2.0440</td><td style="text-align:center">↓</td><td>N</td></tr></table>
+  </div>
+
+  <div class="blk"><h3><span>5 — Projected result</span><span class="ar">النتيجة المتوقعة</span></h3>
+    <div class="proj">
+      <span class="cls">Acceptable / مقبول</span>
+      <span class="conf">Conforming confidence after adjustment:
+        <b>59.6%</b>
+        (was 16.6%)</span>
+    </div>
+  </div>
+
+  <div class="note">Now complete the block marked <b>Case 10</b> in your booklet.
+    &nbsp;|&nbsp; <span class="ar">أكمل الآن الجزء المخصص للحالة 10 في الكرّاس.</span></div>
+</div>
+<div class="card">
+  <div class="hdr"><span>CASE CARD #11</span><span>بطاقة الحالة رقم 11</span></div>
+
+  <div class="blk"><h3><span>1 — Measured cycle</span><span class="ar">دورة الإنتاج المقاسة</span></h3>
+    <div class="two"><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Melt temperature<br><span class="ar">درجة حرارة المصهور</span></td><td class="num">106.276 °C</td></tr><tr><td>Mold temperature<br><span class="ar">درجة حرارة القالب</span></td><td class="num">81.437 °C</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td class="num">6.864 s</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">3.188 s</td></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">74.83 s</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td class="num">885.315 N</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td class="num">902.126 N</td></tr></table></div><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Ms - Torque peak value current cycle<br><span class="ar">ذروة عزم الدوران</span></td><td class="num">127.3 N·m</td></tr><tr><td>Mm - Torque mean value current cycle<br><span class="ar">متوسط عزم الدوران</span></td><td class="num">107.3 N·m</td></tr><tr><td>APSs - Specific back pressure peak value<br><span class="ar">ذروة الضغط الخلفي النوعي</span></td><td class="num">147 bar</td></tr><tr><td>APVs - Specific injection pressure peak value<br><span class="ar">ذروة ضغط الحقن النوعي</span></td><td class="num">917.5 bar</td></tr><tr><td>CPn - Screw position at the end of hold pressure<br><span class="ar">موضع اللولب عند نهاية الضغط</span></td><td class="num">8.84 cm</td></tr><tr><td>SVo - Shot volume<br><span class="ar">حجم الحقنة</span></td><td class="num">18.77 cm³</td></tr></table></div></div>
+  </div>
+
+  <div class="blk"><h3><span>2 — System classification</span><span class="ar">تصنيف النظام</span></h3>
+    <div class="proj">
+      <span class="cls">Waste / هالك</span>
+      <span class="conf">Model confidence in this class:
+        <b>86.1%</b> &nbsp;|&nbsp;
+        Conforming confidence P(Acceptable)+P(Target):
+        <b>13.9%</b></span>
+    </div>
+  </div>
+
+  <div class="blk"><h3><span>3 — Why the system decided this</span><span class="ar">سبب التصنيف</span></h3>
+    <table><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:46.0%;margin-left:50.0%"></span></div></td><td class="num">+0.157</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:38.2%;margin-left:50.0%"></span></div></td><td class="num">+0.130</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:26.0%;margin-left:50.0%"></span></div></td><td class="num">+0.089</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:21.7%;margin-left:50.0%"></span></div></td><td class="num">+0.074</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:16.5%;margin-left:50.0%"></span></div></td><td class="num">+0.056</td></tr></table><div class="plain">The classification was driven mainly by <b>cycle time, fill time, plasticizing time, closing force, clamping force peak</b>. Red = pushed toward the assigned class; blue = pushed away from it.<br><span class="ar">استند التصنيف بشكل رئيسي إلى: <b>زمن الدورة، زمن الملء، زمن اللدونة، قوة الغلق، ذروة قوة التثبيت</b>. الأحمر يدفع نحو التصنيف المُسنَد، والأزرق يدفع بعيداً عنه.</span></div>
+  </div>
+
+  <div class="blk"><h3><span>4 — Recommended adjustments</span><span class="ar">التعديلات الموصى بها</span></h3>
+    <table class="adj"><tr><th>Parameter / المُعامل</th><th>Current<br>الحالي</th><th>Suggested<br>المقترح</th><th>Δ</th><th>Dir</th><th>Unit</th></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">74.83</td><td class="num">74.891</td><td class="num d">+0.0606</td><td style="text-align:center">↑</td><td>s</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td class="num">6.864</td><td class="num">6.555</td><td class="num d">-0.3089</td><td style="text-align:center">↓</td><td>s</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">3.188</td><td class="num">3.355</td><td class="num d">+0.1674</td><td style="text-align:center">↑</td><td>s</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td class="num">885.315</td><td class="num">888.447</td><td class="num d">+3.1320</td><td style="text-align:center">↑</td><td>N</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td class="num">902.126</td><td class="num">899.06</td><td class="num d">-3.0660</td><td style="text-align:center">↓</td><td>N</td></tr></table>
+  </div>
+
+  <div class="blk"><h3><span>5 — Projected result</span><span class="ar">النتيجة المتوقعة</span></h3>
+    <div class="proj">
+      <span class="cls">Target / مستهدف</span>
+      <span class="conf">Conforming confidence after adjustment:
+        <b>61.6%</b>
+        (was 13.9%)</span>
+    </div>
+  </div>
+
+  <div class="note">Now complete the block marked <b>Case 11</b> in your booklet.
+    &nbsp;|&nbsp; <span class="ar">أكمل الآن الجزء المخصص للحالة 11 في الكرّاس.</span></div>
+</div>
+<div class="card">
+  <div class="hdr"><span>CASE CARD #12</span><span>بطاقة الحالة رقم 12</span></div>
+
+  <div class="blk"><h3><span>1 — Measured cycle</span><span class="ar">دورة الإنتاج المقاسة</span></h3>
+    <div class="two"><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Melt temperature<br><span class="ar">درجة حرارة المصهور</span></td><td class="num">106.461 °C</td></tr><tr><td>Mold temperature<br><span class="ar">درجة حرارة القالب</span></td><td class="num">81.343 °C</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td class="num">6.864 s</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">3.2 s</td></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">74.83 s</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td class="num">879.771 N</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td class="num">919.9 N</td></tr></table></div><div><table><tr><th>Parameter / المُعامل</th><th>Value</th></tr><tr><td>Ms - Torque peak value current cycle<br><span class="ar">ذروة عزم الدوران</span></td><td class="num">120.5 N·m</td></tr><tr><td>Mm - Torque mean value current cycle<br><span class="ar">متوسط عزم الدوران</span></td><td class="num">104.3 N·m</td></tr><tr><td>APSs - Specific back pressure peak value<br><span class="ar">ذروة الضغط الخلفي النوعي</span></td><td class="num">146.7 bar</td></tr><tr><td>APVs - Specific injection pressure peak value<br><span class="ar">ذروة ضغط الحقن النوعي</span></td><td class="num">874.6 bar</td></tr><tr><td>CPn - Screw position at the end of hold pressure<br><span class="ar">موضع اللولب عند نهاية الضغط</span></td><td class="num">8.83 cm</td></tr><tr><td>SVo - Shot volume<br><span class="ar">حجم الحقنة</span></td><td class="num">18.98 cm³</td></tr></table></div></div>
+  </div>
+
+  <div class="blk"><h3><span>2 — System classification</span><span class="ar">تصنيف النظام</span></h3>
+    <div class="proj">
+      <span class="cls">Waste / هالك</span>
+      <span class="conf">Model confidence in this class:
+        <b>84.8%</b> &nbsp;|&nbsp;
+        Conforming confidence P(Acceptable)+P(Target):
+        <b>13.9%</b></span>
+    </div>
+  </div>
+
+  <div class="blk"><h3><span>3 — Why the system decided this</span><span class="ar">سبب التصنيف</span></h3>
+    <table><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:46.0%;margin-left:50.0%"></span></div></td><td class="num">+0.187</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:36.0%;margin-left:50.0%"></span></div></td><td class="num">+0.147</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:22.0%;margin-left:50.0%"></span></div></td><td class="num">+0.090</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:11.8%;margin-left:50.0%"></span></div></td><td class="num">+0.048</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td style="width:55%"><div class="axis"><span class="mid"></span><span class="bar pos" style="width:8.4%;margin-left:50.0%"></span></div></td><td class="num">+0.034</td></tr></table><div class="plain">The classification was driven mainly by <b>cycle time, fill time, plasticizing time, closing force, clamping force peak</b>. Red = pushed toward the assigned class; blue = pushed away from it.<br><span class="ar">استند التصنيف بشكل رئيسي إلى: <b>زمن الدورة، زمن الملء، زمن اللدونة، قوة الغلق، ذروة قوة التثبيت</b>. الأحمر يدفع نحو التصنيف المُسنَد، والأزرق يدفع بعيداً عنه.</span></div>
+  </div>
+
+  <div class="blk"><h3><span>4 — Recommended adjustments</span><span class="ar">التعديلات الموصى بها</span></h3>
+    <table class="adj"><tr><th>Parameter / المُعامل</th><th>Current<br>الحالي</th><th>Suggested<br>المقترح</th><th>Δ</th><th>Dir</th><th>Unit</th></tr><tr><td>ZUx - Cycle time<br><span class="ar">زمن الدورة</span></td><td class="num">74.83</td><td class="num">74.891</td><td class="num d">+0.0606</td><td style="text-align:center">↑</td><td>s</td></tr><tr><td>time_to_fill<br><span class="ar">زمن الملء</span></td><td class="num">6.864</td><td class="num">6.555</td><td class="num d">-0.3089</td><td style="text-align:center">↓</td><td>s</td></tr><tr><td>ZDx - Plasticizing time<br><span class="ar">زمن اللدونة</span></td><td class="num">3.2</td><td class="num">3.367</td><td class="num d">+0.1674</td><td style="text-align:center">↑</td><td>s</td></tr><tr><td>SKx - Closing force<br><span class="ar">قوة الغلق</span></td><td class="num">879.771</td><td class="num">882.903</td><td class="num d">+3.1320</td><td style="text-align:center">↑</td><td>N</td></tr><tr><td>SKs - Clamping force peak value<br><span class="ar">ذروة قوة التثبيت</span></td><td class="num">919.9</td><td class="num">916.834</td><td class="num d">-3.0660</td><td style="text-align:center">↓</td><td>N</td></tr></table>
+  </div>
+
+  <div class="blk"><h3><span>5 — Projected result</span><span class="ar">النتيجة المتوقعة</span></h3>
+    <div class="proj">
+      <span class="cls">Target / مستهدف</span>
+      <span class="conf">Conforming confidence after adjustment:
+        <b>72.9%</b>
+        (was 13.9%)</span>
+    </div>
+  </div>
+
+  <div class="note">Now complete the block marked <b>Case 12</b> in your booklet.
+    &nbsp;|&nbsp; <span class="ar">أكمل الآن الجزء المخصص للحالة 12 في الكرّاس.</span></div>
+</div></body></html>
