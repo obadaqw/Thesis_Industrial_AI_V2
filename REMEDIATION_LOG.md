@@ -708,3 +708,55 @@ Task 11's log entry.
 `thesis_latex/frontmatter/acknowledgements.tex`,
 `thesis_latex/appendices/appC.tex`, `thesis_latex/README.md`,
 `thesis_latex/main.pdf`.
+
+---
+
+## Task 15 — Paper manuscript placeholders
+
+**Status: done for what can be filled without the supervisors' input;
+several items left as `\TODO{}` exactly as instructed.**
+
+**Author line, both papers:** "Obadah AlQawasema, Hussain Amro and Ahmad
+Qudaimat", plain names with MDPI-style superscript affiliation markers, all
+three currently pointing to the same single affiliation (Intelligent
+Systems Master Program, PPU). Added a `\TODO{}` immediately after asking to
+confirm the affiliation is actually identical for all three and to split
+it into separate superscripted lines if not — this was flagged in the task
+brief itself as needing a mark if the supervisors' departments differ, and
+I have no way to verify that.
+
+**Correspondence email:** left as `\TODO{email}` in both — not supplied.
+
+**CRediT statement, both papers:** drafted a plausible split
+(Conceptualization: all three; Methodology/Software/Investigation/Writing —
+Original Draft: O.A.; Writing — Review and Editing: H.A., A.Q.;
+Supervision: H.A., A.Q.), marked `\TODO{Confirm with supervisors before
+submission.}` immediately after — this is a proposal, not a verified
+account of who actually did what, per the task's own instruction to mark
+it for confirmation.
+
+**Funding statement:** left as `\TODO{funding statement}` in both — no
+funding information was supplied anywhere in this conversation to draw on.
+
+**Use of Generative AI, both papers:** drafted from `appendices/appG.tex`
+§G.1's Summary Statement — same substance (tools used substantially
+throughout; research questions/design/results/conclusions are the authors'
+own; all AI-assisted material reviewed and the authors take full
+responsibility), condensed to paper length and pointing to Appendix G for
+the full declaration, checked against the task's instruction that it "must
+not be weaker than" the thesis's own declaration — it states the same
+scope and the same authorial-responsibility claim, only shorter.
+
+**Hardware specs in paper2 §3.8:** already inserted in Task 3; verified
+still present, not duplicated by this task.
+
+**Left open exactly as instructed — not invented:**
+- Data Availability Statement's "tag a release and cite the commit hash"
+  note (paper2 only; paper1 has no new data)
+- The `alqawasema2026a` bibitem's DOI (paper2's bibliography)
+
+**Verification.** paper1: 2-pass pdfLaTeX, exit 0, 11 pages (baseline).
+paper2: 2-pass pdfLaTeX, exit 0, 16 pages (baseline).
+
+**Files touched:** `papers_latex/paper1.tex`, `papers_latex/paper2.tex`,
+`papers_latex/paper1.pdf`, `papers_latex/paper2.pdf`.
