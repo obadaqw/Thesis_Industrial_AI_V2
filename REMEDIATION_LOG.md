@@ -374,3 +374,64 @@ table, the same cosmetic class already present in the table before this
 edit.
 
 **Files touched:** `papers_latex/paper2.tex`, `papers_latex/paper2.pdf`.
+
+---
+
+## Task 9 — Supersession banners on `claude/expert_evaluation_results.md` / `findings.md`
+
+**Status: first half not actionable (files do not exist); second half (repo-wide
+stale-figure sweep) done, nothing unaddressed found.**
+
+**Verified before acting, per the "never invent" ethos:** neither
+`claude/expert_evaluation_results.md` nor `claude/expert_evaluation_findings.md`
+exists anywhere in this repository. `find . -iname "*expert_eval*result*" -o
+-iname "*expert_eval*finding*"` (excluding `.venv`) returns nothing under
+any casing or path, and no `claude/` directory exists at all. These two
+paths were flagged as unverified against the actual repo in this pass's
+planning stage (see the earlier discrepancy note in this log's preamble
+context) and the check confirms they don't exist — not fabricating a
+banner for files that were never created. If the task's author had
+specific files in mind under different actual paths, that needs
+clarifying; nothing was skipped for lack of effort.
+
+**Repo-wide stale-figure sweep, as instructed regardless:** grepped for
+`3.40|3.54|68.1|59.7|-0.136|0.8438` across all `.md`/`.tex`/`.json`/`.csv`
+files (excluding `.venv`, `.git`). 14 files matched; every match was
+checked individually:
+- `expert_evaluation_assets/FINDINGS.md` and
+  `expert_evaluation_assets/expert_evaluation/FINDINGS.md` — both already
+  carry the "⚠ Superseded by verifier reconciliation" banner at the top
+  (confirmed by reading the first 15 lines of each).
+- `expert_evaluation_assets/thesis_integration.md` and
+  `expert_evaluation_assets/expert_evaluation/docs/thesis_integration.md`
+  — both already carry the superseding notice naming the stale figures
+  explicitly and pointing to the reconciled ones.
+- `analysis/results.json`, `analysis/table_items_by_status.csv`,
+  `data/cases_master.json`, `data/case_pool.json` — these are the
+  legitimate pre-reconciliation data artifacts; by design they hold the
+  original numbers (that is what makes them the reconciliation script's
+  input). Not prose claims, no supersession marker applicable.
+- `analysis/results_RECONCILED.json`,
+  `analysis/table_items_by_status_RECONCILED.csv`,
+  `thesis_assets/tables/csv/tbl_ch4_expert_items_by_status.csv` — checked
+  these carefully since the last one is the actual artefact
+  `appD.tex`/`MANIFEST.md` cite for thesis Table 4.25. All three "hits"
+  are coincidental: e.g. `tbl_ch4_expert_items_by_status.csv`'s "68.1" is
+  a per-item `pct_agree` value for C1-confirmed, not the old aggregate
+  headline. Verified the file's actual aggregate is correct: averaging its
+  five `mean` values for `confirmed` gives exactly 3.614, and for
+  `unconfirmed` exactly 3.322 — the reconciled figures, computed by hand
+  from the CSV to confirm.
+- `docs/design_check_report.md` — its "3.44 / 3.54" table is explicitly
+  labelled "n = 12 simulated" data illustrating two hypothetical design-check
+  scenarios computed *before* real collection; never presented as a real
+  finding, so no supersession marker is applicable.
+- `data/raw/raw_data.csv`, `models/rca_comparison_test.csv`,
+  `thesis_assets/data/local_explanations.json` — unrelated numeric
+  coincidences (raw sensor values, unrelated statistics); not expert-eval
+  results at all.
+
+No file was found asserting the stale expert-eval headline figures as
+current findings without a supersession marker.
+
+**Files touched:** none (verification-only task; no code or content changes).
