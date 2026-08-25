@@ -435,3 +435,66 @@ No file was found asserting the stale expert-eval headline figures as
 current findings without a supersession marker.
 
 **Files touched:** none (verification-only task; no code or content changes).
+
+---
+
+## Task 10 — Reconcile the provenance chains
+
+**Status: done, with the task's premise corrected.**
+
+**Verified before acting:** the task brief's "chain (2)" —
+`data/EXPERT_EVAL_REAL_repaired.xlsx`, `scripts/15_analyze_matched.py`,
+`analysis/matched_results_real.json` — does not exist anywhere in the
+repository (`find` for all three names, no hits; `expert_evaluation/data/`
+contains only `blank_entry_workbook.xlsx`, `case_pool.json`,
+`cases_master.json`, `rca_summary.json`, `responses.xlsx`, and
+`expert_evaluation/scripts/` has no `15_analyze_matched.py`, only
+`15_reanalyze_reconciled.py`). There are **two** provenance chains in this
+repository, not three. Wrote `Expert_Evaluation_assets/expert_evaluation/PROVENANCE.md`
+describing the two real ones (original/superseded via `07_analyze.py` →
+`results.json`; reconciled/cited via `14_reconcile_verifier.py` →
+`15_reanalyze_reconciled.py` → `results_RECONCILED.json`) and stating this
+correction explicitly rather than writing a document reconciling a chain
+that isn't there.
+
+**Cross-checked `appD.tex` and `MANIFEST.md` against the two real chains**
+(full detail in `PROVENANCE.md`): every expert-eval row points to the
+correct chain, including `fig_ch4_expert_scale_distributions`, which
+correctly cites the non-reconciled `results.json` because that figure
+(E1–E8/T1–T7/A1–A5) is genuinely unaffected by verifier-status
+reconciliation. Hand-verified `thesis_assets/tables/csv/tbl_ch4_expert_items_by_status.csv`
+(Table 4.25's literal source) is byte-identical to
+`analysis/table_items_by_status_RECONCILED.csv` and differs from the
+non-reconciled version. No incorrect chain reference found; no edit
+needed to `appD.tex` or `MANIFEST.md`.
+
+**De-duplicated the byte-identical top-level copies**, resolving the
+self-contradiction flagged going into this task (an earlier session in
+this same remediation effort had deliberately kept top-level and nested
+copies of `FINDINGS.md`/`thesis_integration.md` in sync as a browsing
+convenience; this task explicitly asks to de-duplicate instead — followed
+the explicit instruction). `diff` confirmed `Expert_Evaluation_assets/FINDINGS.md`,
+`README.md` and `thesis_integration.md` were each byte-identical to their
+nested `expert_evaluation/` counterpart (README.md was not named in the
+task but was found identically duplicated by the same check, so treated
+the same way for consistency). Replaced all three top-level copies with a
+one-line pointer to the nested, now-canonical file. Grepped the repo for
+any reference to the top-level paths specifically (as opposed to the
+nested ones) — none found, so nothing else needed updating.
+
+**Noted directory-casing fact for the record:** git tracks this directory
+as `Expert_Evaluation_assets/` (capitalised), 55 files (`git ls-files`).
+Windows' case-insensitive filesystem lets `expert_evaluation_assets/`
+(lowercase) resolve to the same files locally, which is why some of this
+session's own commands read/wrote it under that casing without error;
+`git add -A` correctly resolved everything back to the tracked capitalised
+path when staging. `thesis_assets/MANIFEST.md`'s existing capitalised
+references are therefore correct, not stale, contrary to what a first
+glance might suggest.
+
+**Verification.** No LaTeX changes in this task; nothing to recompile.
+Confirmed via `diff` and `git status` rather than a build.
+
+**Files touched:** `Expert_Evaluation_assets/expert_evaluation/PROVENANCE.md` (new),
+`Expert_Evaluation_assets/FINDINGS.md`, `Expert_Evaluation_assets/README.md`,
+`Expert_Evaluation_assets/thesis_integration.md` (all three replaced with pointers).
