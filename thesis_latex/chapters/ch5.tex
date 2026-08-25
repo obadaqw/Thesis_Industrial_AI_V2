@@ -105,6 +105,8 @@ Its explanation is structural and coherent with the mechanism of §5.2.1. The ab
 
 \textbf{The limits of the inference.} §3.9.4 committed in advance to stating this carefully, and the commitment is honoured here. A non-significant McNemar result does not prove equivalence. With nine discordant pairs the test was underpowered against anything but a large effect, and a genuine difference of moderate size would very likely have gone undetected. What the result licenses is the conditional statement: \emph{the independent-confirmation rates of two structurally different search strategies are statistically indistinguishable on this data}, and that indistinguishability is \textbf{consistent with} the confirmation rate being a property of the shared approach. It is evidence for the generalisation, not a demonstration of it. §5.5 records the power limitation as a threat to conclusion validity.
 
+The bounded second-dataset probe of §5.5 speaks directly to this power limitation: with more discordant pairs available there, the same ablation comparison reaches statistical significance at four of five acceptance thresholds, including the default (\emph{p} = 0.035, against \emph{p} = 0.180 here), with the centroid baseline again confirming more often than the three-tier engine throughout. That is one dataset, not a demonstration that the reference-dataset comparison was underpowered rather than genuinely null --- but it is consistent with the reading, and it is the reading a properly powered version of this comparison would need to adjudicate.
+
 \hypertarget{implications-for-xai-practice-in-manufacturing}{%
 \subsection{Implications for XAI Practice in Manufacturing}\label{implications-for-xai-practice-in-manufacturing}}
 
@@ -350,6 +352,170 @@ This is the strongest limitation and it deserves to be stated without qualificat
 \textbf{The class balance is not representative of production.} The dataset is near-balanced --- 370 \emph{Waste}, 406 \emph{Acceptable}, 310 \emph{Target}, 360 \emph{Inefficient} --- with roughly half of all cycles non-conforming. A production line running in control does not scrap half its output. The dataset was evidently constructed to span the quality range rather than to reflect a steady-state production distribution, which is appropriate for benchmarking and misleading for estimating deployed performance. On a real line with a 2\% defect rate, the classifier would face a severely imbalanced problem, accuracy would cease to be an informative metric, and the RCA engine would be invoked far less often and on a differently distributed population.
 
 \textbf{The counterfactual finding may or may not generalise.} The ablation comparison (§5.2.2) is evidence that the finding is a property of the approach rather than of one algorithm, but it is evidence from \emph{one dataset}. Establishing that self-referential validation systematically overstates counterfactual quality would require replication across several manufacturing datasets, and this thesis does not provide it. The claim made is that the gap exists and is large \emph{here}, and that the mechanism proposed for it is general --- not that the magnitude transfers.
+
+\hypertarget{a-bounded-probe-on-a-second-process}{%
+\subsection{A Bounded Probe on a Second Process}\label{a-bounded-probe-on-a-second-process}}
+
+The preceding paragraph states that establishing the generality of the
+self-validation gap would require replication across manufacturing datasets, and
+that this thesis does not provide it. That remains true. What follows is weaker
+than replication and stronger than nothing: a single bounded probe, run on one
+independent dataset, reported here in the limitations chapter rather than in
+Chapter 4 because its precision does not support treatment as a result.
+
+\textbf{The dataset.} The ProBayes dataset was collected by the SKZ German
+Plastics Centre and Fraunhofer IPA in 2022 and released under CC-BY 4.0~{[}92{]}.
+It comprises 564 parts produced on a KraussMaffei 160-750PX, moulding a
+`warpage shell' geometry in polypropylene and in ABS containing 70\% recyclate,
+under a design of experiments that deliberately spans acceptable and
+unacceptable settings. Parts were inspected manually and labelled OK or NOK.
+Machine, product, material, label definition, feature set and experimental
+design all differ from the reference dataset of §3.3; the only thing held
+constant is the framework itself.
+
+\textbf{A structural property that governs the protocol.} All 47 experimental
+points in the dataset are \emph{label-pure}: every design point is either
+entirely conforming or entirely non-conforming, so the label is a deterministic
+function of the setpoint combination rather than of within-point process
+variation (Figure~\ref{fig:probayes-structure}a). The effective sample size for
+any label-related claim is therefore 47, not 564
+(Figure~\ref{fig:probayes-structure}b). Applied to this dataset, the split
+protocol of §3.3.3 places replicates of the same design point in both training
+and test partitions, and both the champion and the verifier reach a test
+accuracy of 1.0000 and 0.9823 respectively --- memorisation of the design grid
+rather than generalisation. The probe therefore uses
+\textbf{leave-one-experiment-out}: each of the 13 non-conforming design points
+is held out in turn, both models are refitted on the remaining 46, and the RCA
+engine runs on those held-out cycles the champion actually flags. Five design
+points are missed entirely by the champion, which flags no cycle in them,
+leaving \textbf{8 design points and 96 flagged cycles} --- exactly twelve per
+point, the replicate count of the design. Features are restricted to the 38
+fully-populated EUROMAP77 cycle scalars, preserving the machine-native
+constraint of §1.4 and excluding the dataset's vision, thermographic and
+simulation channels.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ch5/fig_probayes_structure.pdf}
+  \caption[ProBayes dataset structure]{Structure of the ProBayes dataset.
+  (a) Every design point is label-pure; no point exhibits mixed outcomes.
+  (b) Nominal row count against the effective number of independent units at
+  each stage of the probe.}
+  \label{fig:probayes-structure}
+\end{figure}
+
+\textbf{What reproduced.} At the default acceptance threshold the engine
+resolves \textbf{100.0\%} of flagged cycles by its own criterion and the
+independent verifier confirms \textbf{50.0\%} of those resolutions, a gap of
+\textbf{50.0} percentage points against the 88.81 points reported in §4.5 for
+the reference dataset (Figure~\ref{fig:probayes-gap}). The direction of the
+gap therefore survives transfer to a different machine, product, material and
+quality criterion, though its magnitude is smaller here. The ablation
+comparison of §5.2.2 also reproduces in direction, and \textbf{here more
+sharply}: the centroid baseline confirms more often than the three-tier engine
+at \emph{every} threshold tested, from 59.4\% against 50.0\% at the default
+threshold to 80.0\% against 45.7\% at the strictest one
+(Table~\ref{tab:probayes-sweep}). Unlike on the reference dataset, where
+McNemar's test could not distinguish the two methods (\emph{p}~=~0.180), the
+difference reaches significance here at four of the five thresholds tested
+(\emph{p}~=~0.035 at the default threshold; \emph{p}~<~0.001 at
+$\tau \in \{0.75, 0.85, 0.95\}$; not significant only at $\tau = 0.65$,
+\emph{p}~=~0.625). This strengthens, rather than qualifies, the claim of
+§5.2.2 that the gap is a property of counterfactual search in classifier
+space and not of the particular search strategy.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{figures/ch5/fig_probayes_gap.pdf}
+  \caption[Self-validation gap on two datasets]{Self-reported resolution against
+  independent verifier confirmation at the default acceptance threshold, on the
+  reference dataset and on ProBayes.}
+  \label{fig:probayes-gap}
+\end{figure}
+
+\textbf{What did not reproduce, precisely stated.} The two-dimensional
+operating envelope of §4.6 transfers only in part. \textbf{Resolution falls
+with the acceptance threshold much as it does on the reference dataset} ---
+100.0\% at $\tau=0.55$ to 36.5\% at $\tau=0.95$ --- so the frontier is not
+simply absent, as an earlier draft of this probe assumed before the real
+engine was run. What does \emph{not} transfer is the benefit side of the
+trade: on the reference dataset, raising the threshold buys a large,
+near-monotonic increase in independent confirmation (6.43\% to 85.71\%); on
+ProBayes, the three-tier engine's confirmation-given-resolution instead moves
+within a narrow 45.7\%--59.3\% band across the whole sweep
+(Table~\ref{tab:probayes-sweep}, Figure~\ref{fig:probayes-sweep}) --- raising
+the threshold here costs resolution without buying a comparable gain in
+confirmation. (The centroid ablation's confirmation-given-resolution, by
+contrast, does climb with the threshold, from 59.4\% to 80.0\% --- the
+frontier that fails to appear for the three-tier engine appears for the
+baseline that does not use SHAP or LIME at all.) The most plausible
+explanation is geometric: a forest fitted to 47 memorised design points
+leaves broad low-confidence regions that a one- or two-feature perturbation
+reaches without difficulty, whereas a forest fitted to continuous production
+variation does not. On this reading the tunable frontier characterised in
+§4.6 (Figure~\ref{fig:ch4-tradeoff-resolution-validator}) is, for the
+explanation-guided search specifically, a property of a decision surface
+estimated from production data, and is not claimed for models fitted to
+sparse factorial designs. That is a scope condition on §4.6, and it is
+stated here because the probe surfaced it.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ch5/fig_probayes_sweep.pdf}
+  \caption[Threshold sweep on two datasets]{Threshold sweep. (a) On the
+  reference dataset, resolution falls and confirmation rises as the acceptance
+  threshold is raised. (b) On ProBayes, resolution falls similarly but
+  confirmation-given-resolution does not rise to compensate.}
+  \label{fig:probayes-sweep}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Threshold sweep on ProBayes under leave-one-experiment-out.
+  Resolution is the fraction of 96 flagged cycles (drawn from 8 held-out
+  design points, twelve replicates each) the engine resolves; Confirmation
+  and Ablation conf.\ are confirmed-of-resolved, matching the convention used
+  for the reference dataset in §4.5. The final column reports the number of
+  design points yielding at least one confirmed recommendation, which is the
+  unit at which these data are independent.}
+  \label{tab:probayes-sweep}
+  \begin{tabular}{lrrrrr}
+    \toprule
+    $\tau$ & Resolution & Confirmation & Ablation conf. & McNemar $p$ & Design points \\
+    \midrule
+    0.55 & 100.0\% & 50.0\% & 59.4\% & 0.035 & 5/8 \\
+    0.65 & 94.8\%  & 59.3\% & 58.3\% & 0.625 & 5/8 \\
+    0.75 & 74.0\%  & 50.7\% & 61.5\% & $<$0.001 & 7/8 \\
+    0.85 & 60.4\%  & 46.6\% & 62.5\% & $<$0.001 & 5/8 \\
+    0.95 & 36.5\%  & 45.7\% & 80.0\% & $<$0.001 & 3/8 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{What this probe cannot support.} The 96 flagged cycles are twelve
+near-identical replicates of each of 8 design points, so the independent unit
+is the design point and not the cycle. At the default threshold 5 of the 8
+points yield any confirmed recommendation, a proportion whose Wilson 95\%
+interval is [30.6\%, 86.3\%] --- wide enough that the point estimate should
+not be quoted without it (Figure~\ref{fig:probayes-design-points}). No
+accuracy comparison between the two datasets is offered, because the quality
+criteria are not commensurable: one is a photometric uniformity threshold, the
+other a manual visual inspection for underfill and sink marks. The probe
+supports one claim and no more --- that the self-validation gap reproduces in
+direction on an independent process, at roughly half the magnitude observed
+on the reference dataset, and that the tunable-frontier benefit specifically
+does not reproduce for the explanation-guided search --- and Chapter 6
+continues to list multi-dataset replication as required future work.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\textwidth]{figures/ch5/fig_probayes_design_points.pdf}
+  \caption[Confirmation by design point]{Verifier confirmation by held-out
+  design point at the default acceptance threshold. Confirmed recommendations
+  concentrate in a small number of points, which is why the design point rather
+  than the cycle is the unit of inference.}
+  \label{fig:probayes-design-points}
+\end{figure}
 
 \textbf{The deployment context is characterised from thin evidence.} As stated in §2.2.5, the account of Palestinian plastics manufacturing rests on a small and dated literature, and no field data were collected. The deployment discussion of §5.3 is therefore a reasoned argument from stated constraints, not an empirical finding about local factories.
 
