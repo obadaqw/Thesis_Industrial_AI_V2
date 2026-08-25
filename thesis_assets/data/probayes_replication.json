@@ -1,0 +1,300 @@
+{
+  "_provenance": {
+    "generator": "scripts/replicate_probayes.py",
+    "seed_rf": 42,
+    "seed_mlp": 7,
+    "engine": "repository implementation via adapter"
+  },
+  "dataset": {
+    "name": "ProBayes",
+    "doi": "10.23728/b2share.03133fb279294389a15baefd55e4257a",
+    "licence": "CC-BY 4.0",
+    "n_rows": 564,
+    "n_nonconforming": 155,
+    "n_features_used": 38,
+    "features": [
+      "E77_AreaCavityPressure1Dr1",
+      "E77_AreaCavityPressure1Max",
+      "E77_AreaInjectionSpeed",
+      "E77_AreaInjectionSpeedMax",
+      "E77_AreaInjectionStroke",
+      "E77_AreaMeltPressure",
+      "E77_AreaMeltPressureMax",
+      "E77_AreaPower",
+      "E77_AreaPowerMax",
+      "E77_BackPressureMax",
+      "E77_CavityPressure1Max",
+      "E77_CoolingTime",
+      "E77_CushionVolume",
+      "E77_CycleTime",
+      "E77_CylinderTemperature01",
+      "E77_CylinderTemperature02",
+      "E77_CylinderTemperature03",
+      "E77_CylinderTemperature04",
+      "E77_CylinderTemperature11",
+      "E77_EjectionTime",
+      "E77_FlangeTemperature",
+      "E77_HoldingTime",
+      "E77_InjectionPressureMax",
+      "E77_InjectionTime",
+      "E77_InjectionUnitBackwardsTime",
+      "E77_InjectionUnitForwardsTime",
+      "E77_OilTemperature",
+      "E77_PlastificationTime",
+      "E77_SchlAbb Zeit",
+      "E77_SchlAuf Zeit",
+      "E77_ToolClosingTime",
+      "E77_ToolOpeningTime",
+      "E77_ToolTemperature1",
+      "E77_ToolTemperature2",
+      "E77_TransferPressure",
+      "E77_TransferSpecificPressure1",
+      "E77_TransferStroke",
+      "E77_WaitingTime"
+    ],
+    "n_points": 47,
+    "n_pure": 47,
+    "purity": 1.0,
+    "n_nonconforming_points": 13,
+    "n_conforming_points": 34
+  },
+  "leakage_check": {
+    "protocol": "thesis-standard 60/20/20 stratified, seed 42",
+    "rf_test_accuracy": 1.0,
+    "mlp_test_accuracy": 0.9823008849557522,
+    "verdict": "void if accuracies are ~1.0 \u2014 design-point identity leaks"
+  },
+  "protocol": {
+    "name": "leave-one-experiment-out",
+    "folds": [
+      {
+        "design_point": "2021-12-07|A02",
+        "n_cycles": 12,
+        "n_flagged": 12,
+        "champion_recall": 1.0
+      },
+      {
+        "design_point": "2021-12-07|A04",
+        "n_cycles": 12,
+        "n_flagged": 12,
+        "champion_recall": 1.0
+      },
+      {
+        "design_point": "2021-12-07|A06",
+        "n_cycles": 12,
+        "n_flagged": 12,
+        "champion_recall": 1.0
+      },
+      {
+        "design_point": "2021-12-07|A08",
+        "n_cycles": 12,
+        "n_flagged": 12,
+        "champion_recall": 1.0
+      },
+      {
+        "design_point": "2021-12-07|A10",
+        "n_cycles": 12,
+        "n_flagged": 12,
+        "champion_recall": 1.0
+      },
+      {
+        "design_point": "2021-12-07|A12",
+        "n_cycles": 12,
+        "n_flagged": 12,
+        "champion_recall": 1.0
+      },
+      {
+        "design_point": "2021-12-07|A14",
+        "n_cycles": 12,
+        "n_flagged": 12,
+        "champion_recall": 1.0
+      },
+      {
+        "design_point": "2021-12-07|A16",
+        "n_cycles": 11,
+        "n_flagged": 0,
+        "champion_recall": 0.0
+      },
+      {
+        "design_point": "2021-12-15|A02",
+        "n_cycles": 12,
+        "n_flagged": 0,
+        "champion_recall": 0.0
+      },
+      {
+        "design_point": "2021-12-15|A04",
+        "n_cycles": 12,
+        "n_flagged": 0,
+        "champion_recall": 0.0
+      },
+      {
+        "design_point": "2021-12-15|A10",
+        "n_cycles": 12,
+        "n_flagged": 12,
+        "champion_recall": 1.0
+      },
+      {
+        "design_point": "2021-12-15|A12",
+        "n_cycles": 12,
+        "n_flagged": 0,
+        "champion_recall": 0.0
+      },
+      {
+        "design_point": "2022-03-17|A20",
+        "n_cycles": 12,
+        "n_flagged": 0,
+        "champion_recall": 0.0
+      }
+    ],
+    "n_points_contributing": 8,
+    "n_flagged_cycles": 96
+  },
+  "sweep": [
+    {
+      "tau": 0.55,
+      "resolution": 1.0,
+      "confirmation": 0.5,
+      "conf_given_res": 0.5,
+      "ablation_resolution": 1.0,
+      "ablation_confirmation": 0.59375,
+      "mcnemar_b": 3,
+      "mcnemar_c": 12,
+      "mcnemar_p": 0.03515625,
+      "points_with_confirmation": 5,
+      "n_points": 8,
+      "design_point_wilson_ci_95": [
+        0.3057423946026273,
+        0.8631557141764027
+      ],
+      "tier_counts": {
+        "1.0": 96
+      }
+    },
+    {
+      "tau": 0.65,
+      "resolution": 0.9479166666666666,
+      "confirmation": 0.5625,
+      "conf_given_res": 0.5934065934065934,
+      "ablation_resolution": 1.0,
+      "ablation_confirmation": 0.5833333333333334,
+      "mcnemar_b": 1,
+      "mcnemar_c": 3,
+      "mcnemar_p": 0.625,
+      "points_with_confirmation": 5,
+      "n_points": 8,
+      "design_point_wilson_ci_95": [
+        0.3057423946026273,
+        0.8631557141764027
+      ],
+      "tier_counts": {
+        "1.0": 90,
+        "2.0": 1
+      }
+    },
+    {
+      "tau": 0.75,
+      "resolution": 0.7395833333333334,
+      "confirmation": 0.375,
+      "conf_given_res": 0.5070422535211268,
+      "ablation_resolution": 1.0,
+      "ablation_confirmation": 0.6145833333333334,
+      "mcnemar_b": 2,
+      "mcnemar_c": 25,
+      "mcnemar_p": 5.647540092468262e-06,
+      "points_with_confirmation": 7,
+      "n_points": 8,
+      "design_point_wilson_ci_95": [
+        0.5291118177871466,
+        0.9775825085499434
+      ],
+      "tier_counts": {
+        "1.0": 62,
+        "2.0": 9
+      }
+    },
+    {
+      "tau": 0.85,
+      "resolution": 0.6041666666666666,
+      "confirmation": 0.28125,
+      "conf_given_res": 0.46551724137931033,
+      "ablation_resolution": 1.0,
+      "ablation_confirmation": 0.625,
+      "mcnemar_b": 3,
+      "mcnemar_c": 36,
+      "mcnemar_p": 3.608874976634979e-08,
+      "points_with_confirmation": 5,
+      "n_points": 8,
+      "design_point_wilson_ci_95": [
+        0.3057423946026273,
+        0.8631557141764027
+      ],
+      "tier_counts": {
+        "1.0": 57,
+        "2.0": 1
+      }
+    },
+    {
+      "tau": 0.95,
+      "resolution": 0.3645833333333333,
+      "confirmation": 0.16666666666666666,
+      "conf_given_res": 0.45714285714285713,
+      "ablation_resolution": 0.625,
+      "ablation_confirmation": 0.5,
+      "mcnemar_b": 4,
+      "mcnemar_c": 36,
+      "mcnemar_p": 1.8570244719740003e-07,
+      "points_with_confirmation": 3,
+      "n_points": 8,
+      "design_point_wilson_ci_95": [
+        0.13684428582359737,
+        0.6942576053973728
+      ],
+      "tier_counts": {
+        "2.0": 19,
+        "1.0": 16
+      }
+    }
+  ],
+  "per_design_point_tau_min": [
+    {
+      "design_point": "2021-12-07|A02",
+      "flagged": 12,
+      "confirmed": 12
+    },
+    {
+      "design_point": "2021-12-07|A04",
+      "flagged": 12,
+      "confirmed": 0
+    },
+    {
+      "design_point": "2021-12-07|A06",
+      "flagged": 12,
+      "confirmed": 0
+    },
+    {
+      "design_point": "2021-12-07|A08",
+      "flagged": 12,
+      "confirmed": 0
+    },
+    {
+      "design_point": "2021-12-07|A10",
+      "flagged": 12,
+      "confirmed": 8
+    },
+    {
+      "design_point": "2021-12-07|A12",
+      "flagged": 12,
+      "confirmed": 9
+    },
+    {
+      "design_point": "2021-12-07|A14",
+      "flagged": 12,
+      "confirmed": 7
+    },
+    {
+      "design_point": "2021-12-15|A10",
+      "flagged": 12,
+      "confirmed": 12
+    }
+  ]
+}

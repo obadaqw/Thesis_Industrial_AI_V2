@@ -4,6 +4,7 @@ __pycache__/
 *.pyc
 *.pyo
 data/processed/
+data/external/
 models/checkpoints/
 .streamlit/secrets.toml
 .venv/
