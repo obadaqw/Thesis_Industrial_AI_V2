@@ -224,6 +224,32 @@ participants × 6 cards).
 
 ---
 
+## Chapter 5 Figures (§5.5.3 external-validity probe)
+
+**fig_probayes_structure** — Fig. 5.1. (a) Label purity of all 47 ProBayes
+design points — every point is either entirely conforming or entirely
+non-conforming. (b) Nominal row count (564) against the effective sample
+size at each stage of the leave-one-experiment-out probe (47 design points,
+13 non-conforming, 8 with at least one champion-flagged cycle).
+
+**fig_probayes_gap** — Fig. 5.2. Self-reported resolution against
+independent verifier confirmation at the default acceptance threshold, on
+the reference dataset (95.24% / 6.43%, 88.81pp gap) and on ProBayes
+(100.0% / 50.0%, 50.0pp gap).
+
+**fig_probayes_sweep** — Fig. 5.3. Threshold sweep on both datasets. (a)
+Reference dataset: resolution falls, confirmation rises near-monotonically
+— the tunable frontier of §4.6. (b) ProBayes: resolution falls similarly,
+but the three-tier engine's confirmation-given-resolution stays within a
+45.7%–59.3% band rather than rising to compensate.
+
+**fig_probayes_design_points** — Fig. 5.4. Verifier confirmation by
+held-out design point at the default threshold (5 of 8 points yield any
+confirmation; Wilson 95% CI 30.6%–86.3%). Confirmed recommendations
+concentrate in a minority of design points.
+
+---
+
 ## Appendix
 
 **figures/appendix/README.md** is a checklist, not a rendered figure — it

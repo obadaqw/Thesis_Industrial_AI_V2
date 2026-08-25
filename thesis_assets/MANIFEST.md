@@ -108,6 +108,28 @@ all 10 re-runs; see `lime_stability.json`").
 
 ---
 
+## Chapter 5 — External-Validity Probe (§5.5.3)
+
+Bounded probe on the ProBayes dataset (external, not vendored — see `scripts/replicate_probayes.py` docstring for the DOI), using the repository's real champion, verifier, three-tier engine and centroid-ablation baseline via the injectable-dependency parameters added to `src/counterfactual_rca.py`, `src/greedy_rca.py` and `src/xai_engine.py` for this purpose. Leave-one-experiment-out across the dataset's 13 non-conforming design points.
+
+### Figures
+
+| Filename | Type | Section | Description | Script | Source | Proposed # |
+|---|---|---|---|---|---|---|
+| `figures/ch5/fig_probayes_structure.{png,pdf}` | Figure | 5.5.3 | Label purity of all 47 design points; nominal vs. effective sample size | `generate_probayes_figures.py` | `thesis_assets/data/probayes_replication.json` | Fig. 5.1 |
+| `figures/ch5/fig_probayes_gap.{png,pdf}` | Figure | 5.5.3 | Self-reported resolution vs. independent confirmation, reference dataset and ProBayes, at the default threshold | `generate_probayes_figures.py` | `thesis_assets/data/probayes_replication.json`, `models/tier_sensitivity_test.json` | Fig. 5.2 |
+| `figures/ch5/fig_probayes_sweep.{png,pdf}` | Figure | 5.5.3 | Threshold sweep, both datasets — tunable frontier present on the reference dataset, absent (for the engine) on ProBayes | `generate_probayes_figures.py` | as above | Fig. 5.3 |
+| `figures/ch5/fig_probayes_design_points.{png,pdf}` | Figure | 5.5.3 | Verifier confirmation by held-out design point at the default threshold | `generate_probayes_figures.py` | `thesis_assets/data/probayes_replication.json` | Fig. 5.4 |
+
+### Data / Records
+
+| Filename | Description | Script |
+|---|---|---|
+| `data/probayes_replication.json` | Every reported number for §5.5.3: dataset structure, leakage check, LOEO protocol/fold diagnostics, threshold sweep (engine + ablation, confirmed-of-resolved and confirmed-of-all-flagged both recorded), per-design-point confirmation at the default threshold | `replicate_probayes.py` |
+| `data/probayes_records.csv` | Per-(design point, cycle, tau) raw outcome records underlying the JSON summary | `replicate_probayes.py` |
+
+---
+
 ## Appendix
 
 | Filename | Type | Description |
