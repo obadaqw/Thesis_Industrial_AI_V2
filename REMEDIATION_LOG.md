@@ -760,3 +760,55 @@ paper2: 2-pass pdfLaTeX, exit 0, 16 pages (baseline).
 
 **Files touched:** `papers_latex/paper1.tex`, `papers_latex/paper2.tex`,
 `papers_latex/paper1.pdf`, `papers_latex/paper2.pdf`.
+
+---
+
+## Task 16 — Surface the expert sub-study in the abstract and contributions
+
+**Status: done.**
+
+**`frontmatter/abstract_en.tex`:** inserted two sentences between the
+centroid-ablation sentence and the sensitivity-analysis sentence, exactly
+where the task specified. Every figure sourced from
+`Expert_Evaluation_assets/expert_evaluation/analysis/results_RECONCILED.json`:
+mean C1–C5 3.614 confirmed / 3.322 unconfirmed; C6 "would act" 70.8\% /
+56.9\%. "57% of uncorroborated recommendations were still accepted for
+action" is 56.9% rounded, as the task's own wording implied.
+
+**Not done, flagged rather than silently skipped:** `abstract_ar.pdf`
+(the Arabic abstract, built from the standalone
+`frontmatter/abstract_ar_source.tex`) is now out of sync with the English
+one — it does not mention the expert sub-study. Not touched in this task:
+an earlier session in this same remediation effort documented specific
+`\LR{}`-vs-`\textenglish{}` bidi rendering fragility in that standalone
+document, and editing it was out of this task's explicit scope. Flagging
+for the author's attention rather than risking it unprompted.
+
+**`chapters/ch1.tex`:** added **Contribution 6**, following the existing
+Contributions 1–5 numbering and prose style, covering the expert-eval
+result and explicitly framing the verifier-reconciliation procedure itself
+as part of the contribution (independent-verification discipline applied
+reflexively to the thesis's own sub-study), per the task's instruction.
+
+**`chapters/ch6.tex` §6.3 (Contributions Revisited):** this section uses
+its own **C1–C7** lettering, which is not a 1:1 mapping to ch1.tex's
+Contributions 1–5 (e.g. its C4 and ch1's Contribution 4 cover different
+material) — added **C8** following the existing C1–C7 pattern (including
+its own "Not claimed" qualifier, matching every other C-item's format)
+rather than trying to force a renumbering to match ch1's new Contribution 6
+one-for-one.
+
+**§6.2's RQ4 answer, "What the answer does not establish":** checked first
+— this paragraph did not mention the expert result at all. Added one
+sentence stating the 56.9% figure and its implication (a human population
+showed no protective discrimination against the recommendations this
+section's own numbers say should not be trusted unexamined), keeping the
+paragraph's existing epistemic-limits framing rather than turning it into
+a restatement of §4.8's findings.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 204 pages (was 202; growth
+expected from the added abstract sentences, Contribution 6, and C8).
+
+**Files touched:** `thesis_latex/frontmatter/abstract_en.tex`,
+`thesis_latex/chapters/ch1.tex`, `thesis_latex/chapters/ch6.tex`,
+`thesis_latex/main.pdf`.
