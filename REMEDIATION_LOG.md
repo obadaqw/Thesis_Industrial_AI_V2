@@ -778,6 +778,15 @@ rows) — the regression is gone and nothing else changed.
 
 ---
 
+## Post-Task-15 regression fix
+
+See the addendum inside the Task 15 section above — a real 246.8pt overfull
+hbox introduced by that task's own author-block edit, caught during the
+final verification pass below and fixed in a separate commit
+(`fix(papers): 15 fix 246pt overfull hbox regression in author block`).
+
+---
+
 ## Task 16 — Surface the expert sub-study in the abstract and contributions
 
 **Status: done.**
@@ -827,3 +836,53 @@ expected from the added abstract sentences, Contribution 6, and C8).
 **Files touched:** `thesis_latex/frontmatter/abstract_en.tex`,
 `thesis_latex/chapters/ch1.tex`, `thesis_latex/chapters/ch6.tex`,
 `thesis_latex/main.pdf`.
+
+---
+
+## Final Verification Pass
+
+Run after all 16 tasks, per the brief's own checklist.
+
+**Remaining placeholders, logged with a reason.** Fresh
+`grep -rn 'needsdone|\[Insert|TODO' thesis_latex/` (excluding `README.md`
+and `main.aux`) and the equivalent `\TODO{` sweep of `papers_latex/*.tex`:
+every remaining hit was logged with its reason under whichever task
+touched that file (Task 3: OS field; Task 11: the full categorized sweep;
+Task 14: titlepage/acknowledgements/appC; Task 15: paper author/CRediT/
+funding/DOI fields) — none are unaccounted for.
+
+**DOI regex.** `grep -c 'doi\.org/10}' thesis_latex/references.tex` → **0**.
+
+**Thesis compile.** 2-pass XeLaTeX, exit 0, no fatal errors, no undefined
+references, **204 pages** (was 200 pre-Task-1, per Task 1's log; growth
+across the pass is accounted for in each task's own page-count note). One
+pre-existing `Missing character: There is no → in font ectt1000!` warning
+remains (ch4.tex §4.5.3), confirmed pre-existing before this remediation
+pass began and out of scope for any of the 16 tasks. Updated
+`thesis_latex/README.md`'s stale "184 pages" reference-copy note to 204,
+with a pointer to this log.
+
+**Papers compile.** paper1: 2-pass pdfLaTeX, exit 0, **11 pages, zero
+overfull/underfull warnings** (cleaner than the documented baseline, after
+the author-block regression fix above). paper2: 2-pass pdfLaTeX, exit 0,
+**16 pages**, the two documented cosmetic overfull-hbox warnings unchanged
+in magnitude (15.8455pt, 12.82254pt) plus the underfull noise Task 8's
+added table rows introduced (cosmetic, logged there) and the one
+pre-existing underfull bibliography line.
+
+**Headline-figure consistency.** Grepped all sixteen figures named in the
+brief (93.81, 94.59, 94.56, 95.24, 6.43, 88.81, 10.00, 0.180, 4.76, 85.71,
+0.659, 0.604, 3.614, 3.322, 70.8, 56.9) across `thesis_latex/` and
+`papers_latex/` — all sixteen present in multiple files, none at zero.
+Checked every "N percentage points" mention tree-wide for a stray variant
+of the 88.81-point circularity gap (e.g. "89", "88.8") — only one distinct
+value (88.81) appears anywhere as a percentage-point gap; the other three
+values found (0.36, 0.90, 1.23) are unrelated accuracy-comparison figures,
+not variants of the same quantity.
+
+**Test suite.** `pytest -m "unit or integration"` — **130 passed**, 0
+failed. No `src/` file was touched by any of the 16 tasks, so this
+primarily confirms the environment and existing code are intact, per Rule
+2's "do not change any computed result."
+
+**Files touched:** `thesis_latex/README.md`, `thesis_latex/main.pdf`.

@@ -43,8 +43,10 @@ references.tex         — consolidated bibliography [1]-[91] (plain thebibliogr
 frontmatter/            — title page, declaration, abstracts, abbreviations
 chapters/ch1.tex ... ch6.tex
 appendices/appA.tex ... appG.tex
-main.pdf               — a compiled reference copy (184 pages), so you can confirm
-                          your own compile matches before you start editing
+main.pdf               — a compiled reference copy (204 pages as of the
+                          2026-08-25 remediation pass; see REMEDIATION_LOG.md),
+                          so you can confirm your own compile matches before
+                          you start editing
 ```
 
 ## What was already fixed for you
