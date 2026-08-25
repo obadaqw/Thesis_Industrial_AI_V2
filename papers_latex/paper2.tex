@@ -221,7 +221,7 @@ Inefficient & 0.9200 & 0.9452 & 73 \\
 \end{tabular}
 \end{table}
 
-Errors occur exclusively within two adjacent class pairs --- \emph{Waste}/\emph{Acceptable} (4 each way) and \emph{Target}/\emph{Inefficient} (6 and 4) --- with no confusion between the pairs. The consequential error, non-conforming parts classified as conforming, occurs in 4 of 74 \emph{Waste} cycles.
+Errors occur exclusively within two adjacent class pairs --- \emph{Waste}/\emph{Acceptable} (4 each way) and \emph{Target}/\emph{Inefficient} (6 and 4) --- with no confusion between the pairs. The consequential error, non-conforming parts classified as conforming, occurs in both pairs: 4 of 74 \emph{Waste} cycles misclassified as \emph{Acceptable}, and 4 of 73 \emph{Inefficient} cycles misclassified as \emph{Target}, for \textbf{8 of 147 non-conforming test cycles (5.44\%) escaping detection in aggregate} --- the complement of the 94.56\% non-conformance recall.
 
 \textbf{Comparison with the reference study.} Polenta et al.\ report 95.04\% $\pm$ 1.26\%~\cite{polenta2022}. Ours is lower, and the protocols differ: theirs is a mean over test folds of stratified five-fold cross-validation across all 1{,}451 samples; ours is a single held-out split of 291. The 1.2-point difference falls within one standard deviation of their fold-to-fold spread, and four hyperparameter deviations separate the configurations. The figures should be read as broadly consistent rather than as a successful or failed replication.
 

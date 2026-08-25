@@ -296,6 +296,8 @@ This means the model's errors follow the ordinal structure of the underlying pho
 
 The safety-critical cell is the \emph{Waste} → \emph{Acceptable} off-diagonal: \textbf{4 of 291 test cycles (1.37\%)} are non-compliant lenses that the model would pass. The mirror cell, \emph{Acceptable} → \emph{Waste}, is also 4, so 4 compliant lenses would be scrapped unnecessarily. The two error types are exactly balanced at this operating point, which is a consequence of the model's calibration on a balanced dataset rather than of any deliberate cost weighting. §5.1 discusses whether a production deployment should shift this balance by adjusting the decision threshold in favour of \emph{Waste} recall, accepting more spurious scrap in exchange for fewer escapes.
 
+\textbf{The full escape picture is the aggregate of two cells, not one.} The \emph{Inefficient} → \emph{Target} cell also lets non-conforming cycles pass as conforming --- 4 of them --- and is an escape in exactly the same \{\emph{Waste}, \emph{Inefficient}\} vs.\ \{\emph{Acceptable}, \emph{Target}\} sense used throughout this thesis, even though it is not the \emph{Waste}-specific case singled out above as safety-critical. Summed across both cells, \textbf{8 of the 147 non-conforming test cycles (5.44\%) are classified as conforming} --- the complement of the 94.56\% non-conformance recall reported in §4.2.2 above. Reporting only the 4-cycle \emph{Waste} subset, as a severity-focused reading might, understates the aggregate escape count by half.
+
 \hypertarget{comparison-with-the-reference-benchmark}{%
 \subsection{Comparison with the Reference Benchmark}\label{comparison-with-the-reference-benchmark}}
 

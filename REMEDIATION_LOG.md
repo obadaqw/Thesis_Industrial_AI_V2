@@ -263,3 +263,56 @@ Tree-wide grep for `4% to 12%` / `6-17%` after editing returns nothing.
 `thesis_latex/chapters/ch5.tex`, `thesis_latex/chapters/ch6.tex`,
 `thesis_latex/appendices/appG.tex`, `papers_latex/paper2.tex`,
 `thesis_latex/main.pdf`, `papers_latex/paper2.pdf`.
+
+---
+
+## Task 6 — Correct the escape count
+
+**Status: done.**
+
+Verified against `models/test_evaluation.json` → `confusion_matrix`
+(row/column order Waste, Acceptable, Target, Inefficient, confirmed by
+matching diagonal/row-sum entries against `per_class` recall values):
+row Waste = [70, 4, 0, 0]; row Inefficient = [0, 0, 4, 69]. Of 147
+non-conforming test cycles (74 Waste + 73 Inefficient), 139 are correctly
+flagged non-conforming (70 + 69) and **8 escape as conforming**: 4
+\emph{Waste}→\emph{Acceptable} + 4 \emph{Inefficient}→\emph{Target}.
+139/147 = 0.9456, matching `non_conformance_recall` exactly; 8/147 = 5.44%
+is its exact complement. This matches the task brief's stated correction
+precisely.
+
+`papers_latex/paper2.tex` (Results, confusion-matrix paragraph) previously
+reported only "the consequential error ... occurs in 4 of 74 \emph{Waste}
+cycles", omitting the 4 \emph{Inefficient}→\emph{Target} escapes entirely.
+Rewrote to state both cells and the 8/147 aggregate.
+
+Added the same aggregate figure to `thesis_latex/chapters/ch4.tex` — the
+task named §4.2.3, but the confusion-matrix/escape discussion actually
+lives in **§4.2.2** (`champion-performance-on-the-held-out-test-split`,
+confirmed via `main.aux`); §4.2.3 is "Per-Class Precision and Recall,"
+a different subsection with no escape framing to correct. Added the
+aggregate-escape paragraph where the content it corrects actually is,
+immediately after the existing Waste→Acceptable/Acceptable→Waste
+discussion, rather than forcing it into §4.2.3.
+
+**Beyond the task's named locations:** `ch5.tex` §5.1 ("The four
+\emph{Waste}→\emph{Acceptable} errors ... are \textbf{the escapes}")
+used the definite article for only the Waste-specific subset, which reads
+as exhaustive given "escape" is used elsewhere in this thesis for the full
+non-conforming-classified-as-conforming population. Reworded to "the
+safety-critical escapes" with a parenthetical pointing to §4.2.2's
+complete count, without disturbing the paragraph's Waste/Acceptable-specific
+threshold-shifting discussion, which is legitimately scoped to that one
+class boundary.
+
+Checked `ch6.tex` and `abstract_en.tex` per the task's instruction — neither
+contains a narrowed Waste-only framing of the escape count (ch6.tex L27
+already states the aggregate `non_conformance_recall` = 94.56% without
+narrowing to one class; the abstract does not mention escapes by count at
+all). No change needed in either.
+
+**Verification.** Thesis: 2-pass XeLaTeX, exit 0, 202 pages (was 201).
+paper2: 2-pass pdfLaTeX, exit 0, 16 pages (baseline).
+
+**Files touched:** `thesis_latex/chapters/ch4.tex`, `thesis_latex/chapters/ch5.tex`,
+`papers_latex/paper2.tex`, `thesis_latex/main.pdf`, `papers_latex/paper2.pdf`.
