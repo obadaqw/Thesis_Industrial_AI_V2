@@ -86,10 +86,13 @@ previous version of this section, which predated §4.8 being written and
 incorrectly described it as "currently a full placeholder section."
 
 **Needs the author's personal input (not sourceable from a repository artefact):**
-- Supervisor name/title and submission month/year — `frontmatter/titlepage.tex`
-- Full acknowledgements text — `frontmatter/acknowledgements.tex`
-- Participant consent-form supervisor name and researcher contact e-mail —
-  `appendices/appC.tex` (two occurrences)
+- Submission month/year — `frontmatter/titlepage.tex` (supervisor and
+  co-supervisor names are now filled: Dr. Hussain Amro, Dr. Ahmad Qudaimat)
+- Optional further personalization of the acknowledgements (family,
+  colleagues) — `frontmatter/acknowledgements.tex` (the supervisors,
+  program, expert participants and dataset source are now drafted)
+- Participant consent-form researcher contact e-mail — `appendices/appC.tex`
+  (the supervisor name field there is now filled to match `titlepage.tex`)
 - Operating system and version used for the final run — `chapters/ch4.tex`
   §4.1.1 (processor, memory, graphics and system type are already filled)
 - AI-tool usage date ranges for Claude, Claude Code and the Groq API, plus

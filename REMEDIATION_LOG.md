@@ -661,3 +661,50 @@ regenerated figures under `Expert_Evaluation_assets/expert_evaluation/figures/`
 `thesis_assets/figures/ch4/*.pdf` (3 new), `thesis_latex/figures/ch4/*.pdf`
 (3 new), `thesis_assets/CAPTIONS.md`, `thesis_latex/chapters/ch4.tex`,
 `thesis_latex/main.pdf`.
+
+---
+
+## Task 14 — Front matter and Appendix G placeholders
+
+**Status: mostly done; several items deliberately left open per the task's
+own instruction not to invent them.**
+
+**`frontmatter/titlepage.tex`:** filled Supervisor (Dr. Hussain Amro),
+added a new Co-Supervisor field (Dr. Ahmad Qudaimat) — no such field
+existed before. Submission month/year left as `\needsdone{}`: not supplied
+by the task, and Rule 1's ethos extends to not guessing a date the author
+hasn't given.
+
+**`frontmatter/acknowledgements.tex`:** drafted in full — both supervisors
+by name; the Intelligent Systems Master Program faculty at PPU; the twelve
+expert-evaluation participants, described by role and recruitment context
+(Hebron plastic-injection-molding sector) but **not named individually**,
+checked against `docs/protocol.md` line 392 first: *"Neither the
+participant's name nor their employer appears in the thesis, in any
+figure, or in any quoted free-text answer"* — naming them would have
+violated a confidentiality commitment actually made to real participants,
+so this was verified before drafting, not assumed; Polenta et al. and
+iGuzzini Illuminazione for the public dataset release. Ends with
+`\needsdone{}` for the author to add family/colleagues if desired.
+
+**Beyond the task's explicit scope:** also filled the supervisor-name field
+in `appendices/appC.tex`'s consent-form reproduction (line 32), now that
+the name was available, for consistency with `titlepage.tex` — the same
+fact was needed in two places. Left the consent form's researcher e-mail
+field open (still not supplied). Updated `thesis_latex/README.md`'s
+placeholder list to reflect both changes, per the forward pointer left in
+Task 11's log entry.
+
+**Left open, as instructed — not invented:**
+- `appendices/appG.tex` AI-tool usage date ranges (Claude, Claude Code, Groq)
+- `appendices/appG.tex` Arabic abstract reviewer name/role and Appendix C
+  Arabic-column reviewer name/role
+- `appendices/appC.tex` researcher contact e-mail
+- `frontmatter/titlepage.tex` submission month/year
+
+**Verification.** 2-pass XeLaTeX, exit 0, 202 pages (unchanged).
+
+**Files touched:** `thesis_latex/frontmatter/titlepage.tex`,
+`thesis_latex/frontmatter/acknowledgements.tex`,
+`thesis_latex/appendices/appC.tex`, `thesis_latex/README.md`,
+`thesis_latex/main.pdf`.
