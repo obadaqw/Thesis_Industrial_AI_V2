@@ -211,3 +211,55 @@ the CSV cross-check.
 **Files touched:** `thesis_latex/appendices/appB.tex`,
 `thesis_latex/chapters/{ch1,ch3,ch4,ch5,ch6}.tex`,
 `papers_latex/paper2.tex`, `thesis_latex/main.pdf`, `papers_latex/paper2.pdf`.
+
+---
+
+## Task 5 — Correct Wilson confidence intervals
+
+**Status: done.**
+
+Wrote `scripts/wilson_interval.py` (uses `statsmodels.stats.proportion.proportion_confint`,
+`method="wilson"`, α=0.05) computing from named artefacts, with an
+assertion cross-checking the 3-tier test-split count against two
+independent source files:
+- 3-tier engine, test split: `models/rca_evaluation_test.json` →
+  `validator_confirmed`=9, `tier_counts.tier1_resolved`=140 (cross-checked
+  against `models/rca_comparison_test.json` → `"3-tier RCA"` block, same
+  9/140) → **[3.42%, 11.77%]**
+- Centroid ablation, test split: `models/rca_comparison_test.json` →
+  `"Greedy"` block, `validator_confirmed`=14, `resolved`=140 →
+  **[6.05%, 16.09%]**
+- 3-tier engine, validation split: `models/rca_comparison_val.json` →
+  `"3-tier RCA"` block, `validator_confirmed`=16, `resolved`=144 →
+  **[6.96%, 17.29%]**
+
+All three match the task brief's target values exactly. Applied:
+- `ch5.tex` §5.2.2 ("Reading 3"): "4–12%" / "6–17%" → "3.4% to 12%" / "6% to 16%"
+- `ch5.tex` §5.4 (L2): "roughly 4% to 12%" → "roughly 3.4% to 12%"
+- `ch6.tex` §6.2.4 (RQ4, "On magnitude"): "roughly 4% to 12%" → "roughly
+  3.4% to 12%"; also **added** the validation-split CI (16/144, [6.96%,
+  17.29%]) next to the existing bare "11.11%" mention — the task specified
+  this exact value with no "was X" framing, which reads as new content
+  rather than a correction; the nearest natural insertion point already
+  quoted the underlying 11.11% figure without a CI attached.
+- `paper2.tex` (circularity finding, §Results): "roughly 4% to 12%" →
+  "roughly 3.4% to 12%"
+- `appendices/appG.tex` §G.3.4: rewrote the sentence describing these
+  intervals to name `scripts/wilson_interval.py` and its three source
+  files, replacing the previous "computed from counts already reported by
+  the evaluation scripts" (true but pre-dated the script's existence) and
+  adding the previously-unlisted §6.2.4 occurrence. Note: while checking
+  §G.3.4's own literal section references against `main.aux`, confirmed
+  "§5.2.2 and §5.4" were already the correct resolved numbers for the two
+  locations it already named (`why-the-ablation-comparison-generalises-the-finding`
+  → 5.2.2; `limitations` → 5.4) — no renumbering error found there.
+
+Tree-wide grep for `4% to 12%` / `6-17%` after editing returns nothing.
+
+**Verification.** Thesis: 2-pass XeLaTeX, exit 0, 201 pages. paper2:
+2-pass pdfLaTeX, exit 0, 16 pages (baseline).
+
+**Files touched:** `scripts/wilson_interval.py` (new),
+`thesis_latex/chapters/ch5.tex`, `thesis_latex/chapters/ch6.tex`,
+`thesis_latex/appendices/appG.tex`, `papers_latex/paper2.tex`,
+`thesis_latex/main.pdf`, `papers_latex/paper2.pdf`.

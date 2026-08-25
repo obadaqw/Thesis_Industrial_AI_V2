@@ -97,7 +97,7 @@ AI assistance was used to interpret computed results, to identify relationships 
 
 \textbf{No numerical result in this thesis was produced by a generative model.} Every reported figure was computed by the evaluation scripts described in Appendix D, from the dataset described in §3.2, and traces to a named artefact file. Where AI assistance contributed to interpretation --- for example, the proposal in §5.2.1 that the setpoint-versus-measured-outcome distinction may contribute to the observed validation gap --- that contribution is a hypothesis, is identified as such in the text, and is accompanied in §6.4 by the experiment that would test it.
 
-Two derived statistics in §5.2.2 and §5.4 (approximate Wilson confidence intervals) were computed from counts already reported by the evaluation scripts and are identified in the text as derived rather than as script outputs.
+The approximate Wilson 95\% confidence intervals in §5.2.2, §5.4 and §6.2.4 are computed by \texttt{scripts/wilson\_interval.py} from confirmation counts already reported by the evaluation scripts (\texttt{models/rca\_evaluation\_test.json}, \texttt{models/rca\_comparison\_test.json}, \texttt{models/rca\_comparison\_val.json}) and are identified in the text as derived rather than as evaluation-script outputs.
 
 \hypertarget{g.3.5-document-drafting}{%
 \subsection{Document Drafting}\label{g.3.5-document-drafting}}
