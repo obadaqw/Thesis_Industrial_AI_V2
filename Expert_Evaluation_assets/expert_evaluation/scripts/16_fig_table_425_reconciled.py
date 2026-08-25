@@ -11,6 +11,7 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+matplotlib.rcParams["pdf.fonttype"] = 42
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PALETTE = ["#B03A2E", "#D98880", "#BDC3C7", "#7FB3D5", "#1F618D"]
@@ -58,6 +59,9 @@ def main():
     out = os.path.join(ROOT, "figures", "fig_c1c5_diverging_RECONCILED.png")
     fig.savefig(out, dpi=200, bbox_inches="tight")
     print("saved", out)
+    out_pdf = os.path.join(ROOT, "figures", "fig_c1c5_diverging_RECONCILED.pdf")
+    fig.savefig(out_pdf, bbox_inches="tight")
+    print("saved", out_pdf)
 
 
 if __name__ == "__main__":

@@ -591,3 +591,73 @@ No other mismatches found across the 34 audited rows.
 **Verification.** 2-pass XeLaTeX, exit 0, 202 pages (unchanged).
 
 **Files touched:** `thesis_latex/appendices/appD.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 12 — PDF variants of the expert-eval figures
+
+**Status: done. Confirmed with the user before running any script that
+regenerates artefacts (Rule 2), per this task's own explicit instruction —
+user approved proceeding.**
+
+**Corrected which scripts actually produce the three figures before
+touching anything**, since the task named only `15_reanalyze_reconciled.py`
+and `07_analyze.py`: matched each thesis PNG in `thesis_assets/figures/ch4/`
+against the expert-eval package's raw output by exact byte size, since
+filenames differ between the two locations. `fig_ch4_expert_c1c5_diverging.png`
+(68666 bytes) matches `figures/fig_c1c5_diverging_RECONCILED.png`, produced
+by **`scripts/16_fig_table_425_reconciled.py`** — not one of the two named
+scripts. `fig_ch4_expert_c6_behavioural.png` (47138 bytes) matches
+`fig1_c6_by_verifier_status_RECONCILED.png` from `15_reanalyze_reconciled.py`.
+`fig_ch4_expert_scale_distributions.png` (59597 bytes) matches
+`fig4_scale_distributions.png` from `07_analyze.py`. Modified all three
+scripts (`16`, `15`, `07`), not just the two named.
+
+**Palette check, as the task asked before changing anything:** the diverging
+five-point scheme (`#B03A2E,#D98880,#BDC3C7,#7FB3D5,#1F618D`) used by
+`fig_ch4_expert_c1c5_diverging` and `fig_ch4_expert_scale_distributions` is
+kept, not converted to Okabe–Ito — it is a red–grey–blue diverging scheme
+appropriate to an ordered five-point Likert scale, and Okabe–Ito is a
+qualitative palette for unordered categories. Documented as a deliberate
+deviation in `thesis_assets/CAPTIONS.md`.
+
+**Changes:** added `matplotlib.rcParams["pdf.fonttype"] = 42` (matching
+`scripts/generate_thesis_figures.py`'s house style) and a companion
+`fig.savefig(..., bbox_inches="tight")` PDF call alongside each script's
+existing PNG save, touching only the one `savefig` call per script that
+produces a thesis-cited figure (not every `savefig` in these files — `07_analyze.py`
+and `15_reanalyze_reconciled.py` each produce other, non-thesis-cited
+figures left untouched).
+
+**Re-ran all three scripts** (`07_analyze.py data/responses.xlsx real`,
+`15_reanalyze_reconciled.py`, `16_fig_table_425_reconciled.py`, in that
+dependency order since 16 reads 15's output). **Verified no computed result
+changed, per Rule 2**, by backing up `analysis/` and `figures/` before
+running and diffing after: `results.json`, `results_RECONCILED.json` and
+all four `_RECONCILED` CSVs compare structurally equal (Python dict
+equality / `DataFrame.equals()`) to the pre-run versions; the console
+output reproduced the exact known headline figures (3.4/3.536 confirmed/
+unconfirmed pre-reconciliation, 3.614/3.322 reconciled, C6 59.7%/68.1% and
+70.8%/56.9%) byte-for-byte matching what's already cited in the thesis.
+Two of the three regenerated PNGs are byte-identical to before; the third
+(`fig4_scale_distributions.png`) differs at ~1.6% of pixels with a low mean
+absolute difference (1.14/255) and no accompanying data change — consistent
+with matplotlib text-antialiasing/font-hinting run-to-run jitter, not a
+content change. Several other CSV/JSON files under `analysis/` showed as
+git-modified after the run despite comparing content-identical in Python;
+traced to line-ending normalisation (`git add` produced no actual diff for
+these once staged, confirming it was cosmetic).
+
+Copied all three new PDFs into `thesis_assets/figures/ch4/` and
+`thesis_latex/figures/ch4/` (mirroring how the PNGs already existed in
+both locations) and switched `ch4.tex`'s three `\includegraphics` calls
+from `.png` to `.pdf`.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 202 pages (unchanged from Task 13).
+
+**Files touched:** `Expert_Evaluation_assets/expert_evaluation/scripts/{07_analyze,15_reanalyze_reconciled,16_fig_table_425_reconciled}.py`,
+regenerated figures under `Expert_Evaluation_assets/expert_evaluation/figures/`
+(3 new PDFs, PNGs re-saved with only rendering-jitter differences),
+`thesis_assets/figures/ch4/*.pdf` (3 new), `thesis_latex/figures/ch4/*.pdf`
+(3 new), `thesis_assets/CAPTIONS.md`, `thesis_latex/chapters/ch4.tex`,
+`thesis_latex/main.pdf`.

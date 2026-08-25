@@ -32,6 +32,7 @@ from scipy import stats
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+matplotlib.rcParams["pdf.fonttype"] = 42
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 M = json.load(open(os.path.join(ROOT, "data", "cases_master.json")))
@@ -319,6 +320,7 @@ def figures(cases, card_rows):
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(os.path.join(fd, "fig1_c6_by_verifier_status_RECONCILED.png"), dpi=200)
+    fig.savefig(os.path.join(fd, "fig1_c6_by_verifier_status_RECONCILED.pdf"))
     plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(9.2, 4.2))

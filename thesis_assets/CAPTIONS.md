@@ -147,6 +147,14 @@ magnitude k·σ (k ∈ {0,1,2,3}), with the moderate (PSI=0.10) and critical
 the C1–C5 case-rating item distributions, by verifier status reconciled
 against this thesis's own independent verifier (12 participants, 144 case
 responses). Every item runs in favour of confirmed recommendations.
+**Palette note:** this figure and `fig_ch4_expert_scale_distributions` use a
+five-point red–grey–blue diverging scheme
+(`#B03A2E,#D98880,#BDC3C7,#7FB3D5,#1F618D`), a deliberate departure from the
+Okabe–Ito qualitative palette used elsewhere in this thesis. Okabe–Ito is
+designed for unordered categorical data; these two figures encode an ordered
+five-point Likert scale (Strongly Disagree → Strongly Agree), for which a
+symmetric diverging scheme around a neutral midpoint is the conventional and
+more legible choice. Kept as is rather than converted to Okabe–Ito.
 
 **fig_ch4_expert_c6_behavioural** — [Fig. X.Y]. Behavioural intention (C6,
 "would act on this on the shop floor") by reconciled verifier status: 70.8%
@@ -155,7 +163,8 @@ confirmed vs. 56.9% unconfirmed.
 **fig_ch4_expert_scale_distributions** — [Fig. X.Y]. Diverging stacked bars
 for the explanation (E1–E8), trust (T1–T7, reverse-scored), and adoption
 (A1–A5) items across all twelve participants. Not affected by verifier-status
-reconciliation.
+reconciliation. Uses the same diverging Likert palette as
+`fig_ch4_expert_c1c5_diverging` — see the palette note there.
 
 ## Chapter 4 Tables
 
