@@ -758,6 +758,21 @@ still present, not duplicated by this task.
 **Verification.** paper1: 2-pass pdfLaTeX, exit 0, 11 pages (baseline).
 paper2: 2-pass pdfLaTeX, exit 0, 16 pages (baseline).
 
+**Regression caught and fixed during the final verification pass (after
+all 16 tasks):** the long `\TODO{Confirm affiliation is identical...}`
+sentence, placed as a bare centered line inside the `\author{}` block in
+both papers, produced a 246.8pt overfull hbox in both PDFs — far larger
+than the two documented cosmetic overfull warnings, and not present before
+this task's edit. Moved it into a `\thanks{}` footnote attached to the
+third author instead of a bare centered line, matching how the
+correspondence-email TODO was already handled; footnote text wraps
+normally and isn't constrained by the centred title-block width. Re-verified:
+paper1 now compiles with **zero** overfull/underfull warnings (cleaner
+than its documented baseline); paper2 shows exactly the same warnings as
+immediately after Task 8 (the two pre-existing cosmetic overfull boxes,
+unchanged in magnitude, plus the underfull noise from Task 8's added table
+rows) — the regression is gone and nothing else changed.
+
 **Files touched:** `papers_latex/paper1.tex`, `papers_latex/paper2.tex`,
 `papers_latex/paper1.pdf`, `papers_latex/paper2.pdf`.
 
