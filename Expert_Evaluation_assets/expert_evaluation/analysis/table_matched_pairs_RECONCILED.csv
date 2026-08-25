@@ -1,0 +1,7 @@
+pair,real_contrast,uids,statuses,true_class,confirmed_index,unconfirmed_index,mean_c_confirmed,mean_c_unconfirmed,difference,would_act_confirmed,would_act_unconfirmed,NOTE
+1,False,"['C1', 'U1']",['unconfirmed'],Inefficient,,,,,,,,Both cards in this pair are 'unconfirmed' under the real verifier — no within-pair status contrast remains.
+2,False,"['C2', 'U2']",['confirmed'],Waste,,,,,,,,Both cards in this pair are 'confirmed' under the real verifier — no within-pair status contrast remains.
+3,True,"['C3', 'U3']","['confirmed', 'unconfirmed']",Waste,19.0,251.0,3.4,3.133,0.267,58.3,50.0,
+4,True,"['C4', 'U4']","['confirmed', 'unconfirmed']",Waste,50.0,262.0,3.667,3.7,-0.033,66.7,66.7,
+5,True,"['C5', 'U5']","['confirmed', 'unconfirmed']",Waste,158.0,54.0,3.883,2.85,1.033,83.3,33.3,
+6,True,"['C6', 'U6']","['confirmed', 'unconfirmed']",Waste,100.0,215.0,3.133,3.267,-0.133,50.0,50.0,

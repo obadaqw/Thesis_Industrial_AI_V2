@@ -1,0 +1,16 @@
+item,status,n,median,mean,sd,pct_agree,n_1,n_2,n_3,n_4,n_5
+C1  Technically sound,confirmed,72,4.0,3.597,0.929,59.7,0,11,18,32,11
+C1  Technically sound,unconfirmed,72,4.0,3.833,0.822,70.8,0,5,16,37,14
+C1  Technically sound,ALL,144,4.0,3.715,0.882,65.3,0,16,34,69,25
+C2  Implementable,confirmed,72,4.0,3.472,0.978,52.8,1,12,21,28,10
+C2  Implementable,unconfirmed,72,4.0,3.667,0.904,58.3,1,5,24,29,13
+C2  Implementable,ALL,144,4.0,3.569,0.944,55.6,2,17,45,57,23
+C3  Change size appropriate,confirmed,72,3.0,3.208,0.978,40.3,4,11,28,24,5
+C3  Change size appropriate,unconfirmed,72,3.0,3.236,0.88,43.1,1,15,25,28,3
+C3  Change size appropriate,ALL,144,3.0,3.222,0.927,41.7,5,26,53,52,8
+C4  Right parameters chosen,confirmed,72,3.0,3.403,0.944,48.6,1,12,24,27,8
+C4  Right parameters chosen,unconfirmed,72,4.0,3.556,0.918,63.9,1,11,14,39,7
+C4  Right parameters chosen,ALL,144,4.0,3.479,0.931,56.2,2,23,38,66,15
+C5  Would fix the defect,confirmed,72,3.0,3.319,0.947,45.8,2,12,25,27,6
+C5  Would fix the defect,unconfirmed,72,4.0,3.389,1.082,51.4,4,11,20,27,10
+C5  Would fix the defect,ALL,144,3.0,3.354,1.014,48.6,6,23,45,54,16

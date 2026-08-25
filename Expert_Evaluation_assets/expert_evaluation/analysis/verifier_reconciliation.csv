@@ -1,0 +1,13 @@
+uid,test_index,pair,original_status_label,package_validator_ok,real_thesis_validator_ok,real_predicted_class_0based,real_proba_waste,real_proba_acceptable,real_proba_target,real_proba_inefficient,agree
+C1,7,1,confirmed,True,False,3,0.2338,0.2366,0.227,0.3025,False
+U1,190,1,unconfirmed,False,False,3,0.1823,0.146,0.1545,0.5172,True
+C2,8,2,confirmed,True,True,1,0.2999,0.428,0.1244,0.1476,True
+U2,140,2,unconfirmed,False,True,1,0.2746,0.4226,0.1365,0.1663,False
+C3,19,3,confirmed,True,True,1,0.3278,0.3991,0.1163,0.1568,True
+U3,251,3,unconfirmed,False,False,0,0.3505,0.3107,0.1703,0.1684,True
+C4,50,4,confirmed,True,True,1,0.3704,0.3704,0.1313,0.1278,True
+U4,262,4,unconfirmed,False,False,0,0.3748,0.2763,0.2052,0.1437,True
+C5,54,5,confirmed,True,False,0,0.4663,0.2187,0.1959,0.1191,False
+U5,158,5,unconfirmed,False,True,1,0.3056,0.3312,0.1607,0.2026,False
+C6,100,6,confirmed,True,True,1,0.3282,0.4069,0.13,0.1349,True
+U6,215,6,unconfirmed,False,False,0,0.5098,0.2018,0.1697,0.1188,True

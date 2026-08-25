@@ -143,6 +143,20 @@ for each of the 13 process parameters under synthetic distribution shifts of
 magnitude k·σ (k ∈ {0,1,2,3}), with the moderate (PSI=0.10) and critical
 (PSI=0.20) drift thresholds marked.
 
+**fig_ch4_expert_c1c5_diverging** — Fig. 4.16. Diverging stacked bar chart of
+the C1–C5 case-rating item distributions, by verifier status reconciled
+against this thesis's own independent verifier (12 participants, 144 case
+responses). Every item runs in favour of confirmed recommendations.
+
+**fig_ch4_expert_c6_behavioural** — [Fig. X.Y]. Behavioural intention (C6,
+"would act on this on the shop floor") by reconciled verifier status: 70.8%
+confirmed vs. 56.9% unconfirmed.
+
+**fig_ch4_expert_scale_distributions** — [Fig. X.Y]. Diverging stacked bars
+for the explanation (E1–E8), trust (T1–T7, reverse-scored), and adoption
+(A1–A5) items across all twelve participants. Not affected by verifier-status
+reconciliation.
+
 ## Chapter 4 Tables
 
 **tbl_ch4_algorithm_comparison** — [Table X.Y]. Five-fold CV mean/std
@@ -192,6 +206,12 @@ budgets) on both the validation and test splits.
 
 **tbl_ch4_drift_sensitivity** — [Table X.Y]. PSI value at each synthetic
 shift magnitude (k=0,1,2,3) for each of the 13 process parameters.
+
+**tbl_ch4_expert_items_by_status** — Table 4.25. Likert response distribution
+for C1–C5 (median, mean, SD, full 1–5 counts) by verifier status, reconciled
+against this thesis's own independent verifier rather than the card
+generator's standalone reimplementation (n=72 responses per status; 12
+participants × 6 cards).
 
 ---
 

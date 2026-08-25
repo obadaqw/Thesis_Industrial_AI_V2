@@ -1,0 +1,54 @@
+participant,card_position,uid,verifier_status,field,text
+P01,1,C5,confirmed,C7,"zdx plast. Time , melt temp , time to fill"
+P01,2,U4,unconfirmed,C7,same as case 1
+P01,3,U1,unconfirmed,C7,same as recommended
+P01,4,C3,confirmed,C7,"same parameters , gradually decreasing"
+P01,5,C4,confirmed,C7,first three only
+P01,6,U3,unconfirmed,C7,"Svo and mold temp , trial and error"
+P01,8,U2,unconfirmed,C7,good as it is
+P01,9,U6,unconfirmed,C7,I would be more causios
+P01,10,C2,confirmed,C7,it worth the try
+P08,1,U2,unconfirmed,C7,melt & mold temp and cycle time are out of reson range
+P08,3,C1,confirmed,C7,plas. Time and shot volume (plast. Time increase is not sain)
+P08,5,U3,unconfirmed,C7,"tourque mean value(increase), cycle time (decrese)"
+P08,6,C6,confirmed,C7,"specific injection pressure(dec), screw position(inc.), there is a conflict in time to fill and plast. Time adjusments"
+P08,7,U1,unconfirmed,C7,plast. Time increase must be less dramatically
+P08,8,C3,confirmed,C7,tourque mean value(dec.)
+P08,10,U6,unconfirmed,C7,time to fill (dec.)
+P08,11,C5,confirmed,C7,"plast. Time (inc.), time to fill (dec.), mold temp.(dec.), melt temp (inc.), there is a conflict in suggestion as before"
+P11,1,U2,unconfirmed,C7,the melt temp and mold temp dosent make sense
+P11,2,U5,unconfirmed,C7,parameter correlation must be considered in the suggested correction
+P11,3,C1,confirmed,C7,plastisizing time and shot volume adjusment are extreme
+P11,4,C2,confirmed,C7,nothing to add
+P11,5,U3,unconfirmed,C7,decrease cycle time and increse torque mean
+P11,6,C6,confirmed,C7,I would increase screw position and observe spesific injection pressure
+P11,7,U1,unconfirmed,C7,dramatic increase in plast. Time is never a good thing
+P11,8,C3,confirmed,C7,torque mean value to be considered
+P11,11,C5,confirmed,C7,"mold temp, melt temp"
+P01,,,,Q1,"it does not have all the machines parameters , text explaining is far more trust worthy"
+P01,,,,Q2,"plast. Time , time to fill , ensure cooling for the mold , nozil temp"
+P02,,,,Q1,not my product
+P02,,,,Q2,depending on the defect
+P02,,,,Q3,"maybe, not my product"
+P03,,,,Q1,data must be from out machines and be inspected manually (training data)
+P04,,,,Q1,fear of replacement
+P05,,,,Q1,nothing like human judjment
+P05,,,,Q2,no rule of thumb
+P05,,,,Q3,nothing
+P06,,,,Q1,nothing like human judjment
+P06,,,,Q2,"depending on the ambient ,wether"
+P06,,,,Q3,time parameters conflict in most cases
+P07,,,,Q1,fear of ai randomness and halucinating
+P07,,,,Q2,"every operator have his methodology , guided trial and error"
+P08,,,,Q1,"the system is new , industrial flexibility is low , error possibility and this might risk the machine health"
+P08,,,,Q2,"mold temp, plast time, clamping force, screw position, time to fill"
+P08,,,,Q3,some had conflict bw plast time amd time to fill contradicting each other
+P09,,,,Q1,feel of randomness
+P09,,,,Q2,"plast. Time , heating zones, shot volume"
+P09,,,,Q3,first five have conflicting recommendations
+P10,,,,Q1,as quality engineer I am not damiliar with most parameters
+P10,,,,Q2,"I don’t, the operater do"
+P10,,,,Q3,some I question the implemtability
+P11,,,,Q1,"assesing the model via explinations is not enough , we must asses the training data"
+P11,,,,Q2,"mold temp, time to fill, mold side parameters that is abcent here , they have direct quality influence"
+P11,,,,Q3,some suggestion have different quality output

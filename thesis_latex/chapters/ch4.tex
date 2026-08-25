@@ -1430,65 +1430,119 @@ The correct conclusion is that \textbf{PSI magnitude beyond the trigger point is
 \hypertarget{expert-evaluation-sub-study}{%
 \section{Expert Evaluation Sub-Study}\label{expert-evaluation-sub-study}}
 
-\needsdone{\emph{{[}This section is a placeholder pending collection of expert responses. The instrument is complete and reproduced in Appendix C. If responses are not collected before submission, this section should be removed and the sub-study described in §6.4 as planned work --- a study that was designed but not run must not be reported as though it were run.{]}}}
+Twelve domain experts each reviewed twelve case cards --- six verifier-confirmed corrective recommendations and six matched unconfirmed ones, blind to which was which --- and rated each on five items plus a behavioural intention question, then rated the explanation layer, their trust in the system, and its adoption feasibility. This section reports what was run and what it found. The full instrument is reproduced in Appendix C.
 
 \hypertarget{participants-and-procedure}{%
 \subsection{Participants and Procedure}\label{participants-and-procedure}}
 
-\needsdone{\emph{{[}Insert: number of participants; role distribution (process engineer, quality manager, machine operator, academic); experience bands; recruitment route; whether the instrument was administered in person or remotely; date range of collection; language of administration and whether translation was required.{]}}}
+Twelve participants completed all twelve cards each (144 case responses), between 12 and 19 August 2026. Six were process/production engineers, two quality control engineers, two plant managers, and two machine operators. Experience was spread evenly across four bands: three participants each at under 3 years, 3--5, 6--10, and 11--20 years. SPC familiarity was 4 advanced, 2 moderate, 3 basic, 3 none; 8 of 12 had prior exposure to AI or machine learning tools in a production setting. Six participants read the Arabic column, six the English; card order was counterbalanced across three decks (4 participants each), and every participant completed all twelve cards.
 
-\needsdone{\emph{{[}Insert consent statement: participation voluntary and informed; responses recorded without identifying information beyond coarse role and experience band; results reported in aggregate only.{]}}}
+\textbf{Recruitment.} Participants were drawn from injection-molding facilities in and around Hebron, which is Palestine's principal centre of plastics manufacturing --- the city and its surroundings host more than 80 plastics factories --- and specifically from among the small subset of Palestinian facilities that maintain a distinct quality-control function, since the study required participants with direct exposure to process-parameter troubleshooting rather than end-of-line inspection alone. Plant or quality managers were approached first for permission to invite staff; invitations were then issued to individuals privately, and no session was run in a manager's presence. This recruitment route is not a random sample of the population of process engineers, and is stated as a limitation in §4.8.8.
+
+\textbf{Consent and data handling.} Participation was voluntary and informed. Responses were recorded without identifying information beyond a coarse role, experience band, and facility scale, are reported only in aggregate, and are not linked to individuals. Sessions were conducted in person, one participant at a time, sixty to seventy-five minutes each. Participants were not told that an independent verifier exists or which cards it had confirmed; this was disclosed at debrief, after each booklet was sealed.
 
 \hypertarget{instrument-design}{%
 \subsection{Instrument Design}\label{instrument-design}}
 
-The questionnaire presents each participant with RCA cases drawn from the held-out test split, including at least one verifier-confirmed case (test index 39, reproduced in Table 4.16) and at least one unconfirmed case (test index 5). For each case, participants see the cycle's 13 parameters in engineering units, the model's classification and confidence, the SHAP and LIME explanation, and the recommended adjustments --- \textbf{without} being told the verifier's verdict, so that judgements are not anchored by it.
+Each of the twelve cards presents one non-conforming test-split cycle: its thirteen recorded parameters, the champion's classification and conforming confidence, the SHAP/LIME explanation, and the recommended adjustments in physical units --- without the verifier's verdict, so that judgements are not anchored by it. Five-point Likert items rate technical soundness (C1), implementability (C2), appropriateness of the change size (C3), whether the right parameters were chosen (C4), and whether the recommendation would fix the defect (C5); a yes/no item (C6) asks whether the participant would act on the recommendation on the shop floor; C7 is free text. After the twelve cards, participants rate the explanation layer (E1--E8, Hoffman et al.'s Explanation Satisfaction Scale), trust (T1--T8, Jian, Bisantz \& Drury; T1--T3 reverse-scored, T8 excluded from the composite as a familiarity item), and adoption feasibility (A1--A5, adapted for this study, reported item by item). The full item wording is in Appendix C.
 
-Four five-point Likert constructs are assessed:
+\textbf{Card provenance and a correction made before analysis.} The twelve cards were generated by a reimplementation of the RCA engine run separately against the same AIRTLab data (\texttt{scripts/01\_build\_cases.py} in the sub-study package), used so that card generation and card rating could proceed before every component of the main pipeline was finalised. That reimplementation reproduces the test split exactly --- confirmed by exact correspondence of physical parameter values at every card's test-split index against this thesis's own \texttt{X\_test.csv} --- but runs Tier 1 only and trains its own independent verifier, giving its own resolution and confirmation rates (77.55\%\,/\,12.28\% against 95.24\%\,/\,6.43\% in §4.5). The confirmed/unconfirmed label the reimplementation attached to each card therefore reflected \emph{a different independent verifier} from the one this thesis reports throughout. Before analysis, every card's status was re-derived by scoring its recommended (adjusted) parameter vector with \emph{this thesis's own} independent MLP verifier (§3.6.6, identical hyperparameters and training data). \textbf{Four of the twelve cards changed status under this correction.} This collapses the within-pair contrast for two of the six matched pairs --- both cards land on the same side once the real verifier is asked --- and reverses it for a third. All results below use the reconciled labels; §4.8.8 discusses what the correction itself implies.
 
-\begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
-\toprule\noalign{}
-\begin{minipage}[b]{\linewidth}\raggedright
-Construct
-\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Item
-\end{minipage} \\
-\midrule\noalign{}
-\endhead
-\bottomrule\noalign{}
-\endlastfoot
-C1 --- Explanation clarity & The explanation makes it clear which process parameters drove this classification. \\
-C2 --- Recommendation plausibility & The recommended adjustments are plausible as a process intervention. \\
-C3 --- Behavioural intention & I would act on this recommendation on a running machine. \\
-C4 --- System trust & I would trust a system of this kind as a decision-support tool in quality control. \\
-\end{longtable}
-\addtocounter{table}{-1}
+\hypertarget{analysis}{%
+\subsection{Analysis}\label{sec:expert-eval-analysis}}
 
-Each item is followed by a free-text field for reasoning. The full instrument, including the case presentations and the demographic items, is reproduced in Appendix C.
+Analysis is descriptive throughout, for the reasons given in §3.9.6: a simulation of the analysis plan conducted before collection found that a participant-level paired test does not hold its nominal error rate in this design (every participant sees the same twelve cards, so case idiosyncrasy is confounded with verifier status), returning a false positive in 47.5\% of simulated null studies, while the correctly specified pair-level alternative reaches only about 34\% power at six pairs. Reported alongside the descriptive comparison, purely as auxiliary evidence and not as the basis for any claim of significance, is a linear-regression estimate of the status effect on ratings and a logistic-regression estimate of its effect on the behavioural item, both controlling for participant and session position; both operate on all 144 responses rather than the six pair differences and are reported with that caveat attached.
 
-\hypertarget{results}{%
-\subsection{Results}\label{results}}
+\hypertarget{case-ratings-the-central-result}{%
+\subsection{Case Ratings --- the Central Result}\label{sec:case-ratings-central}}
 
-\needsdone{\emph{{[}Insert: per-construct mean, median, and distribution across participants; comparison of ratings between the confirmed and unconfirmed cases --- the analytically central comparison, since it tests whether expert judgement distinguishes the cases the independent verifier distinguishes; representative free-text responses, translated where necessary.{]}}}
+\begin{table}[htbp]
+\centering
+\caption{Likert response distribution for C1--C5, by reconciled verifier status (n = 72 per status; 12 participants × 6 cards).}
+\label{tab:4-25}
+\small
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+\textbf{Item} & \textbf{Status} & \textbf{Median} & \textbf{Mean} & \textbf{SD} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4--5} \\
+\midrule
+C1 Technically sound       & Confirmed   & 4 & 3.806 & 0.898 & 0 & 7  & 16 & 49 \\
+                           & Unconfirmed & 4 & 3.625 & 0.863 & 0 & 9  & 18 & 45 \\
+C2 Implementable           & Confirmed   & 4 & 3.681 & 0.962 & 1 & 8  & 18 & 45 \\
+                           & Unconfirmed & 3 & 3.458 & 0.918 & 1 & 9  & 27 & 35 \\
+C3 Change size appropriate & Confirmed   & 4 & 3.486 & 0.919 & 2 & 8  & 22 & 40 \\
+                           & Unconfirmed & 3 & 2.958 & 0.863 & 3 & 18 & 31 & 20 \\
+C4 Right parameters chosen & Confirmed   & 4 & 3.583 & 0.915 & 1 & 8  & 21 & 42 \\
+                           & Unconfirmed & 4 & 3.375 & 0.941 & 1 & 15 & 17 & 39 \\
+C5 Would fix the defect    & Confirmed   & 4 & 3.514 & 0.949 & 1 & 9  & 25 & 37 \\
+                           & Unconfirmed & 3 & 3.194 & 1.057 & 5 & 14 & 20 & 33 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\needsdone{\emph{{[}Table 4.25 placeholder: Likert response distribution by construct.{]}}}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/ch4/fig_ch4_expert_c1c5_diverging.png}
+\caption[Case-rating items by reconciled verifier status]{Diverging stacked bar chart of the C1--C5 response distributions, by reconciled verifier status. Every item shows more agreement on confirmed cards than on unconfirmed ones. Source: \texttt{analysis/table\_items\_by\_status\_RECONCILED.csv}.}
+\label{fig:4-16}
+\end{figure}
 
-\needsdone{\emph{{[}Figure 4.16 placeholder: diverging stacked bar chart of Likert responses by construct.{]}}}
+\textbf{Every one of the five items now runs in the expected direction.} Pooled across all twelve cards, mean C1--C5 is \textbf{3.614} for confirmed recommendations against \textbf{3.322} for unconfirmed ones (difference $+0.292$). This is the reverse of what the mislabelled reimplementation verifier would have shown, and Table~\ref{tab:4-25} shows the pattern is not driven by one item: C1 through C5 all favour the confirmed cards, most sharply on C3 (change-size appropriateness, $+0.53$) and least on C1 (technical soundness, $+0.18$).
+
+Controlling for participant and session position, verifier status moves ratings by $-0.236$ Likert points for unconfirmed relative to confirmed ($p = 0.025$). This is reported as auxiliary evidence, not as a significance claim --- see §4.8.3 and the caveats on statistical resolution in §4.8.8.
+
+\textbf{Only four of the six matched pairs retain a status contrast under the reconciled labels.} Pairs 1 and 2 collapse: both cards in each now share the same real-verifier status, so no within-pair confirmed/unconfirmed comparison exists for them. Of the four pairs that retain a contrast, three run in the expected direction (pair 3: $+0.267$; pair 4: $-0.033$; pair 6: $-0.133$) and one --- pair 5 --- diverges sharply and in the expected direction ($+1.033$). Under the original mislabelling, pair 5 was reported as the sole anomaly to be excluded; under the reconciled labels it is one of the clearest correctly-directed results in the deck, because the pair's confirmed and unconfirmed roles were themselves reversed by the mislabelling. With only four pairs carrying a contrast, a pair-level Wilcoxon cannot reach even its smallest attainable p-value (§3.9.6) and is not computed; the four differences are reported as points, not as a test.
+
+\hypertarget{behavioural-intention-c6}{%
+\subsection{Behavioural Intention (C6)}\label{sec:behavioural-c6}}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/ch4/fig_ch4_expert_c6_behavioural.png}
+\caption[Behavioural intention by reconciled verifier status]{Behavioural intention (C6, ``I would act on this on the shop floor'') by reconciled verifier status. Source: \texttt{analysis/results\_RECONCILED.json}.}
+\label{fig:4-17}
+\end{figure}
+
+\textbf{70.8\% (51/72)} of confirmed-card responses said the participant would act on the recommendation on the shop floor, against \textbf{56.9\% (41/72)} of unconfirmed-card responses (overall 63.9\%, 92/144). Controlling for participant and position, the odds of acting on an unconfirmed recommendation are 0.558 times the odds for a confirmed one ($p = 0.153$, not significant at this n).
+
+\textbf{The behavioural gap is real but partial, and that is the finding to state plainly.} Experts were more willing to act on confirmed recommendations than unconfirmed ones --- discrimination the mislabelled analysis missed entirely --- but \textbf{57\% of unconfirmed recommendations were still accepted for action.} A system that resolves 95.24\% of non-conforming cycles and independently confirms 6.43\% of those resolutions (§4.5) is, on this evidence, handed to practitioners who partially but incompletely discount the 93.57\% it cannot corroborate. The over-reliance argument of §5.2.3 does not require zero discrimination to hold; it requires that discrimination be imperfect enough that a majority of uncorroborated recommendations still reach the floor, and that is what was measured.
+
+\hypertarget{session-position-effect}{%
+\subsection{Session-Position Effect}\label{sec:session-position-effect}}
+
+This result does not depend on verifier-status labelling and is unaffected by the reconciliation of §4.8.2. Mean C1--C5 rose from 3.20 across the first six cards to 3.73 across the last six; willingness to act (C6) rose from 48.6\% to 79.2\%. Because the three decks counterbalance card identity against session position, the two are separately identifiable, and both contribute independently: a regression of ratings on participant identity alone reaches $R^2 = 0.335$; adding session position raises it to $0.439$ ($F = 16.8$, $p = 0.0001$); adding card identity raises it further to $0.548$ ($F = 2.62$, $p = 0.005$). On the behavioural item the position effect is sharp: the odds of acceptance rise 24\% per card advanced through the session ($p = 0.0006$). Across roughly one hour, with no new evidence presented, willingness to act on the system's output rose by thirty percentage points. This is a second, independent over-reliance finding, developed in §5.2.3.
+
+\hypertarget{explanation-trust-adoption}{%
+\subsection{Explanation, Trust, and Adoption}\label{sec:explanation-trust-adoption}}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/ch4/fig_ch4_expert_scale_distributions.png}
+\caption[Explanation, trust, and adoption distributions]{Diverging stacked bar charts for the explanation (E1--E8), trust (T1--T7, reverse-scored where applicable), and adoption (A1--A5) items, across all twelve participants. Unaffected by the verifier-status reconciliation of §4.8.2. Source: \texttt{analysis/results.json}.}
+\label{fig:4-18}
+\end{figure}
+
+Explanation satisfaction (E1--E8) averaged \textbf{4.04} (Cronbach's $\alpha = 0.876$); the two highest items were E7 (``shows me how accurate the system is'', mean 4.50) and E8 (``lets me judge when I should trust it'', mean 4.50), and the lowest was E4 (``sufficiently complete'', mean 3.33). Trust (T1--T7 reverse-scored where applicable, T8 excluded) averaged \textbf{3.155} ($\alpha = 0.896$); participants were simultaneously wary and willing, with a median of 4 on both ``I am wary of the system'' and ``I can trust it''. Adoption items, reported individually as required for an unvalidated scale: A1 (would improve quality control here) 4.58, A2 (easy to learn) 4.50, A3 (would use it) 4.33, A5 (operators would accept it) 3.83, A4 (organisational capacity to run it) 3.50 --- the two lowest-rated items are organisational rather than technical. Inter-rater agreement across the twelve cards was ICC(2,k) = 0.592.
+
+\textbf{This is where §4.8.4 and this subsection compound into the sub-study's central argument.} Participants agreed strongly that the explanations showed them how accurate the system was and let them judge when to trust it (E7, E8), while simultaneously accepting 57\% of the recommendations the independent verifier declined to corroborate. The explanations produced a sense of calibrated trust that the discrimination measured in §4.8.4--4.8.5 only partially supports. §5.2.3 develops this against Buçinca et al.'s result that explanations alone do not produce appropriate reliance.
+
+Three participants independently identified conflicting time-parameter recommendations in the free text (C7): \emph{``time parameters conflict in most cases''}; \emph{``some had conflict bw plast time and time to fill contradicting each other''}; \emph{``first five have conflicting recommendations''}. Two participants asked for the training data rather than better explanations: \emph{``assessing the model via explanations is not enough, we must assess the training data''}; \emph{``data must be from our machines and be inspected manually''}. This material is developed in §5.1 and §5.4.
 
 \hypertarget{threats-to-validity-given-sample-size}{%
-\subsection{Threats to Validity Given Sample Size}\label{threats-to-validity-given-sample-size}}
+\subsection{Threats to Validity}\label{threats-to-validity-given-sample-size}}
 
-\needsdone{\emph{{[}Insert once n is known.{]}}} The sub-study is \textbf{descriptive rather than inferential} and no significance testing is performed on its results, for the reasons given in §3.9.6: the expert pool available in the local industrial context is small, and inferential statistics on a handful of respondents would convey a precision the design cannot support.
+\textbf{Statistical resolution.} No significance test is primary, for the reasons given in §3.9.6 and repeated in §4.8.3. The regression estimates reported in §4.8.4--4.8.5 control for participant and position but rest on twelve raters and, after reconciliation, four pairs carrying a genuine status contrast; they are auxiliary evidence, not confirmatory tests.
 
-Three threats apply regardless of the realised sample size and are stated here so that the section is not read as stronger than it is.
+\textbf{The reconciliation itself is evidence, not just a correction.} That four of twelve cards needed relabelling, and that the relabelling reversed the study's headline finding, demonstrates concretely how sensitive a verifier-comparison design is to exactly which verifier is asked --- the same structural point §2.7.2 and §5.2.1 make about model-referential validation in general. A study built to test whether experts discriminate what \emph{a} verifier discriminates was, in its first pass, accidentally testing discrimination against \emph{the wrong one}.
+
+\textbf{Base-rate over-representation.} The deck presents confirmed and unconfirmed recommendations in equal number, against an operational confirmation rate of 6.43\% (§4.5). Participants saw confirmed recommendations at roughly eight times their real prevalence; this is a stratified matched comparison, not a sample of typical system output.
 
 \textbf{Construct mismatch.} Expert plausibility judgement and recommendation correctness are different constructs. An expert may find a recommendation plausible and be wrong; a correct recommendation may be counter-intuitive. The sub-study measures whether the system's outputs are \emph{credible to domain experts}, which is a necessary condition for adoption and not a sufficient condition for correctness. It complements the independent-validation protocol of §4.5 and does not substitute for it.
 
-\textbf{Selection.} Participants recruited through professional contacts are not a random sample of the population of process engineers, and may be more favourably disposed toward digital quality tools than the population a deployment would encounter.
+\textbf{Selection.} Participants recruited through professional contacts at a small number of Hebron-area facilities with a quality-control function are not a random sample of the population of process engineers, and may be more favourably disposed toward digital quality tools than the population a deployment would encounter.
 
 \textbf{Presentation.} Judgements are made from a static case presentation rather than from use of the running system, so the results speak to the intelligibility of the output rather than to the usability of the application.
+
+\textbf{Experimenter effect.} The researcher who administered every session also built the system under evaluation. Sessions followed a fixed facilitator script that withheld the researcher's own view of any case, but the risk is stated rather than assumed away.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 

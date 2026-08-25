@@ -54,6 +54,9 @@ hand-authored, not script-generated, and are NOT recreated by
 | `figures/ch4/fig_ch4_validator_by_split_method.{png,pdf}` | Figure | 4.3 RCA | Validator rate, both splits x both methods, McNemar p | `generate_thesis_figures.py` | `models/rca_comparison_{val,test}.json` | val + test | |
 | `figures/ch4/fig_ch4_top_adjusted_features.{png,pdf}` | Figure | 4.3 RCA | Adjustment frequency, top-5 features | `generate_thesis_figures.py` | `models/rca_evaluation_test.json` | test | |
 | `figures/ch4/fig_ch4_psi_sensitivity.{png,pdf}` | Figure | 4.4 Drift | PSI vs. synthetic shift magnitude, 13 features | `generate_thesis_figures.py` | `models/drift_validation.csv` | val (shifted) | |
+| `figures/ch4/fig_ch4_expert_c1c5_diverging.png` | **Figure 4.16** | 4.8 Expert evaluation | Diverging stacked bars, C1–C5 case-rating items by reconciled verifier status | `Expert_Evaluation_assets/expert_evaluation/scripts/16_fig_table_425_reconciled.py` | `analysis/table_items_by_status_RECONCILED.csv` | expert-eval, 12 participants | Fig. 4.16 |
+| `figures/ch4/fig_ch4_expert_c6_behavioural.png` | Figure | 4.8 Expert evaluation | Behavioural intention (C6) by reconciled verifier status | `.../scripts/15_reanalyze_reconciled.py` | `analysis/results_RECONCILED.json` | expert-eval | |
+| `figures/ch4/fig_ch4_expert_scale_distributions.png` | Figure | 4.8 Expert evaluation | Explanation/trust/adoption diverging bars (E1–E8, T1–T7, A1–A5) | `.../scripts/07_analyze.py` | `analysis/results.json` (unaffected by reconciliation) | expert-eval | |
 
 ### Tables
 
@@ -71,6 +74,7 @@ hand-authored, not script-generated, and are NOT recreated by
 | `tbl_ch4_method_comparison.{csv,md}` | Table | 4.3 RCA | All 5 metrics, both methods, both splits, McNemar p | `export_thesis_tables.py` | `models/rca_comparison_{val,test}.json` | val + test | |
 | `tbl_ch4_tier_sensitivity.{csv,md}` | Table | 4.3 RCA | All 8 sweep configs, both splits | `export_thesis_tables.py` | `models/tier_sensitivity_{val,test}.json` | val + test | |
 | `tbl_ch4_drift_sensitivity.{csv,md}` | Table | 4.4 Drift | PSI at each k-sigma per feature | `export_thesis_tables.py` | `models/drift_validation.csv` | val (shifted) | |
+| `tbl_ch4_expert_items_by_status.csv` | **Table 4.25** | 4.8 Expert evaluation | C1–C5 Likert distributions (median/mean/SD/n1–n5) by reconciled verifier status | `Expert_Evaluation_assets/expert_evaluation/scripts/15_reanalyze_reconciled.py` | `data/responses.xlsx` + `analysis/verifier_reconciliation.csv` | expert-eval, 12 participants | Table 4.25 |
 
 ---
 
