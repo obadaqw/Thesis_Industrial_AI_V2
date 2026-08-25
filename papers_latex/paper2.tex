@@ -162,7 +162,7 @@ To test whether the finding depends on the explanation-guided search, we compare
 
 \subsection{Deployment context}
 
-The framework is deployed as a multi-page application incorporating ISO 9001 process-capability monitoring, SQLite traceability, PSI and Page--Hinkley drift detection~\cite{page1954}, and operator notification. All experiments ran on CPU with no GPU acceleration at any stage. At the default configuration, 147 non-conforming cycles are analysed in approximately 71~s --- \textbf{0.48~s per cycle} including SHAP attribution, LIME explanation, iterative search and verification --- comfortably within an injection molding cycle time. Full sweeps required 2{,}873~s (test) and 1{,}662~s (validation). \TODO{Insert CPU model, core count, RAM, OS.}
+The framework is deployed as a multi-page application incorporating ISO 9001 process-capability monitoring, SQLite traceability, PSI and Page--Hinkley drift detection~\cite{page1954}, and operator notification. All experiments ran on CPU with no GPU acceleration at any stage. At the default configuration, 147 non-conforming cycles are analysed in approximately 71~s --- \textbf{0.48~s per cycle} including SHAP attribution, LIME explanation, iterative search and verification --- comfortably within an injection molding cycle time. Full sweeps required 2{,}873~s (test) and 1{,}662~s (validation). All timings were measured on an Intel Core i5-1135G7 (11th Gen, 4 cores / 8 threads, 2.40~GHz base), 16.0~GB RAM, integrated Intel Iris Xe graphics not invoked for any computation, running \TODO{OS and version}.
 
 \subsection{Metrics and statistics}
 

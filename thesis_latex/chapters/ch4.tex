@@ -37,12 +37,16 @@ Specification
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Processor & \needsdone{\emph{{[}Insert CPU model and core count from the machine used for the final run{]}}} \\
-Memory & \needsdone{\emph{{[}Insert RAM{]}}} \\
+Processor & Intel Core i5-1135G7 (11th Gen, Tiger Lake), 4 cores / 8 threads, base clock 2.40 GHz \\
+Memory & 16.0 GB (15.7 GB usable) \\
+Graphics & Intel Iris Xe, integrated; not used for computation (see note below) \\
+System type & 64-bit (x64) \\
 Operating system & \needsdone{\emph{{[}Insert OS and version{]}}} \\
 Python & 3.11 (as pinned in \texttt{Dockerfile}) \\
 scikit-learn, XGBoost, SHAP, LIME, statsmodels & Versions pinned in \texttt{requirements.txt}; reproduced in Appendix D \\
 \end{longtable}
+
+The Iris Xe graphics unit is the CPU's integrated GPU; it was not invoked for any computation in this work. It is listed for completeness and does not qualify the claim above that no GPU acceleration was used at any stage.
 
 \hypertarget{runtimes}{%
 \subsection{Runtimes}\label{runtimes}}

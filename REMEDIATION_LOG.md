@@ -133,3 +133,44 @@ opportunistically, flagged here in case this was not wanted:**
 undefined references, 201 pages (was 200 after Task 1).
 
 **Files touched:** `thesis_latex/chapters/ch4.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 3 — Hardware specs
+
+**Status: done; OS still open (needs author input).**
+
+Inserted into `thesis_latex/chapters/ch4.tex` §4.1.1 Table 4.1 and
+`papers_latex/paper2.tex` §3.8, as supplied directly by the author (this is
+first-person testimony about which machine was used, not a repo artefact
+lookup, so it is not subject to Rule 1's artefact-citation requirement the
+way a computed result would be):
+- Processor: Intel Core i5-1135G7 (11th Gen, Tiger Lake), 4 cores / 8
+  threads, base clock 2.40 GHz
+- Memory: 16.0 GB (15.7 GB usable)
+- Graphics: Intel Iris Xe, integrated, not used for computation
+- System type: 64-bit (x64)
+- Operating system: **left as `\needsdone{}` / `\TODO{}` — not supplied,
+  needs the author's input.**
+
+Added one sentence in both places clarifying that the Iris Xe unit is
+listed for completeness and was not invoked for computation, so it does not
+contradict the existing "no GPU acceleration was used at any stage" claim.
+
+**Checked whether the "three to four hours" total-runtime claim
+(`thesis_latex/chapters/ch3.tex`, §3.8 Orchestration) is measured or
+estimated.** No artefact records a single end-to-end wall-clock time for
+`scripts/run_all_evaluations.sh`; Table 4.2's per-stage timings sum to
+roughly two hours from the stages that report a number, with the
+data-pipeline and training stages reported only as "seconds" / "minutes"
+(unspecified) and no figure at all for tree-depth verification or drift
+validation. The claim was therefore an approximation, not a measured
+total — added a clause saying so rather than re-labelling the number itself
+(Rule 2: not re-running the pipeline to get an exact figure; Rule 1: not
+inventing a precise total either).
+
+**Verification.** Thesis: 2-pass XeLaTeX, exit 0, 201 pages, no errors.
+paper2: 2-pass pdfLaTeX, exit 0, 16 pages (matches documented baseline).
+
+**Files touched:** `thesis_latex/chapters/ch4.tex`, `thesis_latex/chapters/ch3.tex`,
+`papers_latex/paper2.tex`, `thesis_latex/main.pdf`, `papers_latex/paper2.pdf`.
