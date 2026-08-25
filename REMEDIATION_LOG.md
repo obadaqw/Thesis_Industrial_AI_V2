@@ -52,3 +52,84 @@ out of scope for Task 1).
 
 **Files touched:** `thesis_latex/references.tex`, `scripts/fix_reference_dois.py` (new),
 `thesis_latex/main.pdf` (recompiled).
+
+---
+
+## Task 2 — Fill remaining data tables in ch4.tex
+
+**Status: done** (plus two items filled beyond the task's explicit list — see note).
+
+**Table 4.10 — SHAP–LIME rank agreement (lines 536–539).** All four rows were
+placeholders, not just `spearman_r_std`/`top5_overlap_mean/std` as the task
+description implied — `spearman_r_mean` was also unfilled. Source:
+`thesis_assets/data/shap_lime_agreement.json`:
+- `spearman_r_mean` = 0.6333
+- `spearman_r_std` = 0.2047
+- `top5_overlap_mean` = 4.02
+- `top5_overlap_std` = 0.6224
+
+**Table 4.11 — LIME repeatability (lines 567–568).** Source:
+`thesis_assets/data/lime_stability.json`:
+- `top5_overlap_with_first_run_mean` = 5.0
+- max of `coefficient_std_by_feature` = 0.004470 (key: "CPn - Screw position at the end of hold pressure")
+
+Added one sentence noting that `lime_stability.json` does not record
+per-run coefficient *sign*, so Task 2's requested sign-flip check cannot be
+answered from this artefact (per Rule 1: report, don't estimate). What the
+artefact does establish — `top5_overlap_with_first_run` = [5,5,5,5,5,5,5,5,5,5]
+and `top5_feature_frequency_across_runs` — is that the selected top-5 *set*
+was identical across all 10 runs.
+
+**Table 4.15 — top-adjusted parameters (lines 750–754).** Source:
+`models/rca_evaluation_test.json` → `top_adjusted_features`:
+Melt temperature 66, APVs (specific injection pressure peak) 54, SKx
+(closing force) 17, Mm (torque mean) 1, Mold temperature 1.
+
+**Checked whether Table 4.15 tracks the global SHAP ranking, as the task
+asked — it does not, and the surrounding claim (previously "the distribution
+is expected to track the global SHAP ranking...") has been rewritten to
+report and explain what is observed instead of asserting what was
+predicted.** Traced the mechanism through the source: `top_feature` in
+`scripts/evaluate_rca.py` is the feature `src/counterfactual_rca.py`'s
+`_build_adjustments` ranks first after sorting by \emph{real-unit} delta
+magnitude, not by \textbar SHAP\textbar. Tier 1 moves all five SHAP-selected
+features by an identical standardised step each iteration, so converting
+back to real units multiplies that shared movement by each feature's raw
+standard deviation (`thesis_assets/data/feature_specification.json`). Melt
+temperature (σ=5.62) and specific injection pressure (σ=25.52) have two of
+the three largest raw standard deviations of the 13 parameters, against
+0.43 and 0.34 for cycle time and plasticizing time (the two parameters that
+head the global SHAP ranking) — which is why they dominate Table 4.15
+despite ranking eighth and unranked-in-top-5 respectively by mean
+\textbar SHAP\textbar. This causal account is grounded in the code path and
+the artefact's std values, not asserted as the sole explanation; local
+per-cycle SHAP selection frequency (vs. the global training-split average)
+is named as a second, unquantified contributing factor.
+
+**§4.3.4 timing values.** Checked lines 592–597 (`SHAP calls timed`, `SHAP
+mean time per call`, etc.) — already filled with real values, not
+placeholders. No `needsdone` present in this subsection. Task description's
+premise did not hold; no action needed or taken.
+
+**Beyond the explicit task list — two more `needsdone` cells in ch4.tex
+fell into the same "insert from a named artefact" pattern and were fixed
+opportunistically, flagged here in case this was not wanted:**
+
+- Line 1016 (McNemar validation-split contingency table): source
+  `models/rca_comparison_val.json` → `mcnemar_test.contingency`
+  (`a_both`=18, `b_greedy_only`=3, `c_rca_only`=1, `d_neither`=125).
+  Cross-checked the `a_both`/`b_greedy_only`/`c_rca_only`/`d_neither` →
+  table-cell mapping against the already-published test-split table (14/2/7/124)
+  before trusting it for validation, and cross-checked the resulting row/column
+  totals (19, 128, 21, 126) against `rca_comparison_val.json`'s independently
+  reported `validator_confirmed` counts (3-tier: 16, resolved-only; Greedy: 18,
+  resolved-only) plus the 3 unresolved Tier-0 cycles on this split (147 total,
+  144 resolved — validation's unresolved count differs from test's 7). All
+  values reconcile exactly.
+- Line 1403 (PSI table, "SKs -- Clamping force peak" at k=3): source
+  `thesis_assets/tables/csv/tbl_ch4_drift_sensitivity.csv`, value 6.6504.
+
+**Verification.** 2-pass XeLaTeX compile: exit 0, no fatal errors, no
+undefined references, 201 pages (was 200 after Task 1).
+
+**Files touched:** `thesis_latex/chapters/ch4.tex`, `thesis_latex/main.pdf`.

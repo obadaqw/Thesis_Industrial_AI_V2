@@ -533,10 +533,10 @@ Value
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-Mean Spearman r (SHAP rank vs.~LIME rank) & \needsdone{\emph{{[}Insert \texttt{spearman\_r\_mean} from artefact{]}}} \\
-Std. dev. of Spearman r & \needsdone{\emph{{[}Insert \texttt{spearman\_r\_std}{]}}} \\
-Mean top-5 overlap (of 5) & \needsdone{\emph{{[}Insert \texttt{top5\_overlap\_mean}{]}}} \\
-Std. dev. of top-5 overlap & \needsdone{\emph{{[}Insert \texttt{top5\_overlap\_std}{]}}} \\
+Mean Spearman r (SHAP rank vs.~LIME rank) & 0.6333 \\
+Std. dev. of Spearman r & 0.2047 \\
+Mean top-5 overlap (of 5) & 4.02 \\
+Std. dev. of top-5 overlap & 0.6224 \\
 \end{longtable}
 
 LIME's repeatability was assessed separately by re-running the explainer ten times on a single fixed test cycle, deliberately bypassing the result cache so that each run performs fresh stochastic perturbation sampling.
@@ -564,13 +564,13 @@ Value
 \bottomrule\noalign{}
 \endlastfoot
 Number of runs & 10 \\
-Mean top-5 overlap with first run (of 5) & \needsdone{\emph{{[}Insert \texttt{top5\_overlap\_with\_first\_run\_mean}{]}}} \\
-Largest per-feature coefficient standard deviation & \needsdone{\emph{{[}Insert max of \texttt{coefficient\_std\_by\_feature}{]}}} \\
+Mean top-5 overlap with first run (of 5) & 5.0 \\
+Largest per-feature coefficient standard deviation & 0.004470 (CPn -- Screw position at end of hold pressure) \\
 \end{longtable}
 
 Two things matter about these measurements, whichever way the numbers fall.
 
-The \textbf{stability of the top-five set is the property the engine actually depends on}, not the stability of the coefficient magnitudes. Tier 1 uses LIME only for the \emph{sign} of each coefficient on five features that SHAP has already selected. Coefficient magnitude variation across runs is therefore tolerable; sign instability would not be, since it would make the recommended direction of adjustment non-deterministic.
+The \textbf{stability of the top-five set is the property the engine actually depends on}, not the stability of the coefficient magnitudes. Tier 1 uses LIME only for the \emph{sign} of each coefficient on five features that SHAP has already selected. Coefficient magnitude variation across runs is therefore tolerable; sign instability would not be, since it would make the recommended direction of adjustment non-deterministic. \texttt{lime\_stability.json} does not record each run's per-feature coefficient sign directly, so a sign-flip count cannot be read off it; what it does establish is that the \emph{set} of five selected features was perfectly stable --- \texttt{top5\_overlap\_with\_first\_run} is 5 of 5 on every one of the ten runs, and \texttt{top5\_feature\_frequency\_across\_runs} confirms each of the same five features (cycle time, plasticizing time, filling time, mold temperature, closing force) recurs in all ten. Sign stability on that fixed set is not separately verified by this artefact and is not claimed here.
 
 \textbf{TreeSHAP contributes no stochastic variation at all.} Because it computes exact Shapley values rather than sampling them, repeated attribution of the same cycle returns bit-identical results. All variability in the explanation layer originates in LIME. This asymmetry is the practical justification for the division of labour: the component responsible for \emph{which} parameters to touch is deterministic, and only the component responsible for \emph{which way} is stochastic.
 
@@ -747,14 +747,14 @@ Parameter & Times selected as top-adjusted feature \\
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\needsdone{\emph{{[}Insert rank 1 parameter{]}}} & \needsdone{\emph{{[}Insert count{]}}} \\
-\needsdone{\emph{{[}Insert rank 2 parameter{]}}} & \needsdone{\emph{{[}Insert count{]}}} \\
-\needsdone{\emph{{[}Insert rank 3 parameter{]}}} & \needsdone{\emph{{[}Insert count{]}}} \\
-\needsdone{\emph{{[}Insert rank 4 parameter{]}}} & \needsdone{\emph{{[}Insert count{]}}} \\
-\needsdone{\emph{{[}Insert rank 5 parameter{]}}} & \needsdone{\emph{{[}Insert count{]}}} \\
+Melt temperature & 66 \\
+APVs -- Specific injection pressure peak value & 54 \\
+SKx -- Closing force & 17 \\
+Mm -- Torque mean value current cycle & 1 \\
+Mold temperature & 1 \\
 \end{longtable}
 
-The distribution is expected to track the global SHAP ranking of §4.3.1, since Tier 1 selects features by local \textbar SHAP\textbar{} and the local rankings aggregate toward the global one. The interpretive question, addressed in §5.1, is whether the parameters the engine most often reaches for are the ones a process engineer would reach for --- the timings that dominate the SHAP ranking, or the temperatures and pressures that dominate conventional molding troubleshooting practice.
+\textbf{The distribution does not track the global SHAP ranking of §4.3.1.} Melt temperature, selected most often (66 of 140 resolved cases), ranks eighth of thirteen in mean \textbar SHAP\textbar{}; the two parameters that head the global ranking, cycle time and plasticizing time, do not appear among the five most frequently adjusted parameters at all. This is a consequence of what Table 4.15 actually measures. \texttt{scripts/evaluate\_rca.py} records, for each resolved cycle, the feature with the largest adjustment once \texttt{src/counterfactual\_rca.py}'s \texttt{\_build\_adjustments} sorts the recipe by the absolute size of \emph{delta in real engineering units} --- not by \textbar SHAP\textbar{}. Tier 1's search moves the five SHAP-selected features together by the same standardised step every iteration until the cycle is accepted, so their standardised-space deltas are comparable in magnitude by construction; converting that shared standardised movement back to real units multiplies it by each feature's raw standard deviation (\texttt{thesis\_assets/data/feature\_specification.json}). Melt temperature and specific injection pressure carry two of the three largest raw standard deviations of all thirteen parameters (5.62\textdegree{}C and 25.52 respectively, against 0.43 s for cycle time and 0.34 s for plasticizing time), so the same standardised step produces a far larger reported real-unit adjustment for them whenever they are among the five features locally selected on a given cycle. Table 4.15 therefore reports which parameter the engine changes by the largest margin, not which parameter it considers most informative --- the two need not agree, and here they diverge sharply. The interpretive question, addressed in §5.1, is accordingly sharper than "does the engine reach for the informative parameters": it is whether the parameters the engine recommends changing by the largest margin are the ones a process engineer would reach for --- the timings that dominate informativeness, or the temperatures and pressures that dominate the magnitude of the recommended adjustment.
 
 Mean sparsity across resolved test-split cases is \textbf{4.88 features} of a possible five (§4.5.3), so the engine is using nearly its full Tier-1 budget on almost every cycle. Recipes with four rather than five adjustments occur where a selected feature's LIME coefficient produced no net movement before acceptance.
 
@@ -1013,7 +1013,24 @@ The comparison concerns paired binary outcomes --- each non-conforming cycle is 
 
 \textbf{McNemar exact test, test split: statistic = 2.0, \emph{p} = 0.1797.} Not significant at α = 0.05.
 
-\textbf{McNemar exact test, validation split: \emph{p} = 0.625.} Not significant at α = 0.05. \needsdone{\emph{{[}Insert the validation contingency table from \texttt{models/rca\_comparison\_val.json} → \texttt{mcnemar\_test.contingency}.{]}}}
+\begin{longtable}[]{@{}llll@{}}
+\caption{McNemar contingency table, validation split, per-sample verifier outcomes for the two methods.}\label{tab:4-19b}\\
+\toprule\noalign{}
+& Ablation confirmed & Ablation not confirmed & Row total \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+& Ablation confirmed & Ablation not confirmed & Row total \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{3-tier confirmed} & 18 & 1 & 19 \\
+\textbf{3-tier not confirmed} & 3 & 125 & 128 \\
+\textbf{Column total} & 21 & 126 & 147 \\
+\end{longtable}
+
+\textbf{McNemar exact test, validation split: statistic = 1.0, \emph{p} = 0.625.} Not significant at α = 0.05. The validation split has three Tier-0 already-conforming cycles rather than test's seven (147 total, 144 resolved), which is why the row and column totals here exceed the resolved-only confirmed counts of §4.5.1 (16 and 18) by three rather than by seven.
 
 \textbf{Convention used.} The test operates on the raw per-sample verifier flag. The seven Tier-0 already-conforming cycles carry a positive flag for \textbf{both} methods, because the engine returns \texttt{validator\_ok\ =\ True} for a cycle it declines to modify. They therefore contribute to the concordant ``both confirmed'' cell (14) and do not enter either discordant cell. Since McNemar conditions only on the discordant cells, these seven cases have \textbf{no effect on the statistic or the p-value}. The aggregate confirmation rates of §4.5.1 and Table 4.18, by contrast, are computed over resolved cases only and exclude them --- which is why the row totals here (16 and 21) exceed the confirmed counts reported there (9 and 14) by exactly seven.
 
@@ -1400,7 +1417,7 @@ time\_to\_fill & 0.6478 & 0.0195 & 7.6032 & 7.5715 & 7.6140 \\
 ZDx -- Plasticizing time & 0.2353 & 0.0512 & 2.9142 & 7.6622 & 8.2924 \\
 ZUx -- Cycle time & 0.8592 & 0.0362 & 6.0487 & 5.7814 & 8.1222 \\
 SKx -- Closing force & 0.4291 & 0.0573 & 1.5497 & 4.2614 & 7.3632 \\
-SKs -- Clamping force peak & 0.4200 & 0.0133 & 2.9266 & 3.9492 & \needsdone{\emph{{[}see artefact{]}}} \\
+SKs -- Clamping force peak & 0.4200 & 0.0133 & 2.9266 & 3.9492 & 6.6504 \\
 APVs -- Spec. inj. pressure peak & 0.3592 & 0.0257 & 1.9440 & 4.2252 & 4.8287 \\
 CPn -- Screw position & 0.3198 & 0.0321 & 1.4790 & 3.7901 & 4.8616 \\
 SVo -- Shot volume & 0.3090 & 0.0183 & 1.6420 & 4.8940 & 7.1315 \\
