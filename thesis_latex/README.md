@@ -78,11 +78,51 @@ happened the first time and how they were fixed:
 
 ## Known placeholders still in the text
 
-Search the project for `[Insert` and `TODO` — these mark exactly the same gaps
-flagged in the chat conversation that produced this thesis: supervisor name,
-submission date, CPU/RAM specs (§4.1.1), several `xai_timing.json`-sourced
-values in §4.3.3, the Palestinian GDP statistic in §1.1, and the expert
-evaluation results in §4.8 (currently a full placeholder section).
+Regenerated 2026-08-25 from `grep -rn 'needsdone\|\[Insert\|TODO' thesis_latex/`
+(excluding this file and the auto-generated `main.aux`). Placeholder text
+renders yellow-highlighted (`\needsdone{}`, defined in `preamble.tex`) so
+every one is visible on sight in the compiled PDF. This supersedes the
+previous version of this section, which predated §4.8 being written and
+incorrectly described it as "currently a full placeholder section."
+
+**Needs the author's personal input (not sourceable from a repository artefact):**
+- Supervisor name/title and submission month/year — `frontmatter/titlepage.tex`
+- Full acknowledgements text — `frontmatter/acknowledgements.tex`
+- Participant consent-form supervisor name and researcher contact e-mail —
+  `appendices/appC.tex` (two occurrences)
+- Operating system and version used for the final run — `chapters/ch4.tex`
+  §4.1.1 (processor, memory, graphics and system type are already filled)
+- AI-tool usage date ranges for Claude, Claude Code and the Groq API, plus
+  any other tool used — `appendices/appG.tex` §G.2 (four occurrences)
+- Arabic abstract reviewer name/role, and the Appendix C Arabic-column
+  reviewer name/role — `appendices/appG.tex` §G.3.6 (three occurrences;
+  two record the same underlying fact in two places — the narrative
+  paragraph and the summary table)
+
+**Needs a citable source, not just a personal fact:**
+- The plastics-sector GDP contribution statistic in ch1.tex §1.1. The
+  research proposal's uncited ~15% figure looks inconsistent with published
+  estimates of Palestinian manufacturing as a whole and should not be
+  reproduced without a Palestinian Central Bureau of Statistics source or
+  equivalent — this needs a citation search, not a personal fact.
+
+**Needs a live screenshot from a running Streamlit session:**
+- Seven application-page screenshots — `appendices/appF.tex` (Model Forge,
+  XAI Lab, RCA Investigator, Digital Twin, Smart Reports, ISO 9001
+  Dashboard, Drift Monitor, Cycle History; see
+  `thesis_assets/figures/appendix/README.md`'s checklist).
+
+**Standing process reminders, not fill-in-blanks (left in place deliberately):**
+- `appendices/appG.tex` §G.1: instructs re-verifying the AI-declaration
+  structure against the university's current policy before submission.
+- `appendices/appG.tex` §G.4: instructs adding further representative
+  prompts if the policy requires broader coverage.
+- `appendices/appA.tex` Table A.2 caption: states the controllability
+  classification is inferred rather than verified against controller
+  documentation. This is deliberate hedging language rather than a value
+  to fill in; whether to de-highlight it once the author has judged the
+  caveat unnecessary, or leave it highlighted as a permanent caution, is
+  an open editorial call this pass did not resolve.
 
 ## Upgrading the bibliography to biblatex later (optional)
 

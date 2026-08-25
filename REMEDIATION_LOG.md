@@ -498,3 +498,40 @@ Confirmed via `diff` and `git status` rather than a build.
 **Files touched:** `Expert_Evaluation_assets/expert_evaluation/PROVENANCE.md` (new),
 `Expert_Evaluation_assets/FINDINGS.md`, `Expert_Evaluation_assets/README.md`,
 `Expert_Evaluation_assets/thesis_integration.md` (all three replaced with pointers).
+
+---
+
+## Task 11 — Rewrite `thesis_latex/README.md`'s placeholder section
+
+**Status: done.**
+
+The previous "Known placeholders still in the text" section pre-dated §4.8
+being written and incorrectly called it "currently a full placeholder
+section" — stale since the expert-evaluation integration several tasks ago
+in this remediation effort.
+
+Regenerated from `grep -rn 'needsdone|\[Insert|TODO' thesis_latex/`
+(excluding `README.md` itself and the auto-generated `main.aux`).
+Rewrote the section into four categories rather than a flat list: needs
+the author's personal input (titlepage, acknowledgements, appC.tex ×2,
+ch4.tex OS field, appG.tex AI-tool date ranges ×4, appG.tex Arabic-reviewer
+names ×3); needs a citable source rather than a personal fact (ch1.tex §1.1
+GDP statistic); needs a live Streamlit screenshot (appF.tex ×7); and
+standing process reminders that are not fill-in-blanks and were left in
+place deliberately (appG.tex §G.1 and §G.4 meta-instructions, and appA.tex
+Table A.2's inferred-not-verified caveat, which reads as permanent hedging
+language rather than a value to fill in).
+
+**Known staleness risk flagged rather than silently left:** Task 14 (later
+in this list) fills the titlepage supervisor name and drafts
+acknowledgements, which will make part of this list stale again
+immediately after. Rather than pre-empting that here, Task 14's own commit
+should also touch this section if it changes what's actually still open —
+noted here as a forward pointer so it isn't missed.
+
+**Verification.** Documentation-only change; no LaTeX content touched
+(the placeholders themselves are untouched, only the README's description
+of them), so no recompile is needed. Spot-checked the regenerated list
+against the raw grep output line by line before writing it.
+
+**Files touched:** `thesis_latex/README.md`.
