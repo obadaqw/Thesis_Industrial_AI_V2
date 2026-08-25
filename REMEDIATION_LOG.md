@@ -535,3 +535,59 @@ of them), so no recompile is needed. Spot-checked the regenerated list
 against the raw grep output line by line before writing it.
 
 **Files touched:** `thesis_latex/README.md`.
+
+---
+
+## Task 13 — Appendix D table-number fix and audit
+
+**Status: done, task's stated premise did not hold; found and fixed a
+different real error in the same audit.**
+
+**Checked the task's specific claim first.** `appD.tex`'s Chapter 4
+figures/tables tables (`tab:d-3`, `tab:d-4`) are both headed with a column
+literally titled **"Section"** (confirmed by reading the table headers),
+and every single row in both tables — 21 figure rows, 13 table rows — gives
+a section number, never a figure/table number. `tbl_ch4_expert_items_by_status`'s
+"4.8.4" is therefore consistent with the column's own definition and with
+every other row, not an error. Independently verified §4.8.4 actually is
+"Case Ratings — the Central Result" via `main.aux`
+(`\newlabel{sec:case-ratings-central}{{4.8.4}...}`), which is indeed the
+subsection where both this table and `fig_ch4_expert_c1c5_diverging` are
+placed in `ch4.tex`. No change made to this row — changing it as instructed
+would have introduced an inconsistency into a currently-correct table.
+
+**Audited the rest of Appendix D's stated section numbers against `main.aux`
+anyway, since the task asked for the audit regardless of the specific claim's
+validity.** Wrote a script parsing `ch4.tex` for every `\includegraphics{figures/ch4/*.pdf}`
+and every `\label{tab:4-N}`, recording the nearest preceding `\hypertarget`,
+then cross-referencing each hypertarget's resolved section number in
+`main.aux`. Checked all 21 figure rows and all 13 table rows in `tab:d-3`/`tab:d-4`
+plus the three §4.8 expert-eval rows individually (their hypertarget
+names don't match cleanly via the automated script, so verified by hand:
+§4.8.4 case ratings, §4.8.5 "Behavioural Intention (C6)", §4.8.7
+"Explanation, Trust, and Adoption" — all three match `appD.tex` exactly).
+
+**Found one genuine error:** `fig_ch4_method_comparison_metrics` was
+listed at **§4.5.5**, but the actual `\includegraphics` call for this
+figure (`ch4.tex` line 978) sits between the `comparison-against-the-centroid-ablation`
+hypertarget (line 913) and the next hypertarget `statistical-significance`
+(line 998) — i.e. inside **§4.5.3** ("Comparison Against the Centroid
+Ablation"), the same section as the correctly-numbered
+`fig_ch4_validator_by_split_method` row directly below it. §4.5.5 ("Where
+Each Method Wins") is a real section but is not where this figure is
+placed. Corrected `4.5.5` → `4.5.3`.
+
+`tbl_ch4_tier_sensitivity`'s row states section "4.6" (the parent section,
+not a subsection like "4.6.1") — checked this deliberately since it looked
+unusual: this single MANIFEST row legitimately covers content from both
+§4.6.1 (`tab:4-21`/`tab:4-22`, the five-threshold sweep) and §4.6.2
+(`tab:4-23`, the iteration-budget sweep), matching its own description
+"All eight sweep configurations" (5 + 3) and `CAPTIONS.md`'s identical
+framing — citing the shared parent section is correct here, not an
+oversight.
+
+No other mismatches found across the 34 audited rows.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 202 pages (unchanged).
+
+**Files touched:** `thesis_latex/appendices/appD.tex`, `thesis_latex/main.pdf`.
