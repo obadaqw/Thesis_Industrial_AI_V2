@@ -174,3 +174,40 @@ paper2: 2-pass pdfLaTeX, exit 0, 16 pages (matches documented baseline).
 
 **Files touched:** `thesis_latex/chapters/ch4.tex`, `thesis_latex/chapters/ch3.tex`,
 `papers_latex/paper2.tex`, `thesis_latex/main.pdf`, `papers_latex/paper2.pdf`.
+
+---
+
+## Task 4 — "Five deviations" → "four deviations"
+
+**Status: done.**
+
+Source: `thesis_assets/tables/csv/tbl_ch3_hyperparameter_provenance.csv` —
+3 rows `Identical` (`n_estimators`, `min_samples_leaf`, `min_samples_split`),
+4 rows `Deviation` (`criterion`, `max_depth`, ensemble type, evaluation
+protocol), 1 row `Equivalent` (features per split — both evaluate to 3), 1
+row `Addition` (`random_state`, not specified upstream). Four is the correct
+count of `Deviation`-status rows.
+
+Tree-wide grep for `five deviation|five documented|5 deviations|five
+hyperparameter deviation|five documented differences` found 10 instances
+across 8 files (2 more files than the task's named list of ch1/ch5/paper2):
+`thesis_latex/appendices/appB.tex:194`, `ch1.tex:80` (§1.4 Objective 2),
+`ch1.tex:125` (Contribution 5), `ch3.tex:945`, `ch4.tex:356`, `ch5.tex:37`,
+`ch5.tex:307` (L4), `ch6.tex:98` (C7), `papers_latex/paper2.tex:108`
+(Materials and Methods) and `:226` (Results). All 10 changed "five" →
+"four"; re-ran the grep afterward and it returns nothing.
+
+Note on `paper2.tex:108`: its own prose already enumerates exactly four
+things (criterion; ensemble-type substitution; the consequent
+features-per-split change, described but not itself double-counted as a
+fifth deviation; and `max_depth` as "a further, distinct deviation") while
+the sentence introducing them said "Five" — the correction to "Four" makes
+the stated count match what the paragraph actually lists, independently of
+the CSV cross-check.
+
+**Verification.** Thesis: 2-pass XeLaTeX, exit 0, 201 pages. paper2:
+2-pass pdfLaTeX, exit 0, 16 pages (baseline).
+
+**Files touched:** `thesis_latex/appendices/appB.tex`,
+`thesis_latex/chapters/{ch1,ch3,ch4,ch5,ch6}.tex`,
+`papers_latex/paper2.tex`, `thesis_latex/main.pdf`, `papers_latex/paper2.pdf`.
