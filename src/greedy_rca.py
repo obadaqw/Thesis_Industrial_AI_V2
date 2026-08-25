@@ -52,40 +52,75 @@ class GreedyCounterfactual:
         self,
         confidence_threshold: float = CONFIDENCE_THRESHOLD,
         max_iter: int = MAX_ITER,
+        model=None, scaler=None, feature_names=None,
+        X_train=None, y_train=None, target_classes=None,
+        validator=None,
     ):
+        """
+        model, scaler, feature_names, X_train, y_train, target_classes,
+        validator: optional overrides so this baseline can be run against a
+        champion/dataset other than the thesis's own (e.g. an
+        external-validity probe on a second dataset). Left at their
+        defaults, every one of these falls back to the exact disk paths and
+        hardcoded values used before this parameter existed, so default
+        behaviour (and every existing computed result) is unchanged.
+        """
         self.confidence_threshold = confidence_threshold
         self.max_iter             = max_iter
+        self.target_classes       = set(target_classes) if target_classes is not None else set(TARGET_CLASSES)
 
-        self.model         = joblib.load(os.path.join(MODELS_DIR, "current_model.pkl"))
-        self.scaler        = joblib.load(os.path.join(MODELS_DIR, "scaler.pkl"))
-        self.feature_names = joblib.load(os.path.join(MODELS_DIR, "feature_names.pkl"))
+        self.model         = model if model is not None else joblib.load(os.path.join(MODELS_DIR, "current_model.pkl"))
+        self.scaler        = scaler if scaler is not None else joblib.load(os.path.join(MODELS_DIR, "scaler.pkl"))
+        self.feature_names = feature_names if feature_names is not None else joblib.load(os.path.join(MODELS_DIR, "feature_names.pkl"))
 
-        X_train_df  = pd.read_csv(os.path.join(PROCESSED_DIR, "X_train.csv"))
-        y_train_raw = pd.read_csv(os.path.join(PROCESSED_DIR, "y_train.csv")).values.ravel()
-        y_train     = y_train_raw - 1 if y_train_raw.min() > 0 else y_train_raw
+        if X_train is not None and y_train is not None:
+            X_train = np.asarray(X_train)
+            y_train = np.asarray(y_train)
+        else:
+            X_train_df  = pd.read_csv(os.path.join(PROCESSED_DIR, "X_train.csv"))
+            y_train_raw = pd.read_csv(os.path.join(PROCESSED_DIR, "y_train.csv")).values.ravel()
+            y_train     = y_train_raw - 1 if y_train_raw.min() > 0 else y_train_raw
+            X_train     = X_train_df.values
 
-        X_train = X_train_df.values
-        good_mask = np.isin(y_train, list(TARGET_CLASSES))
+        good_mask = np.isin(y_train, list(self.target_classes))
         self.centroid = X_train[good_mask].mean(axis=0)
         self.X_train  = X_train
         self.y_train  = y_train
 
-        self.validator = MLPClassifier(
-            hidden_layer_sizes=(100, 50), max_iter=1000,
-            random_state=7, early_stopping=True, n_iter_no_change=20
-        )
-        self.validator.fit(X_train, y_train)
+        if validator is not None:
+            self.validator = validator
+        else:
+            self.validator = MLPClassifier(
+                hidden_layer_sizes=(100, 50), max_iter=1000,
+                random_state=7, early_stopping=True, n_iter_no_change=20
+            )
+            self.validator.fit(X_train, y_train)
 
     def _confidence(self, x_scaled):
         proba = self.model.predict_proba(x_scaled.reshape(1, -1))[0]
-        return float(proba[1] + proba[2])
+        return float(sum(proba[c] for c in self.target_classes))
 
     def _is_accepted(self, x_scaled):
         return self._confidence(x_scaled) >= self.confidence_threshold
 
     def _validate(self, x_scaled):
         pred = int(self.validator.predict(x_scaled.reshape(1, -1))[0])
-        return pred in TARGET_CLASSES
+        return pred in self.target_classes
+
+    def _search(self, x_scaled):
+        """Greedy centroid search in already-scaled space. Returns
+        {"success": bool, "cf_scaled": ndarray} — same shape of contract as
+        CounterfactualRCA._tier1/_tier2, so external callers operating in
+        scaled space (e.g. an external-validity probe) can drive the search
+        directly without needing a real-unit DataFrame round-trip."""
+        x = x_scaled.copy()
+        for _ in range(self.max_iter):
+            directions = np.sign(self.centroid - x)
+            x += directions * STEP
+            x  = np.clip(x, -1.0, 1.0)
+            if self._is_accepted(x):
+                return {"success": True, "cf_scaled": x}
+        return {"success": False}
 
     def analyze(self, x_real_df: pd.DataFrame) -> dict:
         """
@@ -95,38 +130,37 @@ class GreedyCounterfactual:
         x_scaled = self.scaler.transform(x_real_df)[0]
         proba    = self.model.predict_proba(x_scaled.reshape(1, -1))[0]
         pred     = int(self.model.predict(x_scaled.reshape(1, -1))[0])
-        conf     = float(proba[1] + proba[2])
+        conf     = float(sum(proba[c] for c in self.target_classes))
 
         if self._is_accepted(x_scaled):
             return {
                 "tier": 0, "status": "already_acceptable",
                 "prediction": pred, "proba": proba.tolist(), "confidence": conf,
                 "adjustments": [], "validator_ok": True, "cf_confidence": conf,
+                "cf_scaled": None,
                 "message": f"Already meets threshold (P{{Acc,Target}}={conf:.1%}).",
             }
 
-        x = x_scaled.copy()
-        for _ in range(self.max_iter):
-            directions = np.sign(self.centroid - x)
-            x += directions * STEP
-            x  = np.clip(x, -1.0, 1.0)
-            if self._is_accepted(x):
-                cf_conf = self._confidence(x)
-                vok     = self._validate(x)
-                adj     = self._build_adjustments(x_real_df, x)
-                return {
-                    "tier": 1, "status": "resolved",
-                    "prediction": pred, "proba": proba.tolist(), "confidence": conf,
-                    "adjustments": adj, "validator_ok": vok,
-                    "cf_confidence": round(cf_conf, 4),
-                    "message": (f"Greedy (all features → centroid): {len(adj)} adjustments. "
-                                f"CF confidence={cf_conf:.1%}. "
-                                f"Validator: {'confirmed' if vok else 'unconfirmed'}."),
-                }
+        r = self._search(x_scaled)
+        if r["success"]:
+            x = r["cf_scaled"]
+            cf_conf = self._confidence(x)
+            vok     = self._validate(x)
+            adj     = self._build_adjustments(x_real_df, x)
+            return {
+                "tier": 1, "status": "resolved",
+                "prediction": pred, "proba": proba.tolist(), "confidence": conf,
+                "adjustments": adj, "validator_ok": vok,
+                "cf_confidence": round(cf_conf, 4), "cf_scaled": x,
+                "message": (f"Greedy (all features → centroid): {len(adj)} adjustments. "
+                            f"CF confidence={cf_conf:.1%}. "
+                            f"Validator: {'confirmed' if vok else 'unconfirmed'}."),
+            }
 
         return {
             "tier": 3, "status": "escalate",
             "prediction": pred, "proba": proba.tolist(), "confidence": conf,
+            "cf_scaled": None,
             "adjustments": [], "validator_ok": False, "cf_confidence": 0.0,
             "message": "Greedy: no counterfactual found within bounds.",
         }

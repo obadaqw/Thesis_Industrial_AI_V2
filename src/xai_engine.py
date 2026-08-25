@@ -16,15 +16,29 @@ CLASS_NAMES = ['Waste', 'Acceptable', 'Target', 'Inefficient']
 
 
 class XAIEngine:
-    def __init__(self):
+    def __init__(self, model=None, X_train=None, target_class_idx=None, class_names=None):
+        """
+        model, X_train, target_class_idx, class_names: optional overrides so this
+        engine can be pointed at a model/dataset other than the thesis's own
+        champion and training split (e.g. an external-validity probe on a second
+        dataset). Left at their defaults, behaviour is unchanged: the champion
+        and training split load from the same on-disk paths as before, and the
+        target class is auto-detected exactly as before.
+        """
         print("🧠 Initializing XAI Engine (SHAP + LIME, Differential Mode)...")
-        self.model = joblib.load(os.path.join(MODELS_DIR, "current_model.pkl"))
-        self.X_train = pd.read_csv(os.path.join(PROCESSED_DIR, "X_train.csv"))
+        self.model = model if model is not None else joblib.load(os.path.join(MODELS_DIR, "current_model.pkl"))
+        if X_train is not None:
+            self.X_train = X_train if isinstance(X_train, pd.DataFrame) else pd.DataFrame(X_train)
+        else:
+            self.X_train = pd.read_csv(os.path.join(PROCESSED_DIR, "X_train.csv"))
         self.feature_names = list(self.X_train.columns)
 
-        # Model class 2 = original quality 3 (Target). Explain contributions
-        # toward Target class so deltas show what prevents a sample reaching it.
-        self.target_class_idx = int(np.where(self.model.classes_ == 2)[0][0])
+        if target_class_idx is not None:
+            self.target_class_idx = int(target_class_idx)
+        else:
+            # Model class 2 = original quality 3 (Target). Explain contributions
+            # toward Target class so deltas show what prevents a sample reaching it.
+            self.target_class_idx = int(np.where(self.model.classes_ == 2)[0][0])
 
         # SHAP — TreeExplainer for RF/XGB
         self.explainer = shap.TreeExplainer(self.model)
@@ -35,7 +49,7 @@ class XAIEngine:
         self.lime_explainer = LimeTabularExplainer(
             training_data=self.X_train.values,
             feature_names=self.feature_names,
-            class_names=CLASS_NAMES,
+            class_names=class_names if class_names is not None else CLASS_NAMES,
             mode='classification',
             discretize_continuous=False,
             random_state=42
