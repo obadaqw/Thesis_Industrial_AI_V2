@@ -316,3 +316,20 @@ paper2: 2-pass pdfLaTeX, exit 0, 16 pages (baseline).
 
 **Files touched:** `thesis_latex/chapters/ch4.tex`, `thesis_latex/chapters/ch5.tex`,
 `papers_latex/paper2.tex`, `thesis_latex/main.pdf`, `papers_latex/paper2.pdf`.
+
+---
+
+## Task 7 — "Four research questions" → "Five"
+
+**Status: done.**
+
+`ch3.tex` §3.1.2 lead-in read "Four research questions drive the design"
+directly above a list of RQ1 through RQ5. Changed to "Five." Tree-wide
+grep for `four research questions|four RQs` (case-insensitive) found no
+other instance. Confirmed RQ5 appears correctly and consistently in
+`ch1.tex` §1.3 (line 64), `ch4.tex` Table 4.26 (line 1613), and `ch6.tex`
+§6.2.5 (line 63) — no changes needed there.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 202 pages (unchanged from Task 6).
+
+**Files touched:** `thesis_latex/chapters/ch3.tex`, `thesis_latex/main.pdf`.
