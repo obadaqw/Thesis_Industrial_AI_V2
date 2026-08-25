@@ -333,3 +333,44 @@ other instance. Confirmed RQ5 appears correctly and consistently in
 **Verification.** 2-pass XeLaTeX, exit 0, 202 pages (unchanged from Task 6).
 
 **Files touched:** `thesis_latex/chapters/ch3.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 8 — Add missing "evaluation protocol" row to paper2 Table 1
+
+**Status: done.**
+
+Source: `thesis_latex/appendices/appB.tex` §B.4.5 (`b.4.5-evaluation-protocol`)
+and its summary table row (line 76): "Evaluation protocol & 5-fold CV, full
+dataset & Single held-out split & Deviation". `paper2.tex`'s Table 1
+(`tab:hyper`) previously listed only 5 of the master table's 9 rows
+(3 deviations + 1 equivalent + 1 identical), omitting this 4th deviation
+entirely — which is why the table showed only 3 deviation rows against the
+prose's (now-corrected, Task 4) claim of 4.
+
+Rewrote the table to match the full master table in `appB.tex`: added
+`Evaluation protocol` (Deviation) plus, per the task's suggestion to
+consider completeness, the three previously-omitted `Identical`/`Addition`
+rows (`min_samples_leaf`, `min_samples_split`, `random_state`) — the table
+now has 9 rows against `appB.tex`'s 9.
+
+Also rewrote the lead-in paragraph immediately above the table: it
+previously enumerated three causes ("scikit-learn not implementing gain
+ratio," the ensemble substitution, "the consequent change to the
+features-per-split rule") plus `max_depth` as "a further, distinct
+deviation" and summed them to "four" — but the features-per-split item is
+classified `Equivalent`, not `Deviation` (both evaluate to 3 at $m=13$),
+and the evaluation-protocol deviation was never named at all. Rewrote to
+name all four real deviations explicitly (criterion, ensemble type,
+evaluation protocol, max\_depth) and state plainly that the
+features-per-split change is not counted as a fifth.
+
+**Verification.** 2-pass pdfLaTeX, exit 0, 16 pages (baseline unchanged).
+The two pre-existing overfull-hbox warnings (15.8455pt at the "Ensemble
+type" row, 12.82254pt elsewhere) are unchanged in magnitude, just shifted
+to later line numbers by the inserted rows — not a new regression. A few
+additional `Underfull \hbox (badness 10000)` warnings appear in the now-longer
+table, the same cosmetic class already present in the table before this
+edit.
+
+**Files touched:** `papers_latex/paper2.tex`, `papers_latex/paper2.pdf`.

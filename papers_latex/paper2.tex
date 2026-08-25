@@ -105,7 +105,7 @@ Features were scaled to $[-1, 1]$ by a min--max transform fitted on the training
 
 The champion is a random forest~\cite{breiman2001} with \texttt{n\_estimators = 151}, \texttt{max\_depth = 79}, \texttt{criterion = 'entropy'}.
 
-\textbf{These values were not tuned in this work.} They are adopted from Table 5 of Polenta et al.~\cite{polenta2022}. Four deviations from the source configuration were required by the implementation and are documented in Table~\ref{tab:hyper}; they arise from \texttt{scikit-learn}~\cite{pedregosa2011} not implementing gain ratio, from the substitution of \texttt{RandomForestClassifier} for extremely randomised trees~\cite{geurts2006} to preserve TreeSHAP compatibility, and from the consequent change to the features-per-split rule. \texttt{max\_depth} carries a further, distinct deviation: the source's Table 5 reports \texttt{max\_depth = 79} against its gain-ratio configuration and \texttt{max\_depth = 140} against its information-gain configuration, and this work pairs the \texttt{'entropy'} (information-gain) criterion with the \emph{gain-ratio} row's depth value, so the two adopted parameters originate from different rows of the source table. The discrepancy is immaterial in practice: the configured \texttt{max\_depth = 79} is not a binding constraint, since realised maximum depth across the 151 estimators is 20, well below either source value.
+\textbf{These values were not tuned in this work.} They are adopted from Table 5 of Polenta et al.~\cite{polenta2022}. Four deviations from the source configuration are documented in Table~\ref{tab:hyper}: the splitting criterion, since \texttt{scikit-learn}~\cite{pedregosa2011} does not implement gain ratio; the ensemble type, \texttt{RandomForestClassifier} substituted for extremely randomised trees~\cite{geurts2006} to preserve TreeSHAP compatibility; the evaluation protocol, a single held-out split in place of the source's five-fold cross-validation over the full dataset; and \texttt{max\_depth}, discussed below. The consequent change this substitution forces to the features-per-split rule is \emph{not} counted as a fifth deviation --- \texttt{scikit-learn}'s \texttt{'sqrt'} default and the source's rule both evaluate to 3 at $m=13$ and are recorded in Table~\ref{tab:hyper} as equivalent. \texttt{max\_depth} carries a further, distinct deviation: the source's Table 5 reports \texttt{max\_depth = 79} against its gain-ratio configuration and \texttt{max\_depth = 140} against its information-gain configuration, and this work pairs the \texttt{'entropy'} (information-gain) criterion with the \emph{gain-ratio} row's depth value, so the two adopted parameters originate from different rows of the source table. The discrepancy is immaterial in practice: the configured \texttt{max\_depth = 79} is not a binding constraint, since realised maximum depth across the 151 estimators is 20, well below either source value.
 
 \begin{table}[htbp]
 \centering
@@ -116,11 +116,15 @@ The champion is a random forest~\cite{breiman2001} with \texttt{n\_estimators = 
 \toprule
 \textbf{Aspect} & \textbf{Reference} & \textbf{This work} & \textbf{Classification / reason} \\
 \midrule
+Number of trees & 151 & 151 & Identical \\
+Min. samples per leaf & 2 & 2 & Identical \\
+Min. samples to split & 4 & 4 & Identical \\
 Split criterion & Gain ratio & Entropy & Deviation: not implemented in \texttt{scikit-learn} \\
 Ensemble type & Extremely randomised trees & \texttt{RandomForestClassifier} & Deviation: TreeSHAP compatibility \\
 Features per split & $\lfloor \log(m) + 1 \rfloor$ & \texttt{'sqrt'} (library default) & Equivalent at $m = 13$: both give 3 \\
 Maximum depth & 79 (gain ratio row) / 140 (information gain row) & 79 & Deviation: mixed-row provenance \\
-Number of trees & 151 & 151 & Identical \\
+Evaluation protocol & 5-fold CV, full 1{,}451-sample dataset & Single held-out split ($n=291$) & Deviation: not directly comparable \\
+Random seed & Not specified & 42 & Addition (reproducibility) \\
 \bottomrule
 \end{tabular}
 \end{table}
