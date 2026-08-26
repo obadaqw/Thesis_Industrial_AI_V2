@@ -2037,3 +2037,61 @@ move relocates roughly a page's worth of text rather than adding it).
 `thesis_latex/chapters/ch4.tex`, `thesis_latex/chapters/ch5.tex`,
 `thesis_latex/chapters/ch6.tex`, `thesis_latex/appendices/appA.tex`,
 `thesis_latex/main.pdf`.
+
+---
+
+## Task 7 — Promote the §4.8 free-text material to its own subsection
+
+**Status: done.**
+
+**Fix.** Created a new subsection, **"Free-Text Responses,"** immediately
+after §4.8.7 ("Explanation, Trust, and Adoption") in `ch4.tex`, and
+moved all four argument-bearing blocks into it unreworded: the
+conflicting-time-parameter and training-data themes; "A fourth theme:
+experts challenged the data, not only the recommendations" (both quote
+blocks and the corroboration sentence); "One of the judgements... does
+not survive scrutiny"; and "A construct-validity note, declared rather
+than corrected for." Left in §4.8.7: the figure, the E/T/A score
+paragraph, and the "§4.8.4 and this subsection compound" paragraph,
+since that one is actually about explanation/trust (E7, E8), not free
+text. Confirmed via `main.aux`: Free-Text Responses resolves to
+**§4.8.8**; Threats to Validity, unchanged in content, shifts to
+**§4.8.9**.
+
+**Pre-placed Task 8's policy sentence.** Since this task creates the
+"first point free text is quoted" location Task 8 needs, added Task 8's
+required one-sentence policy statement (verbatim reproduction, errors
+left uncorrected, bracketed glosses used sparingly) as the opening
+sentence of the new subsection now, rather than re-opening this exact
+spot for Task 8. Task 8 itself still does the actual reconciliation
+against `free_text_responses.csv` that makes the sentence's claim true.
+
+**Cross-reference sweep, as instructed.** `grep -rn "4\.8\.[0-9]"` across
+`chapters/*.tex appendices/*.tex`, every hit checked against the
+resolved numbers:
+- Three references to the old §4.8.8 (Threats to Validity) --- `ch4.tex`
+  §4.8.1 Recruitment ("stated as a limitation in §4.8.8"), §4.8.2 ("§4.8.8
+  discusses what the correction itself implies"), §4.8.5 ("caveats on
+  statistical resolution in §4.8.8") --- all **updated to §4.8.9**.
+- Two references to the melt/mold material that moved --- `ch5.tex`
+  §5.1.4-discussion ("the theme is reported in §4.8.7") and `appA.tex`
+  §A.3 ("the sub-study of §4.8.7") --- both **updated to §4.8.8**.
+- All remaining hits (§4.8.2, §4.8.3, §4.8.4, §4.8.4--4.8.5, §4.8.7 for
+  the *actual* E/T/A figure) refer to subsections that did not move ---
+  confirmed correct, left unchanged.
+
+**appD.tex re-audit, as instructed.** All four §4.8-tagged rows
+(`fig_ch4_expert_c1c5_diverging` at 4.8.4, `fig_ch4_expert_c6_behavioural`
+at 4.8.5, `fig_ch4_expert_scale_distributions` at 4.8.7,
+`tbl_ch4_expert_items_by_status` at 4.8.4) reference subsections that
+did not move --- re-verified against `main.aux`, none needed correction.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 6 multiply-defined warnings (pre-existing, unchanged), 226
+pages (unchanged --- the new subsection heading and policy sentence add
+negligible length; content is nearly all relocated within the same
+chapter).
+
+**Files touched:** `thesis_latex/chapters/ch4.tex`,
+`thesis_latex/chapters/ch5.tex`, `thesis_latex/appendices/appA.tex`,
+`thesis_latex/main.pdf`.
