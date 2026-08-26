@@ -407,6 +407,8 @@ This is the strongest limitation and it deserves to be stated without qualificat
 
 \textbf{The class balance is not representative of production.} The dataset is near-balanced --- 370 \emph{Waste}, 406 \emph{Acceptable}, 310 \emph{Target}, 365 \emph{Inefficient} --- with roughly half of all cycles non-conforming. A production line running in control does not scrap half its output. The dataset was evidently constructed to span the quality range rather than to reflect a steady-state production distribution, which is appropriate for benchmarking and misleading for estimating deployed performance. On a real line with a 2\% defect rate, the classifier would face a severely imbalanced problem, accuracy would cease to be an informative metric, and the RCA engine would be invoked far less often and on a differently distributed population.
 
+\textbf{The deployment context is characterised from thin evidence.} As stated in §2.2.5, the account of Palestinian plastics manufacturing rests on a small and dated literature, and no field data were collected. The deployment discussion of §5.3 is therefore a reasoned argument from stated constraints, not an empirical finding about local factories.
+
 \textbf{The counterfactual finding may or may not generalise.} The ablation comparison (§5.2.2) is evidence that the finding is a property of the approach rather than of one algorithm, but it is evidence from \emph{one dataset}. Establishing that self-referential validation systematically overstates counterfactual quality would require replication across several manufacturing datasets, and this thesis does not provide it. The claim made is that the gap exists and is large \emph{here}, and that the mechanism proposed for it is general --- not that the magnitude transfers.
 
 \hypertarget{a-bounded-probe-on-a-second-process}{%
@@ -588,8 +590,6 @@ continues to list multi-dataset replication as required future work.
   than the cycle is the unit of inference.}
   \label{fig:probayes-design-points}
 \end{figure}
-
-\textbf{The deployment context is characterised from thin evidence.} As stated in §2.2.5, the account of Palestinian plastics manufacturing rests on a small and dated literature, and no field data were collected. The deployment discussion of §5.3 is therefore a reasoned argument from stated constraints, not an empirical finding about local factories.
 
 \hypertarget{construct-validity}{%
 \subsection{Construct Validity}\label{construct-validity}}

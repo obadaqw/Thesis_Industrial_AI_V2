@@ -1071,3 +1071,48 @@ delivers.
 references, 225 pages (unchanged).
 
 **Files touched:** `thesis_latex/chapters/ch6.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 7 — Return the stranded External Validity paragraph to §5.5.2
+
+**Status: done**, with one adjustment to the brief's literal placement
+instruction — see below.
+
+**Problem confirmed.** The "deployment context is characterised from thin
+evidence" paragraph sat after `\label{fig:probayes-design-points}` and
+immediately before `\subsection{Construct Validity}`, reading as the
+probe's closing paragraph rather than an External Validity threat.
+
+**Fix, and the adjustment.** Moved the paragraph, unreworded, into
+§5.5.2. The brief said "immediately before the... subsection begins";
+placing it last, however, would have made it the new antecedent of
+§5.5.3's own opening sentence ("The preceding paragraph states that
+establishing the generality of the self-validation gap would require
+replication... That remains true"), which is unambiguously restating the
+\emph{generalisation} paragraph, not the deployment-context one. Moving
+the deployment-context paragraph to the literal last position would have
+silently redirected that cross-reference to the wrong paragraph — the
+same class of stranding bug this task exists to fix, just relocated one
+paragraph earlier. Placed it third of four instead, immediately before
+the generalisation paragraph, which keeps it inside §5.5.2 (not read as
+part of the probe) while leaving the generalisation paragraph as the
+subsection's last, preserving §5.5.3's cross-reference.
+
+**§5.5.2 / start of §5.5.3 paragraph order, confirmed after the move:**
+1. "Single-context generalisation is not established." (unchanged)
+2. "The class balance is not representative of production." (unchanged)
+3. "The deployment context is characterised from thin evidence." (moved here)
+4. "The counterfactual finding may or may not generalise." (unchanged position: last)
+5. §5.5.3 begins: "The preceding paragraph states..." (now correctly
+   refers to paragraph 4).
+
+No other §5.5.2 paragraph was found stranded elsewhere in the chapter.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 226 pages (was 225; a one-page increase from pure paragraph
+relocation, consistent with reflow around the moved text — confirmed via
+`grep -c` that each affected paragraph appears exactly once, no
+duplication or loss).
+
+**Files touched:** `thesis_latex/chapters/ch5.tex`, `thesis_latex/main.pdf`.
