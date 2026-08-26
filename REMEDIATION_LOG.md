@@ -1372,3 +1372,77 @@ visual check above that both abstracts contain everything they should).
 **Files touched:** `thesis_latex/frontmatter/abstract_en.tex`,
 `thesis_latex/frontmatter/abstract_ar_source.tex`,
 `thesis_latex/frontmatter/abstract_ar.pdf`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 14 — Settle the molding/moulding spelling split
+
+**Status: done.**
+
+**Decision applied as instructed:** `mould`/`moulded`/`moulding`/`moulder`
+→ `mold`/`molded`/`molding`/`molder`, case-preserving, everywhere except
+the four excluded categories.
+
+**Method.** Wrote a case-preserving regex replacement
+(`(Mould|mould)[a-zA-Z-]*` → stem-swapped, suffix preserved) and applied
+it file by file rather than a single tree-wide pass, so each exclusion
+could be handled explicitly.
+
+**Replacement counts, by file:**
+- `chapters/ch3.tex`: 16
+- `chapters/ch5.tex`: 10
+- `chapters/ch4.tex`: 2
+- `chapters/ch6.tex`: 2
+- `chapters/ch2.tex`: 3 (of 4 hits — see exclusion below)
+- `appendices/appD.tex`: 1
+- `appendices/appA.tex`: 1
+- `papers_latex/paper1.tex`: 0 (both of its 2 hits excluded — see below)
+- **Total replaced: 35.**
+
+**Exclusions, all confirmed untouched by a final tree-wide grep:**
+- `thesis_latex/references.tex` `ref47` (Muaz et al. bibliography entry)
+  and `papers_latex/paper1.tex`'s own `\bibitem{muaz}` — published
+  titles, never altered.
+- `thesis_latex/chapters/ch2.tex` §2.1.2 and `papers_latex/paper1.tex`
+  §2 (Search Protocol / Literature methodology): both quote the literal
+  database search string `(``injection molding'' OR ``injection
+  moulding'')`, combining both spellings deliberately to catch both
+  variants in the actual searches run. This is a factual record of
+  methodology, not a stylistic choice, and is outside the four
+  categories the brief named explicitly but excluded for the same
+  reason as the named ones (altering it would misstate what was
+  searched) — logged as a fifth, judgement-call exclusion.
+- `thesis_latex/appendices/appE.tex`: checked, zero `mould` hits present
+  (the "verbatim blocks" exclusion named in the brief does not apply
+  here since there is nothing to exclude).
+- Quoted participant free text in `ch4.tex`/`ch5.tex`: checked
+  individually — every quotation already uses `mold`, not `mould` (the
+  participants themselves wrote `mold`), so this exclusion category had
+  no hits to preserve either; the two `ch4.tex` and ten `ch5.tex`
+  replacements counted above are all this thesis's own prose.
+- `papers_latex/paper2.tex`: zero `mould` hits found; nothing to do.
+
+**A bug caught and fixed during the pass.** The first automated attempt
+at `paper1.tex`'s exclusion used a line-match pattern that did not
+account for the `\emph{}` wrapping around the quoted search terms in
+that file (present in `paper1.tex` but not in `ch2.tex`'s equivalent
+unwrapped text), so it incorrectly matched and converted the second
+`\emph{``injection moulding''}` in the OR clause to `molding`, producing
+a nonsensical duplicated `(``injection molding'' OR ``injection
+molding'')`. Caught by a targeted re-check of that exact line
+immediately after the script ran (before compiling or committing) and
+corrected back to the real search string. A full post-fix sweep
+confirmed no other line was affected the same way and no duplicate-OR
+corruption remains anywhere in either tree.
+
+**Verification.** Thesis: 2-pass XeLaTeX, exit 0, 0 fatal errors, 0
+undefined references, 225 pages (unchanged). Paper 1: 2-pass pdfLaTeX,
+exit 0, 11 pages (unchanged), 0 overfull \verb|\hbox| (same as
+documented baseline). Paper 2: 2-pass pdfLaTeX, exit 0, 16 pages
+(unchanged), 0 overfull \verb|\hbox| (cleaner than the documented
+baseline's two cosmetic warnings, i.e.\ no regression).
+
+**Files touched:** `thesis_latex/chapters/{ch2,ch3,ch4,ch5,ch6}.tex`,
+`thesis_latex/appendices/{appA,appD}.tex`, `papers_latex/paper1.tex`,
+`thesis_latex/main.pdf`, `papers_latex/paper1.pdf`,
+`papers_latex/paper2.pdf` (recompiled, unchanged content).
