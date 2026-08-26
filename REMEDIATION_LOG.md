@@ -1446,3 +1446,68 @@ baseline's two cosmetic warnings, i.e.\ no regression).
 `thesis_latex/appendices/{appA,appD}.tex`, `papers_latex/paper1.tex`,
 `thesis_latex/main.pdf`, `papers_latex/paper1.pdf`,
 `papers_latex/paper2.pdf` (recompiled, unchanged content).
+
+---
+
+## Task 15 — Remove the C1–C8 notation collision
+
+**Status: done.**
+
+**Fix.** Renumbered `ch6.tex` §6.3's eight `\textbf{CN --- ...}` items to
+`\textbf{Contribution N --- ...}`, spelled out, for N = 1..8. Fixed the
+two internal cross-references that used the bare letter form
+(Contribution 2's text: "generalising C1 beyond..." → "generalising
+Contribution 1 beyond..."; Contribution 8's text: "a direct empirical
+instance of C6's central claim" → "...of Contribution 6's central
+claim") and the one external cross-reference (`ch6.tex` §6.4, F2's
+title: "Testing the setpoint mechanism (C4)" → "...(Contribution 4)").
+Left every expert-item C1--C7 reference (§3.9.6, §4.8, Appendix C,
+Appendix D) untouched, as instructed --- confirmed by sweeping the whole
+tree for `\bC[1-8]\b` outside the eight renamed headers and finding only
+expert-item usages (Likert items, table rows, `ch3.tex`'s card-design
+description, `appC.tex`'s instrument, `appD.tex`'s artefact rows), all
+of which the task specifies stay as C1--C6/C7.
+
+**Tooling note.** The header replacement required two attempts: sed and
+an inline Python regex both silently matched zero occurrences on the
+first try when the search pattern included an escaped backslash before
+`textbf` (`\textbf{C1 ---`), despite `grep` confirming the identical
+text was present. Diagnosed by progressively simplifying the pattern in
+isolation; dropping the backslash from the pattern (matching on
+`textbf{C1 ---` rather than `\textbf{C1 ---`, unambiguous either way
+since no other context produces that substring) fixed it. Verified no
+stray text was altered by the diagnostic attempts via `md5sum` before
+and after each experiment on a disposable copy.
+
+**Collision check across the other lettered lists, as the task
+requested:**
+- **E1--E8** (Explanation Satisfaction Scale): no other numbered list
+  uses `E` anywhere in the tree. No collision.
+- **A1--A5** (Adoption items): no other numbered list uses `A`. No
+  collision.
+- **T1--T8** (Trust scale) vs.\ Tier 1/2/3: the tier cascade is written
+  out as "Tier 1/2/3" in every occurrence of main prose. The one bare
+  `T1 -> T2 -> T3` appears inside a `\begin{verbatim}` code-docstring
+  listing in `appendices/appE.tex` (`counterfactual_rca.py`'s reproduced
+  header comment), in an unambiguous code-design-decision context,
+  alongside the code constants `T1_TOP_K`, `T2_N_NEIGHBORS`,
+  `T2_TOP_K` (also unambiguous, always suffixed). Not a reader-facing
+  collision; not changed.
+- **L1--L12** (Limitations) vs.\ "L2 distance" (the Euclidean norm,
+  standard ML terminology): every instance of the norm is immediately
+  followed by the word "distance," disambiguating it in place, unlike
+  the bare "C4" that collided across two lists. Confirmed unambiguous,
+  as the task's own parenthetical anticipated.
+- **F1--F10** (Future work, now including this pass's F10 from the
+  prior figures/content session) vs.\ "F1 score" (the classification
+  metric, used repeatedly in Chapter 4): every instance is immediately
+  adjacent to "macro," "weighted," or a numeric value, disambiguating it
+  in place, the same pattern as L2. Confirmed unambiguous.
+
+Only C1--C8 (contributions) vs.\ C1--C6 (expert items) had the genuine,
+context-free collision the task named; that is the one fixed.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 225 pages (unchanged).
+
+**Files touched:** `thesis_latex/chapters/ch6.tex`, `thesis_latex/main.pdf`.
