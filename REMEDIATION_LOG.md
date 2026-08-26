@@ -1207,3 +1207,42 @@ simultaneously because they apply different decision rules (argmax vs.
 references, 226 pages (unchanged).
 
 **Files touched:** `thesis_latex/chapters/ch4.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 10 — Verify the McNemar contingency cell mapping on both splits
+
+**Status: done — both tables verified correct, no change made.**
+
+**Verification performed.** Extracted the contingency cells directly from
+`models/rca_comparison_test.json` and `models/rca_comparison_val.json`
+(`mcnemar_test.contingency`):
+- Test: `a_both=14`, `b_greedy_only=7` (ablation-only), `c_rca_only=2`
+  (3-tier-only), `d_neither=124`.
+- Val: `a_both=18`, `b_greedy_only=3`, `c_rca_only=1`, `d_neither=125`.
+
+Checked against the typeset tables in `ch4.tex` §4.5.4
+(`tab:4-19`, `tab:4-19b`):
+- **Test table** (`tab:4-19`): "3-tier confirmed / Ablation confirmed"
+  cell = 14 (= `a_both`); "3-tier confirmed / Ablation not confirmed" =
+  2 (= `c_rca_only`, the 3-tier-only cell, in the correct position);
+  "3-tier not confirmed / Ablation confirmed" = 7 (= `b_greedy_only`, the
+  ablation-only cell, in the correct position); "neither" = 124 (=
+  `d_neither`). Row/column totals (16, 131, 21, 126, 147) all reconcile.
+  **Correct, matches the brief's own derived values exactly (3-tier-only
+  = 2, ablation-only = 7).**
+- **Validation table** (`tab:4-19b`): same cross-check, cells
+  (18, 1, 3, 125) match `a_both`/`c_rca_only`/`b_greedy_only`/`d_neither`
+  respectively, in the correct positions. Row/column totals (19, 128, 21,
+  126, 147) reconcile. **Correct, matches the brief's derived values
+  exactly (3-tier-only = 1, ablation-only = 3).**
+
+No transposition found in either table. Per the task's own instruction
+("if both tables are correct, log that and change nothing"), **no edit
+was made.**
+
+**Verification.** No file changed; the 226-page, exit-0, zero-undefined-
+reference build from Task 9 already reflects this state. No new compile
+was run for a task with no edit.
+
+**Files touched:** none (`REMEDIATION_LOG.md` only).
