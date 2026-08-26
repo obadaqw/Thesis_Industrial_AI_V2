@@ -1596,3 +1596,52 @@ references, 226 pages (unchanged).
 
 **Files touched:** `thesis_latex/chapters/ch3.tex`,
 `thesis_latex/chapters/ch4.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 18 — Regenerate the placeholder inventory
+
+**Status: done**, plus two adjacent stale facts fixed in the same file
+(see below), run last as instructed.
+
+**Problem confirmed.** `README.md`'s placeholder section said "Seven
+application-page screenshots" while listing all eight page names beside
+it (Model Forge, XAI Lab, RCA Investigator, Digital Twin, Smart Reports,
+ISO 9001 Dashboard, Drift Monitor, Cycle History) --- cross-checked
+against the authoritative checklist,
+`thesis_assets/figures/appendix/README.md`, which already correctly
+states 8.
+
+**Fresh sweep.** Re-ran `grep -rn 'needsdone|\[Insert|TODO' thesis_latex/`
+(excluding `README.md` and `main.aux`, per the task). Found one new
+placeholder not in the previous inventory: the PMMA/polycarbonate
+processing-window citation added to `ch3.tex` §3.2.7 by this session's
+earlier content-incorporation pass (before this repair pass began) ---
+correctly flagged with `\needsdone{}` at the time rather than left
+uncited, but never added to this README's inventory. Also found one
+`\needsdone{}` (`appG.tex` §G.2, "Complete the table...") that was
+present at the last regeneration but had been folded silently into the
+neighbouring bullet rather than getting its own line under "Standing
+process reminders" --- given its own bullet now.
+
+**Fix.** Corrected "Seven" → "Eight" in the screenshot bullet. Added the
+PMMA/polycarbonate citation to "Needs a citable source." Added the
+"complete the table" reminder to "Standing process reminders." Preserved
+the existing four-category structure throughout, as instructed. Every
+other bullet was re-verified against the fresh grep output and found
+still accurate --- none needed further change.
+
+**Two adjacent stale facts, found and fixed in the same file while here:**
+- The "Project structure" section's `main.pdf` note still said "204
+  pages as of the 2026-08-25 remediation pass" --- updated to 226 pages
+  and 2026-08-26, matching this pass's final compile.
+- The same section's `references.tex` note still said "[1]-[91]" ---
+  updated to "[1]-[94]," the current range after the ProBayes, ENGEL
+  brochure and Polenta-repository references added earlier this session.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 226 pages (unchanged --- `README.md` is not a LaTeX input).
+
+**Files touched:** `thesis_latex/README.md`, `thesis_latex/main.pdf`
+(recompiled, unchanged content, refreshed `main.aux` for the final
+verification pass below).

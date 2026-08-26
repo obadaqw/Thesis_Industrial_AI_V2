@@ -39,12 +39,12 @@ would require converting every one of these to a LaTeX math command
 ```
 main.tex              — top-level document, \input's everything below
 preamble.tex           — every package and custom command, with inline comments
-references.tex         — consolidated bibliography [1]-[91] (plain thebibliography)
+references.tex         — consolidated bibliography [1]-[94] (plain thebibliography)
 frontmatter/            — title page, declaration, abstracts, abbreviations
 chapters/ch1.tex ... ch6.tex
 appendices/appA.tex ... appG.tex
-main.pdf               — a compiled reference copy (204 pages as of the
-                          2026-08-25 remediation pass; see REMEDIATION_LOG.md),
+main.pdf               — a compiled reference copy (226 pages as of the
+                          2026-08-26 repair pass; see REMEDIATION_LOG.md),
                           so you can confirm your own compile matches before
                           you start editing
 ```
@@ -80,12 +80,16 @@ happened the first time and how they were fixed:
 
 ## Known placeholders still in the text
 
-Regenerated 2026-08-25 from `grep -rn 'needsdone\|\[Insert\|TODO' thesis_latex/`
-(excluding this file and the auto-generated `main.aux`). Placeholder text
-renders yellow-highlighted (`\needsdone{}`, defined in `preamble.tex`) so
-every one is visible on sight in the compiled PDF. This supersedes the
-previous version of this section, which predated §4.8 being written and
-incorrectly described it as "currently a full placeholder section."
+Regenerated 2026-08-26 from `grep -rn 'needsdone\|\[Insert\|TODO' thesis_latex/`
+(excluding this file and the auto-generated `main.aux`; also excluding
+`preamble.tex`'s own definition of the `\needsdone{}` macro, which is not
+itself a placeholder). Placeholder text renders yellow-highlighted
+(`\needsdone{}`, defined in `preamble.tex`) so every one is visible on
+sight in the compiled PDF. This supersedes the 2026-08-25 version of this
+section, updated after the repair pass logged in `REMEDIATION_LOG.md`'s
+"Repair Pass" section corrected two stale facts here (see that log for
+detail) and added one new placeholder (the PMMA/polycarbonate citation
+below, itself added during that pass).
 
 **Needs the author's personal input (not sourceable from a repository artefact):**
 - Submission month/year — `frontmatter/titlepage.tex` (supervisor and
@@ -110,16 +114,30 @@ incorrectly described it as "currently a full placeholder section."
   estimates of Palestinian manufacturing as a whole and should not be
   reproduced without a Palestinian Central Bureau of Statistics source or
   equivalent — this needs a citation search, not a personal fact.
+- A general polymer-processing reference giving typical PMMA and
+  polycarbonate processing-temperature windows — `chapters/ch3.tex` §3.2.7
+  (the melt/mold-temperature-differential finding). A vendor datasheet for
+  a specific resin grade must not be cited, since the grade actually used
+  in the dataset is not known (§3.2.6) — this needs a general
+  polymer-processing textbook or review reference, not a grade-specific
+  datasheet. Added during the 2026-08-26 repair pass, when this finding
+  itself was added to the thesis.
 
 **Needs a live screenshot from a running Streamlit session:**
-- Seven application-page screenshots — `appendices/appF.tex` (Model Forge,
-  XAI Lab, RCA Investigator, Digital Twin, Smart Reports, ISO 9001
+- **Eight** application-page screenshots — `appendices/appF.tex` (Model
+  Forge, XAI Lab, RCA Investigator, Digital Twin, Smart Reports, ISO 9001
   Dashboard, Drift Monitor, Cycle History; see
-  `thesis_assets/figures/appendix/README.md`'s checklist).
+  `thesis_assets/figures/appendix/README.md`'s checklist, which already
+  correctly states 8). The previous version of this section said "Seven"
+  while listing all eight names beside it — corrected during the
+  2026-08-26 repair pass.
 
 **Standing process reminders, not fill-in-blanks (left in place deliberately):**
 - `appendices/appG.tex` §G.1: instructs re-verifying the AI-declaration
   structure against the university's current policy before submission.
+- `appendices/appG.tex` §G.2: instructs completing the AI-tool table with
+  every tool used at any point, however briefly, and stating explicitly
+  if none beyond those already listed were used.
 - `appendices/appG.tex` §G.4: instructs adding further representative
   prompts if the policy requires broader coverage.
 - `appendices/appA.tex` Table A.2 caption: states the controllability
