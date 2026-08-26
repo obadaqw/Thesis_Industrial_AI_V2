@@ -1823,3 +1823,45 @@ are shown for context rather than as part of this check."
 226 pages).
 
 **Files touched:** none beyond Task 1's edit to `chapters/ch3.tex`.
+
+---
+
+## Task 3 — Correct the mold-temperature control band in §3.2.7
+
+**Status: done.**
+
+**Problem confirmed.** `ch3.tex` §3.2.7 said mold temperature was
+"controlled to within 3.8 °C of its mean" --- describing a band ±3.8 °C
+wide (7.6 °C total), twice the real 3.75 °C total range, and not even
+what §3.2.6's own table implied (78.4 to 82.2, a difference of 3.8
+computed from *rounded* endpoints, still a range rather than a
+half-width).
+
+**JSON values used, logged exactly as instructed.**
+`thesis_assets/data/feature_specification.json` → `Mold temperature`:
+`min = 78.409`, `max = 82.159`, `std = 0.428813`. Difference of min/max
+= **3.750** (exact); std rounds to the already-correctly-stated
+**0.43 °C**.
+
+**Fix.**
+- `ch3.tex` §3.2.6's observed-ranges table: `78.4 -- 82.2 °C` →
+  `78.409 -- 82.159 °C`, i.e.\ the JSON's own precision, so the range
+  shown and the range quoted elsewhere are literally the same
+  subtraction rather than two independently-rounded numbers that happen
+  to look close.
+- `ch3.tex` §3.2.7: "controlled to within 3.8 °C of its mean" → "whose
+  entire observed range spans 3.750 °C," matching the brief's proposed
+  wording and now consistent with the corrected §3.2.6 table.
+- `ch5.tex` §5.3.6's change-magnitude table already stated `3.750 °C`
+  for the same quantity --- checked, already correct, not touched.
+
+**Sweep for other stale copies, as instructed.** `grep -rn "3\.8.*°C|
+within 3\.8|controlled to within"` and `grep -rn "78\.4 -- 82\.2"`
+across `chapters/*.tex appendices/*.tex`: zero further hits after the
+fix above.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 6 multiply-defined warnings (unchanged, pre-existing), 226
+pages (unchanged).
+
+**Files touched:** `thesis_latex/chapters/ch3.tex`, `thesis_latex/main.pdf`.
