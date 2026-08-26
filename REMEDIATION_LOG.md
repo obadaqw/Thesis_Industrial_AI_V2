@@ -1170,3 +1170,40 @@ references, 226 pages (unchanged).
 
 **Files touched:** `thesis_latex/appendices/appE.tex`,
 `thesis_latex/appendices/appD.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 9 — Reconcile the seven Tier-0 short-circuits against the eight escapes
+
+**Status: done — the subset relationship holds, verified exactly.**
+
+**Verification performed before writing anything.** Loaded
+`models/rca_results_test.csv` (columns include `sample_idx`,
+`true_class`, `pred_class`, `tier`, `input_conf`, `status`). Filtered to
+rows where `true_class` is non-conforming (\{0,3\} = Waste/Inefficient)
+and `pred_class` (argmax) is conforming (\{1,2\} = Acceptable/Target) ---
+the definition of a confusion-matrix escape. This returned **exactly
+eight rows**, matching §4.2.2's reported count precisely. Of those eight,
+**seven have `tier=0`** (status `already_acceptable`) and are exactly the
+seven rows already discussed in §4.4.1. The eighth is test index **282**
+(true \emph{Waste}, argmax \emph{Acceptable}, `tier=1`, `input_conf =
+0.5295`, `status = resolved`) --- its argmax is conforming but its summed
+conforming probability (0.5295) sits just below the 0.55 acceptance
+threshold, so the Tier-0 short-circuit does not fire and Tier 1 attempts
+(and succeeds at) a correction on it. The subset relationship the brief
+hypothesised holds exactly, down to the specific sample and the specific
+mechanism (argmax vs. the summed-probability criterion of §3.6.1
+disagreeing about this one cycle).
+
+**Fix.** Added two sentences to §4.4.1 stating the verified relationship:
+the seven are a subset of the eight; the eighth cycle (index 282) is
+named along with its confidence value and why Tier 0 did not catch it;
+and the closing sentence states explicitly that both the confusion-matrix
+reading (escape) and the RCA reading (attempted-and-resolved) are correct
+simultaneously because they apply different decision rules (argmax vs.
+≥0.55 summed probability) to the same prediction.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 226 pages (unchanged).
+
+**Files touched:** `thesis_latex/chapters/ch4.tex`, `thesis_latex/main.pdf`.
