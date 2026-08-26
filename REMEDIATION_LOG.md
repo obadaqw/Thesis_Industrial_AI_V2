@@ -1865,3 +1865,61 @@ references, 6 multiply-defined warnings (unchanged, pre-existing), 226
 pages (unchanged).
 
 **Files touched:** `thesis_latex/chapters/ch3.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 4 — Close the §3.2.7 processing-window citation from the existing bibliography
+
+**Status: not done — stopped per the task's own explicit fallback
+instruction. No change made to any thesis file.**
+
+**Step 1, completed: both candidate references already exist.**
+`grep -n "Kazmer|Rosato" thesis_latex/references.tex` found both already
+present and already in use elsewhere in the thesis:
+- `\bibitem{ref2}` --- D. O. Kazmer, *Injection Mold Design Engineering*,
+  2nd ed. Munich: Hanser, 2016.
+- `\bibitem{ref3}` --- D. V. Rosato and M. G. Rosato, *Injection Molding
+  Handbook*, 3rd ed. Boston: Kluwer Academic, 2000.
+
+These are the identical two works `paper1.tex`'s bibliography carries
+(as `kazmer2016` and `rosato2000`) and the same two the brief names.
+**No new reference needs to be added; [2] and/or [3] would be cited if
+verification succeeded.** This is a materially useful finding even
+though the task does not complete: whoever next has physical or
+institutional access to either book can close this in one step, citing
+an existing bibliography entry rather than adding one.
+
+**Step 3, attempted and failed: could not confirm the quoted figures
+against either source.** Two `WebSearch` queries ("Rosato Injection
+Molding Handbook PMMA acrylic melt temperature mold temperature
+processing conditions"; a second targeting Rosato's appendix processing
+tables by name) surfaced only general third-party PMMA processing
+guides (Teknor Apex's datasheet, prototool.com, and similar), not the
+content of either Kazmer's or Rosato's book. These general sources give
+figures in the same neighbourhood as the thesis's claimed 220--250 °C
+melt / 60--90 °C mold (one gives 205--230 °C melt / 60--80 °C mold,
+another 210--270 °C melt) but are not Kazmer or Rosato, and do not
+constitute verification of what those two specific, already-cited books
+state. A `WebFetch` of Rosato's Google Books listing showed only a
+chapter-title table of contents ("Plasticizing," "Molding Materials,"
+"Thermal Properties and Processability") with no excerpt text or
+numerical data reachable through that preview.
+
+**Decision.** Per the task's explicit instruction --- "If neither
+reference is available to consult in full, do not cite it on the
+strength of its title... log that, leave the \verb|\needsdone{}| in
+place, and stop" --- **no citation was added, the placeholder was not
+removed, and `README.md`'s "Needs a citable source" entry was not
+touched**, since the item remains genuinely open. General web
+corroboration that the figures are "in the right neighbourhood" is not
+the same claim as "Kazmer or Rosato states this," and given Appendix G's
+own record of a prior citation-fabrication incident, the two must not be
+conflated. This task is logged as attempted, not completed, so the next
+person to pick it up does not need to repeat the (unsuccessful) search
+before going straight to a library copy of either book.
+
+**Verification.** No file changed; the compiled state is the one
+confirmed at the end of Task 3 (2-pass XeLaTeX, exit 0, 226 pages). No
+new compile was run for a task with no edit.
+
+**Files touched:** none.
