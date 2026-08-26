@@ -1269,3 +1269,37 @@ is not an artefact of the two collapsed pairs.
 references, 226 pages (unchanged).
 
 **Files touched:** `thesis_latex/chapters/ch4.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 12 — Qualify the Figure 4.18 source citation
+
+**Status: done.**
+
+**Fix.** Updated `fig:4-18`'s caption in `ch4.tex` §4.8.7 to fold the
+existing "unaffected by reconciliation" sentence and the source citation
+into a single qualified statement: `Source: analysis/results.json
+(status-independent items; not affected by the reconciliation of §4.8.2,
+which is why the pre-reconciliation analysis file remains the correct
+source here)` — rather than leaving the two facts as separate,
+juxtaposed sentences that read as an oversight next to Appendix D's
+traceability claims.
+
+**Sweep requested by the task.** `grep -n "analysis/results.json"` and
+`"results.json"` (bare) across `ch4.tex` and `appD.tex`:
+- `ch4.tex` fig:4-18 caption --- the one fixed above.
+- `appD.tex`'s Chapter 4 artefact table, row for
+  `fig_ch4_expert_scale_distributions` --- cites `results.json` for the
+  same E/T/A figure. Status-independent (unaffected by reconciliation,
+  same reasoning as fig:4-18), and the table's terse one-cell-per-source
+  format is not the place for a parenthetical qualifier matching every
+  other row's style --- left as is, logged as checked and correct.
+- No other `results.json` (bare or `analysis/`-prefixed) citation found
+  in either file; every other expert-eval citation in `ch4.tex` already
+  points at a `_RECONCILED` file (confirmed by the earlier tasks' own
+  reads of §4.8.2--4.8.5).
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 226 pages (unchanged).
+
+**Files touched:** `thesis_latex/chapters/ch4.tex`, `thesis_latex/main.pdf`.
