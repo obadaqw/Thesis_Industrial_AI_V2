@@ -958,3 +958,36 @@ discrimination.
 references, 225 pages (unchanged).
 
 **Files touched:** `thesis_latex/chapters/ch6.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 3 — Correct the Inefficient class count in §5.5.2
+
+**Status: done** (plus one item found beyond the task's named file).
+
+**Problem confirmed.** `ch5.tex` §5.5.2 stated `360 \emph{Inefficient}`,
+Polenta et al.'s own published (and, per §3.2.4's footnote, erroneous)
+transcription, summing to 1,446 rather than 1,451.
+
+**Fix.** `360` → `365` in `ch5.tex` §5.5.2, sourced from
+`thesis_assets/data/class_distribution.json` →
+`full_dataset.by_class.Inefficient.count` (= 365, confirmed again for
+this task).
+
+**Broader sweep, as requested.** `grep -rn "360"` adjacent to
+`Inefficient` across `thesis_latex/` and `papers_latex/` found one
+further hit beyond the named file: `ch2.tex` §2.3.2 (the Polenta et al.
+benchmark description), which stated the same "370/406/310/360" dataset
+description with no attribution qualifier distinguishing it as the
+source paper's own count. Since this describes the identical 1,451-sample
+dataset as `ch3.tex` and `ch5.tex`, leaving it at 360 would have restated
+the same contradiction one section earlier than where the fix brief was
+scoped — corrected to 365 with a short pointer to §3.2.4 rather than
+duplicating the full footnote. `1,446` / `1446` — zero hits anywhere in
+either tree.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 225 pages (unchanged).
+
+**Files touched:** `thesis_latex/chapters/ch5.tex`,
+`thesis_latex/chapters/ch2.tex`, `thesis_latex/main.pdf`.
