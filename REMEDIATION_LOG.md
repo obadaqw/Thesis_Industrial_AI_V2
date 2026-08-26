@@ -1246,3 +1246,26 @@ reference build from Task 9 already reflects this state. No new compile
 was run for a task with no edit.
 
 **Files touched:** none (`REMEDIATION_LOG.md` only).
+
+---
+
+## Task 11 — Note that the pooled §4.8.4 comparison is no longer fully matched
+
+**Status: done.**
+
+**Verified before editing** (already confirmed once in Task 1's
+investigation, re-confirmed here):
+`results_RECONCILED.json` → `pair_level_wilcoxon.mean_difference` =
+**0.283**, over `n_pairs = 4` (pairs 1 and 2 having collapsed under
+reconciliation, per `n_pairs_with_real_contrast = 4`).
+
+**Fix.** Added the brief's proposed sentence verbatim after the pooled
+3.614/3.322 figure in §4.8.4, stating that the pooled comparison is not
+fully matched (four of twelve cards are unmatched) and that the
+four-pair-restricted mean difference (+0.283) confirms the pooled figure
+is not an artefact of the two collapsed pairs.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 226 pages (unchanged).
+
+**Files touched:** `thesis_latex/chapters/ch4.tex`, `thesis_latex/main.pdf`.
