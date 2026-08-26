@@ -1747,3 +1747,79 @@ here as a pleasant discrepancy rather than claimed as a fix.
 
 **Files touched in this final pass:** `thesis_latex/appendices/appD.tex`
 (the `tab:d-5`→`tab:d-7` rename), `thesis_latex/main.pdf`.
+
+---
+
+# Repair Pass 2
+
+Third pass, addressing defects in the machine-context/melt-temperature/
+actionability material added by the content session that ran alongside
+Repair Pass 1. Same rules as before, plus: narrowing an overstated claim
+is not softening a finding, and nothing here reopens a Repair Pass 1
+decision.
+
+---
+
+## Task 1 — Repair the circular corroboration claim in §3.2.6
+
+**Status: done.**
+
+**Verified before editing.** Read both passages in full.
+`feature_specification.json` confirms `SKs -- Clamping force peak
+value`: min 894.8, max 946.5 (matching the thesis exactly); the 1,000 kN
+rating is from the ENGEL specification table in §3.2.6 itself. Confirmed
+the circularity: the kN reading is *inferred* from the 1,000 kN rating
+(§A.3), and §3.2.6 then checks the resulting kN values against that same
+1,000 kN rating and calls the fit "independent corroboration" --- the
+inference restated, not new evidence.
+
+**Fix, ch3.tex §3.2.6.** Replaced the corroboration sentence with the
+brief's proposed wording (lightly adapted for the surrounding prose),
+keeping all three moves: restrict the claim to parameters with both a
+stated rating and a published unit convention; name closing/clamping
+force as excluded because their unit is itself inferred from the rating
+being checked; name melt temperature as excluded per §3.2.7. Folded in
+Task 2's fix in the same edit (see below).
+
+**Fix, appA.tex §A.3.** Reworded the force-unit paragraph so the kN
+reading is presented as the only physically plausible interpretation ---
+at newtons the values would place the machine at roughly 0.09\% of rated
+force (908 / 1,000,000), too small to hold a mold shut against injection
+pressure --- rather than as corroborated by the machine's rating. Added
+one explicit sentence stating this is an inference from the rating, not
+independent evidence, since the reading is what produces the fit.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 6 multiply-defined warnings (3 distinct labels, all
+pre-existing and out of scope --- see Task 10 below), 226 pages
+(unchanged).
+
+**Files touched:** `thesis_latex/chapters/ch3.tex`,
+`thesis_latex/appendices/appA.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 2 — Correct the coverage overstatement in the same sentence
+
+**Status: done — subsumed by Task 1's edit, per that task's own instruction.**
+
+**Count, stated explicitly as required.** The observed-ranges table
+lists **8** of the thirteen parameters. Of those 8, **5** carry a stated
+rating (clamping force peak, torque peak, specific injection pressure
+peak, shot volume, screw position) and **3** carry `---` (closing force,
+cycle time, mold temperature) because the specification states no
+rating for them. Only 5 of 13 parameters are actually checked against
+anything.
+
+**Fix.** Task 1's replacement wording already restricts the claim to
+"every parameter for which the specification states a rating," so the
+"every parameter in the dataset" overstatement is resolved by that edit.
+Added one further clause to the same paragraph (not just the table's
+italic note, which the brief offered as one option) stating the 8-vs-5
+counts directly: "three of the eight rows... carry no rating at all and
+are shown for context rather than as part of this check."
+
+**Verification.** Covered by Task 1's compile (2-pass XeLaTeX, exit 0,
+226 pages).
+
+**Files touched:** none beyond Task 1's edit to `chapters/ch3.tex`.
