@@ -2337,3 +2337,81 @@ reference, zero-multiply-defined-label build from Task 10 already
 reflects this state. No new compile was run for a task with no edit.
 
 **Files touched:** none.
+
+---
+
+## Final Verification Pass (Repair Pass 2)
+
+Run after all 11 tasks, per the brief's own checklist.
+
+**1. Compile.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, **0 multiply-defined labels** (Task 10 makes this
+achievable for the first time across both remediation passes; confirmed
+by two independently-constructed wrap-tolerant searches over the raw
+log, not a naive contiguous-string grep), **226 pages** (unchanged from
+the state at the end of Repair Pass 1 --- this pass's eleven tasks
+relocate, correct, and reword content rather than adding to it net).
+
+**2. Cross-reference sweep.** Resolved the full §4.8 and §5.1 subsection
+lists from `main.aux` (not by eye):
+- §4.8: 4.8.1 Participants and Procedure -- 4.8.2 Instrument Design --
+  4.8.3 Analysis -- 4.8.4 Case Ratings -- the Central Result -- 4.8.5
+  Behavioural Intention (C6) -- 4.8.6 Session-Position Effect -- 4.8.7
+  Explanation, Trust, and Adoption -- **4.8.8 Free-Text Responses (new)**
+  -- **4.8.9 Threats to Validity (shifted from 4.8.8)**.
+- §5.1: 5.1.1 Why Random Forest Performs Well -- 5.1.2 Agreement with
+  the Reference Study -- 5.1.3 What the SHAP Attributions Say About the
+  Process -- **5.1.4 A Channel That Resists Physical Interpretation
+  (new)** -- **5.1.5 The Error Structure and the Decision-Threshold
+  Question (shifted from 5.1.4)**.
+
+Grepped every occurrence of `3\.2\.7`, `4\.8\.[0-9]`, and `5\.1\.[0-9]`
+across every chapter and appendix (40 distinct hits) and checked each
+against the resolved lists above. **All 40 correct.** None required
+further correction beyond what Tasks 6 and 7 already fixed.
+
+**3. Quotation reconciliation.** The Task 8 policy sentence ("Responses
+are reproduced exactly as written...") appears **exactly once**, in
+`ch4.tex` §4.8.8, confirmed by grep across every chapter and appendix.
+All four restorations from Task 8 (the "amd" quote in both `ch4.tex`
+and `ch5.tex`, the "assesing"/"explinations"/"asses" quote, the "out
+machines... (training data)" quote, and the "abcent" quote) remain
+present and correct after every subsequent task's edits.
+
+**4. Citation integrity.** Every reference touched in this pass, with
+what was verified against what:
+- `ref92` (ProBayes) --- verified via `WebFetch` of the DOI's landing
+  record; title, author order, and year all match exactly; **not
+  altered**.
+- `ref93` (ENGEL brochure) --- title tagline corroborated by two
+  independent `WebSearch` results; the specific edition code and
+  specification table **not** directly confirmed against brochure text
+  (access blocked); **not altered, not overclaimed**.
+- `ref94` (Polenta GitHub repository) --- verified via `WebFetch` of the
+  repository page; found to cite a fabricated paraphrase title;
+  **corrected** to describe it accurately as the code/data repository
+  for the paper already cited as `ref5`, and a citation to it **added**
+  at `ch3.tex` §3.2.1 (it was previously present in the bibliography but
+  cited nowhere in the thesis body).
+- No reference in `references.tex` was added or altered without an
+  explicit verification attempt being made and logged (Task 4's Kazmer/
+  Rosato attempt, though unsuccessful and resulting in no change, was
+  logged in the same spirit).
+
+**5. Placeholder inventory.** Re-ran the `needsdone`/`\[Insert`/`TODO`
+sweep: **25**, unchanged from the count at the end of Repair Pass 1.
+Task 4 did not close the §3.2.7 citation (stopped per its own
+verification rule), so `README.md`'s "Needs a citable source" category
+correctly remains as is --- no update needed or made.
+
+**6. Headline-figure spot check.** Grepped for the old, wrong form
+(`3.8 °C`, `within 3.8`, `78.4 -- 82.2`) and the corrected forms (`3.75
+°C`, `3.750`, `78.409`, `82.159`) across `thesis_latex/` and
+`papers_latex/`. **Zero stale copies of the old value found anywhere**;
+all four locations that state this quantity (`appA.tex` Table A.1,
+`ch3.tex` §3.2.6's table, `ch5.tex` §5.1.3's prose, `ch5.tex` §5.3.6's
+table) are now mutually consistent at full JSON precision or the
+correctly-rounded 3.75/3.750.
+
+**Files touched in this final pass:** none beyond what Tasks 1--11
+already touched; this section is verification only.
