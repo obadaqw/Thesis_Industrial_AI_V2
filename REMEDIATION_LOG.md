@@ -1645,3 +1645,105 @@ references, 226 pages (unchanged --- `README.md` is not a LaTeX input).
 **Files touched:** `thesis_latex/README.md`, `thesis_latex/main.pdf`
 (recompiled, unchanged content, refreshed `main.aux` for the final
 verification pass below).
+
+---
+
+## Final Verification Pass
+
+Run after all 18 tasks, per the brief's own checklist.
+
+**1. Fresh placeholder sweep.** `grep -rn 'needsdone|\[Insert|TODO' thesis_latex/`
+(excluding `README.md`, `main.aux`, and `preamble.tex`'s own macro
+definition): **25 hits**, every one accounted for under Task 18's
+regenerated inventory (personal-input fields, the two citable-source
+placeholders, the eight screenshot placeholders, and the standing
+process reminders). `grep -n '\TODO{' papers_latex/*.tex`: 13 hits, all
+pre-existing author/publication-logistics placeholders (correspondence
+email, funding statement, OS version, supervisor confirmation, DOI/
+release tagging) untouched by and outside the scope of all 18 tasks.
+
+**2. Headline-figure consistency.** Grepped all 17 figures named in the
+brief across `thesis_latex/` and `papers_latex/` --- all 17 present in
+at least 3 files each, none at zero. Checked for stray variants of the
+88.81pp circularity gap (patterns like "89pp", "88.8 points"): none
+found. Checked the one incidental numeric coincidence worth naming:
+"50.0" appears both as the LIME-cache hit rate (`ch4.tex`, self-explained
+by its own adjacent sentence: exactly two queries per cycle by
+construction) and as the ProBayes verifier confirmation rate (`ch5.tex`,
+multiple consistent occurrences) --- two unrelated quantities that
+happen to coincide numerically, each disambiguated immediately by
+context; not a genuine inconsistency of the kind Task 3's 360-vs-365 or
+Tasks 2/13/16's discrimination framing were.
+
+**3. Expert-study characterisation sweep.** Grepped `distinguish`,
+`indistinguishable`, `protective`, `no difference`, `over-reliance`
+across `ch1.tex`, `ch4.tex`, `ch5.tex`, `ch6.tex`, `abstract_en.tex`.
+Every hit that characterises the *expert-study* discrimination result
+specifically (as opposed to the unrelated McNemar ablation
+"indistinguishable" finding, or `ch1.tex`'s unrelated use of
+"distinguishes" in its problem statement) states the reconciled
+"partial, not absent" result consistently: `ch1.tex` Contribution 6
+(fixed in Task 16), `ch4.tex` §4.8.5, `ch5.tex` §5.2.3, `ch6.tex` §6.2.4
+(fixed in Task 2), and `abstract_en.tex` (fixed in Task 13). No
+remaining "no protective discrimination" or equivalent absolute framing
+found anywhere.
+
+**4. Cross-reference integrity.** 2-pass XeLaTeX: exit 0, 0 fatal (`! `)
+errors, **0 undefined references**. Multiply-defined labels required a
+second look: a first `grep -c "multiply defined"` reported 6 (3 distinct
+pairs), but this undercounted --- the log line-wraps at 80 columns and
+had split "multiply defined" itself across two lines for one warning,
+hiding a 4th distinct label from a naive contiguous-string grep. A
+broader search (`grep -n "hyperparameter"`) recovered it. Investigating
+the true set of 4 (`expert-evaluation-sub-study`, `summary`,
+`hyperparameter-provenance-and-deviation-analysis`, `tab:d-5`) by
+locating every `\hypertarget`/`\label` with each name:
+- `expert-evaluation-sub-study` (`ch3.tex` vs.\ `ch4.tex`), `summary`
+  (`ch3.tex` vs.\ `ch5.tex`), and
+  `hyperparameter-provenance-and-deviation-analysis` (`ch3.tex` vs.\
+  `appB.tex`) are pandoc-conversion artefacts confirmed present before
+  this repair pass began (visible in this log's very first task-1
+  compile) and before the original 16-task pass, per that log's own
+  final verification section. None of the 18 tasks in this pass named
+  or touched any of these three; left as is, out of scope.
+- `tab:d-5` (`appD.tex` line 306 vs.\ line 388), however, was traced to
+  **this session's own earlier work**: line 306 is the original
+  "Narrative data exhibits" table; line 388 is the second-dataset-probe
+  scripts table added when §D.8 was created earlier this session, which
+  reused an already-taken label instead of a free one. Since this one is
+  attributable to work already touched in this repair pass's own file
+  (Task 8 edited that same table's caption text) and the fix is a
+  trivial, zero-risk rename with no existing cross-reference to break
+  (confirmed by grep before renaming), **fixed**: `tab:d-5` → `tab:d-7`
+  (the next free number in that appendix; `tab:d-6` is already used by
+  the neighbouring table). Recompiled and confirmed the duplicate is
+  gone and no new collision was created.
+- **Net result: 3 pre-existing, out-of-scope multiply-defined labels
+  remain** (6 warnings with `@cref` variants) --- not the "zero" the
+  checklist asked to confirm, and that discrepancy is recorded here
+  rather than the checklist item being marked satisfied on an
+  undercounted grep.
+
+**5. Compile.**
+- **Thesis:** 2-pass XeLaTeX, exit 0, **226 pages** (was 225 pre-Task-1,
+  per the session's baseline before this pass; growth across the pass is
+  accounted for in Tasks 7 and 16's own page-count notes, and this
+  final tab:d-5 fix does not change the page count).
+- **Paper 1:** 2-pass pdfLaTeX (verified in Task 14, unchanged since ---
+  no paper file was touched after Task 14), exit 0, 11 pages, 0 overfull
+  \verb|\hbox| (cleaner than the documented baseline, no regression).
+- **Paper 2:** 2-pass pdfLaTeX (verified in Task 14, unchanged since),
+  exit 0, 16 pages, 0 overfull \verb|\hbox| (cleaner than the documented
+  baseline's two cosmetic warnings, no regression).
+
+**6. Known pre-existing warning.** Searched the current compile log for
+`Missing character` (the specific `→ in font ectt1000!` warning
+documented in the original 16-task pass's final verification, said to
+be pre-existing and out of scope): **zero occurrences found anywhere in
+the current log.** The warning is no longer present --- not fixed by
+this pass (no task touched `ch4.tex` §4.5.3's font handling), and its
+disappearance is not otherwise explained by this pass's changes; noted
+here as a pleasant discrepancy rather than claimed as a fix.
+
+**Files touched in this final pass:** `thesis_latex/appendices/appD.tex`
+(the `tab:d-5`→`tab:d-7` rename), `thesis_latex/main.pdf`.
