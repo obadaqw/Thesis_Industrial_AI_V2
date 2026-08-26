@@ -1954,3 +1954,86 @@ pages (unchanged).
 
 **Files touched:** `thesis_latex/appendices/appA.tex`,
 `thesis_latex/main.pdf`.
+
+---
+
+## Task 6 — Move the §3.2.7 argument to Chapter 5, keep the description in Chapter 3
+
+**Status: done — full move, not the fallback minimal option.**
+
+**Split performed.** `ch3.tex` §3.2.7 now contains only: the observation
+that one parameter doesn't admit the reading its name implies, the
+recorded melt/mold values and the 25.6 °C differential, and one sentence
+stating this is a data-provenance observation whose finding §5.1.4
+develops. Moved to a new subsection in `ch5.tex`, inserted immediately
+after §5.1.3 (which already discusses this channel's SHAP ranking) and
+carrying the same title, "A Channel That Resists Physical
+Interpretation": the processing-window argument (with its
+\verb|\needsdone{}| unchanged --- Task 4 left it open, so it moves as
+is), the "three independent lines of evidence" framing, the
+internal-spread argument, the expert-corroboration argument, the "what
+is/is not claimed" qualification, and the counterfactual-cannot-be-
+enacted conclusion.
+
+**Insertion point chosen to minimise renumbering.** Inserting *after*
+§5.1.3 rather than before it means the seven existing hard-coded
+"§5.1.3" references tree-wide (`ch3.tex`, `ch4.tex` ×1, `ch5.tex` ×3,
+`ch6.tex`, `appA.tex`) all remain correct unchanged --- only the one
+subsection that used to be §5.1.4 ("The Error Structure and the
+Decision-Threshold Question") shifts to §5.1.5, confirmed via
+`main.aux` (`\newlabel` gives `{5.1.4}` for the new subsection and
+`{5.1.5}` for the old one). The one hard-coded "§5.1.4" reference
+tree-wide (`ch6.tex` F9) was updated to §5.1.5.
+
+**Cross-reference sweep, as instructed.** `grep -rn "3\.2\.7"` across
+`thesis_latex/` after the move, six further hits beyond the two new
+subsections' own text, each checked and corrected where the referent
+had moved:
+- `appA.tex` §A.3: "§3.2.7 gives the figures and the source... and
+  develops the finding further" --- **wrong now**, split into "§3.2.7
+  gives the recorded melt and mold values... and §5.1.4 develops the
+  finding."
+- `ch3.tex` §3.2.6: "excluded for the reason developed in §3.2.7" ---
+  still basically true (§3.2.7 states the differential) but
+  incomplete; expanded to "described in §3.2.7 and developed in
+  §5.1.4."
+- `ch4.tex` §4.3.1: "§3.2.7 develops that finding" --- **wrong now**,
+  corrected to §5.1.4.
+- `ch4.tex` §4.8.7: "the melt/mold temperature pair described in
+  §3.2.7" --- still correct, §3.2.7 still describes the pair; not
+  changed.
+- `ch4.tex` §4.8.7: "corroboration reached independently... treated
+  there [§3.2.7] as corroboration" --- **wrong now**, the
+  corroboration argument moved; corrected to §5.1.4.
+- My own new §5.1.4 text originally carried a self-referential "(§3.2.7)"
+  citation for the 73.3 °C spread fact, which is not actually stated in
+  the trimmed §3.2.7 --- removed rather than left as an inaccurate
+  citation.
+
+**A duplicate label caught before it could ship.** The new §5.1.4
+subsection was first given the identical `\hypertarget`/`\label` name as
+the unchanged `ch3.tex` §3.2.7 subsection (both titled "A Channel That
+Resists Physical Interpretation"), which the first post-edit compile
+caught immediately: multiply-defined-label count rose from 6 to 8.
+Renamed the `ch5.tex` copy to
+`a-channel-that-resists-physical-interpretation-discussion`; no
+existing `\ref` pointed at either name by the shared string, so nothing
+else needed updating. Recompiled and confirmed the count returned to 6
+(the pre-existing three, unrelated to this task).
+
+**Left for Task 7, deliberately not touched here.** The "§4.8.7" cross-
+reference inside the moved content (pointing at the expert free-text
+material) is correct \emph{today} and will need updating once Task 7
+renumbers that subsection --- per Task 7's own note ("run Task 6 first
+and resolve this reference once"), left as is here so it is resolved
+exactly once, in Task 7, rather than twice.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 6 multiply-defined warnings (pre-existing, confirmed
+unchanged after the duplicate-label fix), 226 pages (unchanged --- the
+move relocates roughly a page's worth of text rather than adding it).
+
+**Files touched:** `thesis_latex/chapters/ch3.tex`,
+`thesis_latex/chapters/ch4.tex`, `thesis_latex/chapters/ch5.tex`,
+`thesis_latex/chapters/ch6.tex`, `thesis_latex/appendices/appA.tex`,
+`thesis_latex/main.pdf`.

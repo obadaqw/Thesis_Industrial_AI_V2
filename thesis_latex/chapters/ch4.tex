@@ -410,7 +410,7 @@ Rank & Parameter & Mean \textbar SHAP\textbar{} \\
 \label{fig:ch4-shap-beeswarm}
 \end{figure}
 
-The ranking is dominated by \textbf{time-domain parameters}. The top three --- cycle time, plasticizing time, and filling time --- are all durations, and together they carry more attribution mass than the remaining ten parameters combined. Cycle time alone (0.09987) is worth more than the bottom seven parameters together. The force and pressure group occupies ranks 4 to 6, temperatures ranks 7 to 8, and the torque and back-pressure measurements are close to irrelevant to the model at ranks 11 to 13. Melt temperature's rank of eighth is itself notable given that the channel does not admit a straightforward physical reading at all; §3.2.7 develops that finding, which is orthogonal to the ranking reported here.
+The ranking is dominated by \textbf{time-domain parameters}. The top three --- cycle time, plasticizing time, and filling time --- are all durations, and together they carry more attribution mass than the remaining ten parameters combined. Cycle time alone (0.09987) is worth more than the bottom seven parameters together. The force and pressure group occupies ranks 4 to 6, temperatures ranks 7 to 8, and the torque and back-pressure measurements are close to irrelevant to the model at ranks 11 to 13. Melt temperature's rank of eighth is itself notable given that the channel does not admit a straightforward physical reading at all; §5.1.4 develops that finding, which is orthogonal to the ranking reported here.
 
 This is a substantive statement about the process rather than an artefact of the model, and §5.1 develops its physical interpretation. Its immediate consequence for the present chapter is that the Tier-1 counterfactual search, which selects the top five features by local \textbar SHAP\textbar, will predominantly be adjusting timings --- which is precisely what §4.4.3 shows.
 
@@ -1567,7 +1567,7 @@ On card U2, two participants challenged the values as implausible on their face 
 \emph{``the melt temp and mold temp dosent make sense''} --- P11
 \end{quote}
 
-These participants did not know the product, the polymer, or that the data were external, and were not asked about data quality. This is convergent expert testimony reached independently of the analysis in §3.2.7, and it is treated there as corroboration rather than restated as a separate finding here.
+These participants did not know the product, the polymer, or that the data were external, and were not asked about data quality. This is convergent expert testimony reached independently of the analysis in §5.1.4, and it is treated there as corroboration rather than restated as a separate finding here.
 
 \textbf{One of the judgements on these two cards does not survive scrutiny, and that matters as much as the ones that do.} The same participants called the cycle time on these cards excessive. A roughly 75 s cycle for an 18.7 cm³ shot is long by general-purpose heuristics, but thick-section optical parts require extended cooling precisely to control residual stress and birefringence --- the phenomena that govern U\textsubscript{0} (§5.1.3). Blinded to the product, the experts could not weigh that consideration. Their verdict is therefore correct where the anomaly is context-free --- a 26 °C melt-to-mold differential is wrong for \emph{any} thermoplastic --- and contestable where the judgement requires product knowledge.
 
