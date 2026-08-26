@@ -1019,3 +1019,35 @@ itself left unchanged, as instructed.
 references, 225 pages (unchanged).
 
 **Files touched:** `thesis_latex/chapters/ch5.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 5 — Resolve the unit-of-inference contradiction in the ProBayes sweep table
+
+**Status: done — option (a), the column kept and requalified.**
+
+**Problem confirmed.** `tab:probayes-sweep` reported a "McNemar $p$"
+column computed over the 96 flagged cycles, while the paragraph
+immediately below ("What this probe cannot support") states the 96 are
+twelve near-identical replicates of 8 design points and that the design
+point, not the cycle, is the independent unit — an unqualified
+contradiction on the same page.
+
+**Fix.** Chose option (a): retitled the column `McNemar $p$
+(cycle-level)` and added the brief's proposed caveat sentence to the
+table caption verbatim. Also added the same qualifier at the point the
+$p$-values are first quoted in prose ("What reproduced," four
+paragraphs above the table), since the task required the qualifier at
+the point of quotation and not only in the caption — that paragraph now
+states the significance is "at the cycle level" and points forward to
+the table's own caveat, rather than presenting the four-of-five
+significant result unqualified before the reader ever reaches the
+caveat.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 0 overfull \verb|\hbox| warnings (checked specifically —
+the widened column header did not push the table's rule width),
+225 pages (unchanged). Visually confirmed the table (page 138, printed)
+renders within margins with the retitled column and expanded caption.
+
+**Files touched:** `thesis_latex/chapters/ch5.tex`, `thesis_latex/main.pdf`.

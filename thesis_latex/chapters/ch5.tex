@@ -473,10 +473,14 @@ at \emph{every} threshold tested, from 59.4\% against 50.0\% at the default
 threshold to 80.0\% against 45.7\% at the strictest one
 (Table~\ref{tab:probayes-sweep}). Unlike on the reference dataset, where
 McNemar's test could not distinguish the two methods (\emph{p}~=~0.180), the
-difference reaches significance here at four of the five thresholds tested
-(\emph{p}~=~0.035 at the default threshold; \emph{p}~<~0.001 at
-$\tau \in \{0.75, 0.85, 0.95\}$; not significant only at $\tau = 0.65$,
-\emph{p}~=~0.625). This bears on §5.2.2 in a way that must be stated
+difference reaches significance here, at the cycle level, at four of the
+five thresholds tested (\emph{p}~=~0.035 at the default threshold;
+\emph{p}~<~0.001 at $\tau \in \{0.75, 0.85, 0.95\}$; not significant only
+at $\tau = 0.65$, \emph{p}~=~0.625) --- though, as the paragraph below
+Table~\ref{tab:probayes-sweep} explains, the cycle is not the independent
+unit this probe can support, and these $p$-values are reported for
+comparability with §4.5.3 rather than as a valid inferential test at this
+scale. This bears on §5.2.2 in a way that must be stated
 precisely. It strengthens the claim that the gap is not attributable to
 the explanation components --- removing SHAP and LIME does not repair it
 here either, and the ablation again confirms more often. It does
@@ -538,13 +542,18 @@ stated here because the probe surfaced it.
   Resolution is the fraction of 96 flagged cycles (drawn from 8 held-out
   design points, twelve replicates each) the engine resolves; Confirmation
   and Ablation conf.\ are confirmed-of-resolved, matching the convention used
-  for the reference dataset in §4.5. The final column reports the number of
-  design points yielding at least one confirmed recommendation, which is the
-  unit at which these data are independent.}
+  for the reference dataset in §4.5. The McNemar column treats each flagged
+  cycle as independent. It is reported for completeness and comparability
+  with §4.5.3 only; because the twelve cycles at a design point are
+  near-identical replicates, it is not a valid inferential test at the unit
+  this probe can support, and no claim in this section rests on it. The
+  final column reports the number of design points yielding at least one
+  confirmed recommendation, which is the unit at which these data are
+  independent.}
   \label{tab:probayes-sweep}
   \begin{tabular}{lrrrrr}
     \toprule
-    $\tau$ & Resolution & Confirmation & Ablation conf. & McNemar $p$ & Design points \\
+    $\tau$ & Resolution & Confirmation & Ablation conf. & McNemar $p$ (cycle-level) & Design points \\
     \midrule
     0.55 & 100.0\% & 50.0\% & 59.4\% & 0.035 & 5/8 \\
     0.65 & 94.8\%  & 59.3\% & 58.3\% & 0.625 & 5/8 \\
