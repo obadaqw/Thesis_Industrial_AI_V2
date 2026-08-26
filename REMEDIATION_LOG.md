@@ -924,3 +924,37 @@ pairs unchanged, as instructed.
 references, 225 pages (unchanged — text-only substitution).
 
 **Files touched:** `thesis_latex/chapters/ch4.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 2 — Bring §6.2.4 into line with the reconciled expert result
+
+**Status: done.**
+
+**Problem confirmed.** `ch6.tex` §6.2.4 ("What the answer does not
+establish") stated the pre-reconciliation framing ("would act on 56.9% of
+the unconfirmed recommendations... essentially no protective
+discrimination"), contradicting §4.8.5's and §5.2.3's own reconciled
+finding of partial discrimination (70.8% vs 56.9%).
+
+**Grep check requested by the task, run before editing.** Searched
+`ch6.tex` for `56.9`, `no protective`, `did not distinguish`,
+`indistinguishable`, `68.1`:
+- Line 60 (§6.2.4): the sentence fixed below.
+- Line 82 (C2): "statistically indistinguishable confirmation rate" —
+  this is the McNemar ablation result (RQ4b), an unrelated quantity; not
+  a collision with the expert-study characterisation, not changed.
+- Line 100 (C8): already states "70.8% ... against 56.9% ... more than
+  half ... were still accepted for action" — already matches §4.8.5's
+  reconciled framing. Not changed.
+- `68.1` — zero hits in `ch6.tex`.
+
+**Fix.** Replaced the clause after the em-dash in §6.2.4 with the brief's
+proposed wording verbatim, stating the 70.8%/56.9% split and the 57%
+acceptance-of-uncorroborated figure, framed as partial rather than absent
+discrimination.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 225 pages (unchanged).
+
+**Files touched:** `thesis_latex/chapters/ch6.tex`, `thesis_latex/main.pdf`.
