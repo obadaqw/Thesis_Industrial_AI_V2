@@ -1051,3 +1051,23 @@ the widened column header did not push the table's rule width),
 renders within margins with the retitled column and expanded caption.
 
 **Files touched:** `thesis_latex/chapters/ch5.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 6 — Correct the F5 overclaim in §6.4
+
+**Status: done.**
+
+**Problem confirmed.** F5 claimed the probe evidences that "the direction
+and approximate magnitude" of the gap are not reference-dataset-specific.
+§5.5.3 explicitly limits itself to direction, at roughly half the
+magnitude (50.0pp vs. 88.81pp) — Chapter 6 claimed more than Chapter 5
+delivers.
+
+**Fix.** Deleted `and approximate magnitude`, leaving the rest of F5
+(including "one probe is not replication") intact.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 225 pages (unchanged).
+
+**Files touched:** `thesis_latex/chapters/ch6.tex`, `thesis_latex/main.pdf`.
