@@ -1923,3 +1923,34 @@ confirmed at the end of Task 3 (2-pass XeLaTeX, exit 0, 226 pages). No
 new compile was run for a task with no edit.
 
 **Files touched:** none.
+
+---
+
+## Task 5 — Harmonise the two processing-window statements
+
+**Status: done.**
+
+**Problem confirmed.** `appA.tex` §A.3 independently stated "Melt
+temperatures for optical thermoplastics used in road lenses are
+typically in the range 220--300 °C," while `ch3.tex` §3.2.7 separately
+stated PMMA melt processing "in the region of 220 to 250 °C" --- two
+different, both-uncited ranges for closely related claims, sitting
+close enough in the same document that a careful reader would compare
+them.
+
+**Fix.** Removed §A.3's independent range and replaced it with a
+deferral to §3.2.7, per the brief's proposed wording: "Melt temperatures
+for the thermoplastics used in optical components are far higher than
+this" (kept, since it supports §A.3's own point that 106.9 °C cannot be
+an absolute melt reading), with the specific figures and their source
+now stated in one place only. This does not depend on Task 4 having
+closed the citation --- it only concentrates what was previously two
+independently-stated, uncited ranges into one, at the location that
+already carries the \verb|\needsdone{}| flag for it.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 6 multiply-defined warnings (unchanged, pre-existing), 226
+pages (unchanged).
+
+**Files touched:** `thesis_latex/appendices/appA.tex`,
+`thesis_latex/main.pdf`.
