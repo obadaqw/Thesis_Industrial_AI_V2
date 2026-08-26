@@ -2157,3 +2157,94 @@ pages (unchanged).
 
 **Files touched:** `thesis_latex/chapters/ch4.tex`,
 `thesis_latex/chapters/ch5.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 9 — Verify the ProBayes dataset title against the published record
+
+**Status: done — one citation corrected, one orphaned citation added, one
+partially verified and left as is.**
+
+**1. ProBayes title (ref92 / appD.tex Table D.6), verified via `WebFetch`
+of the DOI's landing record** (`https://doi.org/10.23728/b2share.03133fb279294389a15baefd55e4257a`
+→ `https://b2share.eudat.eu/records/03133fb279294389a15baefd55e4257a`):
+- **Exact published title:** "Injection-Molding Production Data with
+  Quality Labels" (Title Case, hyphenated, American "Molding").
+- **Creators, in order:** Lambers, Jonathan; Schüder, Jakob; Krauß,
+  Jonas.
+- **Year:** 2022.
+- `appD.tex` Table D.6 already reads "ProBayes (``Injection-Molding
+  Production Data with Quality Labels'')" --- **matches exactly**, no
+  change needed. `ref92` renders the same title in sentence case
+  ("Injection-molding production data with quality labels"), consistent
+  with this bibliography's own IEEE sentence-case convention for every
+  other entry (confirmed by spot-checking several neighbouring
+  entries) --- this is house style applied to a title, not an altered
+  spelling, and the brief's concern (mold vs.\ mould) does not arise
+  since the true title already uses American "Molding." **No change to
+  `ref92`.**
+
+**2. `ref94` (Polenta GitHub repository), verified via `WebFetch` of the
+repository page:** the repository's actual associated paper title is
+**"A Comparison of Machine Learning Techniques for the Quality
+Classification of Molded Products"** (Information, 2022, vol. 13, no.
+6, art. 272, DOI 10.3390/info13060272) --- this is the same paper
+already cited as `ref5`. `ref94` as written invented a different,
+paraphrased title, "Machine learning for quality prediction in plastic
+injection molding," which matches neither the repository's literal name
+nor its real associated paper. **Corrected** to cite it accurately as
+the code/data repository for the paper already cited as `ref5`, using
+that paper's real, verified title rather than a paraphrase.
+
+**An orphaned reference found and closed.** `grep -rn "94{]}"` across
+every chapter and appendix found **zero citations of `ref94` anywhere
+in the thesis body** --- it existed in the bibliography but was never
+referenced (`ref92` and `ref93`, by contrast, are each cited multiple
+times). Added a citation at the one place the thesis already asserts
+the fact `ref94` supports: `ch3.tex` §3.2.1's "it is fully reproducible.
+Both the data and the comparison source code were publicly released"
+now reads "...were publicly released {[}94{]}."
+
+**3. `ref93` (ENGEL brochure): partially verified, left unchanged.**
+Two `WebSearch` results independently confirm "e-mac ---  Electric.
+Efficient. Compact \& precise." as ENGEL's genuine marketing tagline
+for this product line, corroborating the cited title. Attempted to
+verify the specific "edition EN 2017-10" code and the numeric
+specification table (clamping force, screw options, stroke volume,
+etc.) against the actual brochure content: one candidate PDF's
+extractable metadata identified it as an unrelated 2014 marketing
+asset, not the technical datasheet; a second candidate (DirectIndustry's
+hosted catalogue) returned HTTP 403 and could not be fetched. **The
+title is corroborated; the exact edition code and the specification
+numbers were not directly confirmed against brochure text.** This is
+stated rather than papered over. Separately, and for what it is worth:
+every one of the specification numbers cited from `ref93` was already
+cross-checked in an earlier session against the actual raw dataset
+(`data/raw/raw_data.csv`) and found to produce clean, physically
+sensible utilisation percentages (89--95\% of clamping force, etc.),
+which is indirect corroboration that the rating figures are
+approximately right for a real e-mac 310/100, though not a substitute
+for reading the brochure itself. Left as is; not asserted as fully
+verified.
+
+**4. Sweep of `references.tex` for any altered mold/moulding title, as
+instructed.** `git log --oneline -- thesis_latex/references.tex`: four
+commits touch this file (initial LaTeX import, the DOI-markup-repair
+task, the ProBayes integration, and the recent figures/content
+session); **Repair Pass 1's Task 14 (the mould→mold sweep) does not
+appear in this list**, confirming `references.tex` was correctly
+excluded from that sweep and no title was silently altered by it.
+Manually reviewed every `mold`/`mould` occurrence in the file (14
+entries): `ref2` (Kazmer, "Mold," American), `ref3` (Rosato, "Molding,"
+American), `ref47` (Muaz et al., "moulding," British --- this paper's
+own genuine spelling, untouched since references.tex was never swept),
+and the eleven ordinary "injection molding" mentions in other titles,
+all internally consistent with each paper's own real title. No
+alteration found.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 6 multiply-defined warnings (pre-existing, unchanged), 226
+pages (unchanged --- one bracketed citation number added).
+
+**Files touched:** `thesis_latex/references.tex`,
+`thesis_latex/chapters/ch3.tex`, `thesis_latex/main.pdf`.

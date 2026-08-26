@@ -92,7 +92,7 @@ First, it is \textbf{machine-native by construction}. Every feature is a quantit
 
 Second, it is \textbf{real rather than simulated}. The authors state that the need to use only real data --- not simulated or synthetic values --- was among the considerations that led them to classical ML on hand-crafted features. Counterfactual recommendations derived from simulated data would inherit the simulator's assumptions about the parameter--quality relationship, which would make any subsequent validation finding uninterpretable.
 
-Third, it is \textbf{fully reproducible}. Both the data and the comparison source code were publicly released, which is what makes the baseline comparison in §4.2.5 possible at all, and what allows the hyperparameter provenance analysis of §3.4.3 to be conducted against a documented reference rather than a reported summary.
+Third, it is \textbf{fully reproducible}. Both the data and the comparison source code were publicly released {[}94{]}, which is what makes the baseline comparison in §4.2.5 possible at all, and what allows the hyperparameter provenance analysis of §3.4.3 to be conducted against a documented reference rather than a reported summary.
 
 The dataset is used here without modification. No samples were removed, no features engineered, and no synthetic augmentation applied. The raw file is stored at \texttt{data/raw/raw\_data.csv} in the project repository.
 
