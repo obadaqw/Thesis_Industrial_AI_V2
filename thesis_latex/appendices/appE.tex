@@ -218,7 +218,7 @@ The anchor is the mean of the fifteen nearest \textbf{real conforming training s
         }
 \end{verbatim}
 
-\textbf{Note on the Tier-0 return value.} \texttt{validator\_ok} is \texttt{True} for an already-conforming cycle that the engine declines to modify. This is why the McNemar contingency table of §4.5.4 carries row totals exceeding the confirmed counts by exactly seven, and it is documented at that table. The flag therefore carries two meanings --- \emph{this recommendation was corroborated} and \emph{no recommendation was needed} --- which is recorded as a construct-validity limitation in §5.5.3.
+\textbf{Note on the Tier-0 return value.} \texttt{validator\_ok} is \texttt{True} for an already-conforming cycle that the engine declines to modify. This is why the McNemar contingency table of §4.5.4 carries row totals exceeding the confirmed counts by exactly seven, and it is documented at that table. The flag therefore carries two meanings --- \emph{this recommendation was corroborated} and \emph{no recommendation was needed} --- which is recorded as a construct-validity limitation in §\ref{construct-validity}.
 
 Adjustments are converted back to engineering units before return:
 

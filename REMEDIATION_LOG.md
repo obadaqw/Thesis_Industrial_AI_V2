@@ -1116,3 +1116,57 @@ relocation, consistent with reflow around the moved text — confirmed via
 duplication or loss).
 
 **Files touched:** `thesis_latex/chapters/ch5.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 8 — Full sweep of hard-coded §5.5.x cross-references
+
+**Status: done.**
+
+**Resolved numbering, from `main.aux` `\newlabel` entries (not by eye):**
+- §5.5 = Threats to Validity
+- §5.5.1 = Internal Validity
+- §5.5.2 = External Validity
+- §5.5.3 = A Bounded Probe on a Second Process
+- §5.5.4 = Construct Validity
+- §5.5.5 = Conclusion Validity
+
+**Sweep of `thesis_latex/` for `5\.5\.[0-9]`, five hits, checked against
+the list above:**
+- `appendices/appE.tex` "recorded as a construct-validity limitation in
+  §5.5.3" --- **wrong**, Construct Validity is §5.5.4. This is the
+  mismatch the task named.
+- `chapters/ch1.tex` §1.5: "§5.5.3 reports one bounded probe" --- correct
+  (the probe is 5.5.3). Unchanged.
+- `chapters/ch5.tex` L1: "§5.5.3 reports one bounded probe" --- correct.
+  Unchanged.
+- `chapters/ch5.tex` §5.5.2 opening paragraph: "§5.5.3 reports one
+  bounded exception" --- correct. Unchanged.
+- `chapters/ch6.tex` F6: "a line running in control is not (§5.5.2)"
+  (referring to the class-balance-not-representative paragraph, which is
+  in External Validity) --- correct. Unchanged.
+
+**Fix.** `appE.tex`'s reference had an existing `\label{construct-validity}`
+available (confirmed in `main.aux`), so rather than hard-coding the
+corrected number, converted it to `§\ref{construct-validity}` --- the
+durable fix, since a label target already existed. Confirmed post-compile
+via `pdftotext` that it renders as `§5.5.4`. The other four correct hits
+were left as hard-coded text rather than converted, since they are not
+broken and converting things that are not wrong is out of this task's
+scope.
+
+**Also checked, as instructed:** `thesis_assets/MANIFEST.md` and
+`thesis_assets/CAPTIONS.md` already consistently label the probe
+`§5.5.3` throughout --- no change needed. `appendices/appD.tex` §D.8,
+however, labelled it `§5.5` in its section title and two table captions
+(`tab:d-5`, `tab:d-6`) while the rest of the document uses `§5.5.3` for
+the same probe --- corrected all three to `§5.5.3` for consistency (not
+wrong, exactly, since the probe is inside §5.5, but inconsistent with
+every other citation of the same material, which is what the task asked
+to be reconciled).
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 226 pages (unchanged).
+
+**Files touched:** `thesis_latex/appendices/appE.tex`,
+`thesis_latex/appendices/appD.tex`, `thesis_latex/main.pdf`.
