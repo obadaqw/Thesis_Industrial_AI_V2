@@ -886,3 +886,41 @@ primarily confirms the environment and existing code are intact, per Rule
 2's "do not change any computed result."
 
 **Files touched:** `thesis_latex/README.md`, `thesis_latex/main.pdf`.
+
+---
+
+# Repair Pass
+
+Second pass, run against the task brief's own 18-task numbering. Same
+rules as before (never invent a number; do not change any computed
+result; do not soften findings; commit per task), plus: if a task's
+premise does not hold, say so and make no change.
+
+---
+
+## Task 1 — Correct the per-pair direction sentence in §4.8.4
+
+**Status: done.**
+
+**Verified before editing.** `Expert_Evaluation_assets/expert_evaluation/analysis/table_matched_pairs_RECONCILED.csv`
+gives `difference` (= `mean_c_confirmed - mean_c_unconfirmed`) as pair 3:
+`0.267`, pair 4: `-0.033`, pair 5: `1.033`, pair 6: `-0.133` — matching
+the brief's quoted values exactly and `results_RECONCILED.json`'s
+`per_pair` data. Positive is therefore the expected direction (confirmed
+rated higher), so pairs 4 and 6 run against it and pair 5 is the largest
+correctly-directed pair, not a divergence — confirming the brief's
+diagnosis that the existing sentence was self-contradictory
+("diverges sharply **and** in the expected direction").
+
+**Fix.** Replaced the sentence in `ch4.tex` §4.8.4 with the brief's
+proposed wording verbatim (two pairs run as expected, +0.267/+1.033; two
+run marginally against it, −0.033/−0.133, both under a sixth of a Likert
+point; pair 5's reversed role under reconciliation is the reason it now
+reads as the clearest correctly-directed pair rather than an anomaly).
+Left the following sentence about the Wilcoxon not being computed at four
+pairs unchanged, as instructed.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 225 pages (unchanged — text-only substitution).
+
+**Files touched:** `thesis_latex/chapters/ch4.tex`, `thesis_latex/main.pdf`.
