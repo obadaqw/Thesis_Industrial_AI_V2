@@ -2248,3 +2248,44 @@ pages (unchanged --- one bracketed citation number added).
 
 **Files touched:** `thesis_latex/references.tex`,
 `thesis_latex/chapters/ch3.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 10 — Eliminate the three multiply-defined labels
+
+**Status: done. Warning count: 6 → 0.**
+
+**Pre-rename check, as instructed.** Searched for every `\ref`,
+`\autoref`, `\cref`, and `\hyperlink` targeting any of the three
+collided names across `chapters/*.tex appendices/*.tex`: **zero hits
+for all three.** Every cross-reference in this document uses hard-coded
+"§N.N" prose text rather than LaTeX's own referencing macros (confirmed
+repeatedly across both remediation passes), so renaming either half of
+a colliding pair could not silently redirect a working link --- there
+were no links to redirect.
+
+**Fix.** Kept the first-encountered definition of each pair (by document
+order: `ch3.tex` precedes `ch4.tex`, `ch5.tex`, and the appendices in
+every case) and renamed the second:
+- `expert-evaluation-sub-study` (`ch4.tex` §4.8) →
+  `expert-evaluation-sub-study-results`
+- `summary` (`ch5.tex`, chapter summary) → `summary-ch5`
+- `hyperparameter-provenance-and-deviation-analysis` (`appB.tex`) →
+  `hyperparameter-provenance-appendix`
+
+**Check for further collisions, using a wrap-tolerant search as
+instructed** (the log wraps at 80 columns and had previously hidden one
+of the four warnings from a naive contiguous-string `grep`, discovered
+during Repair Pass 1's final verification): `tr -d '\n' < main.log |
+grep -o "multiply defined"` and a second, independently-constructed
+wrap-tolerant pattern, both run after the rename. **Zero occurrences,
+by both methods.** No further pandoc-generated hypertarget collision
+exists anywhere in the current document.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, **0 multiply-defined labels** (was 6: 3 distinct pairs), 226
+pages (unchanged).
+
+**Files touched:** `thesis_latex/chapters/ch4.tex`,
+`thesis_latex/chapters/ch5.tex`, `thesis_latex/appendices/appB.tex`,
+`thesis_latex/main.pdf`.
