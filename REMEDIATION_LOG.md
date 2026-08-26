@@ -1555,3 +1555,44 @@ row wrapping and the `Table~\ref{tab:6-1}` in-text reference resolves to
 
 **Files touched:** `thesis_latex/chapters/ch1.tex`,
 `thesis_latex/chapters/ch6.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 17 — Reconcile the "active operating envelope" framing between thesis and paper 2
+
+**Status: done.**
+
+**Problem confirmed.** Three thesis passages (`ch3.tex` §3.6.4's "Tier
+activation as an operating envelope" paragraph, `ch3.tex` §3.9.7's
+chapter-summary paragraph, and `ch4.tex` §4.6's "Finding 2" title) all
+called the tier cascade "an active operating envelope" unqualified.
+`paper2.tex` states, for the same evidence, that it is "a specified
+fallback at the default operating point rather than an active operating
+envelope." Both are correct about different configurations, but stated
+as if in tension, and both documents go to the same committee.
+
+**Fix.** Adopted paper 2's framing in all three thesis passages, per the
+brief, with the scope qualifier moved inside the claim itself:
+- §3.6.4: "the cascade is a specified fallback [at the default
+  configuration] ... becomes an active operating envelope only under a
+  stricter acceptance threshold or a reduced iteration budget than the
+  default."
+- §3.9.7 (chapter summary): "a tier structure that is a specified
+  fallback at the default configuration, becoming an active operating
+  envelope only under a stricter acceptance threshold or a reduced
+  iteration budget."
+- §4.6 Finding 2's title: "The tier cascade is a fallback at the default
+  configuration, an active envelope only under stricter settings." The
+  body of Finding 2 (the activation counts: Tier 2 at 21/24 cases, Tier
+  3 at 98/137 of 147) was **not touched** --- the sweep evidence stands,
+  only the unqualified title phrase changed, per the brief's explicit
+  instruction not to weaken the finding's substance. `paper2.tex` itself
+  was not edited (the brief's fix is one-directional: bring the thesis
+  into line with the paper, not the reverse). Confirmed by grep that no
+  other passage quotes Finding 2's old title verbatim.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 226 pages (unchanged).
+
+**Files touched:** `thesis_latex/chapters/ch3.tex`,
+`thesis_latex/chapters/ch4.tex`, `thesis_latex/main.pdf`.
