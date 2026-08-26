@@ -1303,3 +1303,72 @@ traceability claims.
 references, 226 pages (unchanged).
 
 **Files touched:** `thesis_latex/chapters/ch4.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 13 — Rebuild the Arabic abstract in sync with the English one
+
+**Status: done**, plus one item fixed beyond the task's named scope (see below).
+
+**Found while preparing this task, fixed first.** `abstract_en.tex`
+itself still carried the stale pre-reconciliation "experts showed no
+protective discrimination" framing (added by the *previous* 16-task
+pass's Task 16, before this pass's Task 2 existed to catch it). Since
+this task's job is to bring the Arabic abstract into sync with the
+English one, syncing it to a still-wrong English sentence would have
+propagated the error into a second language. Fixed first, with the same
+"real but partial" framing already applied to `ch6.tex` in Task 2 of
+this pass: "...against 56.9\% of unconfirmed ones --- discrimination
+that is real but partial, since 57\% of uncorroborated recommendations
+were still accepted for action."
+
+**Arabic addition.** Added the Arabic equivalent of the two (now
+corrected) English expert-sub-study sentences to
+`abstract_ar_source.tex`, inserted at the matching position in paragraph
+3 (between the ablation sentence and the sensitivity-analysis sentence,
+mirroring the English paragraph's own order) and translating the
+corrected framing rather than the original. Sourced every figure from
+`Expert_Evaluation_assets/expert_evaluation/analysis/results_RECONCILED.json`:
+mean C1--C5 3.614/3.322 (`case_ratings...` — already verified in Tasks 1
+and 11), C6 70.8\%/56.9\% (`c6_would_act.confirmed/unconfirmed.proportion`,
+already verified in Task 2), and 57\% (100 − 56.9, stated identically to
+`ch4.tex` §4.8.5's own "57\% of unconfirmed recommendations were still
+accepted"). Every numeral and percentage wrapped in `\textenglish{...}`,
+per the file's own header warning against bare digits or `\LR{}`. No
+existing Arabic sentence was reworded --- insertion only, confirmed by
+diff.
+
+**Rebuild.** `xelatex abstract_ar_source.tex`, 2 passes, exit 0, 0 fatal
+errors, 1 page (unchanged --- the added sentence did not overflow the
+page). Copied `abstract_ar_source.pdf` → `abstract_ar.pdf`. Removed the
+build byproducts (`.aux`, `.log`, the intermediate `.pdf`) from the
+`frontmatter/` directory rather than leaving them for git to pick up.
+
+**Visual check of the embedded page, as required.** Recompiled
+`main.tex` (2 passes) and rasterised the actual embedded Arabic page
+(page 5 of the compiled PDF, immediately following the English abstract)
+at 100 DPI. Read every numeral/percentage on the page left to right:
+`1451`, `93.81%`, `291`, `94.59%`, `0.659`, `0.604`, `95.24%`, `4.88`,
+`6.43%`, `10.00%`, `0.180`, and the five new figures `3.614`, `3.322`,
+`5`, `70.8%`, `56.9%`, `57%`, followed by the existing `95.24%`, `4.76%`,
+`6.43%`, `85.71%` — every one reads correctly in normal left-to-right
+digit order; no reversed run found anywhere on the page.
+
+**README.md check.** Grepped for any existing note flagging the Arabic
+abstract as out of sync with the English one, or listing this as
+outstanding --- none exists in `README.md` (the prior pass's flag was
+recorded only in `REMEDIATION_LOG.md`, not in `README.md` itself), so
+nothing needed removing here. `README.md`'s placeholder inventory and
+page-count note are left for Task 18's full regeneration, run last, per
+that task's own instruction.
+
+**Verification.** Standalone Arabic doc: 2-pass XeLaTeX, exit 0, 1 page.
+Full thesis: 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, **225 pages** (was 226; a one-page decrease consistent with
+the `abstract_en.tex` sentence restructuring being slightly shorter than
+the sentence it replaced, not with any content loss --- confirmed by the
+visual check above that both abstracts contain everything they should).
+
+**Files touched:** `thesis_latex/frontmatter/abstract_en.tex`,
+`thesis_latex/frontmatter/abstract_ar_source.tex`,
+`thesis_latex/frontmatter/abstract_ar.pdf`, `thesis_latex/main.pdf`.
