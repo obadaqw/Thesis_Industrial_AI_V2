@@ -1511,3 +1511,47 @@ context-free collision the task named; that is the one fixed.
 references, 225 pages (unchanged).
 
 **Files touched:** `thesis_latex/chapters/ch6.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 16 — Map Chapter 1's contributions onto §6.3's
+
+**Status: done**, plus one item fixed beyond the task's named scope (see below).
+
+**Found while reading ch1.tex for this task, fixed first.**
+Contribution 6 in `ch1.tex` §1.6 also carried the stale pre-reconciliation
+"experts showed no protective discrimination against more than half of
+the recommendations" framing --- a third instance of the same error
+already fixed in `ch6.tex` (Task 2) and `abstract_en.tex` (Task 13).
+Fixed with the same "real but partial" framing: "...against 56.9\% of
+unconfirmed ones --- discrimination that is real but partial, since
+57\% of the recommendations an independent model had declined to
+corroborate were still accepted for action."
+
+**Mapping constructed.** Read both lists in full (`ch1.tex` §1.6's six
+Contributions, `ch6.tex` §6.3's eight, post-Task-15 renaming) and built
+the correspondence by content rather than by number: Chapter 1's 1--3
+restate directly as §6.3's 1--3; Chapter 1's 4 (the SHAP-plus-LIME
+layer) has no separate §6.3 item and is folded into §6.3's Contribution
+5 (the integration claim); Chapter 1's 5 (Quality 4.0 framework +
+reproducible pipeline) splits across §6.3's Contributions 5 and 7;
+Chapter 1's 6 restates directly as §6.3's Contribution 8. §6.3's
+Contributions 4 and 6 have no Chapter 1 counterpart, both added after
+Chapter 1 was drafted once the discussion chapter worked out the
+measured-outcome mechanism (§5.2.1) and the graded validation protocol
+(§5.2.4--5.2.5) respectively.
+
+**Fix.** Added a two-column-plus-relationship table (`tab:6-1`, auto-
+numbered as Table 6.1 --- confirmed no existing `tab:6-` collision in
+`ch6.tex` before adding) at the head of §6.3, before the eight items are
+restated, with one lead-in sentence. Neither list was renumbered, per
+the task's instruction.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 0 overfull \verb|\hbox|, 226 pages (was 225; the added
+table). Visually confirmed the table renders within margins with correct
+row wrapping and the `Table~\ref{tab:6-1}` in-text reference resolves to
+"Table 6.1."
+
+**Files touched:** `thesis_latex/chapters/ch1.tex`,
+`thesis_latex/chapters/ch6.tex`, `thesis_latex/main.pdf`.

@@ -75,6 +75,29 @@ Two further components are demonstrations rather than deployable implementations
 
 The contributions are stated at the strength the evidence supports, and what is \emph{not} claimed is stated alongside them.
 
+§1.6 stated six contributions; the eight below restate, split, and extend them rather than mapping to them one for one. Table~\ref{tab:6-1} gives the correspondence before the items themselves are restated in full, so the relationship is visible up front rather than left for a reader to reconstruct.
+
+\begin{table}[htbp]
+\centering
+\caption{Correspondence between Chapter 1's contributions and this section's.}
+\label{tab:6-1}
+\small
+\begin{tabular}{@{}p{0.32\textwidth}p{0.2\textwidth}p{0.38\textwidth}@{}}
+\toprule
+\textbf{Chapter 1 contribution} & \textbf{§6.3 item(s)} & \textbf{Relationship} \\
+\midrule
+1 --- Quantifies the circularity gap & Contribution 1 & Restated directly \\
+2 --- Gap not attributable to search strategy & Contribution 2 & Restated directly \\
+3 --- Gap as a tunable operating envelope & Contribution 3 & Restated directly \\
+4 --- Hybrid SHAP-plus-LIME explanation layer & (folded into Contribution 5) & Not restated as its own item; the hybrid design is one of the individually-established components whose integration Contribution 5 claims as the engineering contribution \\
+5 --- Integrated Quality 4.0 framework with a reproducible pipeline & Contributions 5 and 7 & Split: the deployed application and its Quality 4.0 modules → Contribution 5; the reproducibility discipline specifically (provenance, non-overwriting outputs, orchestration scripts) → Contribution 7 \\
+6 --- Expert discrimination measurement and reconciliation & Contribution 8 & Restated directly \\
+--- & Contribution 4 & No Chapter 1 counterpart --- the measured-outcome/setpoint mechanism was identified in the discussion (§5.2.1) after Chapter 1 was drafted \\
+--- & Contribution 6 & No Chapter 1 counterpart --- the graded validation protocol and the hypothesis-framing consequence were derived in the discussion (§5.2.4, §5.2.5) after Chapter 1 was drafted \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \textbf{Contribution 1 --- The first quantification, on a real industrial process dataset, of the gap between self-reported and independently verified counterfactual resolution.} The critical literature establishes that model-referential validation is unsound in principle {[}36{]}, {[}62{]}, {[}70{]} and demonstrates specific failure modes {[}72{]}, {[}74{]}. None of it measures the size of the resulting discrepancy in a manufacturing setting, across a complete held-out population, with a defined independent criterion. This thesis reports 95.24\% against 6.43\% and the protocol by which both were obtained.
 
 \emph{Not claimed:} that this magnitude transfers to other datasets, products, or processes.
