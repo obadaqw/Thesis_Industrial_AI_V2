@@ -476,9 +476,16 @@ McNemar's test could not distinguish the two methods (\emph{p}~=~0.180), the
 difference reaches significance here at four of the five thresholds tested
 (\emph{p}~=~0.035 at the default threshold; \emph{p}~<~0.001 at
 $\tau \in \{0.75, 0.85, 0.95\}$; not significant only at $\tau = 0.65$,
-\emph{p}~=~0.625). This strengthens, rather than qualifies, the claim of
-§5.2.2 that the gap is a property of counterfactual search in classifier
-space and not of the particular search strategy.
+\emph{p}~=~0.625). This bears on §5.2.2 in a way that must be stated
+precisely. It strengthens the claim that the gap is not attributable to
+the explanation components --- removing SHAP and LIME does not repair it
+here either, and the ablation again confirms more often. It does
+\emph{not} strengthen the further claim that the two search strategies
+are indistinguishable: on this dataset they are distinguishable, at four
+of five thresholds, and the explanation-guided search is the weaker of
+the two. The non-significant McNemar result on the reference dataset
+(\emph{p}~=~0.180) is what could not separate them there; nothing here
+recovers that.
 
 \begin{figure}[htbp]
   \centering

@@ -991,3 +991,31 @@ references, 225 pages (unchanged).
 
 **Files touched:** `thesis_latex/chapters/ch5.tex`,
 `thesis_latex/chapters/ch2.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 4 — Correct the inference drawn from the ProBayes ablation result
+
+**Status: done.**
+
+**Problem confirmed.** The paragraph's own preceding sentences state that
+the centroid ablation confirms more often than the three-tier engine at
+every ProBayes threshold and that McNemar reaches significance at four of
+five thresholds — then the closing sentence claimed this "strengthens...
+the claim... that the gap is... not of the particular search strategy,"
+directly contradicting the just-stated significant difference between the
+two strategies on this dataset.
+
+**Fix.** Replaced the closing sentence with the brief's proposed text
+verbatim: the probe strengthens the narrower claim (the gap is not
+attributable to the explanation components, since removing them doesn't
+repair it and the ablation still confirms more often), and explicitly
+does \emph{not} strengthen the further claim that the two strategies are
+indistinguishable, since on ProBayes they are distinguishable at 4/5
+thresholds with the explanation-guided search the weaker one. §5.2.2
+itself left unchanged, as instructed.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 225 pages (unchanged).
+
+**Files touched:** `thesis_latex/chapters/ch5.tex`, `thesis_latex/main.pdf`.
