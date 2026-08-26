@@ -410,7 +410,7 @@ Rank & Parameter & Mean \textbar SHAP\textbar{} \\
 \label{fig:ch4-shap-beeswarm}
 \end{figure}
 
-The ranking is dominated by \textbf{time-domain parameters}. The top three --- cycle time, plasticizing time, and filling time --- are all durations, and together they carry more attribution mass than the remaining ten parameters combined. Cycle time alone (0.09987) is worth more than the bottom seven parameters together. The force and pressure group occupies ranks 4 to 6, temperatures ranks 7 to 8, and the torque and back-pressure measurements are close to irrelevant to the model at ranks 11 to 13.
+The ranking is dominated by \textbf{time-domain parameters}. The top three --- cycle time, plasticizing time, and filling time --- are all durations, and together they carry more attribution mass than the remaining ten parameters combined. Cycle time alone (0.09987) is worth more than the bottom seven parameters together. The force and pressure group occupies ranks 4 to 6, temperatures ranks 7 to 8, and the torque and back-pressure measurements are close to irrelevant to the model at ranks 11 to 13. Melt temperature's rank of eighth is itself notable given that the channel does not admit a straightforward physical reading at all; §3.2.7 develops that finding, which is orthogonal to the ranking reported here.
 
 This is a substantive statement about the process rather than an artefact of the model, and §5.1 develops its physical interpretation. Its immediate consequence for the present chapter is that the Tier-1 counterfactual search, which selects the top five features by local \textbar SHAP\textbar, will predominantly be adjusting timings --- which is precisely what §4.4.3 shows.
 
@@ -1549,6 +1549,29 @@ Explanation satisfaction (E1--E8) averaged \textbf{4.04} (Cronbach's $\alpha = 0
 \textbf{This is where §4.8.4 and this subsection compound into the sub-study's central argument.} Participants agreed strongly that the explanations showed them how accurate the system was and let them judge when to trust it (E7, E8), while simultaneously accepting 57\% of the recommendations the independent verifier declined to corroborate. The explanations produced a sense of calibrated trust that the discrimination measured in §4.8.4--4.8.5 only partially supports. §5.2.3 develops this against Buçinca et al.'s result that explanations alone do not produce appropriate reliance.
 
 Three participants independently identified conflicting time-parameter recommendations in the free text (C7): \emph{``time parameters conflict in most cases''}; \emph{``some had conflict bw plast time and time to fill contradicting each other''}; \emph{``first five have conflicting recommendations''}. Two participants asked for the training data rather than better explanations: \emph{``assessing the model via explanations is not enough, we must assess the training data''}; \emph{``data must be from our machines and be inspected manually''}. This material is developed in §5.1 and §5.4.
+
+\textbf{A fourth theme: experts challenged the data, not only the recommendations.} Three participants independently identified the melt/mould temperature pair described in §3.2.7. On card C5, every participant who wrote free text named one or both of the temperatures as what should have been adjusted instead:
+
+\begin{quote}
+\emph{``zdx plast. Time, melt temp, time to fill''} --- P01\\
+\emph{``plast. Time (inc.), time to fill (dec.), mold temp.(dec.), melt temp (inc.), there is a conflict in suggestion as before''} --- P08\\
+\emph{``mold temp, melt temp''} --- P11
+\end{quote}
+
+On card U2, two participants challenged the values as implausible on their face (a third comment on the same card, from P01, was unrelated and positive):
+
+\begin{quote}
+\emph{``melt \& mold temp and cycle time are out of reson range''} --- P08\\
+\emph{``the melt temp and mold temp dosent make sense''} --- P11
+\end{quote}
+
+These participants did not know the product, the polymer, or that the data were external, and were not asked about data quality. This is convergent expert testimony reached independently of the analysis in §3.2.7, and it is treated there as corroboration rather than restated as a separate finding here.
+
+\textbf{One of the judgements on these two cards does not survive scrutiny, and that matters as much as the ones that do.} The same participants called the cycle time on these cards excessive. A roughly 75 s cycle for an 18.7 cm³ shot is long by general-purpose heuristics, but thick-section optical parts require extended cooling precisely to control residual stress and birefringence --- the phenomena that govern U\textsubscript{0} (§5.1.3). Blinded to the product, the experts could not weigh that consideration. Their verdict is therefore correct where the anomaly is context-free --- a 26 °C melt-to-mould differential is wrong for \emph{any} thermoplastic --- and contestable where the judgement requires product knowledge.
+
+This is a precise result about the reach of the instrument. \textbf{Blinded expert judgement detects violations of general process physics and cannot adjudicate questions that turn on the specific part.} That is a real capability and a real limit, and it bears directly on §5.2.3's assessment of whether expert review can substitute for independent validation. It cannot, but not for the reason usually given: the constraint is not expertise, it is context.
+
+\textbf{A construct-validity note, declared rather than corrected for.} Where a participant reacted to the \emph{displayed process state} rather than to the \emph{recommendation}, the C1--C6 ratings for that card are not purely measuring what the design intends, and this must be declared. Under this thesis's own reconciled verifier status (§4.8.2) --- the status used throughout this chapter, not the card-generation pipeline's original label that its ``U'' prefix suggests --- card U2 is in fact one of the four cards whose status the reconciliation flipped, and it is \textbf{confirmed}, not unconfirmed. Its aggregate ratings (mean C1--C5 = 3.70, C6 = 75.0\%, Table~\ref{tab:4-25}'s underlying per-card data) sit above the confirmed-group average reported in §4.8.4--4.8.5 despite carrying two plausibility challenges, so the available aggregate data give no evidence that those challenges depressed this card's standing in either direction. No per-participant-per-item data finer than the per-card aggregate is available to this thesis to resolve the question further, and none is claimed.
 
 \hypertarget{threats-to-validity-given-sample-size}{%
 \subsection{Threats to Validity}\label{threats-to-validity-given-sample-size}}

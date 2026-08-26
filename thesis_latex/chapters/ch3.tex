@@ -143,8 +143,8 @@ Process stage
 3 & time\_to\_fill & s & Time taken to fill the mold cavity & Injection \\
 4 & ZDx -- Plasticizing time & s & Time to plasticize the material for one shot & Plasticizing \\
 5 & ZUx -- Cycle time & s & Time to complete the entire cycle for one product & Whole cycle \\
-6 & SKx -- Closing force & N & Closing force applied to the mold & Clamping \\
-7 & SKs -- Clamping force peak value & N & Peak value of the mold closing force & Clamping \\
+6 & SKx -- Closing force & kN † & Closing force applied to the mold & Clamping \\
+7 & SKs -- Clamping force peak value & kN † & Peak value of the mold closing force & Clamping \\
 8 & Ms -- Torque peak value current cycle & N·m & Peak torque on the injection screw & Plasticizing \\
 9 & Mm -- Torque mean value current cycle & N·m & Mean torque on the injection screw & Plasticizing \\
 10 & APSs -- Specific back pressure peak value & bar & Peak resistance against the injection screw & Plasticizing \\
@@ -152,6 +152,8 @@ Process stage
 12 & CPn -- Screw position at the end of hold pressure & cm & Screw position at the end of the holding phase & Packing \\
 13 & SVo -- Shot volume & cm³ & Volume of material injected & Injection \\
 \end{longtable}
+
+† The repository documentation gives this parameter's unit as newtons. Read as newtons, the observed values (877--947, Appendix A) would be implausible by three orders of magnitude for a mould on a machine rated at 1,000 kN of clamping force; read as kilonewtons, they place the machine at a normal 89--95\% of rated force. §3.2.6 corroborates this reading against the machine's published specification. The correction is dimensional only and affects no model, since every feature is min--max scaled to $[-1,1]$ before training; see also the unit-convention note in Appendix A, §A.3.
 
 The parameters span all five process stages identified in §2.2.1, which is important for the counterfactual application: a corrective recommendation can in principle address a fault originating at any stage of the cycle rather than being confined to one subsystem. Descriptive statistics for each parameter (minimum, maximum, mean, median, standard deviation, computed over the full raw dataset) are exported to \texttt{thesis\_assets/data/feature\_specification.json} and tabulated in Appendix B; the Pearson correlation structure across the 13 parameters, computed on the training split, is exported to \texttt{thesis\_assets/data/correlation\_matrix.csv} and shown as a heatmap in Chapter 4.
 
@@ -224,7 +226,7 @@ A consequence of this definition, which is stated here so that it is not mistake
 \hypertarget{class-distribution-and-balance}{%
 \subsection{Class Distribution and Balance}\label{class-distribution-and-balance}}
 
-The full dataset is relatively balanced across the four classes: 370 \emph{Waste} (25.5\%), 406 \emph{Acceptable} (28.0\%), 310 \emph{Target} (21.4\%), and 360 \emph{Inefficient} (24.8\%). No class constitutes less than a fifth or more than three-tenths of the data.
+The full dataset is relatively balanced across the four classes: 370 \emph{Waste} (25.5\%), 406 \emph{Acceptable} (28.0\%), 310 \emph{Target} (21.4\%), and 365 \emph{Inefficient} (25.2\%).\footnote{Polenta et al.~{[}5{]} report the \emph{Inefficient} count as 360, which sums with their other three counts to 1,446 rather than to the 1,451 samples the same study reports elsewhere. A direct count over the released CSV gives 365, and the study's own confusion matrices are consistent with 365 rather than 360 --- the \emph{Inefficient} row totals sum to 365 in each of the six matrices reported. This is a transcription error in the published table, not a difference in the released data, and this thesis uses the count recovered from the CSV throughout --- which is why the stratified test split below contains 73 \emph{Inefficient} cycles rather than 72.} No class constitutes less than a fifth or more than three-tenths of the data.
 
 This has a direct methodological consequence. Because no class is severely under-represented, no resampling, class weighting, or synthetic minority oversampling was applied. Accuracy is therefore a meaningful headline metric on this dataset in a way that it would not be on a heavily imbalanced production dataset --- though per-class recall remains the operationally decisive measure, for the reasons given in §3.9.1. This balance is a property of the reference dataset, not of injection molding generally; a real production line running in control would produce far fewer \emph{Waste} cycles, and §5.5 addresses what that implies for transfer of these results.
 
@@ -246,6 +248,89 @@ Two further considerations apply to the artefact rather than the data.
 \textbf{Operator effects.} A system that issues corrective instructions to an operator alters the distribution of responsibility on the shop floor. If the recommendation is followed and the outcome is poor, the question of accountability is not resolved by the software. This is one reason the system is designed to present recommendations for human decision rather than to write setpoints back to the machine, and one reason the verifier's confirmation status is displayed to the operator alongside every recommendation rather than being suppressed when unfavourable (§3.6.6).
 
 The expert evaluation sub-study (§3.9.6) does involve human participants. Its consent procedure and data handling are described there.
+
+\hypertarget{product-and-machine-context}{%
+\subsection{Product and Machine Context}\label{product-and-machine-context}}
+
+The reference study identifies the moulded part only as a \emph{road lens} and the equipment only by model designation. Neither the paper, the released repository, nor the CSV discloses a part number, a polymer grade, a part mass, a cavity count, or any geometric information, and the producing company sells finished luminaires rather than component optics, so the part is not recoverable from public catalogues either. This is stated plainly because it bounds what can be claimed: \textbf{no statement in this thesis depends on the geometry or material of the part}, and the counterfactual recommendations of Chapter 4 are expressed entirely in the machine's own parameter space.
+
+The machine, however, is identifiable, and identifying it makes the parameter values interpretable rather than merely numerical. The designation ``E-MAC 310/100'' decomposes into an injection unit of size 310 mounted on the \texttt{e-mac} 100 clamping unit. The manufacturer's published specification for that configuration {[}93{]} is reproduced below.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Value \\
+\midrule
+Clamping force & 1,000 kN \\
+Opening force & 100 kN \\
+Maximum opening stroke & 350 mm \\
+Mould installation height, min/max & 150 / 450 mm \\
+Maximum platen distance & 800 mm \\
+Tie-bar gap & 460 × 410 mm \\
+Mould fixing platen & 650 × 600 mm \\
+Maximum mould weight & 1,000 kg \\
+Dry cycle time & 1.4 s \\
+Screw diameter & 30 / 35 mm \\
+Screw stroke & 160 mm \\
+Stroke volume & 113 / 154 cm³ \\
+Maximum injection pressure & 2,400 / 2,000 bar \\
+Maximum screw torque & 450 N·m \\
+Maximum screw speed & 420 min$^{-1}$ \\
+Plasticising capacity & 14.7 / 22.1 g·s$^{-1}$ \\
+Heating zones & 4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\emph{Published specification of the ENGEL \texttt{e-mac} 100 clamping unit with injection unit 310 {[}93{]}. Where two values appear they correspond to the 30 mm and 35 mm screw options; which was fitted is not documented in the reference study, and this is a genuine unknown rather than one resolved by assumption.}
+
+Every parameter in the dataset falls inside this envelope, which is the first independent corroboration available that the data are what they are stated to be. The table below expresses the observed ranges (Appendix A) against the rating where one exists.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll l@{}}
+\toprule
+Parameter & Observed range & Rating & Utilisation \\
+\midrule
+Clamping force peak & 894.8 -- 946.5 kN & 1,000 kN & 89 -- 95\% \\
+Closing force & 876.7 -- 930.6 kN & --- & --- \\
+Torque peak, current cycle & 94.2 -- 130.3 N·m & 450 N·m & 21 -- 29\% \\
+Specific injection pressure peak & 780.5 -- 943.0 bar & 2,400 / 2,000 bar & 33 -- 47\% \\
+Shot volume & 18.51 -- 19.23 cm³ & 113 / 154 cm³ & 12 -- 17\% \\
+Screw position, end of hold pressure & 8.33 -- 9.06 cm & 16 cm stroke & mid-stroke \\
+Cycle time & 74.78 -- 75.79 s & --- & --- \\
+Mould temperature & 78.4 -- 82.2 °C & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\emph{Observed parameter ranges over all 1,451 cycles against the machine rating. Utilisation ranges spanning two values reflect the undetermined screw diameter.}
+
+Two observations follow, and both matter later.
+
+First, \textbf{the machine runs its clamping unit at 89 to 95 per cent of rated force across the entire dataset.} This is a real constraint on the recommendation space, not a modelling artefact: any counterfactual proposing more than a few per cent increase in clamping force proposes an operating point the machine cannot reach. §5.3.6 returns to this when separating whether recommendations are \emph{actionable} from whether they are \emph{confirmed}.
+
+Second, \textbf{shot volume occupies only 12 to 17 per cent of available stroke volume.} Metering a small fraction of barrel capacity lengthens residence time and is generally held to increase shot-to-shot variability, which is consistent with a process whose photometric quality characteristic varies appreciably at nominally fixed settings. This is context, not diagnosis; the dataset contains no residence-time measurement and the claim is not tested anywhere in this work.
+
+A caveat on the second table is required. These utilisation figures are computed against \emph{machine capability} limits, not against engineering specification limits for the part. They say what the equipment can physically do and say nothing about what produces a conforming lens. They do not resolve the circularity identified in §5.3.4 concerning the capability module's specification limits, and are not offered as doing so.
+
+\hypertarget{a-channel-that-resists-physical-interpretation}{%
+\subsection{A Channel That Resists Physical Interpretation}\label{a-channel-that-resists-physical-interpretation}}
+
+One of the thirteen parameters does not admit the reading its name implies, and the point is made here rather than left implicit in Chapter 5 because it conditions how every counterfactual touching that channel should be read.
+
+\emph{Melt temperature} ranges from 81.7 °C to 155.0 °C with a mean of 106.9 °C. \emph{Mould temperature} is held far more tightly, between 78.4 °C and 82.2 °C, mean 81.3 °C. \textbf{The mean differential between the two is 25.6 °C.}
+
+No thermoplastic is processed at a 26 °C melt-to-mould differential. For poly(methyl methacrylate), the material class conventionally used for injection-moulded optical components, melt processing occurs in the region of 220 to 250 °C into a mould held between 60 and 90 °C \needsdone{\emph{[a general polymer-processing reference giving typical PMMA and polycarbonate processing windows is required here; a vendor datasheet for a specific grade must not be cited, since the grade used in this dataset is not known --- see §3.2.6.]}} --- a differential of roughly 150 °C. Polycarbonate widens the gap further. Note where this localises the problem: \textbf{the mould reading of 81 °C is entirely normal for PMMA.} It is the melt channel alone that is anomalous, both in absolute value and in its relation to the mould.
+
+Three independent lines of evidence converge on this channel.
+
+The first is the processing-window argument above. The second is internal: the channel's spread is 73.3 °C, the widest absolute range of any parameter in the dataset, sitting alongside a mould temperature controlled to within 3.8 °C of its mean (standard deviation 0.43 °C, §5.1.3) over the whole production run. A melt temperature swinging by 73 °C on a process whose mould is held this tightly is not a picture of a controlled melt.
+
+The third arrived from outside this analysis and is the reason the observation is reported as a finding rather than a suspicion. In the expert sub-study of §3.9.6 and §4.8, twelve practitioners rated printed case cards under blinding, knowing neither the product, nor the polymer, nor that the underlying data were external, and were never asked to assess data quality. \textbf{Three of them nonetheless identified this pair unprompted.} On card C5, every participant who wrote free text named melt or mould temperature as something that should have been adjusted. On card U2, two challenged the values outright as implausible, and one specified the correction in the direction the physics requires: \textbf{decrease mould temperature, increase melt temperature} --- that is, widen the differential. The full free-text record is in Appendix C and the theme is reported in §4.8.7.
+
+What is \emph{not} claimed is that the data are erroneous. The reference study provides no instrumentation detail, and the channel's identity cannot be settled from released material. A feed-zone, hopper, or reference-offset reading is more plausible than barrel melt temperature, but that is a hypothesis, not a finding. The channel is used here exactly as released, it ranks eighth of thirteen in the SHAP attribution of §4.3.1, and no result in this thesis depends on its physical identity.
+
+What \emph{is} claimed follows directly from the thesis's central argument. \textbf{A counterfactual recommending a change to a channel of unknown physical identity cannot be enacted at all.} It cannot be handed to an operator as a setpoint, because no one knows which setpoint it names. This is not a failure of the counterfactual engine --- the engine is doing exactly what it was built to do, moving a feature the model responds to. It is a demonstration that self-reported resolution and independent confirmation both presuppose something neither measures: that the coordinates of the search space correspond to things a machine can be set to. §5.3.6 develops this as a third condition on validity, alongside model endorsement and independent corroboration.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -478,6 +563,17 @@ A LIME coefficient is the slope of a local linear surrogate. Its sign is a state
 
 Combining them uses each method for the quantity it estimates most reliably and neither for a quantity it does not estimate at all. It also yields a built-in consistency check: where SHAP and LIME disagree about the direction implied for a feature, that disagreement is visible rather than hidden, and §4.3.3 reports the observed level of agreement across test cycles. Given the disagreement problem documented in the literature {[}73{]} and observed in injection molding specifically {[}47{]}, a hybrid whose components can be seen to agree or disagree is preferable to a single method whose errors are invisible.
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\textwidth]{figures/ch3/fig_ch3_shap_lime_division.pdf}
+  \caption[Division of labour between SHAP and LIME]{Conceptual diagram, not
+  derived from measured data. SHAP is used only for the quantity it
+  estimates reliably (which parameters); LIME is used only for the quantity
+  it estimates reliably (which direction). Neither method's magnitude is
+  used as a step size.}
+  \label{fig:ch3-shap-lime-division}
+\end{figure}
+
 \hypertarget{caching-and-computational-cost}{%
 \subsection{Caching and Computational Cost}\label{caching-and-computational-cost}}
 
@@ -520,6 +616,21 @@ Two aspects of this criterion require justification.
 The margin is deliberately modest. It is not claimed that 0.55 is optimal, and no attempt is made to defend the specific value on principled grounds. Instead, the threshold is treated as a \textbf{designed operating parameter and swept systematically} across \{0.55, 0.65, 0.75, 0.85, 0.95\} in §3.9 and §4.6. That sweep --- rather than an argument about any single value --- is what characterises the engine's behaviour, and it produces one of the more consequential results of Chapter 4.
 
 \textbf{Bidirectional correction.} Because the non-conforming set contains both \emph{Waste} and \emph{Inefficient} cycles (§3.2.3), the criterion is symmetric with respect to the direction of correction: it asks for movement into the conforming band from either side. No separate logic is required for the two cases, since the direction is supplied per-cycle by the local explanation rather than by a fixed rule.
+
+Figure~\ref{fig:ch3-tier-cascade} gives a schematic overview of the full cascade described in the following subsections, before each tier is specified in detail.
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ch3/fig_ch3_tier_cascade_algorithm.pdf}
+  \caption[The three-tier counterfactual cascade]{Conceptual diagram, not
+  derived from measured data. The full tier cascade: Tier~0 short-circuits
+  an already-acceptable cycle; Tier~1 attempts a sparse, SHAP-selected,
+  LIME-directed local move; Tier~2 falls back to a nearest-conforming-neighbour
+  anchor; Tier~3 escalates without issuing an adjustment. Every accepted
+  counterfactual, from either Tier~1 or Tier~2, is then judged once by the
+  independent verifier, which took no part in the search.}
+  \label{fig:ch3-tier-cascade}
+\end{figure}
 
 \hypertarget{tier-1-shap-selected-lime-directed-local-search}{%
 \subsection{Tier 1 --- SHAP-Selected, LIME-Directed Local Search}\label{tier-1-shap-selected-lime-directed-local-search}}
@@ -703,7 +814,7 @@ The purpose is to demonstrate that the same underlying analysis serves three dif
 
 The system is a layered application. A Streamlit presentation layer of eight pages sits above a core library of fourteen modules, which sits above a persistence layer of model checkpoints, processed data, JSON experiment and result records, and the SQLite audit database. Two external services --- Groq for report generation and Telegram for notification --- are optional, and the system degrades gracefully without either.
 
-Figure 3.1 shows the architecture and the principal data flows.
+Figure~\ref{fig:ch3-architecture} shows the architecture and the principal data flows.
 
 \begin{figure}[p]
   \centering
@@ -926,6 +1037,18 @@ This rule is the operational form of the argument in §3.4.4 and in Cawley and T
 A secondary sub-study assesses whether the system's outputs are intelligible and credible to people with domain expertise --- a question none of the quantitative measures above addresses, and one that Nauta et al.~{[}70{]} and Keane et al.~{[}36{]} both identify as chronically neglected in the XAI literature (only one XAI paper in five conducts any user evaluation; only 21\% of counterfactual methods have been user-tested).
 
 \textbf{Design.} Twelve case cards, drawn from the 140 resolved non-conforming cycles of the test split, form \textbf{six matched pairs}: one verifier-confirmed recommendation and one unconfirmed, matched on defect class and on conforming confidence before and after adjustment. Each card presents one production cycle's recorded parameters, the champion's classification, the SHAP/LIME explanation, and the recommended adjustments in physical units, with five-point Likert items assessing technical soundness, implementability, appropriateness of the change size, correctness of the selected parameters, and whether the recommendation would fix the defect (C1--C5), a behavioural item asking whether the participant would act on it on the shop floor (C6), and free text (C7). \textbf{Participants are not told that a verifier exists, and nothing on any card discloses which cases it confirmed.} This withholding is the design's analytically central feature: it tests whether expert judgement independently distinguishes the cases the verifier distinguishes, and disclosure would anchor responses and destroy the comparison. Card order is counterbalanced across three decks (A/B/C). After the twelve cards, participants rate the explanation layer (E1--E8, Hoffman et al.'s Explanation Satisfaction Scale), trust in the system (T1--T8, Jian, Bisantz \& Drury, with the three distrust items reverse-scored and the familiarity item excluded from the composite), and adoption feasibility in the local context (A1--A5, adapted for this study).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ch3/fig_ch3_expert_study_design.pdf}
+  \caption[Expert evaluation sub-study design]{Schematic of the design
+  described above, not derived from measured data. Twelve cards drawn as six
+  matched confirmed/unconfirmed pairs, distributed across three
+  counterbalanced decks, rated blind to verifier status, followed by the
+  post-task explanation, trust and adoption scales and a debrief at which
+  verifier status is disclosed.}
+  \label{fig:ch3-expert-study-design}
+\end{figure}
 
 \textbf{Consent and data handling.} Participation is voluntary and informed. Responses are recorded without identifying information beyond a coarse role, experience band, and facility type, are reported in aggregate, and are not linked to individuals. The verifier's existence and its verdict on every card are disclosed at debrief, after the booklet is sealed.
 

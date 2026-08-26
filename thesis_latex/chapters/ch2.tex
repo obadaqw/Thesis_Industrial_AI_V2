@@ -39,6 +39,16 @@ Injection molding is a cyclic manufacturing process in which molten thermoplasti
 
 The process is best understood as a sequence of energy and material transfers, each of which is instrumented on a modern machine. The screw's rotation and back pressure govern melting; its forward velocity and the resulting hydraulic or specific injection pressure govern cavity filling; the clamping unit resists the separating force generated inside the cavity; and the thermal circuits of barrel and mold govern solidification. Every one of these quantities is measured by the machine's own control system as a matter of ordinary operation, a fact that becomes central to the argument of this thesis.
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/ch2/fig_ch2_process_cycle.pdf}
+  \caption[The injection moulding cycle]{Conceptual diagram, not derived
+  from measured data. The five sequential stages of the injection moulding
+  cycle, with the broad category of process parameters each stage governs.
+  The cycle repeats continuously in production.}
+  \label{fig:ch2-process-cycle}
+\end{figure}
+
 \hypertarget{process-parameters-and-their-effect-on-part-quality}{%
 \subsection{Process Parameters and Their Effect on Part Quality}\label{process-parameters-and-their-effect-on-part-quality}}
 
@@ -110,7 +120,21 @@ The dataset used in this thesis concerns injection-molded road lenses produced b
 
 This labelling scheme has two features that shape the whole thesis and must be understood before the results of Chapter 4 can be read correctly. First, the classes are ordinal in photometric terms but not monotonic in desirability: \emph{Inefficient} denotes over-performance, not a defect. A part labelled \emph{Inefficient} is saleable; it is simply uneconomic to produce. Second, and following from the first, the operationally meaningful binary distinction is not ``compliant versus non-compliant'' but ``at the production target versus not at it.'' Chapter 3 accordingly defines the conforming set as \{Acceptable, Target\}, and that definition follows directly from the standard and the manufacturer's stated economics rather than from any modelling convenience.
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/ch2/fig_ch2_quality_classes.pdf}
+  \caption[The four quality classes on the U\textsubscript{0} scale]{Conceptual
+  diagram, not derived from measured data. The four quality classes positioned
+  on the U\textsubscript{0} scale, with the conforming band
+  \{Acceptable, Target\} bracketed against the two non-conforming directions
+  --- \emph{Waste} (under-spec) and \emph{Inefficient} (over-spec) --- which
+  are not the same kind of failure.}
+  \label{fig:ch2-quality-classes}
+\end{figure}
+
 The reliance on a laboratory photometric measurement also explains why the quality label is expensive to obtain and why predicting it from process data has industrial value: the measurement that defines quality here cannot be performed in-line at production rate.
+
+A note on the construct is warranted. In EN 13201-2, U\textsubscript{0} is the overall uniformity of road-surface \emph{luminance} for an \emph{installation}, computed over a defined grid of calculation points and dependent on pole height, spacing, geometry and road surface class as well as on the luminaire. The labels used in this dataset derive instead from a per-lens photometric measurement thresholded at the M1 value {[}6{]}. This is standard industrial practice and the right proxy for a component-level acceptance decision, but it is a proxy: the labels record a lens-level surrogate for an installation-level standard, not the standard quantity itself.
 
 \hypertarget{industrial-reality-in-palestine-and-comparable-ecosystems}{%
 \subsection{Industrial Reality in Palestine and Comparable Ecosystems}\label{industrial-reality-in-palestine-and-comparable-ecosystems}}
@@ -197,6 +221,19 @@ The second axis is \textbf{model-agnostic versus model-specific}. Agnostic metho
 
 The third axis is \textbf{global versus local scope}. Global explanations characterise overall model behaviour --- which parameters matter across the whole process --- whereas local explanations justify a single prediction. Root-cause analysis is inherently a local task: the question is never ``what causes waste in general'' but ``what caused \emph{this} cycle to produce waste.''
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/ch2/fig_ch2_xai_taxonomy.pdf}
+  \caption[SHAP, LIME and counterfactual search on the three taxonomy
+  axes]{Conceptual diagram, not derived from measured data. The methods used
+  in this thesis positioned on the three taxonomy axes above. All three are
+  post-hoc. TreeSHAP is model-specific to tree ensembles; LIME and the
+  counterfactual search are model-agnostic. SHAP is used at both scope
+  levels in this thesis; LIME and the counterfactual search operate locally,
+  per cycle.}
+  \label{fig:ch2-xai-taxonomy}
+\end{figure}
+
 \hypertarget{shap-and-treeshap}{%
 \subsection{SHAP and TreeSHAP}\label{shap-and-treeshap}}
 
@@ -244,6 +281,17 @@ The appeal for process control is immediate and is worth stating explicitly, bec
 
 \textbf{The tension among the desiderata.} These properties are in direct conflict, and recognising this is essential to reading the results of this thesis. Minimising proximity pushes the counterfactual toward the decision boundary, where the model is least confident and most likely to be reflecting an idiosyncratic boundary shape rather than a genuine process regularity. Maximising plausibility pulls it toward dense regions of observed data, which are typically further away. Maximising sparsity constrains the search to a low-dimensional subspace and can force larger movements in the few features that remain free. There is no configuration that optimises all simultaneously, which is why an honest evaluation must report the full set rather than the single metric on which a method happens to perform best.
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{figures/ch2/fig_ch2_cf_desiderata.pdf}
+  \caption[Tensions among the counterfactual desiderata]{Conceptual diagram,
+  not derived from measured data. Three of the pairwise tensions among the
+  five counterfactual desiderata described above. No single search
+  configuration optimises all five simultaneously; Chapter 3's tier cascade
+  is one explicit choice of trade-off order.}
+  \label{fig:ch2-cf-desiderata}
+\end{figure}
+
 \hypertarget{xai-in-industrial-quality-control}{%
 \subsection{XAI in Industrial Quality Control}\label{xai-in-industrial-quality-control}}
 
@@ -261,6 +309,27 @@ A growing set of exceptions deserves careful treatment, because the gap this the
 Lee et al.~{[}43{]} propose a smart-molding framework pairing IIoT data with an explanation module that identifies which parameters drove a predicted quality change. Gim and Rhee {[}44{]} interpret a model trained on cavity-pressure profiles to reveal which points in the process state trajectory most influence part weight. Gim and Turng {[}45{]} extend this to transient process data and part quality using explainable AI, and Gim et al.~{[}46{]} go further still with an in-mold-condition-centred, XAI-based process optimisation approach (IMC-XAI) that closes the loop from explanation to parameter recommendation. Most directly relevant, Muaz et al.~{[}47{]} address XAI for \emph{correct} root-cause analysis in injection moulding, and their findings are worth stating precisely: they observe that different explainability methods yield conflicting feature-impact analyses on the same model and data, and that some explainability methods therefore lead to incorrect root-cause identification. They propose improved feature attribution accounting for interactions among machine settings.
 
 Muaz et al.~{[}47{]} is the closest precedent to this thesis and the paper against which its contribution must be positioned. Three differences define the remaining gap. First, their work relies on in-mold and experimental sensing rather than machine-native parameters alone. Second, it is an offline analysis rather than an operator-facing deployed system. Third --- and most importantly for the argument of Section 2.7 --- their concern is the \emph{disagreement between explanation methods}, which they resolve by improving attribution. That is a diagnosis of inconsistency among explainers. It is not a test of whether the resulting recommendation is correct, because a set of explainers could agree perfectly with one another and still be jointly wrong about the process. Establishing agreement among explanations and establishing correctness of a prescription are different problems, and the second remains open.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ch2/fig_ch2_positioning_ladder.pdf}
+  \caption[Positioning against increasingly close precedents]{Conceptual
+  diagram, not derived from measured data. The precedents discussed above,
+  ordered by closeness to this thesis, each adding one capability the
+  previous step lacked. The remaining gap this thesis closes is independent
+  verification of correctness, not merely agreement between explanation
+  methods.}
+  \label{fig:ch2-positioning-ladder}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/ch2/fig_ch2_muaz_comparison.pdf}
+  \caption[Comparison against the closest precedent]{Conceptual diagram, not
+  derived from measured data. The three differences, discussed above, that
+  separate this thesis from Muaz et al.~{[}47{]}, its closest precedent.}
+  \label{fig:ch2-muaz-comparison}
+\end{figure}
 
 Marín Díaz {[}48{]} provides a comparative mathematical analysis of XAI methods for manufacturing defect prediction, reinforcing the observation that method choice materially changes the explanation obtained.
 
@@ -362,6 +431,16 @@ A model deployed on a production machine faces a problem that a model evaluated 
 
 Gama et al.~{[}67{]} give the standard formulation and taxonomy, distinguishing sudden, gradual, incremental, and recurring drift, and separating \emph{virtual} drift --- a change in the input distribution P(\textbf{x}) --- from \emph{real} concept drift, a change in the conditional P(\emph{y}\textbar{}\textbf{x}) that alters the decision boundary itself. Lu et al.~{[}68{]} update this survey and organise the detection literature into error-rate-based, data-distribution-based, and multiple-hypothesis methods.
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/ch2/fig_ch2_concept_drift.pdf}
+  \caption[Patterns of concept drift]{Conceptual diagram, not derived from
+  measured data. The four drift patterns of Gama et al.~{[}67{]}. Each shape
+  can arise from either real or virtual drift; the shape says nothing about
+  which of the two is occurring.}
+  \label{fig:ch2-concept-drift}
+\end{figure}
+
 For a quality-control deployment, the distinction between virtual and real drift is practically decisive. Real drift means the model's learned mapping is now wrong. Virtual drift means the model is being asked about inputs it has not seen, which is a different failure and calls for a different response. Distribution-based detection is the only option available in the common industrial case where labels arrive late or not at all, since error-rate methods require ground truth. The Population Stability Index, a discretised symmetric divergence between a reference and a current distribution, is the standard practitioner instrument for this purpose; Yurdakul {[}69{]} provides its statistical characterisation and the basis for the conventional interpretation thresholds.
 
 Drift monitoring also carries a specific implication for the counterfactual machinery of this thesis, and the connection is not incidental. A counterfactual recommendation is an extrapolation from the model's learned geometry. Under drift, that geometry is stale, and a recommendation that was sound when the model was trained may be actively harmful once the process has moved. Drift detection is therefore not a peripheral monitoring feature bolted onto the system but a precondition for the trustworthiness of its prescriptions.
@@ -407,6 +486,17 @@ A smaller body of work moves beyond model-referential validation, and it is usef
 \textbf{Second-model verification.} A stronger test asks whether a model that did not participate in generating the counterfactual also classifies it as conforming. Agreement between two models trained on the same data but with different inductive biases is meaningfully more informative than the generating model's self-assessment, because the two models' idiosyncratic boundary artefacts are unlikely to coincide. This is the standard applied in the present thesis. Its limitation must be stated plainly: two models trained on the same data share that data's biases, so agreement bounds but does not eliminate the risk of a shared error. Pawelczyk et al.~{[}76{]} provide the closest infrastructural precedent, with the CARLA framework for benchmarking recourse and counterfactual algorithms under standardised conditions across models.
 
 \textbf{Process verification.} The definitive test is to enact the recommendation on the machine and measure the resulting part. No study identified in this review performs this for machine-parameter counterfactuals in injection molding, and the reason is not oversight: it requires production time on a running machine, physical measurement of the resulting parts, and tolerance for producing scrap during the trial. Chapter 6 identifies this as the principal item of future work.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ch2/fig_ch2_validation_levels.pdf}
+  \caption[Three levels of independence in validating a counterfactual]{Conceptual
+  diagram, not derived from measured data. The three levels of independence
+  described above, in order of increasing rigour and cost. This thesis
+  applies Level 2; Level 3 is identified as the principal item of future
+  work (§6.4).}
+  \label{fig:ch2-validation-levels}
+\end{figure}
 
 \hypertarget{the-unquantified-gap}{%
 \subsection{The Unquantified Gap}\label{the-unquantified-gap}}

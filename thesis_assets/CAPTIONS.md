@@ -7,6 +7,77 @@ the source artifact, per `MANIFEST.md`. Figure/table numbers are left as
 
 ---
 
+## Chapter 1 Figures
+
+**fig_ch1_circularity_loop** — Fig. 1.1. Conceptual schematic, not derived
+from measured data. (a) Self-validation: the model that generates a
+counterfactual is the same model that judges it, so the criterion and the
+objective coincide and the reported "validity" is a self-report. (b)
+Independent verification, as used in this thesis: a different model, of a
+different family and seed, judges the counterfactual without having taken
+any part in generating it, which breaks the loop.
+
+**fig_ch1_rq_map** — Fig. 1.2. Conceptual map, not derived from measured
+data. RQ1–RQ3 build the predictive-explanatory-corrective chain and are
+expected, in advance, to be answerable in the affirmative. RQ4 — highlighted,
+and the thesis's own question — asks whether that chain's output can be
+believed, with an answer not known in advance. RQ5 integrates the artefacts
+from RQ1–RQ4 into the Quality 4.0 deployment layer.
+
+---
+
+## Chapter 2 Figures
+
+**fig_ch2_process_cycle** — Fig. 2.1. Conceptual diagram, not derived from
+measured data. The five sequential stages of the injection moulding cycle,
+with the broad category of process parameters each stage governs. The cycle
+repeats continuously in production.
+
+**fig_ch2_quality_classes** — Fig. 2.2. Conceptual diagram, not derived from
+measured data. The four quality classes positioned on the U0 scale, with the
+conforming band {Acceptable, Target} bracketed against the two
+non-conforming directions — Waste (under-spec) and Inefficient (over-spec)
+— which are not the same kind of failure.
+
+**fig_ch2_xai_taxonomy** — Fig. 2.3. Conceptual diagram, not derived from
+measured data. The methods used in this thesis positioned on the three
+taxonomy axes (intrinsic/post-hoc, model-specific/agnostic, local/global).
+All three are post-hoc. TreeSHAP is model-specific; LIME and the
+counterfactual search are model-agnostic. SHAP is used at both scope levels;
+LIME and the counterfactual search operate locally, per cycle.
+
+**fig_ch2_cf_desiderata** — Fig. 2.4. Conceptual diagram, not derived from
+measured data. Three pairwise tensions among the five counterfactual
+desiderata (Proximity↔Plausibility, Sparsity↔Validity,
+Actionability↔Proximity). No single search configuration optimises all five
+simultaneously; Chapter 3's tier cascade is one explicit choice of trade-off
+order.
+
+**fig_ch2_positioning_ladder** — Fig. 2.5. Conceptual diagram, not derived
+from measured data. Precedents ordered by closeness to this thesis (Lee et
+al. → Gim & Rhee → Gim & Turng → Gim et al. (IMC-XAI) → Muaz et al. → this
+thesis), each adding one capability the previous step lacked. The remaining
+gap this thesis closes is independent verification of correctness, not
+merely agreement between explanation methods.
+
+**fig_ch2_muaz_comparison** — Fig. 2.6. Conceptual diagram, not derived from
+measured data. The three differences that separate this thesis from Muaz et
+al., its closest precedent: sensing modality, deployment focus, and
+validation criterion.
+
+**fig_ch2_concept_drift** — Fig. 2.7. Conceptual diagram, not derived from
+measured data. The four drift patterns of Gama et al. (sudden, gradual,
+incremental, recurring). Each shape can arise from either real or virtual
+drift; the shape alone does not distinguish which is occurring.
+
+**fig_ch2_validation_levels** — Fig. 2.8. Conceptual diagram, not derived
+from measured data. The three levels of independence in validating a
+counterfactual (distributional grounding, independent model verification,
+process verification), in order of increasing rigour and cost. This thesis
+applies Level 2; Level 3 is identified as the principal item of future work.
+
+---
+
 ## Chapter 3 Figures
 
 **fig_ch3_class_distribution** — [Fig. X.Y]. Class-count distribution of the
@@ -24,7 +95,21 @@ of each of the 13 process parameters over the full raw dataset (n=1451),
 shown as box plots to allow direct comparison of scale and spread across
 parameters measured in different physical units. Source: `data/raw/raw_data.csv`.
 
-**fig_ch3_system_architecture** — Fig. 3.1. Structural diagram, not derived
+**fig_ch3_shap_lime_division** — Fig. 3.1. Conceptual diagram, not derived
+from measured data. SHAP is used only for the quantity it estimates
+reliably (which parameters); LIME is used only for the quantity it
+estimates reliably (which direction). Neither method's magnitude is used as
+a step size.
+
+**fig_ch3_tier_cascade_algorithm** — Fig. 3.2. Conceptual diagram, not
+derived from measured data. The full tier cascade: Tier 0 short-circuits an
+already-acceptable cycle; Tier 1 attempts a sparse, SHAP-selected,
+LIME-directed local move; Tier 2 falls back to a nearest-conforming-neighbour
+anchor; Tier 3 escalates without issuing an adjustment. Every accepted
+counterfactual is then judged once by the independent verifier, which took
+no part in the search.
+
+**fig_ch3_system_architecture** — Fig. 3.3. Structural diagram, not derived
 from measured data. (a) The layered application: eight Streamlit pages over
 fourteen `src/` modules over the persistence layer, with the two optional
 external services (Groq, Telegram) shown dashed. (b) The root-cause-analysis
@@ -60,6 +145,13 @@ referenced to its justification in `docs/hyperparameter_provenance.md`.
 tree depth across the 151 estimators of the champion Random Forest,
 demonstrating that the configured `max_depth=79` is not a binding constraint
 in practice (realised maximum depth: 20).
+
+**fig_ch3_expert_study_design** — Fig. 3.4. Schematic of the expert
+evaluation sub-study design, not derived from measured data. Twelve cards
+drawn as six matched confirmed/unconfirmed pairs, distributed across three
+counterbalanced decks, rated blind to verifier status, followed by the
+post-task explanation, trust and adoption scales and a debrief at which
+verifier status is disclosed.
 
 ## Chapter 4 Figures
 
@@ -224,26 +316,35 @@ participants × 6 cards).
 
 ---
 
+## Chapter 5 Figures (§5.2 discussion)
+
+**fig_ch5_unjustified_counterfactual** — Fig. 5.1. Conceptual schematic, not
+derived from measured data (the 0.829 figure is the real, reported mean;
+its illustration here is not to scale). A counterfactual can be valid under
+the model — inside its labelled-conforming region — while sitting far from
+the real conforming data manifold, which is the unjustified-counterfactual
+pattern of Laugel et al.
+
 ## Chapter 5 Figures (§5.5.3 external-validity probe)
 
-**fig_probayes_structure** — Fig. 5.1. (a) Label purity of all 47 ProBayes
+**fig_probayes_structure** — Fig. 5.2. (a) Label purity of all 47 ProBayes
 design points — every point is either entirely conforming or entirely
 non-conforming. (b) Nominal row count (564) against the effective sample
 size at each stage of the leave-one-experiment-out probe (47 design points,
 13 non-conforming, 8 with at least one champion-flagged cycle).
 
-**fig_probayes_gap** — Fig. 5.2. Self-reported resolution against
+**fig_probayes_gap** — Fig. 5.3. Self-reported resolution against
 independent verifier confirmation at the default acceptance threshold, on
 the reference dataset (95.24% / 6.43%, 88.81pp gap) and on ProBayes
 (100.0% / 50.0%, 50.0pp gap).
 
-**fig_probayes_sweep** — Fig. 5.3. Threshold sweep on both datasets. (a)
+**fig_probayes_sweep** — Fig. 5.4. Threshold sweep on both datasets. (a)
 Reference dataset: resolution falls, confirmation rises near-monotonically
 — the tunable frontier of §4.6. (b) ProBayes: resolution falls similarly,
 but the three-tier engine's confirmation-given-resolution stays within a
 45.7%–59.3% band rather than rising to compensate.
 
-**fig_probayes_design_points** — Fig. 5.4. Verifier confirmation by
+**fig_probayes_design_points** — Fig. 5.5. Verifier confirmation by
 held-out design point at the default threshold (5 of 8 points yield any
 confirmation; Wilson 95% CI 30.6%–86.3%). Confirmed recommendations
 concentrate in a minority of design points.

@@ -70,6 +70,70 @@ PSI trigger magnitude & k = 1σ, all 13 parameters & \texttt{models/drift\_valid
 Realised maximum tree depth (configured 79) & 20 & \texttt{models/tree\_depth.json} \\
 \end{longtable}
 
+\hypertarget{d.2b-chapter-1-and-2-assets}{%
+\section{Chapter 1 and Chapter 2 Assets}\label{d.2b-chapter-1-and-2-assets}}
+
+All ten figures below are conceptual/explainer diagrams: structural or
+taxonomic illustrations of material already argued in the surrounding prose,
+carrying no measured values, in the same convention as
+\texttt{fig\_ch3\_system\_architecture} (§D.3). Both scripts draw on the
+same house style (serif, 300 DPI, Okabe--Ito-derived palette) so that, if
+one is revised, the others are unaffected.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\caption{Chapter 1 and Chapter 2 figures.}\label{tab:d-1b}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Asset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Script
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Split
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Asset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Script
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Split
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{fig\_ch1\_circularity\_loop} & Figure & Self-validation loop vs.~independent verification (structural) & \texttt{generate\_conceptual\_figures.py} & n/a & n/a \\
+\texttt{fig\_ch1\_rq\_map} & Figure & RQ1--RQ5 map, RQ4 highlighted (structural) & \texttt{generate\_conceptual\_figures.py} & n/a & n/a \\
+\texttt{fig\_ch2\_process\_cycle} & Figure & 5-stage injection moulding cycle (structural) & \texttt{generate\_ch2\_extra\_figures.py} & n/a & n/a \\
+\texttt{fig\_ch2\_quality\_classes} & Figure & Four quality classes on the U0 scale (structural) & \texttt{generate\_ch2\_extra\_figures.py} & n/a & n/a \\
+\texttt{fig\_ch2\_xai\_taxonomy} & Figure & SHAP/LIME/counterfactual on three taxonomy axes (structural) & \texttt{generate\_ch2\_extra\_figures.py} & n/a & n/a \\
+\texttt{fig\_ch2\_cf\_desiderata} & Figure & Pentagon of counterfactual desiderata tensions (structural) & \texttt{generate\_ch2\_extra\_figures.py} & n/a & n/a \\
+\texttt{fig\_ch2\_positioning\_ladder} & Figure & Precedent staircase, Lee et al.~to this thesis (structural) & \texttt{generate\_ch2\_extra\_figures.py} & n/a & n/a \\
+\texttt{fig\_ch2\_muaz\_comparison} & Figure & Two-column comparison vs.~Muaz et al.~(structural) & \texttt{generate\_ch2\_extra\_figures.py} & n/a & n/a \\
+\texttt{fig\_ch2\_concept\_drift} & Figure & Four concept-drift pattern sketches (structural) & \texttt{generate\_ch2\_extra\_figures.py} & n/a & n/a \\
+\texttt{fig\_ch2\_validation\_levels} & Figure & Three levels of independence in validation (structural) & \texttt{generate\_conceptual\_figures.py} & n/a & n/a \\
+\end{longtable}
+
 \hypertarget{d.3-chapter-3-assets}{%
 \section{Chapter 3 Assets}\label{d.3-chapter-3-assets}}
 
@@ -118,7 +182,10 @@ Split
 \texttt{fig\_ch3\_class\_distribution} & Figure & Class counts across train/val/test & \texttt{generate\_thesis\_figures.py} & \texttt{class\_distribution.json} & all \\
 \texttt{fig\_ch3\_correlation\_heatmap} & Figure & 13 × 13 Pearson correlation & \texttt{generate\_thesis\_figures.py} & \texttt{correlation\_matrix.csv} & train \\
 \texttt{fig\_ch3\_feature\_ranges} & Figure & Standardised box plot, 13 parameters & \texttt{generate\_thesis\_figures.py} & \texttt{raw\_data.csv} & full \\
+\texttt{fig\_ch3\_shap\_lime\_division} & Figure & SHAP selects which, LIME selects direction (structural) & \texttt{generate\_conceptual\_figures.py} & n/a & n/a \\
+\texttt{fig\_ch3\_tier\_cascade\_algorithm} & Figure & Full Tier 0--3 cascade schematic (structural) & \texttt{generate\_conceptual\_figures.py} & n/a & n/a \\
 \texttt{fig\_ch3\_system\_architecture} & Figure & Layered application and RCA critical path (structural, no measured values) & \texttt{generate\_architecture\_figure.py} & n/a & n/a \\
+\texttt{fig\_ch3\_expert\_study\_design} & Figure & 12-card, 6-pair, 3-deck expert study design (structural) & \texttt{generate\_conceptual\_figures.py} & n/a & n/a \\
 \texttt{tbl\_ch3\_feature\_specification} & Table & 13 parameters: unit, min/max/mean/median/std & \texttt{export\_thesis\_tables.py} & \texttt{feature\_specification.json} & full (raw) \\
 \texttt{tbl\_ch3\_class\_distribution} & Table & Class counts and percentages, full + per split & \texttt{export\_thesis\_tables.py} & \texttt{class\_distribution.json} & all \\
 \texttt{tbl\_ch3\_split\_summary} & Table & Split sizes, proportions, seed, stratification check & \texttt{export\_thesis\_tables.py} & \texttt{split\_summary.json} & all \\
@@ -298,6 +365,17 @@ Three artefacts carry provenance qualifications recorded in the files themselves
 \section{Assets Requiring Manual Production}\label{d.7-assets-requiring-manual-production}}
 
 \texttt{thesis\_assets/figures/appendix/} contains a checklist rather than rendered figures. The eight application screenshots of Appendix F require an interactive session and cannot be produced by a script. \texttt{MANIFEST.md}, \texttt{CAPTIONS.md}, and the appendix README are hand-authored and are \textbf{not} regenerated by \texttt{build\_thesis\_assets.sh}; they must not be deleted when regenerating.
+
+\hypertarget{d.7b-chapter-5-discussion-assets}{%
+\section{Chapter 5 Discussion Assets (§5.2)}\label{d.7b-chapter-5-discussion-assets}}
+
+\texttt{fig\_ch5\_unjustified\_counterfactual}, generated by
+\texttt{generate\_conceptual\_figures.py}, is a conceptual schematic (not to
+scale) illustrating the unjustified-counterfactual pattern of Laugel et
+al.~{[}62{]}. It carries one real, reported value --- the 0.829 scaled-unit
+mean nearest-neighbour distance of §4.5.2 --- annotated on an illustrative,
+not-to-scale layout; it is otherwise structural, like the assets in
+§D.2b and §D.3.
 
 \hypertarget{d.8-external-validity-probe-assets}{%
 \section{External-Validity Probe Assets (§5.5)}\label{d.8-external-validity-probe-assets}}

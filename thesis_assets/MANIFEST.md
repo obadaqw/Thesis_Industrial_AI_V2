@@ -10,6 +10,34 @@ hand-authored, not script-generated, and are NOT recreated by
 
 ---
 
+## Chapter 1 — Introduction
+
+### Figures
+
+| Filename | Type | Section | Description | Script | Source | Split | Proposed # |
+|---|---|---|---|---|---|---|---|
+| `figures/ch1/fig_ch1_circularity_loop.{png,pdf}` | Figure | 1.3.2 Problem 2 | Conceptual (no measured values): (a) self-validation loop, criterion = objective; (b) independent verification breaking the loop | `generate_conceptual_figures.py` | n/a (structural) | n/a | Fig. 1.1 |
+| `figures/ch1/fig_ch1_rq_map.{png,pdf}` | Figure | 1.4 Research Questions | Conceptual (no measured values): RQ1-RQ3 build the chain, RQ4 highlighted as the thesis's own question, RQ5 downstream | `generate_conceptual_figures.py` | n/a (structural) | n/a | Fig. 1.2 |
+
+---
+
+## Chapter 2 — Literature Review
+
+### Figures
+
+| Filename | Type | Section | Description | Script | Source | Split | Proposed # |
+|---|---|---|---|---|---|---|---|
+| `figures/ch2/fig_ch2_process_cycle.{png,pdf}` | Figure | 2.2.1 Process Fundamentals | Conceptual (no measured values): the 5-stage injection moulding cycle as a loop, each stage tagged with its governing parameter category | `generate_ch2_extra_figures.py` | n/a (structural) | n/a | Fig. 2.1 |
+| `figures/ch2/fig_ch2_quality_classes.{png,pdf}` | Figure | 2.2.4 Quality Standards | Conceptual (no measured values): the four quality classes on the U0 number line, conforming band bracketed against the two non-conforming directions | `generate_ch2_extra_figures.py` | n/a (structural) | n/a | Fig. 2.2 |
+| `figures/ch2/fig_ch2_xai_taxonomy.{png,pdf}` | Figure | 2.4.1 Taxonomy of Explanation Methods | Conceptual (no measured values): SHAP/LIME/counterfactual search plotted on the three taxonomy axes | `generate_ch2_extra_figures.py` | n/a (structural) | n/a | Fig. 2.3 |
+| `figures/ch2/fig_ch2_cf_desiderata.{png,pdf}` | Figure | 2.4.4 Counterfactual Desiderata | Conceptual (no measured values): pentagon of the five desiderata with three labelled pairwise tensions | `generate_ch2_extra_figures.py` | n/a (structural) | n/a | Fig. 2.4 |
+| `figures/ch2/fig_ch2_positioning_ladder.{png,pdf}` | Figure | 2.4.6 XAI in IM — the Gap | Conceptual (no measured values): staircase of precedents (Lee et al. -> ... -> Muaz et al. -> this thesis), each step's added contribution | `generate_ch2_extra_figures.py` | n/a (structural) | n/a | Fig. 2.5 |
+| `figures/ch2/fig_ch2_muaz_comparison.{png,pdf}` | Figure | 2.4.6 XAI in IM — the Gap | Conceptual (no measured values): two-column comparison against Muaz et al. on sensing, deployment focus, validation criterion | `generate_ch2_extra_figures.py` | n/a (structural) | n/a | Fig. 2.6 |
+| `figures/ch2/fig_ch2_concept_drift.{png,pdf}` | Figure | 2.6.3 Concept Drift | Conceptual (no measured values): four small panels sketching sudden/gradual/incremental/recurring drift shapes | `generate_ch2_extra_figures.py` | n/a (structural) | n/a | Fig. 2.7 |
+| `figures/ch2/fig_ch2_validation_levels.{png,pdf}` | Figure | 2.7.3 Toward Independent Verification | Conceptual (no measured values): three levels of independence in validating a counterfactual, increasing rigour and cost | `generate_conceptual_figures.py` | n/a (structural) | n/a | Fig. 2.8 |
+
+---
+
 ## Chapter 3 — Dataset and Preprocessing
 
 ### Figures
@@ -19,7 +47,10 @@ hand-authored, not script-generated, and are NOT recreated by
 | `figures/ch3/fig_ch3_class_distribution.{png,pdf}` | Figure | 3.x Dataset | Grouped bar of class counts across train/val/test | `generate_thesis_figures.py` | `thesis_assets/data/class_distribution.json` | all | |
 | `figures/ch3/fig_ch3_correlation_heatmap.{png,pdf}` | Figure | 3.x Dataset | 13x13 annotated Pearson correlation heatmap | `generate_thesis_figures.py` | `thesis_assets/data/correlation_matrix.csv` | train | |
 | `figures/ch3/fig_ch3_feature_ranges.{png,pdf}` | Figure | 3.x Dataset | Standardised box plot of the 13 process parameters | `generate_thesis_figures.py` | `data/raw/raw_data.csv` | full | |
-| `figures/ch3/fig_ch3_system_architecture.{png,pdf}` | Figure | 3.8 Implementation | Structural diagram (no measured values): (a) layered application — 8 Streamlit pages / 14 `src/` modules / persistence, with optional external services; (b) RCA critical path from raw cycle to operator output, with the independent verifier's circularity boundary marked | `generate_architecture_figure.py` | n/a (structural, not data-derived) | n/a | Fig. 3.1 |
+| `figures/ch3/fig_ch3_shap_lime_division.{png,pdf}` | Figure | 3.5.3 Rationale for the Hybrid Approach | Conceptual (no measured values): SHAP used only for which parameters, LIME used only for which direction | `generate_conceptual_figures.py` | n/a (structural) | n/a | Fig. 3.1 |
+| `figures/ch3/fig_ch3_tier_cascade_algorithm.{png,pdf}` | Figure | 3.6.1 Counterfactual RCA Engine | Conceptual (no measured values): full Tier 0-3 cascade schematic, with the independent verifier's shared exit point | `generate_conceptual_figures.py` | n/a (structural) | n/a | Fig. 3.2 |
+| `figures/ch3/fig_ch3_system_architecture.{png,pdf}` | Figure | 3.8 Implementation | Structural diagram (no measured values): (a) layered application — 8 Streamlit pages / 14 `src/` modules / persistence, with optional external services; (b) RCA critical path from raw cycle to operator output, with the independent verifier's circularity boundary marked | `generate_architecture_figure.py` | n/a (structural, not data-derived) | n/a | Fig. 3.3 |
+| `figures/ch3/fig_ch3_expert_study_design.{png,pdf}` | Figure | 3.9.6 Expert Evaluation Sub-Study | Conceptual (no measured values): 12 cards as 6 matched pairs across 3 counterbalanced decks, blind rating, debrief disclosure | `generate_conceptual_figures.py` | n/a (structural) | n/a | Fig. 3.4 |
 
 ### Tables
 
@@ -108,6 +139,16 @@ all 10 re-runs; see `lime_stability.json`").
 
 ---
 
+## Chapter 5 — Discussion (§5.2)
+
+### Figures
+
+| Filename | Type | Section | Description | Script | Source | Proposed # |
+|---|---|---|---|---|---|---|
+| `figures/ch5/fig_ch5_unjustified_counterfactual.{png,pdf}` | Figure | 5.2.1 Why Self-Validated Counterfactuals Overstate Resolution | Conceptual schematic (not to scale) illustrating the real, reported 0.829 mean nearest-neighbour distance: a counterfactual valid under the model but disconnected from the real conforming data manifold (Laugel et al.) | `generate_conceptual_figures.py` | n/a (structural; the 0.829 figure is real, see §4.5.2) | Fig. 5.1 |
+
+---
+
 ## Chapter 5 — External-Validity Probe (§5.5.3)
 
 Bounded probe on the ProBayes dataset (external, not vendored — see `scripts/replicate_probayes.py` docstring for the DOI), using the repository's real champion, verifier, three-tier engine and centroid-ablation baseline via the injectable-dependency parameters added to `src/counterfactual_rca.py`, `src/greedy_rca.py` and `src/xai_engine.py` for this purpose. Leave-one-experiment-out across the dataset's 13 non-conforming design points.
@@ -116,10 +157,10 @@ Bounded probe on the ProBayes dataset (external, not vendored — see `scripts/r
 
 | Filename | Type | Section | Description | Script | Source | Proposed # |
 |---|---|---|---|---|---|---|
-| `figures/ch5/fig_probayes_structure.{png,pdf}` | Figure | 5.5.3 | Label purity of all 47 design points; nominal vs. effective sample size | `generate_probayes_figures.py` | `thesis_assets/data/probayes_replication.json` | Fig. 5.1 |
-| `figures/ch5/fig_probayes_gap.{png,pdf}` | Figure | 5.5.3 | Self-reported resolution vs. independent confirmation, reference dataset and ProBayes, at the default threshold | `generate_probayes_figures.py` | `thesis_assets/data/probayes_replication.json`, `models/tier_sensitivity_test.json` | Fig. 5.2 |
-| `figures/ch5/fig_probayes_sweep.{png,pdf}` | Figure | 5.5.3 | Threshold sweep, both datasets — tunable frontier present on the reference dataset, absent (for the engine) on ProBayes | `generate_probayes_figures.py` | as above | Fig. 5.3 |
-| `figures/ch5/fig_probayes_design_points.{png,pdf}` | Figure | 5.5.3 | Verifier confirmation by held-out design point at the default threshold | `generate_probayes_figures.py` | `thesis_assets/data/probayes_replication.json` | Fig. 5.4 |
+| `figures/ch5/fig_probayes_structure.{png,pdf}` | Figure | 5.5.3 | Label purity of all 47 design points; nominal vs. effective sample size | `generate_probayes_figures.py` | `thesis_assets/data/probayes_replication.json` | Fig. 5.2 |
+| `figures/ch5/fig_probayes_gap.{png,pdf}` | Figure | 5.5.3 | Self-reported resolution vs. independent confirmation, reference dataset and ProBayes, at the default threshold | `generate_probayes_figures.py` | `thesis_assets/data/probayes_replication.json`, `models/tier_sensitivity_test.json` | Fig. 5.3 |
+| `figures/ch5/fig_probayes_sweep.{png,pdf}` | Figure | 5.5.3 | Threshold sweep, both datasets — tunable frontier present on the reference dataset, absent (for the engine) on ProBayes | `generate_probayes_figures.py` | as above | Fig. 5.4 |
+| `figures/ch5/fig_probayes_design_points.{png,pdf}` | Figure | 5.5.3 | Verifier confirmation by held-out design point at the default threshold | `generate_probayes_figures.py` | `thesis_assets/data/probayes_replication.json` | Fig. 5.5 |
 
 ### Data / Records
 

@@ -46,6 +46,19 @@ The first of those desiderata contains a structural problem. A counterfactual is
 
 This would be harmless if trained models faithfully represented the processes they model. The critical literature establishes that they do not, in specific and documented ways: post-hoc explanations can reflect artefacts the model learned rather than knowledge present in the data; counterfactuals can be perfectly valid under a model while occupying regions of feature space where no real production has ever occurred. Yet surveys of evaluation practice find that one XAI paper in three evaluates exclusively on anecdotal evidence, and that only about a fifth of published counterfactual methods have been tested with users at all.
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ch1/fig_ch1_circularity_loop.pdf}
+  \caption[Self-validation versus independent verification]{Conceptual
+  schematic, not derived from measured data. \textbf{(a)}~Self-validation: the
+  model that generates a counterfactual $x'$ is the same model that judges it,
+  so the criterion and the objective coincide and the reported ``validity''
+  is a self-report. \textbf{(b)}~Independent verification, as used in this
+  thesis: a different model, of a different family and seed, judges $x'$
+  without having taken any part in generating it, which breaks the loop.}
+  \label{fig:ch1-circularity-loop}
+\end{figure}
+
 The consequence is that a practitioner deploying counterfactual root-cause analysis in a factory has \textbf{no basis on which to calibrate trust in its output}, because the discrepancy between what such a system reports about itself and what an independent check would confirm has never been measured in an industrial setting. Quantifying that discrepancy --- and determining whether it is a property of one algorithm or of the approach as a class --- is the methodological problem this thesis addresses.
 
 \hypertarget{research-questions}{%
@@ -64,6 +77,19 @@ Five research questions follow from the two problems above.
 \textbf{RQ5.} How do the resulting artefacts integrate into a Quality 4.0 framework aligned with ISO 9001 --- process capability monitoring, traceability, drift detection, and operator-facing reporting?
 
 RQ1 to RQ3 are questions about whether a thing can be built, and their expected answers are affirmative; the literature suggests that each component is achievable and the contribution in answering them lies in the integration and in the machine-native constraint. \textbf{RQ4 is different in kind.} It does not ask whether something can be built but whether what has been built can be believed, and its answer is not known in advance. It is flagged here as the thesis's own question because the entire methodology of Chapter 3 --- the independent verifier, the ablated baseline, the sensitivity sweep, the split discipline --- exists to make it answerable, and because its answer is the principal finding reported.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/ch1/fig_ch1_rq_map.pdf}
+  \caption[Map of the five research questions]{Conceptual map, not derived
+  from measured data. RQ1--RQ3 build the predictive-explanatory-corrective
+  chain and are expected, in advance, to be answerable in the affirmative.
+  RQ4 --- highlighted, and the thesis's own question --- asks whether that
+  chain's output can be believed, with an answer not known in advance. RQ5
+  integrates the artefacts from RQ1--RQ4 into the Quality~4.0 deployment
+  layer.}
+  \label{fig:ch1-rq-map}
+\end{figure}
 
 \hypertarget{objectives-and-scope}{%
 \section{Objectives and Scope}\label{objectives-and-scope}}

@@ -80,6 +80,18 @@ This would be a harmless tautology if trained models were faithful representatio
 
 \textbf{The distributional evidence supports the artefact reading over the alternatives.} §4.5.2 eliminated the obvious competing explanations --- the verifier is not incompetent, the counterfactuals are not extreme, and the acceptance criterion is not trivially permissive. What remains is the nearest-neighbour result: the mean counterfactual sits \textbf{0.829 scaled units} from the nearest real conforming cycle in the training data, in a space where each parameter spans two units. The engine's outputs are not landing in the regions where conforming production has actually been observed. They are landing in regions the champion model \emph{labels} conforming --- which, following Laugel et al.~{[}62{]}, is exactly the definition of an unjustified counterfactual: a point continuously connected to the model's favourable region but not to the data's.
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.78\textwidth]{figures/ch5/fig_ch5_unjustified_counterfactual.pdf}
+  \caption[Schematic of an unjustified counterfactual]{Conceptual schematic,
+  not derived from measured data (the 0.829 figure is the real, reported
+  mean; its illustration here is not to scale). A counterfactual $x'$ can be
+  valid under the model --- inside its labelled-conforming region --- while
+  sitting far from the real conforming data manifold, which is the
+  unjustified-counterfactual pattern of Laugel et al.~{[}62{]}.}
+  \label{fig:ch5-unjustified-counterfactual}
+\end{figure}
+
 \textbf{An additional mechanism specific to process data.} §5.1.3 observed that several of the most heavily attributed parameters are measured outcomes rather than setpoints. The Tier-1 search moves its five selected parameters \emph{independently}, each in the direction its LIME coefficient indicates. But cycle time, plasticizing time, the torque peaks and the clamping-force peak are not independently settable quantities; they are joint consequences of the machine's configuration and the polymer's behaviour. A recipe that reduces filling time by 0.41 s while increasing plasticizing time by 0.22 s and increasing cycle time by 0.08 s specifies a combination of \emph{measured outcomes} that may be jointly unreachable, because no setting of the machine's actual controls produces exactly that triple.
 
 This is precisely the objection Karimi et al.~{[}35{]} raise in moving from counterfactual explanation to intervention: in the presence of causal dependencies among features, setting a feature to its counterfactual value does not produce the counterfactual world, because downstream features move too. §3.6.5 anticipated the residual risk in the abstract --- the clip guarantees each parameter individually lies within its observed range but cannot guarantee the \emph{combination} is one the process could produce. The nearest-neighbour figure quantifies how large that residual is, and the verifier's 6.43\% is what it costs.
@@ -292,6 +304,50 @@ The results give this argument partial support and one qualification.
 \textbf{Qualification:} the parameters the model finds most informative are not, in several cases, parameters the operator directly sets (§5.1.3). Telling an operator that cycle time is the dominant driver is true and useful as process understanding; telling them to increase cycle time by 0.08 s is an instruction they cannot straightforwardly execute, because cycle time is an outcome of the cooling-time setpoint and the clamping sequence rather than a field on the control panel. A deployment should therefore \textbf{map recommendations from measured quantities onto the setpoints that govern them} before presenting them --- a translation layer this work does not implement and which would require machine-specific knowledge of the controller. Its absence is a genuine gap between the artefact evaluated here and a deployable tool, and §6.4 records it as future work.
 
 The role separation of §3.7.7 is the right structure for this --- operator, engineer, and quality manager need different depths of the same analysis --- but as implemented it is a soft interface gate with no authentication backend and should not be described as access control. A deployment handling commercially sensitive parameter recipes would need authenticated identity, enforced authorisation, and an on-premises replacement for the third-party messaging transport of §3.7.6.
+
+\hypertarget{recommendations-below-the-resolution-and-beyond-the-tolerance}{%
+\subsection{Recommendations Below the Resolution and Beyond the Tolerance}\label{recommendations-below-the-resolution-and-beyond-the-tolerance}}
+
+§5.1.3 and §5.3.5 established that several of the parameters the engine adjusts are measured outcomes rather than machine setpoints, and that this is part of the explanation for the central finding. This section adds a distinct and compounding problem, visible even among the parameters that \emph{are} genuine setpoints: the search has no notion of what a meaningful amount of change is.
+
+C3, \emph{the size of the suggested change is appropriate}, is the lowest-rated of the five case items for confirmed recommendations at \textbf{3.486} (Table~\ref{tab:4-25}). The free text says what the number does not, and it says two opposite things.
+
+The dataset's parameters differ enormously in how much they actually move. Expressed as total range over the mean:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Parameter & Total range & Range as \% of mean & CV \\
+\midrule
+Cycle time & 1.010 s & 1.34\% & 0.58\% \\
+Shot volume & 0.720 cm³ & 3.84\% & 0.51\% \\
+Mould temperature & 3.750 °C & 4.61\% & 0.53\% \\
+Clamping force peak & 51.7 kN & 5.62\% & 1.17\% \\
+Screw position, end of hold & 0.730 cm & 8.29\% & 1.10\% \\
+Specific injection pressure peak & 162.5 bar & 18.04\% & 2.83\% \\
+Torque peak & 36.1 N·m & 30.93\% & 4.31\% \\
+Melt temperature & 73.285 °C & 68.56\% & 5.25\% \\
+Time to fill & 5.148 s & 69.02\% & 22.63\% \\
+Plasticising time & 3.830 s & 118.42\% & 10.61\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\emph{Total observed range, range as a percentage of the mean, and coefficient of variation, for the ten parameters most frequently touched by the search, computed over the full raw dataset.}
+
+\textbf{Cycle time varies by 1.010 s in total across 1,451 production cycles --- 1.34 per cent of its mean --- and it is the top-ranked SHAP feature at 0.0999 (§4.3.1).} The representative counterfactual case of §4.4.4 adjusts it by \textbf{+0.0808 s}, or 0.11 per cent of its mean. No operator sets a cycle to 74.9008 s. The recommendation is real inside the model and has no referent on the shop floor.
+
+At the other end, plasticising time is the widest-varying parameter in the dataset, and the engine moves it correspondingly far. Two participants objected in the opposite direction, in free text collected for the sub-study of §3.9.6 and §4.8:
+
+\begin{quote}
+\emph{``plas. Time and shot volume (plast. Time increase is not sain)''} --- P08\\
+\emph{``plastisizing time and shot volume adjusment are extreme''} --- P11\\
+\emph{``dramatic increase in plast. Time is never a good thing''} --- P11
+\end{quote}
+
+\textbf{The engine is simultaneously below the settable resolution of one parameter and beyond the practical tolerance of another.} Both failures have the same origin. The counterfactual search operates on a scaled feature space in which every parameter is stretched to $[-1,1]$, so a move of a given scaled magnitude is a move of 0.08 s in one coordinate and multiple seconds in another. The search has no representation of what an operator can set, of what an operator would accept, or of the difference between them.
+
+This is a constraint on the method class rather than on this implementation, consistent with the ablation result of §5.2.2 in that respect. It also identifies a cheap available improvement, complementing rather than duplicating the setpoint-restriction experiment already proposed as F2 (§6.4): \textbf{per-parameter actionability bounds, sourced from machine capability (§3.2.6) and process practice rather than from the observed data range, imposed as constraints on the search.} That is not implemented here and is recorded as future work in §6.4 (F10).
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
