@@ -2095,3 +2095,65 @@ chapter).
 **Files touched:** `thesis_latex/chapters/ch4.tex`,
 `thesis_latex/chapters/ch5.tex`, `thesis_latex/appendices/appA.tex`,
 `thesis_latex/main.pdf`.
+
+---
+
+## Task 8 — Adopt and apply a single quotation policy for participant free text
+
+**Status: done.**
+
+**Policy adopted, as instructed.** Verbatim reproduction, no `[sic]`;
+spelling/typing errors are the participants' own and are left
+uncorrected. Stated once, as the opening sentence of `ch4.tex` §4.8.8
+(pre-placed there during Task 7, confirmed here as appearing exactly
+once across `ch4.tex`/`ch5.tex`/`appC.tex`).
+
+**Full reconciliation performed.** Extracted every quoted string in the
+three files (`grep -o 'emph{``[^}]*''}'`) and checked each character for
+character against
+`Expert_Evaluation_assets/expert_evaluation/analysis/free_text_responses.csv`.
+Fifteen distinct participant quotations found (two of them --- the
+"amd" quote and the "conflict" theme framing --- appearing once each in
+both `ch4.tex` and `ch5.tex`). `appC.tex` carries no participant-
+attributed quotations at all (its one quoted string is instrument
+wording written by the researcher, not free text), so nothing there
+needed reconciling.
+
+**Four silent corrections found and restored, logged individually as
+instructed:**
+| File | Quotation (corrected form) | Original (CSV) |
+|---|---|---|
+| `ch4.tex`, `ch5.tex` (both) | "...bw plast time \textbf{and} time to fill..." | P08, Q3: "...bw plast time \textbf{amd} time to fill..." |
+| `ch4.tex` | "\textbf{assessing}... via \textbf{explanations}... we must \textbf{assess}..." | P11, Q1: "\textbf{assesing}... via \textbf{explinations}... we must \textbf{asses}..." |
+| `ch4.tex` | "...from \textbf{our} machines and be inspected manually" (parenthetical dropped) | P03, Q1: "...from \textbf{out} machines and be inspected manually \textbf{(training data)}" |
+| `ch5.tex` | "mold side parameters that is \textbf{absent} here..." | P11, Q2: "...that is \textbf{abcent} here..." |
+
+All four restored to the CSV's exact wording; the dropped "(training
+data)" parenthetical was reinstated rather than left silently truncated,
+since it is the participant's own clarifying annotation.
+
+**Eleven quotations already matched the CSV exactly** and were left
+untouched (including all of card C5's and U2's quoted blocks, the three
+plasticising-time quotations in `ch5.tex` §5.4 L1, and both remaining
+free-text themes).
+
+**A judgement call, stated explicitly rather than silently decided.**
+The CSV consistently records a space before commas in several entries
+(e.g.\ "Time \textbf{ ,} melt temp \textbf{ ,} time to fill," "abcent
+here \textbf{ ,} they"), which the already-typeset quotations normalise
+to standard spacing. This was \emph{not} corrected, on the judgement
+that the brief's own fix language and worked example concern
+word-level content ("restore any silently corrected \emph{word}"; the
+one named example, "absent" vs.\ "abcent," is a spelling substitution),
+not inter-token whitespace, and that reproducing a CSV export's comma-
+spacing artefact character-for-character would read as a LaTeX
+typesetting defect rather than as testimony. If this judgement is
+wrong, every affected quotation is listed above (item F: "zdx plast.
+Time, melt temp, time to fill") and the fix is mechanical.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 6 multiply-defined warnings (pre-existing, unchanged), 226
+pages (unchanged).
+
+**Files touched:** `thesis_latex/chapters/ch4.tex`,
+`thesis_latex/chapters/ch5.tex`, `thesis_latex/main.pdf`.
