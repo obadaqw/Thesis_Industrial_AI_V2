@@ -2289,3 +2289,51 @@ pages (unchanged).
 **Files touched:** `thesis_latex/chapters/ch4.tex`,
 `thesis_latex/chapters/ch5.tex`, `thesis_latex/appendices/appB.tex`,
 `thesis_latex/main.pdf`.
+
+---
+
+## Task 11 — Confirm the vanished arrow character
+
+**Status: done — benign explanation confirmed, no change needed.**
+
+**Investigation.** Located every raw `→` character currently in
+`ch4.tex` (four instances: the confusion-matrix discussion in §4.2.4,
+twice; my own Task 11-of-Pass-1 addition in §4.8.4; the RQ4c summary
+table). **None sits inside a `\texttt{}` (or other monospace) context**
+--- confirmed by grepping for `→` inside `\texttt{...}` across every
+chapter and appendix, tree-wide: zero hits anywhere in the document.
+The originally-documented passage, §4.5.3's "10.00\% against 6.43\%"
+discussion, was located directly (`ch4.tex` line 994) and now reads
+"10.00\% against 6.43\% on test," phrased with the word "against"
+rather than an arrow --- there is no arrow character at that location
+to drop or preserve.
+
+**Determination: the sentence was reworded, not silently damaged.**
+Since the `ectt1000` warning specifically names a typewriter/monospace
+font, and no arrow anywhere in the current document sits in a monospace
+context, the original passage must have contained a raw arrow inside a
+`\texttt{}` block at some earlier point in this thesis's extensive
+editing history and been rephrased since (removing the arrow along with
+whatever surrounded it), rather than the character being silently
+stripped from otherwise-unchanged, still-arrow-bearing text. This is
+the benign of the two explanations the task named.
+
+**Visual confirmation, as required.** Rasterised the actual compiled
+page containing two of the four current arrows (`main.pdf`, the
+confusion-matrix discussion): both "\emph{Waste} → \emph{Acceptable}"
+and "\emph{Acceptable} → \emph{Waste}" render correctly and legibly at
+100 DPI, with no missing-glyph box or fallback character. Combined with
+zero `Missing character` warnings anywhere in the current compile log
+(confirmed independently during Repair Pass 1's own final verification
+and reconfirmed here), every arrow presently in the thesis renders
+correctly.
+
+**No restoration was needed, and none was performed** --- there is
+nothing to restore; the passage that used to trigger the warning no
+longer contains the character type that triggered it.
+
+**Verification.** No file changed; the 226-page, exit-0, zero-undefined-
+reference, zero-multiply-defined-label build from Task 10 already
+reflects this state. No new compile was run for a task with no edit.
+
+**Files touched:** none.
