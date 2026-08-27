@@ -115,13 +115,36 @@ below, itself added during that pass).
   reproduced without a Palestinian Central Bureau of Statistics source or
   equivalent — this needs a citation search, not a personal fact.
 - A general polymer-processing reference giving typical PMMA and
-  polycarbonate processing-temperature windows — `chapters/ch3.tex` §3.2.7
-  (the melt/mold-temperature-differential finding). A vendor datasheet for
-  a specific resin grade must not be cited, since the grade actually used
-  in the dataset is not known (§3.2.6) — this needs a general
+  polycarbonate processing-temperature windows — `chapters/ch5.tex` §5.1.4
+  (the melt/mold-temperature-differential finding; moved here from
+  `chapters/ch3.tex` §3.2.7 by Repair Pass 2's Task 6). A vendor datasheet
+  for a specific resin grade must not be cited, since the grade actually
+  used in the dataset is not known (§3.2.6) — this needs a general
   polymer-processing textbook or review reference, not a grade-specific
   datasheet. Added during the 2026-08-26 repair pass, when this finding
-  itself was added to the thesis.
+  itself was added to the thesis. Repair Pass 2's Task 4 and Repair
+  Pass 3's Task 8 both attempted to close this against the two general
+  references already in the bibliography, Kazmer `[2]` and Rosato `[3]`
+  (see the next item) --- both attempts found only third-party vendor
+  guides via web search, never the books' own pages, and left the
+  placeholder in place rather than cite either on the strength of its
+  title.
+
+**Existing citations flagged for pre-submission verification (not new placeholders, but found while investigating the one above):**
+- `ref2` (Kazmer, *Injection Mold Design Engineering*, 2016) and `ref3`
+  (Rosato, *Injection Molding Handbook*, 2000) are cited twice in this
+  thesis, both in `chapters/ch2.tex` (§2.2.1's five-stage process
+  description and cycle-time claim; §2.2.2's Table 2.1 defect taxonomy).
+  Repair Pass 3's Task 8 searched this project's history for any record
+  of either book's actual pages having been consulted and found none:
+  earlier passes checked only the bibliography entries' title spelling
+  (Repair Pass 1's Task 14, Repair Pass 2's Task 9), never the cited
+  content itself. Neither citation is necessarily wrong --- both claims
+  are standard, textbook-level injection-molding material of the kind
+  these two books do cover --- but neither has been confirmed against
+  the actual source, and Appendix G's own account of this thesis's prior
+  citation-fabrication incident makes that gap worth the author's
+  attention before submission.
 
 **Needs a live screenshot from a running Streamlit session:**
 - **Eight** application-page screenshots — `appendices/appF.tex` (Model
