@@ -80,6 +80,8 @@ Std
 
 † See the unit-convention note in §A.3.
 
+All thirteen units are reproduced as published by the source {[}5{]}, and none --- not only the two flagged above --- has been verified against the injection molding machine's controller documentation. Eight of the thirteen parameters (closing force, clamping force peak value, both torque channels, back pressure, injection pressure, screw position, and shot volume) carry \texttt{"unit": "UNVERIFIED"} in \texttt{thesis\_assets/data/feature\_specification.json} for exactly this reason. §A.3 develops the deployment consequence for the two force channels, where the unverified unit convention is not merely undocumented but actively ambiguous between two readings that differ by three orders of magnitude.
+
 Per-split medians and quartiles are exported to \texttt{thesis\_assets/data/feature\_specification.json}; the 13 × 13 Pearson correlation matrix computed on the training split is exported to \texttt{thesis\_assets/data/correlation\_matrix.csv} and rendered as a heatmap in \texttt{thesis\_assets/figures/ch3/fig\_ch3\_correlation\_heatmap}.
 
 \begin{figure}[htbp]
