@@ -2415,3 +2415,441 @@ correctly-rounded 3.75/3.750.
 
 **Files touched in this final pass:** none beyond what Tasks 1--11
 already touched; this section is verification only.
+
+---
+
+# Repair Pass 3
+
+Fourth pass, closing the residual set found in the recheck that followed
+Repair Pass 2, most of which are consequences of that pass's own Task 6
+split — the melt/mold material now lives in five places (`ch3.tex`
+§3.2.7, `ch4.tex` §4.3.1/§4.3.2/§4.8.8, `ch5.tex` §5.1.4, `appA.tex`
+§A.3) and had not yet been read end-to-end as one argument. Same rules
+as before: never invent a number, no computed result changes, no
+softening, log-and-stop if a task's premise doesn't hold, commit per
+task, verify with a 2-pass compile that must hold multiply-defined
+labels at zero.
+
+---
+
+## Task 1 — Correct the card misattribution in §5.1.4
+
+**Status: done.**
+
+**Verified before editing.** Read `free_text_responses.csv` directly
+rather than trusting §4.8.8's rendering. Card **C5** (`uid` column)
+responses: P01 (`card_position` 1) — "zdx plast. Time , melt temp ,
+time to fill"; P08 (`card_position` 11) — "plast. Time (inc.), time to
+fill (dec.), mold temp.(dec.), melt temp (inc.), there is a conflict in
+suggestion as before"; P11 (`card_position` 11) — "mold temp, melt
+temp." Card **U2** responses: P08 (`card_position` 1) — "melt & mold
+temp and cycle time are out of reson range"; P11 (`card_position` 1) —
+"the melt temp and mold temp dosent make sense." The directional
+statement ("mold temp.(dec.), melt temp (inc.)") is P08's, on card C5.
+Neither U2 response states a direction. The premise holds exactly as
+the brief described: the CSV shows no directional response on U2 that
+§4.8.8 omitted.
+
+**Fix.** `ch5.tex` §5.1.4: reassigned the directional claim to C5 and
+left U2 as the implausibility challenge, per the brief's proposed
+wording.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 0 multiply-defined labels, 226 pages (unchanged).
+
+**Files touched:** `thesis_latex/chapters/ch5.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 2 — Check §5.1.3's forward pointer to the mechanism section
+
+**Status: done.**
+
+**§5.2 subsection list, resolved from `main.aux`:** 5.2 The Circularity
+Problem (section) — 5.2.1 Why Self-Validated Counterfactuals Overstate
+Resolution — 5.2.2 Why the Ablation Comparison Generalises the Finding
+— 5.2.3 Implications for XAI Practice in Manufacturing — 5.2.4 What a
+Defensible Validation Protocol Would Require — 5.2.5 Recipes as
+Hypotheses: the Practical Payload.
+
+**Confirmed:** §5.2.1 is the setpoint-versus-measured-outcome mechanism
+section (its content is the search-terminates-when-the-champion-is-
+satisfied argument, and `appG.tex` independently corroborates this,
+describing "the proposal in §5.2.1 that the setpoint-versus-measured-
+outcome distinction may contribute to the observed validation gap").
+§5.2.2 is the ablation-generality argument, as the brief stated.
+
+**Tree-wide sweep of every `5\.2\.[0-9]` hit against the resolved list**
+(`appG.tex`, `appF.tex`, `ch3.tex`, `ch4.tex`, `ch5.tex`, `ch6.tex` — 19
+distinct hits, each read in full context, not just the matched
+fragment). **Two errors found, both fixed:**
+- `ch5.tex` §5.1.3's own closing sentence: "§5.2.2 argues that it is
+  part of the explanation for the central finding" → **§5.2.1**
+  (confirmed the target: the setpoint/measured-outcome distinction, not
+  the ablation comparison).
+- `ch4.tex` §4.8.5 (Explanation, Trust and Adoption subsection): "§5.2.4
+  develops the resulting position: counterfactual recipes should be
+  presented to operators as hypotheses for evaluation" → **§5.2.5**
+  (§5.2.4 is the four-level validation-protocol taxonomy; the "hypothesis
+  for operator evaluation, not a verified corrective action" quote is
+  §5.2.5's own boxed statement, verified by reading both subsections in
+  full).
+All other 17 hits (§5.2.1, §5.2.2, §5.2.3, §5.2.4, §5.2.5 variously) were
+individually checked against their referent's actual content and are
+correct.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 0 multiply-defined labels, 226 pages (unchanged).
+
+**Files touched:** `thesis_latex/chapters/ch5.tex`,
+`thesis_latex/chapters/ch4.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 3 — Declare that the expert cards displayed force in newtons
+
+**Status: done.**
+
+**Verified before editing.** `Expert_Evaluation_assets/expert_evaluation/data/case_pool.json`:
+every `SKx -- Closing force` and `SKs -- Clamping force peak value`
+field across all twelve cards carries `"unit": "N"` (checked every
+occurrence, not a sample). Grepped `free_text_responses.csv` for
+`force|kN|N|clamp|closing|unit` (case-insensitive): **one hit** — P08's
+Q2 response, "mold temp, plast time, \textbf{clamping force}, screw
+position, time to fill." Q2 (per `docs/protocol.md` §6.3.5 and
+`appC.tex` §C.7) asks what parameters or process knowledge the
+participant felt the system was missing — confirmed against the pattern
+of every other participant's Q2 answer (all are parameter-name lists,
+not unit/magnitude commentary). This is a scope comment, not a comment
+on force units or magnitude; the required negative ("no participant
+commented on force units or magnitude") is true and was checked, not
+assumed.
+
+**Fix.** Added a paragraph to the "Card provenance and a correction made
+before analysis" paragraph in `ch4.tex` §4.8.2, stating: the two force
+channels were displayed in newtons (cited to `case_pool.json`'s `unit`
+field); this doesn't affect any C1--C6 rating because those items
+concern direction/parameter choice/relative size, not absolute units;
+and the one force-related free-text mention is a scope comment, not a
+units comment, quoted and correctly characterised.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 0 multiply-defined labels, 226 pages (unchanged).
+
+**Files touched:** `thesis_latex/chapters/ch4.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 4 — Reconcile the printed units with the artefact that marks them unverified
+
+**Status: done.**
+
+**Count confirmed.** `thesis_assets/data/feature_specification.json`:
+**8** of 13 parameters carry `"unit": "UNVERIFIED"` — closing force,
+clamping force peak, both torque channels (peak and mean), back
+pressure, injection pressure, screw position, and shot volume. The
+remaining **5** carry a real unit string (melt temperature and mold
+temperature: `degC`; filling time, plasticizing time, cycle time: `s`).
+Matches the brief's count exactly.
+
+**Fix.**
+- `appA.tex` Table A.1: added a general note immediately after the
+  existing `† See the unit-convention note in §A.3.` line, stating that
+  all thirteen units are reproduced as published by the source and none
+  has been verified against the machine's controller documentation,
+  naming the eight `UNVERIFIED` parameters and citing the JSON field
+  directly.
+- `ch3.tex` §3.2.6: added a clause to the corroboration sentence
+  distinguishing "not verified" from "not requiring interpretation":
+  "...all taken in the units the source states, none of which has been
+  verified against controller documentation (§A.3), but none of which
+  requires the interpretive step the force channels do."
+- `feature_specification.json` itself: **not touched**, per the task's
+  explicit instruction.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 0 multiply-defined labels, 227 pages (+1, from the added
+table note — accounted for).
+
+**Files touched:** `thesis_latex/chapters/ch3.tex`,
+`thesis_latex/appendices/appA.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 5 — Remove the duplicate subsection title
+
+**Status: done.**
+
+**Verified before editing.** `ch3.tex` §3.2.7 and `ch5.tex` §5.1.4 both
+titled "A Channel That Resists Physical Interpretation," confirmed by
+grep. Searched for `\ref`, `\autoref`, `\cref`, `\hyperlink` consumers
+of the bare `ch3.tex` label `a-channel-that-resists-physical-
+interpretation` (the `ch5.tex` copy already carries the Pass 2
+`-discussion` suffix and is a distinct label): **zero consumers found**
+— safe to rename.
+
+**Fix.** Retitled `ch3.tex` §3.2.7 to **"The Melt and Mold Temperature
+Channels as Recorded"** (matching what the section now contains after
+Pass 2's split: recorded values and the provenance flag, not the
+finding), and renamed its `\hypertarget`/`\label` to
+`the-melt-and-mold-temperature-channels-as-recorded`. `ch5.tex` §5.1.4's
+title left unchanged. Grepped for the retired title string tree-wide
+afterward: only the `ch5.tex` occurrence remains, as intended.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, **0 multiply-defined labels (confirmed still zero after the
+rename)**, 227 pages (unchanged).
+
+**Files touched:** `thesis_latex/chapters/ch3.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 6 — Check §5.1.4's pointer to the free-text record
+
+**Status: done.**
+
+**Verified before editing.** Read `appC.tex` in full: one chapter,
+"Expert Evaluation Questionnaire Instrument," containing item wording,
+response scales, and the consent form — no participant responses
+anywhere in it. `ch3.tex` §3.9.6 and `ch4.tex` §4.8.1/§4.8.2 both
+independently describe Appendix C the same way ("the full instrument is
+reproduced in Appendix C," "the full item wording is in Appendix C").
+Confirmed: the free-text responses live only in
+`Expert_Evaluation_assets/expert_evaluation/analysis/free_text_responses.csv`,
+not in Appendix C. Grepped `free.text`, `free-text`, and `Appendix C`
+across `ch4.tex`, `ch5.tex`, `appD.tex`: **only one location** makes the
+false claim — `ch5.tex` §5.1.4's "The full free-text record is in
+Appendix C." No other section repeats it.
+
+**Fix.** Corrected the sentence to point at what is true: the theme is
+reported in §4.8.8, and the complete record is the CSV artefact (cited
+by path, in the same style as this pass's other artefact citations),
+with a parenthetical clarifying what Appendix C actually reproduces.
+
+**Recommendation logged, not acted on, per the task's explicit
+instruction.** If the complete free-text record is not reproduced
+anywhere in the thesis, three chapters (`ch4.tex`, `ch5.tex`,
+`appA.tex`) now quote selectively from a record the examiner cannot
+see. A short appendix table of all 53 responses (participant, card,
+verbatim text) would close this and is consistent with the verbatim-
+quotation policy Pass 2's Task 8 adopted. **Not implemented.** This is
+the author's call.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 0 multiply-defined labels, 227 pages (unchanged).
+
+**Files touched:** `thesis_latex/chapters/ch5.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 7 — Check §5.1.4's forward promise to §5.3.6
+
+**Status: done.**
+
+**Verified before editing.** Read `ch5.tex` §5.3.6 in full. It
+establishes the substance §5.1.4 promises — the counterfactual search
+has no representation of what an operator can set, accept, or the
+difference between them, illustrated by the cycle-time-below-resolution
+and plasticising-time-beyond-tolerance cases — but nowhere names this
+as a third condition on validity alongside model endorsement and
+independent corroboration. Option **(b)** applies: the substance is
+there, the framing is not.
+
+**Fix.** Added one sentence to §5.3.6, immediately after the paragraph
+establishing the search's blindness to settable increments and
+practical tolerance, explicitly naming it as the third condition §5.1.4
+promised, alongside model endorsement and independent corroboration.
+The Pass 2 material (magnitudes, examples, quotations) is unchanged;
+only the closing frame was added.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 0 multiply-defined labels, 226 pages (-1; ordinary reflow
+from one added sentence, no content lost — cross-checked against the
+diff).
+
+**Files touched:** `thesis_latex/chapters/ch5.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 8 — Resolve the Kazmer/Rosato provenance question
+
+**Status: no change to the placeholder — logged as required by the
+task's own "if no" branch.**
+
+**Step 1 — every citation of `ref2` and `ref3`, located.** Both appear
+exactly twice, both in `ch2.tex`, always cited together:
+- §2.2.1 (Process Fundamentals): "...which makes the process highly
+  efficient for mass production of dimensionally consistent parts
+  {[}2{]}, {[}3{]}" — supports the general five-stage cyclic-process
+  description and a general cycle-time claim.
+- §2.2.2 (Table 2.1, common defects): "...synthesised from established
+  process and mold-design references {[}2{]}, {[}3{]}, {[}4{]}" —
+  supports the defect-taxonomy table.
+No citation of either reference anywhere concerns PMMA/polycarbonate
+processing-temperature windows.
+
+**Step 2 — has either work actually been consulted, stated plainly.**
+**No.** Searched this project's own history for any record of either
+book's actual pages having been opened. Found only: Repair Pass 1's
+Task 14 and Repair Pass 2's Task 9 checked the *bibliography entries'*
+title spelling ("Mold," "Molding," internally consistent with each
+paper's real title) — not the cited content. Repair Pass 2's Task 4 and
+this task's own two fresh `WebSearch` attempts (targeting Rosato's PMMA
+processing table and Kazmer's polycarbonate processing window
+specifically) surfaced only third-party vendor guides and a UMass
+Lowell faculty page — never the books' own pages. No artefact in this
+project constitutes evidence that either book has been opened.
+
+**Step 4 applies (not step 3): do not close the placeholder.** The
+`\needsdone{}` in `ch5.tex` §5.1.4 is left in place. **Finding logged
+per the task's instruction:** the two existing `ch2.tex` citations of
+`ref2`/`ref3` are flagged for the author's pre-submission attention —
+not because either claim is likely wrong (both are standard textbook-
+level injection-molding material of the kind these books do cover), but
+because neither has been confirmed against the actual source, in a
+thesis whose own Appendix G documents a prior citation-fabrication
+incident.
+
+**Fix.** `README.md`: (a) corrected the existing PMMA/PC placeholder
+entry's stale location (`ch3.tex` §3.2.7 → `ch5.tex` §5.1.4, reflecting
+Pass 2 Task 6's move) and added a note recording both closure attempts;
+(b) added a new entry flagging the two existing `ref2`/`ref3` citations
+in `ch2.tex` as unverified against source, for the author's attention
+before submission. **No change to any `.tex` file, `references.tex`, or
+the `\needsdone{}` placeholder.**
+
+**Verification.** 2-pass XeLaTeX (no `.tex` content changed; run to
+confirm no regression), exit 0, 0 fatal errors, 0 undefined references,
+0 multiply-defined labels, 226 pages (unchanged from Task 7).
+
+**Files touched:** `thesis_latex/README.md`, `thesis_latex/main.pdf`
+(recompiled, content-identical).
+
+---
+
+## Task 9 — Remove the redundant approximate range in §A.3
+
+**Status: done.**
+
+**Verified before editing.** `appA.tex` §A.3's force paragraph opened
+"stated in newtons and recorded at approximately 900--950" and, two
+sentences later, gave the exact range as 877--947 — the approximation
+not only redundant but wrong at the low end (900 vs.\ the real 877).
+
+**Fix.** Deleted "and recorded at approximately 900--950," replaced
+with "recorded between 877 and 947" at first mention, and removed the
+now-redundant repetition of "(877--947)" at second mention. The exact
+range, sourced from `feature_specification.json` (already verified in
+earlier passes), is now stated exactly once.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 0 multiply-defined labels, 225 pages (-1; ordinary reflow
+from the shortened sentence).
+
+**Files touched:** `thesis_latex/appendices/appA.tex`, `thesis_latex/main.pdf`.
+
+---
+
+## Task 10 — Read the melt/mold argument end-to-end as one chain
+
+**Status: done — read-only verification, no changes.**
+
+Read all five passages in document order after Tasks 1--9: `ch3.tex`
+§3.2.7 (retitled by Task 5), `ch4.tex` §4.3.1, §4.3.2 and §4.8.8,
+`ch5.tex` §5.1.4, and `appA.tex` §A.3. The chain reads correctly end to
+end. §3.2.7 now states only the recorded values (25.6 °C mean
+differential, computed from the 106.9 °C / 81.3 °C means) and the
+provenance flag, deferring the argument to §5.1.4 by name rather than
+restating it; §5.1.4 carries the full argument and does not re-derive
+values §3.2.7 already gave, only cites back to them. Every value
+traces to exactly one computing home with a live source: the 25.6 °C
+differential and the recorded ranges to `ch3.tex` §3.2.7 (from
+`feature_specification.json`); the 73.3 °C spread and 3.750 °C mold
+range to the §5.3.6 table (same source, full precision 73.285/3.750);
+the eighth-of-thirteen SHAP rank to `ch4.tex` §4.3.1's Table 4.8, which
+independently and directly shows melt temperature at rank 8 (this was
+checked as a suspected error — the "§4.3.1" citation looked at first
+like it might belong to §4.3.2's Relief/ANOVA-comparison restatement of
+the same figure instead, but Table 4.8 in §4.3.1 itself lists melt
+temperature at rank 8 with its own SHAP value, so §4.3.1 is the correct
+primary source and §4.3.2's later restatement of the same number, in
+service of a different point about univariate filters missing
+interaction effects, is not a duplication); and the three-participants
+count to the sub-study data, independently re-verified against the CSV
+in Task 1 and consistent everywhere it is stated (`ch5.tex` §5.1.4,
+`ch4.tex` §4.8.8, `appA.tex` §A.3). All three lines of evidence
+(processing window, internal spread, expert corroboration) remain
+present and distinct in §5.1.4, in that order. The "what is not
+claimed" qualification sits after all three lines of evidence and
+before the "what is claimed" conclusion, as it should. Every
+cross-reference among the five passages resolves correctly against
+`main.aux` (independently reconfirmed in the Final Verification Pass
+below). Nothing in Chapter 3 reads as a finding: §3.2.7's own language
+is "recorded here as a data-provenance observation," and the argument
+proper — implausibility, evidence, consequence — appears only in
+Chapter 5. No seam shows.
+
+**Files touched:** none.
+
+---
+
+## Final Verification Pass
+
+**1. Compile.** 2-pass XeLaTeX: exit 0, 0 fatal errors, 0 undefined
+references, **0 multiply-defined labels**, **225 pages**. Net change
+from Repair Pass 2's ending 227: +1 (Task 4's table note), +0 (Task 5,
+6, rename/pointer fixes only), -1 (Task 7's added sentence caused a
+reflow), +0 (Task 8, no content change), -1 (Task 9's shortened
+sentence) — net -2 from 227, landing at 225; all deltas are ordinary
+text-reflow, none represents lost or duplicated content, and each was
+individually confirmed against its own task's diff.
+
+**2. Cross-reference sweep.** Resolved §3.2.x, §4.8.x, §5.1.x, §5.2.x
+and §5.3.x subsection lists from `main.aux` and checked every tree-wide
+hit against them (individually re-read in full context, not matched
+fragments): §3.2.x --- 15 hits, all correct. §4.8.x --- 15 hits, all
+correct. §5.1.x --- 15 hits, all correct (including `ch4.tex` §4.8.8's
+`§5.1.4` and `§5.1.3` references, and `ch6.tex` F9's `§5.1.5`, carried
+over correctly from Pass 2). §5.2.x --- 19 hits; **2 corrected by Task
+2**, 17 already correct. §5.3.x --- 14 hits, all correct. **Total: 78
+hits checked, 2 pre-existing errors found and fixed (both in Task 2),
+0 remaining.**
+
+**3. Quotation reconciliation.** Every attributed participant quotation
+in `thesis_latex/` (8 found, via `--- P[0-9]{2}` pattern in `ch4.tex`
+and `ch5.tex`) matches `free_text_responses.csv` character for
+character (modulo the CSV-export comma-spacing artefact Pass 2's Task 8
+explicitly declined to treat as a wording error), and each is now
+attributed to the correct card: the two `ch4.tex` §4.8.8 quote blocks
+(three C5 quotes, two U2 quotes) and `ch5.tex` §5.1.4's paraphrased
+card attribution (Task 1's fix) all checked directly against the CSV's
+`uid` column. The three `ch5.tex` §5.3.6 plasticising-time quotes and
+the two `ch5.tex` §5.5.3 feature-set quotes carry no card claim to
+verify and match the CSV text exactly. Task 1's card-attribution fix is
+confirmed correct and is now the only place in the thesis that makes a
+directional claim about which card said what.
+
+**4. Unit consistency.** Every printed unit in `ch3.tex` Table 3.2 and
+`appA.tex` Table A.1 checked against `feature_specification.json`:
+all thirteen match, the two force rows carry the dagger note, and (new
+in this pass) Table A.1 carries the general note added by Task 4
+stating that none of the thirteen has been verified against controller
+documentation, naming the eight `UNVERIFIED` parameters explicitly.
+
+**5. Citation integrity.** No entry in `references.tex` was added or
+altered in this pass. `ref2` and `ref3` were investigated (Task 8) and
+found to rest, for both of their existing citations, on content that
+has never been verified against the source books — **this is reported
+here as an open item for the author's pre-submission attention, not as
+a resolved finding.** No other reference was touched.
+
+**6. Placeholder inventory.** Re-ran the `needsdone`/`\[Insert`/`TODO`
+sweep: **25**, unchanged from the count at the end of Repair Pass 1 and
+Repair Pass 2. `README.md` updated per Task 8: the existing PMMA/PC
+placeholder entry's location corrected to `ch5.tex` §5.1.4, and a new
+entry added flagging `ref2`/`ref3`'s existing citations for
+verification — the placeholder count itself is unchanged because
+neither addition is a new placeholder in the thesis text.
+
+**Files touched in this final pass:** none beyond what Tasks 1--10
+already touched; this section is verification only.
