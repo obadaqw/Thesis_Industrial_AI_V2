@@ -3003,3 +3003,151 @@ none required removal. **Page count:** 225 → **229** (+4), consistent
 with one new subsection carrying a two-panel full-width figure (ch4),
 one new paragraph each in ch3's two insertion points, and the ch5.tex
 §5.1.5 rewrite (comparable length to the passage it replaced).
+
+---
+
+# Appendix F Screenshots — First Batch
+
+14 screenshots supplied in `thesis_assets/figures/appendix/
+appendixF_screenshots/`, checked one by one against `appF.tex`'s own
+per-figure content requirements (and the matching checklist in
+`thesis_assets/figures/appendix/README.md`) before placement, rather
+than inserted on filename match alone.
+
+**Placed (5 of 8):**
+- **F.2 XAI Lab** ← `AppendixF_03_XAILab_populated.png`. Shows SHAP and
+  LIME for the same cycle in one frame, as required.
+- **F.3 RCA Investigator** ← `AppendixF_04_RCAInvestigator_populated.png`.
+  Repair recipe, tier indicator, and validator badge all visible. Caption
+  corrected to state plainly that this cycle's badge reads *Unconfirmed*
+  (cited to §4.5.1's 131/140 figure) rather than *Confirmed*, since the
+  spec's primary ask is that the badge be visible in some state, not
+  that it read confirmed --- the confirmed-state capture remains a
+  "suggested additional" item.
+- **F.4 Digital Twin** ← `AppendixF_05_DigitalTwin_live_Operator.png`.
+  Live simulation, OEE score with its three components, cycle stream.
+  Caption's "OEE gauge" corrected to "OEE score" --- the page shows the
+  metric as text, not a radial gauge widget.
+- **F.6 ISO 9001 Dashboard** ← `AppendixF_07_ISO9001Dashboard_QualityManager.png`.
+  Cp/Cpk per parameter, first-pass yield and defect-rate header stats
+  visible together.
+- **F.8 Cycle History** ← `AppendixF_09b_CycleHistory_CycleLog.png`
+  (the Cycle Log tab specifically, not the Overview Charts or Manage
+  tabs also supplied). All required columns present. Caption corrected
+  to note honestly that all three logged rows share the same
+  Tier-1/unconfirmed disposition, so the Validator column's role in
+  distinguishing corroborated from uncorroborated advice is present in
+  the schema but not illustrated by contrast in this instance.
+
+Each was copied to `thesis_assets/figures/appendix/fig_appendix_<slug>.png`
+per the naming convention `appF.tex` itself specifies, and mirrored to
+`thesis_latex/figures/appendix/` (a manually-maintained copy the LaTeX
+build reads from directly, per the earlier ROC-figure finding that this
+mirror is not synced by any script). `appF.tex`'s five `\needsdone{}`
+placeholders were replaced with the images; the other three are
+untouched pending the finding below.
+
+**Not placed --- content does not satisfy the figure's own
+requirement, flagged rather than forced (3 of 8):**
+- **F.1 Model Forge** needs "the six-algorithm training and comparison
+  view... cross-validation mean and standard deviation for all six
+  candidates." `AppendixF_02_ModelForge.png` is on the **Confusion
+  Matrix** tab of that page, not the **Experiment History** tab (visible
+  in the same screenshot's own tab bar) where the six-algorithm
+  comparison actually lives.
+- **F.5 Smart Reports** needs "a generated shift report... so that the
+  corrective adjustments and the verification status appear in the
+  narrative." `AppendixF_06_SmartReports_populated_QualityManager.png`
+  shows `OFFLINE REPORT ✅ System Optimal (95.0% Health). No actions
+  needed.` --- a fallback message (the LLM call did not run or was not
+  configured), not the generated narrative the figure exists to
+  evidence, and its content (`No actions needed`) is not even
+  consistent with the Tier 1 / 5-adjustments / Unconfirmed status shown
+  in the same screenshot's Live Diagnostics panel above it.
+- **F.7 Drift Monitor** needs "a triggered PSI alert... produced using
+  the synthetic drift-injection control... at a shift of at least 1σ."
+  `AppendixF_08_DriftMonitor.png` shows the baseline state --- `Overall
+  Status: STABLE`, `Critical Features: 0` --- with the synthetic
+  drift-injection sidebar control visible but not used.
+
+`AppendixF_01_Home_Dashboard.png` was also supplied but has no
+corresponding section in `appF.tex` (the appendix documents eight
+specific module pages, not the landing dashboard); not placed anywhere.
+`AppendixF_03/04/05/06_..._default...png` and
+`AppendixF_09/09c_CycleHistory_...png` were superseded by the populated/
+live/Cycle-Log variants above and are otherwise unused.
+
+**Files touched:** `thesis_latex/appendices/appF.tex`;
+`thesis_assets/figures/appendix/fig_appendix_{xai_lab,rca_investigator,
+digital_twin,iso9001_dashboard,cycle_history}.png` (new, copied from the
+supplied screenshots); the same five mirrored into
+`thesis_latex/figures/appendix/`; `thesis_latex/main.pdf` (recompiled).
+
+**Verification.** 2-pass XeLaTeX: exit 0, 0 fatal errors, 0 undefined
+references, 0 multiply-defined labels, 233 pages (+4 from the five
+inserted screenshots). All five renders checked visually at the correct
+page (F.1--F.9 fall on printed pages 201--206): legible, correctly
+sized, no overflow, `\needsdone{}` placeholders for F.1/F.5/F.7 still
+render their yellow-highlighted pending marker.
+
+**Status:** superseded by the follow-up entry below --- the author
+chose to place the remaining three as-is with honest captions rather
+than retake them.
+
+---
+
+# Appendix F Screenshots — Remaining Three, Placed As-Is
+
+Per author instruction, the three screenshots flagged above as not
+satisfying their figure's stated requirement were placed anyway,
+with the caption for each rewritten to describe accurately what the
+capture actually shows rather than what the original instruction asked
+for. No image was retaken.
+
+- **F.1 Model Forge** ← `AppendixF_02_ModelForge.png`. Caption now
+  states plainly that this is the **Confusion Matrix** tab, not
+  the six-algorithm comparison (**Experiment History** tab, same
+  page, visible in the tab bar but not captured), while noting what the
+  capture does show: the champion named and its headline validation
+  figures.
+- **F.5 Smart Reports** ← `AppendixF_06_SmartReports_populated_QualityManager.png`.
+  Caption states plainly that the report panel is the **offline
+  fallback path** ("OFFLINE REPORT --- System Optimal (95.0% Health).
+  No actions needed."), not a Llama-3/Groq-generated narrative, and
+  flags that this fallback text is itself inconsistent with the
+  Tier-1/5-adjustment/unconfirmed diagnostics shown one panel to its
+  left in the same screenshot. States the requirement is only testable
+  with a reachable LLM path (Groq API key configured), which it was not
+  at capture time.
+- **F.7 Drift Monitor** ← `AppendixF_08_DriftMonitor.png`. Caption
+  states plainly this is the **baseline state**, not a triggered
+  alert --- the synthetic drift-injection control is visible but unused
+  --- and quotes the baseline note in full since it happens to evidence
+  exactly the "near-zero PSI is expected, not a sign of a deficient
+  detector" framing this appendix argues the interface should carry.
+  Additionally flags, as an open question rather than resolving it, that
+  the page reports 2 Concept Drift Alarms alongside a "STABLE" / 0
+  critical / 0 moderate PSI summary and an "All feature distributions
+  are stable" banner --- the Page-Hinkley and PSI detectors are
+  evidently answering different questions and can disagree without
+  contradiction, but neither the page nor the thesis explains why.
+
+All eight screenshots copied to `thesis_assets/figures/appendix/
+fig_appendix_<slug>.png` and mirrored to `thesis_latex/figures/appendix/`
+per the established convention.
+
+**Verification.** 2-pass XeLaTeX: exit 0, 0 fatal errors, 0 undefined
+references, 0 multiply-defined labels, 234 pages (+1 from the prior
+233). All three new pages visually checked at their correct location
+(printed pages 201, 204, 206): legible, correctly sized, no overflow.
+**Placeholder inventory:** `needsdone`/`\[Insert`/`TODO` sweep now
+returns **17**, down from 25 at the start of this thesis's
+remediation history (25 → 17 = the 8 Appendix F screenshots, all now
+closed).
+
+**Status:** Appendix F complete --- all eight figures placed. The three
+flagged mismatches (F.1, F.5, F.7) are closed as accurately-captioned
+records of the application's actual behaviour at capture time (a
+different tab selected, an LLM fallback path, and an untriggered
+baseline, respectively) rather than as evidence of the originally
+requested behaviour, which remains uncaptured.

@@ -12,9 +12,11 @@ This appendix documents the deployed application described in §3.8, which demon
 
 \textbf{Role:} AI Engineer \emph{(the only role permitted to train)}
 
-\needsdone{\emph{{[}Insert screenshot: \texttt{fig\_appendix\_model\_forge.png}{]}}}
+\begin{center}
+\includegraphics[width=\textwidth]{figures/appendix/fig_appendix_model_forge.png}
+\end{center}
 
-\textbf{Figure F.1.} The Model Forge page, showing the six-algorithm training and comparison view. The capture should display the cross-validation mean and standard deviation for all six candidates, with Random Forest identified as champion, corresponding to Table 4.3.
+\textbf{Figure F.1.} The Model Forge page with Random Forest selected as the active architecture (93.10\% validation accuracy, weighted F1 0.93 against the page's own \textgreater{}90\% target), on the \textbf{Confusion Matrix} tab. \textbf{This is not the six-algorithm comparison view Table 4.3 reports}: that view lives under this same page's \textbf{Experiment History} tab, visible in the tab bar here but not the tab captured. What this capture does show is the champion identified by name and its headline validation figures, plus the page's own diagnostic reading of where it errs, which is a real part of the Model Forge workflow even though it is not the specific cross-validation mean/std comparison the original capture instruction asked for.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -23,7 +25,9 @@ This appendix documents the deployed application described in §3.8, which demon
 
 \textbf{Role:} AI Engineer
 
-\needsdone{\emph{{[}Insert screenshot: \texttt{fig\_appendix\_xai\_lab.png}{]}}}
+\begin{center}
+\includegraphics[width=\textwidth]{figures/appendix/fig_appendix_xai_lab.png}
+\end{center}
 
 \textbf{Figure F.2.} The XAI Lab page, showing a SHAP attribution and a LIME explanation for a single selected cycle. The capture should show both explanations for the same cycle so that the division of labour described in §3.5.3 --- SHAP selecting which parameters, LIME determining direction --- is visible in a single frame.
 
@@ -34,11 +38,13 @@ This appendix documents the deployed application described in §3.8, which demon
 
 \textbf{Role:} AI Engineer · Quality Manager
 
-\needsdone{\emph{{[}Insert screenshot: \texttt{fig\_appendix\_rca\_investigator.png}{]}}}
+\begin{center}
+\includegraphics[width=\textwidth]{figures/appendix/fig_appendix_rca_investigator.png}
+\end{center}
 
-\textbf{Figure F.3.} The RCA Investigator page, showing a resolved three-tier counterfactual result. \textbf{The capture must include the validator confirmation badge}, since the visibility of that badge to the operator is a design claim made in §3.6.6 and §5.2.5 and should be evidenced rather than asserted. The repair recipe table in engineering units and the tier indicator should also be visible.
+\textbf{Figure F.3.} The RCA Investigator page, showing a resolved Tier-1 counterfactual result: the repair recipe table in engineering units, the tier indicator, and the independent validator's confirmation badge are all visible. \textbf{This particular cycle's badge reads \emph{Unconfirmed}}, which is itself representative --- §4.5.1 reports that 131 of the 140 resolved test-split cycles carry this same unconfirmed status --- but it means the badge's visual distinctness in its \emph{confirmed} state, the design claim of §3.6.6 and §5.2.5, is not directly evidenced by this single capture.
 
-\emph{Suggested additional capture:} a second frame showing an \textbf{unconfirmed} result, so that the visual difference between a corroborated and an uncorroborated recommendation can be assessed directly against the argument of §5.2.5.
+\emph{Suggested additional capture:} a second frame on a confirmed cycle, so that the visual difference between a corroborated and an uncorroborated recommendation can be assessed directly against the argument of §5.2.5.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -47,9 +53,11 @@ This appendix documents the deployed application described in §3.8, which demon
 
 \textbf{Role:} Operator
 
-\needsdone{\emph{{[}Insert screenshot: \texttt{fig\_appendix\_digital\_twin.png}{]}}}
+\begin{center}
+\includegraphics[width=\textwidth]{figures/appendix/fig_appendix_digital_twin.png}
+\end{center}
 
-\textbf{Figure F.4.} The Digital Twin page during a running simulation, showing the OEE gauge with its availability, performance and quality components, and the live cycle stream. §3.7.4 records that this is a simulation over recorded data, not a connection to a live machine.
+\textbf{Figure F.4.} The Digital Twin page during a running simulation, showing the OEE score with its availability, performance and quality components, and the live cycle stream. §3.7.4 records that this is a simulation over recorded data, not a connection to a live machine.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -58,9 +66,11 @@ This appendix documents the deployed application described in §3.8, which demon
 
 \textbf{Role:} Operator · Quality Manager
 
-\needsdone{\emph{{[}Insert screenshot: \texttt{fig\_appendix\_smart\_reports.png}{]}}}
+\begin{center}
+\includegraphics[width=\textwidth]{figures/appendix/fig_appendix_smart_reports.png}
+\end{center}
 
-\textbf{Figure F.5.} The Smart Reports page, showing a generated shift report. The capture should show a report for a cycle on which counterfactual analysis was run, so that the corrective adjustments and the verification status appear in the narrative --- the requirement stated in §3.7.5 that the verifier's verdict be carried through to the report rather than dropped at the presentation layer.
+\textbf{Figure F.5.} The Smart Reports page for a cycle on which counterfactual analysis was run --- the Live Diagnostics panel on the left correctly shows System Health 95\%, RCA Tier 1 (5 adjustments found), and \textbf{Counterfactual validator: Unconfirmed}. \textbf{The report panel on the right, however, is the offline fallback path, not the Llama-3/Groq-generated narrative §3.7.5 describes}: it reads in full \emph{``OFFLINE REPORT --- System Optimal (95.0\% Health). No actions needed,''} which is both a generic template rather than a narrative grounded in this cycle's specific adjustments, and --- worth stating plainly rather than smoothing over --- inconsistent with the Tier-1/5-adjustment/unconfirmed diagnostics displayed one panel to its left. The requirement that the verifier's verdict be carried through to the report is therefore not evidenced by this capture; it is testable only when the live LLM path is reachable (a Groq API key configured and the service available), which it was not at capture time.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -69,7 +79,9 @@ This appendix documents the deployed application described in §3.8, which demon
 
 \textbf{Role:} Quality Manager
 
-\needsdone{\emph{{[}Insert screenshot: \texttt{fig\_appendix\_iso9001\_dashboard.png}{]}}}
+\begin{center}
+\includegraphics[width=\textwidth]{figures/appendix/fig_appendix_iso9001_dashboard.png}
+\end{center}
 
 \textbf{Figure F.6.} The ISO 9001 Dashboard, showing the process-capability view with Cp and Cpk per parameter, first-pass yield, and the non-conformance summary. \textbf{The caption in the thesis body must repeat the qualification of §5.3.4:} the specification limits are the observed range of the historical dataset, not sourced engineering limits, so the capability verdicts displayed are not capability assessments of the reference process.
 
@@ -80,9 +92,11 @@ This appendix documents the deployed application described in §3.8, which demon
 
 \textbf{Role:} AI Engineer · Quality Manager
 
-\needsdone{\emph{{[}Insert screenshot: \texttt{fig\_appendix\_drift\_monitor.png}{]}}}
+\begin{center}
+\includegraphics[width=\textwidth]{figures/appendix/fig_appendix_drift_monitor.png}
+\end{center}
 
-\textbf{Figure F.7.} The Drift Monitor page showing a triggered PSI alert. The alert should be produced using the synthetic drift-injection control in the sidebar, at a shift of at least 1σ on one or more parameters, consistent with the sensitivity result of §4.7. The baseline note displayed on the page --- that near-zero PSI is the expected result when both windows derive from the same split --- should be legible in the capture, since it is the honest framing the module carries in the interface as well as in the thesis.
+\textbf{Figure F.7.} The Drift Monitor page in its \textbf{baseline state, not a triggered alert}: Overall Status \textbf{STABLE}, 0 critical features, 13 of 13 stable, and the per-feature PSI bar chart with every bar well under the 0.10 moderate line. The \textbf{Synthetic Drift Injection} sidebar control that would produce the triggered-alert capture §4.7's sensitivity result describes is visible but was not exercised for this capture. The baseline note is legible in full: \emph{``the validation set was produced by stratified random split from the same 1,451-cycle dataset as the training set... PSI values close to zero are the anticipated baseline --- not a sign of a deficient detector,''} which is exactly the honest framing this appendix's own text argues the interface should carry, and this capture happens to evidence that framing directly rather than the alert case. \textbf{One detail worth flagging rather than passing over:} the summary band reports \textbf{2 Concept Drift Alarms} alongside \textbf{0} critical and \textbf{0} moderate PSI features and a banner reading ``All feature distributions are stable.'' The Page-Hinkley concept-drift detector and the PSI detector are evidently reporting on different criteria and can disagree without contradiction, but the page does not itself explain the discrepancy, and neither does this thesis elsewhere; it is noted here as an open question about the interface rather than resolved.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -91,9 +105,11 @@ This appendix documents the deployed application described in §3.8, which demon
 
 \textbf{Role:} AI Engineer · Quality Manager · Operator
 
-\needsdone{\emph{{[}Insert screenshot: \texttt{fig\_appendix\_cycle\_history.png}{]}}}
+\begin{center}
+\includegraphics[width=\textwidth]{figures/appendix/fig_appendix_cycle_history.png}
+\end{center}
 
-\textbf{Figure F.8.} The Cycle History page showing the SQLite audit trail with several logged cycles. The capture should show the columns that carry the ISO 9001 traceability argument of §3.7.2 and §5.3.4: timestamp, cycle identifier, prediction, confidence, RCA tier, and \textbf{verification status} --- the field that allows an auditor to distinguish corroborated from uncorroborated advice after the fact.
+\textbf{Figure F.8.} The Cycle History page's Cycle Log tab, showing the SQLite audit trail with three logged cycles and the columns that carry the ISO 9001 traceability argument of §3.7.2 and §5.3.4: timestamp, cycle identifier, prediction, confidence, RCA tier, and \textbf{verification status}. In this particular capture all three cycles carry the same disposition (Tier 1, unconfirmed) and the Validator column reads ``---'' throughout, so the field's role in distinguishing corroborated from uncorroborated advice is present in the schema but not illustrated by contrast in this instance.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
