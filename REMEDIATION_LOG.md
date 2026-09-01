@@ -2853,3 +2853,153 @@ neither addition is a new placeholder in the thesis text.
 
 **Files touched in this final pass:** none beyond what Tasks 1--10
 already touched; this section is verification only.
+
+---
+
+# ROC/AUC Additions (Chapter 4 / Chapter 5)
+
+New analysis, not error remediation: a binary non-conformance ROC/AUC
+characterisation for the champion Random Forest and the independent MLP
+verifier, added to close the gap the discussion chapter previously
+conceded ("this thesis has not characterised" the escape/false-alarm
+exchange rate). Eight tasks; Task 0 discovery-only, Task 6 deferred
+pending author confirmation per its own instruction.
+
+**Tasks attempted:** 0, 1, 2, 3, 4, 5a, 5b, 6 (deferred), 7. All
+attempted tasks except 6 were completed; no task was abandoned.
+
+**Abort conditions:** none fired. Condition A (accuracy 0.9381), B
+(class counts 74/82/62/73), and C (non-conformance precision 0.9329,
+recall 0.9456) all reproduced exactly on first run of
+`scripts/compute_roc_analysis.py` against the existing champion
+checkpoint and test split.
+
+**AUC values obtained** (`thesis_assets/data/roc_analysis.json`):
+- Classifier: ROC-AUC **0.9644**, 95% bootstrap CI [0.9392, 0.9860]
+  (2,000 resamples), average precision **0.9447**.
+- Verifier: ROC-AUC **0.8697**, 95% CI [0.8248, 0.9102], average
+  precision **0.8577**; held-out four-class argmax accuracy **0.8591**.
+
+**Deployed operating point vs. the ROC curve:**
+- Classifier: FPR 0.0694, TPR 0.9456 (8 escapes, 10 false alarms) ---
+  **below** the curve, which reaches TPR 0.9524 (7 escapes) at the same
+  FPR. Reported plainly in `ch4.tex` and `ch5.tex` per the brief's
+  no-softening rule: a fixed threshold on the non-conformance score
+  would resolve one more escape than the deployed four-class argmax
+  rule, at no additional false-alarm cost, on this test split.
+- Verifier: FPR 0.125, TPR 0.8435 (23 escapes, 18 false alarms) ---
+  **above** its own curve (curve reaches TPR 0.8027 at that FPR). The
+  verifier's argmax rule is not compared against a swept θ because none
+  is applied to it in deployment (see Task 0 finding below); its own
+  argmax point is plotted as the honest analogue.
+
+**Task 0 findings that shaped every downstream task:**
+1. **The MLP verifier has no persisted checkpoint anywhere in this
+   repository.** `src/counterfactual_rca.py` and `src/greedy_rca.py`
+   both construct it fresh every run (`MLPClassifier(hidden_layer_sizes=
+   (100,50), max_iter=1000, random_state=7, early_stopping=True,
+   n_iter_no_change=20)`, fit on `X_train.csv`/`y_train.csv`).
+   `scripts/compute_roc_analysis.py` reproduces it identically rather
+   than loading a file that doesn't exist; verified bit-for-bit
+   deterministic across two independent process runs (identical train
+   accuracy, identical `coefs_[0].sum()`) before treating this as
+   acceptable under the "do not retrain" rule.
+2. **The task brief's cited verifier accuracy, "0.9210," does not exist
+   anywhere in the thesis** (grepped in full). What exists (`ch3.tex`,
+   `ch4.tex` §4.5.1) is "0.9218 cross-validation mean / 0.8931
+   validation accuracy... in Table 4.3" --- but that number belongs to
+   `src/model_factory.py`'s six-algorithm-selection MLP candidate
+   (`random_state=42, max_iter=500`), a **different trained instance**
+   from the actual verifier (`random_state=7, max_iter=1000,
+   early_stopping=True`). Measured directly, the real verifier's own
+   train accuracy is 0.8678, materially different from 0.9218. Task 5a
+   cites only the newly measured, correctly-sourced figures for this
+   specific instance, with a one-clause disambiguator, rather than
+   repeating an unverifiable number or silently reusing the mismatched
+   one.
+3. **θ = 0.55 (`CONFIDENCE_THRESHOLD`) is not applied to the verifier at
+   all.** It is applied to the champion's `P(Acceptable)+P(Target)`
+   during counterfactual search termination
+   (`src/counterfactual_rca.py`). The verifier's confirmation rule is a
+   hard argmax (`validator.predict()`), confirmed both in code and in
+   the thesis's own text (`ch3.tex`, "The Independent MLP Verifier":
+   "validator\_ok is true if and only if the verifier's own predicted
+   class falls in {Acceptable, Target}"). Per the brief's own
+   contingency for this finding, `theta_points` is empty and
+   `default_theta` is null in the artefact, and Panel (b) of the figure
+   omits θ markings entirely, plotting the verifier's own argmax
+   operating point instead.
+4. Inserting the new subsection immediately after §4.2.4 makes it
+   §4.2.5 and pushes "Comparison with the Reference Benchmark" to
+   §4.2.6, cascading to 8 existing hardcoded references
+   (`ch1.tex`, `ch3.tex` ×3, `ch5.tex`, `appB.tex`, `appD.tex` ×2), all
+   found by a tree-wide `4\.2\.[0-9]` grep before editing and corrected
+   in Task 7's verification pass. Table numbering was **not** disturbed
+   by the same insertion: this document's table numbers auto-increment
+   via LaTeX's own counter and are referenced elsewhere by name-only
+   `\label`s, so inserting a new `\begin{table}` float for the
+   threshold sweep would have silently bumped every one of Tables
+   4.7--4.26 without any of their many existing hardcoded prose mentions
+   ("Table 4.16", "Table 4.19", "Table 4.24", ...) auto-updating ---
+   exactly the kind of large, error-prone blast radius the brief's own
+   Task 3 explicitly permits avoiding ("or its three most
+   decision-relevant rows in prose"). That option was taken: the
+   threshold sweep is reported as three rows in prose plus a citation to
+   `tbl_ch4_threshold_tradeoff.csv`/`.md`, and no existing table number
+   changed (`tab:4-4` still renders "Table 4.4", `tab:4-7` still renders
+   "Table 4.7", confirmed in `main.aux` after the final compile).
+5. Figures in this document have no hardcoded "Figure 4.X" prose
+   mentions anywhere (all cross-references are by name/description), so
+   the new figure required no equivalent sweep.
+6. `thesis_latex/figures/ch4/` is a manually-maintained mirror of
+   `thesis_assets/figures/ch4/`, not read directly by the LaTeX build
+   from the latter path and not synced by any script in this repository
+   (`build_thesis_assets.sh` writes only under `thesis_assets/`). The
+   first compile attempt failed (`! Unable to load picture or PDF file`)
+   until the two new files were copied across by hand, matching the
+   existing 1:1 file-list mirror exactly (diffed before and after).
+
+**Files touched:**
+- `scripts/compute_roc_analysis.py` (new).
+- `scripts/generate_thesis_figures.py` (`fig_ch4_roc_curves`, registered in `main()`).
+- `scripts/export_thesis_tables.py` (`tbl_ch4_threshold_tradeoff`, registered in `main()`).
+- `thesis_assets/data/roc_analysis.json` (new artefact).
+- `thesis_assets/tables/{csv,markdown}/tbl_ch4_threshold_tradeoff.{csv,md}` (new).
+- `thesis_assets/figures/ch4/fig_ch4_roc_curves.{pdf,png}` and the same two files copied into `thesis_latex/figures/ch4/`.
+- `thesis_latex/chapters/ch4.tex` (new §4.2.5 subsection; 8-location §4.2.5→§4.2.6 sweep already counted separately above).
+- `thesis_latex/chapters/ch3.tex` (§3.6.6 verifier competence sentence; §3.9.1 ROC-panel-omission sentence; one §4.2.5→§4.2.6 reference update, ×3 total in this file).
+- `thesis_latex/chapters/ch5.tex` (§5.1.5 reconciliation rewrite; one §4.2.5→§4.2.6 reference update).
+- `thesis_latex/chapters/ch1.tex`, `thesis_latex/appendices/appB.tex` (one §4.2.5→§4.2.6 reference update each).
+- `thesis_latex/appendices/appD.tex` (two §4.2.5→§4.2.6 updates; two new artefact-manifest rows for the new figure and table, keeping the manifest complete).
+- `thesis_latex/main.pdf` (recompiled).
+
+**Task 6 update:** the proposed diff was reported to the author as
+required, held unapplied pending confirmation, and then applied on
+explicit author confirmation. `papers_latex/paper2.tex` now carries the
+classifier ROC-AUC (0.9644, 95% CI [0.9392, 0.9860]) alongside the
+existing 93.81% headline accuracy sentence, and the verifier's held-out
+accuracy (0.8591) and ROC-AUC (0.8697, 95% CI [0.8248, 0.9102])
+alongside the existing "On the verifier's competence" sentence, exactly
+as proposed. Recompiled standalone (`xelatex paper2.tex`, 2 passes):
+exit 0, 0 fatal errors, 0 undefined references, 16 pages (unchanged).
+
+**Not touched:** `Expert_Evaluation_assets/`; any evaluation,
+replication, or figure script other than the two named above; no
+existing model or split was retrained or regenerated (the classifier
+was loaded read-only; the verifier's deterministic reconstruction is
+explained in finding 1 above).
+
+**Build verification (Task 7).** 2-pass XeLaTeX: exit 0, 0 fatal
+errors, 0 undefined references, 0 multiply-defined labels. `fig:ch4-roc`
+resolves to Figure 4.3. The new §4.2.5 subsection resolves correctly and
+"Comparison with the Reference Benchmark" resolves to §4.2.6 as
+expected. The §5.1.5 cross-reference to §4.2.5 and `fig:ch4-roc` both
+resolve. Existing table numbers (`tab:4-4`, `tab:4-7`, and all others)
+confirmed unchanged in `main.aux`. **Number audit:** every numeric
+literal introduced in Tasks 3--5 (0.9644, 0.9392, 0.9860, 0.9447,
+0.0694, 0.9456, 0.9524, 8, 10, 7, 11, 0.8591, 0.8697, 0.8248, 0.9102,
+0.9329) was grepped against `roc_analysis.json` and found present;
+none required removal. **Page count:** 225 → **229** (+4), consistent
+with one new subsection carrying a two-panel full-width figure (ch4),
+one new paragraph each in ch3's two insertion points, and the ch5.tex
+§5.1.5 rewrite (comparable length to the passage it replaced).

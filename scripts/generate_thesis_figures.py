@@ -255,6 +255,71 @@ def fig_ch4_per_class_vs_baseline():
     savefig(fig, FIG_CH4, "fig_ch4_per_class_vs_baseline")
 
 
+def _plot_roc_panel(ax, d, title, mark_theta):
+    """Shared ROC-panel renderer for fig_ch4_roc_curves. `d` is either the
+    'classifier' or 'verifier' sub-dict of roc_analysis.json; every plotted
+    value is read from it, nothing is recomputed here."""
+    pts = d["roc_points"]
+    fpr = [p["fpr"] for p in pts]
+    tpr = [p["tpr"] for p in pts]
+
+    ax.plot(fpr, tpr, color=PALETTE[0], linewidth=1.6, zorder=3,
+            label=f"ROC (AUC = {d['roc_auc']:.3f})")
+    ax.plot([0, 1], [0, 1], color="black", linewidth=0.8, linestyle="--",
+            zorder=1, label="Chance")
+
+    dep = d["deployed_operating_point"]
+    dep_label = "Deployed operating point (argmax)"
+    ax.scatter([dep["fpr"]], [dep["tpr"]], marker="D", s=55, color=PALETTE[1],
+               edgecolor="black", linewidth=0.6, zorder=5, label=dep_label)
+    position = dep["position_relative_to_curve"]
+    if position != "on":
+        ax.annotate(f"{position} curve", xy=(dep["fpr"], dep["tpr"]),
+                    xytext=(8, -10 if position == "below" else 8),
+                    textcoords="offset points", fontsize=7)
+
+    if mark_theta and d.get("theta_points"):
+        theta_fpr = [p["fpr"] for p in d["theta_points"]]
+        theta_tpr = [p["tpr"] for p in d["theta_points"]]
+        ax.scatter(theta_fpr, theta_tpr, marker="^", s=40, color=PALETTE[2],
+                   edgecolor="black", linewidth=0.5, zorder=4,
+                   label="Acceptance thresholds θ")
+        for p in d["theta_points"]:
+            ax.annotate(f"θ={p['theta']:.2f}", xy=(p["fpr"], p["tpr"]),
+                        xytext=(6, 4), textcoords="offset points", fontsize=6.5)
+        if d.get("default_theta") is not None:
+            dt = next(p for p in d["theta_points"] if p["theta"] == d["default_theta"])
+            ax.scatter([dt["fpr"]], [dt["tpr"]], marker="^", s=70,
+                       facecolor="none", edgecolor=PALETTE[2], linewidth=1.4,
+                       zorder=6, label=f"Default θ = {d['default_theta']:.2f}")
+
+    ci = d["roc_auc_ci95"]
+    ax.annotate(f"AUC = {d['roc_auc']:.3f}\n95% CI [{ci[0]:.3f}, {ci[1]:.3f}]\n"
+                f"AP = {d['average_precision']:.3f}",
+                xy=(0.97, 0.03), xycoords="axes fraction",
+                ha="right", va="bottom", fontsize=7.5)
+
+    ax.set_xlim(-0.02, 1.02)
+    ax.set_ylim(-0.02, 1.02)
+    ax.set_xlabel("False positive rate")
+    ax.set_title(title, fontsize=11)
+    ax.legend(fontsize=6.5, loc="lower right", bbox_to_anchor=(1.0, 0.16),
+              frameon=True, facecolor="white", framealpha=0.85, edgecolor="black")
+
+
+def fig_ch4_roc_curves():
+    d = _load_json(os.path.join(DATA_DIR, "roc_analysis.json"))
+
+    fig, axes = plt.subplots(1, 2, figsize=(11, 5), sharex=True, sharey=True)
+    _plot_roc_panel(axes[0], d["classifier"], "(a) Champion classifier",
+                     mark_theta=False)
+    _plot_roc_panel(axes[1], d["verifier"], "(b) Independent verifier",
+                     mark_theta=d["verifier"].get("theta_applicable", False))
+    axes[0].set_ylabel("True positive rate")
+    fig.tight_layout()
+    savefig(fig, FIG_CH4, "fig_ch4_roc_curves")
+
+
 def fig_ch4_shap_global_bar():
     d = _load_json(os.path.join(DATA_DIR, "shap_global_importance.json"))
     imp = d["aggregated_across_classes"]
@@ -621,6 +686,7 @@ def main():
     fig_ch4_algorithm_comparison()
     fig_ch4_confusion_matrix_test()
     fig_ch4_per_class_vs_baseline()
+    fig_ch4_roc_curves()
 
     from xai_engine import XAIEngine
     engine = XAIEngine()

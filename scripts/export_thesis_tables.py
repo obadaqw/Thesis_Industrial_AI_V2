@@ -215,6 +215,23 @@ def tbl_ch4_baseline_comparison():
     save_table(df, "tbl_ch4_baseline_comparison")
 
 
+def tbl_ch4_threshold_tradeoff():
+    d = _load_json(os.path.join(DATA_DIR, "roc_analysis.json"))
+    rows = []
+    for r in d["classifier"]["threshold_table"]:
+        rows.append({
+            "Threshold (s)": r["threshold"],
+            "TPR": r["tpr"],
+            "FPR": r["fpr"],
+            "Escapes (of 147)": r["escapes"],
+            "False alarms (of 144)": r["false_alarms"],
+            "Additional false alarms per escape prevented": (
+                "--" if r["false_alarms_per_escape_prevented"] is None
+                else r["false_alarms_per_escape_prevented"]),
+        })
+    save_table(pd.DataFrame(rows), "tbl_ch4_threshold_tradeoff")
+
+
 def tbl_ch4_shap_global_ranking():
     d = _load_json(os.path.join(DATA_DIR, "shap_global_importance.json"))
     imp = d["aggregated_across_classes"]
@@ -346,6 +363,7 @@ def main():
     tbl_ch4_per_class_metrics()
     tbl_ch4_confusion_matrix()
     tbl_ch4_baseline_comparison()
+    tbl_ch4_threshold_tradeoff()
     tbl_ch4_shap_global_ranking()
     tbl_ch4_importance_method_comparison()
     tbl_ch4_rca_summary()

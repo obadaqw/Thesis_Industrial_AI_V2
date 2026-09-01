@@ -158,7 +158,7 @@ Every accepted counterfactual is submitted to a verifier of a different model fa
 
 \textbf{What confirmation establishes.} That a counterfactual satisfies a model of a different family, different seed, and no involvement in its generation. \textbf{It does not establish that the recommendation would work on a machine.} Both models are trained on the same data and share whatever biases that data carries; agreement bounds the risk of a model-specific artefact but cannot exclude a shared one.
 
-\textbf{On the verifier's competence.} The MLP family achieved 0.9218 cross-validation mean accuracy and 0.8931 validation accuracy as a standalone candidate. A model classifying real cycles at roughly 90\% is not failing to recognise conforming parameter vectors in general.
+\textbf{On the verifier's competence.} The MLP family achieved 0.9218 cross-validation mean accuracy and 0.8931 validation accuracy as a standalone candidate; the deployed verifier instance itself reaches 0.8591 four-class accuracy and a binary non-conformance ROC-AUC of 0.8697 (95\% CI [0.8248, 0.9102]) on the held-out test split. A model classifying real cycles at this level is not failing to recognise conforming parameter vectors in general.
 
 \subsection{Centroid-ablation baseline}
 
@@ -206,7 +206,7 @@ k-Nearest Neighbours    & 0.8839 & 0.0043 & 0.8828 & 0.8814 \\
 
 The top three are closely spaced --- Random Forest, XGBoost and Gradient Boosting span 0.9379 to 0.9471, a range smaller than the cross-validation standard deviation of any of the three --- and the two criteria disagree: XGBoost attains the highest single-split validation accuracy while Random Forest attains the highest cross-validation mean. Selection proceeded on CV mean, and Random Forest is the champion; on the validation split alone the gap is three samples out of 290, a difference at the resolution of sampling noise.
 
-The champion achieves \textbf{93.81\% accuracy} on the held-out test split ($n = 291$), weighted F1 0.9381, macro F1 0.9369, non-conformance precision 0.9329 and recall 0.9456.
+The champion achieves \textbf{93.81\% accuracy} on the held-out test split ($n = 291$), weighted F1 0.9381, macro F1 0.9369, non-conformance precision 0.9329 and recall 0.9456. Thresholding the binary non-conformance score across its full range gives a ROC-AUC of 0.9644 (95\% CI [0.9392, 0.9860]).
 
 \begin{table}[htbp]
 \centering
