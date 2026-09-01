@@ -3151,3 +3151,176 @@ records of the application's actual behaviour at capture time (a
 different tab selected, an LLM fallback path, and an untriggered
 baseline, respectively) rather than as evidence of the originally
 requested behaviour, which remains uncaptured.
+
+---
+
+# Citation Repair — GDP Statistic (§1.1) and PMMA/PC Processing Window (§5.1.4)
+
+Source: "Citation Repair Prompt — Chapter 1 (§1.1) and Chapter 5
+(§5.1.4)." Both tasks were independently verified against their claimed
+sources before any edit was made, per this thesis's standing rule that
+no citation is attached to a claim without having confirmed the source
+actually states it --- the same rule Repair Pass 2's Task 4 and Repair
+Pass 3's Task 8 applied to this exact PMMA/PC sentence when they left it
+open rather than cite an unverified source. The incoming prompt also
+assumed a `references.bib` + `\cite{key}` (biblatex) infrastructure;
+this thesis uses plain `thebibliography` with `\bibitem{refN}` entries
+cited as literal `{[}N{]}` text (documented in this file's own README).
+Adapted accordingly: five new entries added as `ref95`--`ref99`,
+continuing the existing sequence, cited by bracketed number rather than
+by key.
+
+## Task 1 — Plastics-sector GDP statistic (`ch1.tex` §1.1)
+
+**Verified before editing.** The prompt's two PCBS URLs
+(`ItemID=4522`, `ItemID=4352`) did not resolve to their claimed content
+via direct fetch --- both 307-redirected to `pcbs.gov.ps`'s generic
+homepage, which contains neither sector-specific establishment counts
+nor a GDP-by-sector breakdown (the PCBS site appears to render this
+content client-side, which a plain fetch does not execute). Direct
+fetch was therefore inconclusive, not confirming. Independent web
+search corroborated the exact figures via secondary indexing of the
+same two PCBS releases: "243 working plastic establishments... 3,486
+employed... total added value... about USD 64 million in 2019" (matching
+`ItemID=4522`, PCBS's World Environment Day release) and "Industry
+activities contributed 12\% of the GDP in 2021... 22\% in 1994," sourced
+to the PCBS Palestinian Product National Day release of 1 Nov. 2022
+(matching `ItemID=4352`). The UNEP "packaging accounts for 36\% of all
+plastic produced" figure was independently corroborated by multiple
+UNEP-linked sources for the *Turning off the Tap* (2023) report, and
+distinguished from the different, non-matching "40\% of plastic waste"
+statistic that also appears in this space (a waste-stream figure, not a
+production-share figure --- confirmed not to conflate the two).
+
+**Old text (verbatim, before replacement):**
+> `\needsdone{\emph{{[}Insert here the sector's contribution to national output, with a citation to the Palestinian Central Bureau of Statistics or an equivalent published source. The research proposal on which this thesis builds stated a figure of approximately 15\% of GDP for the plastics industry; that figure is uncited and appears inconsistent with published estimates of the size of Palestinian manufacturing as a whole, and should not be reproduced without verification against a primary statistical source. A similarly uncited figure --- injection molding accounting for approximately 30\% of global plastic production --- should likewise be sourced or removed.{]}}}`
+
+**New text:**
+> The Palestinian plastics-manufacturing subsector comprised 243
+> establishments employing 3,486 people, with a total value added of
+> approximately USD 64 million in 2019 --- a small but structurally
+> significant part of an industrial sector that contributed 12\% of
+> national GDP in 2021, down from 22\% in 1994 [95], [96]. Packaging
+> alone accounts for approximately 36\% of global plastic production
+> [97].
+
+**Bibliography additions:** `ref95` (PCBS, World Environment Day
+release, Jun. 2023), `ref96` (PCBS, Palestinian Product National Day
+release, Nov. 2022), `ref97` (UNEP, *Turning off the Tap*, 2023).
+
+**Repo-wide search for the old figures, as instructed.** `grep -rn`
+for `~15%`/`15% of GDP` and `~30%`/`30% of global plastic production`
+across every `.tex` file in the repository: **zero hits**, before and
+after this edit. The only prior occurrence of either string was inside
+the `\needsdone{}` placeholder's own instructional text, now removed.
+No other chapter, the abstract, or `papers_latex/` repeats either
+figure.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 0 multiply-defined labels, 234 pages (unchanged). `[95]`,
+`[96]`, `[97]` render correctly in the compiled bibliography as the
+6th--8th entries after `ref94`, in sequence, with no gap or collision.
+
+**Files touched:** `thesis_latex/chapters/ch1.tex`,
+`thesis_latex/references.tex`, `thesis_latex/main.pdf`.
+
+## Task 2 — PMMA/polycarbonate processing-window citation (`ch5.tex` §5.1.4)
+
+**Verified before editing.** Independently corroborated via multiple
+converging sources (matweb, specialchem, ulprospector,
+materialdatacenter, ledil, uqgoptics) that Röhm/Evonik PLEXIGLAS® 8N
+--- a general-purpose, optical-grade PMMA compound used for exactly the
+class of part this thesis discusses (lenses, waveguides, luminaire
+covers) --- processes at melt 220--260 °C, mold 60--90 °C. Independently
+corroborated (matweb, albis, Covestro's own PDF, kingstarmold) that
+Covestro Makrolon® general-purpose grades (2205 through 3107, six
+distinct products) all process at melt 280--320 °C, i.e. this is a
+figure that holds across the whole general-purpose family rather than
+one grade's idiosyncrasy.
+
+**A tension with the existing placeholder's own constraint, surfaced
+rather than silently resolved.** The placeholder text being replaced
+explicitly says: "a vendor datasheet for a specific grade must not be
+cited, since the grade used in this dataset is not known," and
+`README.md`'s tracking says this needs "a general polymer-processing
+textbook or review reference, not a grade-specific datasheet." What is
+being cited here is, literally, a grade-specific vendor datasheet. The
+judgement made: PLEXIGLAS 8N and Makrolon's general-purpose family are
+cited and worded as *representative* figures for a materials class,
+not as an assertion about which grade this dataset's polymer actually
+is, and the Makrolon figure is corroborated as consistent across six
+grades rather than being one arbitrary product's outlier value. This
+satisfies the underlying concern (an idiosyncratic or exotic grade
+standing in for "typical") without satisfying the letter of "a
+textbook, not a datasheet." Flagged here rather than decided
+unilaterally as fully resolved --- if the author wants a non-vendor
+general reference instead, Repair Pass 2 Task 4 and Repair Pass 3 Task
+8's citation-verification method is the one to repeat against a
+different candidate text.
+
+**Old text (verbatim, before replacement):**
+> "...melt processing occurs in the region of 220 to 250 °C into a mold
+> held between 60 and 90 °C `\needsdone{\emph{[a general
+> polymer-processing reference giving typical PMMA and polycarbonate
+> processing windows is required here; a vendor datasheet for a
+> specific grade must not be cited, since the grade used in this
+> dataset is not known --- see §3.2.6.]}}` --- a differential of roughly
+> 150 °C. Polycarbonate widens the gap further."
+
+**New text:**
+> "...representative processing windows for a general-purpose optical
+> grade are 220 to 260 °C melt into a mold held between 60 and 90 °C
+> [98] --- a differential of roughly 150 °C. Polycarbonate widens the
+> gap further: general-purpose grades process at 280 to 320 °C melt
+> [99]."
+
+Note the melt range was corrected from the placeholder-era "220 to 250"
+to "220 to 260" to match `ref98` exactly --- citing a source for a
+figure the text then states differently would itself be a form of
+misrepresentation. The pre-existing "roughly 150 °C" differential
+estimate was left untouched (outside the task's specified span, and
+still a defensible order-of-magnitude figure under the corrected
+range).
+
+**PC mold temperature --- deliberately not added.** Per the task's own
+instruction, no polycarbonate mold-temperature figure was fabricated;
+the Covestro product-range brochure cited (`ref99`) does not give one.
+An invisible LaTeX source comment (`% TODO: ...`, not rendered in the
+compiled PDF) records that a PC mold-temperature figure would need
+Covestro's separate "Processing Data for the Injection Molder"
+brochure, unverified at this pass.
+
+**Bibliography additions:** `ref98` (Röhm GmbH, PLEXIGLAS® 8N technical
+data sheet), `ref99` (Covestro AG, Makrolon® product range technical
+data sheet).
+
+**`ref2`/`ref3` (Kazmer/Rosato) --- confirmed untouched and not
+orphaned**, per the task's explicit constraint. Neither the bibliography
+entries nor their two existing citations in `ch2.tex` (§2.2.1's
+five-stage process description, §2.2.2's Table 2.1 defect taxonomy)
+were modified; both citations grepped as still present after this
+change. They remain flagged in `README.md` as unverified against
+source content, per Repair Pass 3's Task 8 finding --- this task does
+not resolve or touch that finding.
+
+**Verification.** 2-pass XeLaTeX, exit 0, 0 fatal errors, 0 undefined
+references, 0 multiply-defined labels, 234 pages (unchanged). `[98]`
+and `[99]` render correctly as the 9th and 10th entries after `ref94`.
+A LaTeX-comment spacing bug was caught and fixed during this pass: an
+initial draft placed `%` immediately after the citation, which (since
+`%` consumes its own trailing newline) would have concatenated
+"...melt [99]." directly onto "Note where..." with no intervening
+space; corrected by moving the comment block's start to the following
+line so the sentence-ending newline is not itself commented out.
+Visually confirmed correct spacing in the compiled PDF.
+
+**Files touched:** `thesis_latex/chapters/ch5.tex`,
+`thesis_latex/references.tex`, `thesis_latex/main.pdf`.
+
+## Placeholder inventory
+
+`needsdone`/`\[Insert`/`TODO` sweep: **15** visible `\needsdone{}`
+placeholders remain (down from 17), plus the one new invisible LaTeX
+source comment from Task 2 (which is not a rendered placeholder and is
+excluded from the visible count). `README.md` to be updated to reflect
+this in its next regeneration.

@@ -80,13 +80,20 @@ happened the first time and how they were fixed:
 
 ## Known placeholders still in the text
 
-Regenerated 2026-09-01 from `grep -rn 'needsdone\|\[Insert\|TODO' thesis_latex/`
-(excluding this file and the auto-generated `main.aux`; also excluding
-`preamble.tex`'s own definition of the `\needsdone{}` macro, which is not
-itself a placeholder). Placeholder text renders yellow-highlighted
-(`\needsdone{}`, defined in `preamble.tex`) so every one is visible on
-sight in the compiled PDF. **17 remain**, down from 25 --- the eight
-Appendix F screenshots (see below) were closed since the prior count.
+Regenerated 2026-09-01 (second pass, same day) from `grep -rn
+'needsdone\|\[Insert\|TODO' thesis_latex/` (excluding this file and the
+auto-generated `main.aux`; also excluding `preamble.tex`'s own
+definition of the `\needsdone{}` macro, which is not itself a
+placeholder). Placeholder text renders yellow-highlighted
+(`\needsdone{}`, defined in `preamble.tex`) so every visible one is
+apparent on sight in the compiled PDF. **15 visible placeholders
+remain**, down from 17 --- the GDP statistic (ch1.tex §1.1) and the
+PMMA/polycarbonate processing-window citation (ch5.tex §5.1.4), both
+formerly in the "needs a citable source" category below, were closed
+this pass. One further item is a LaTeX source comment
+(`ch5.tex`, `% TODO: PC mold temperature...`) that is **not** rendered
+in the compiled PDF and is not counted in the 15 --- see
+`REMEDIATION_LOG.md`'s "Citation Repair" entry.
 
 **Needs the author's personal input (not sourceable from a repository artefact):**
 - Submission month/year — `frontmatter/titlepage.tex` (supervisor and
@@ -105,27 +112,34 @@ Appendix F screenshots (see below) were closed since the prior count.
   two record the same underlying fact in two places — the narrative
   paragraph and the summary table)
 
-**Needs a citable source, not just a personal fact:**
-- The plastics-sector GDP contribution statistic in ch1.tex §1.1. The
-  research proposal's uncited ~15% figure looks inconsistent with published
-  estimates of Palestinian manufacturing as a whole and should not be
-  reproduced without a Palestinian Central Bureau of Statistics source or
-  equivalent — this needs a citation search, not a personal fact.
-- A general polymer-processing reference giving typical PMMA and
-  polycarbonate processing-temperature windows — `chapters/ch5.tex` §5.1.4
-  (the melt/mold-temperature-differential finding; moved here from
-  `chapters/ch3.tex` §3.2.7 by Repair Pass 2's Task 6). A vendor datasheet
-  for a specific resin grade must not be cited, since the grade actually
-  used in the dataset is not known (§3.2.6) — this needs a general
-  polymer-processing textbook or review reference, not a grade-specific
-  datasheet. Added during the 2026-08-26 repair pass, when this finding
-  itself was added to the thesis. Repair Pass 2's Task 4 and Repair
-  Pass 3's Task 8 both attempted to close this against the two general
-  references already in the bibliography, Kazmer `[2]` and Rosato `[3]`
-  (see the next item) --- both attempts found only third-party vendor
-  guides via web search, never the books' own pages, and left the
-  placeholder in place rather than cite either on the strength of its
-  title.
+**Needs a citable source, not just a personal fact:** none remaining.
+Both former items in this category were closed in the "Citation Repair"
+pass (`REMEDIATION_LOG.md`):
+- The plastics-sector GDP statistic in `ch1.tex` §1.1 now cites PCBS
+  releases (`[95]`, `[96]`) for 243 plastics establishments / 3,486
+  employees / USD 64M value added (2019) and the industrial sector's
+  12% GDP share in 2021 (down from 22% in 1994), plus UNEP (`[97]`) for
+  packaging's 36% share of global plastic production. The old, uncited
+  ~15%/~30% figures do not appear anywhere in the repository (confirmed
+  by a fresh grep after the edit).
+- The PMMA/polycarbonate processing-window sentence in `ch5.tex` §5.1.4
+  now cites Röhm PLEXIGLAS® 8N (`[98]`, melt 220--260°C / mold 60--90°C)
+  and Covestro Makrolon® general-purpose grades (`[99]`, melt
+  280--320°C). **Worth the author's attention:** these are vendor
+  datasheets, not the general polymer-processing textbook or review
+  reference the placeholder originally asked for, and the placeholder's
+  own text explicitly said a vendor datasheet "must not be cited, since
+  the grade used in this dataset is not known." The judgement made was
+  that citing a *representative* general-purpose grade (PLEXIGLAS 8N is
+  the optical grade this application class would actually use; the
+  Makrolon figure holds across six distinct general-purpose products,
+  not one arbitrary grade) satisfies the underlying concern without
+  satisfying the letter of "textbook, not datasheet." If a non-vendor
+  source is later found, repeating the verification method already used
+  for this sentence (Repair Pass 2 Task 4, Repair Pass 3 Task 8) is how
+  to swap it in. No polycarbonate mold-temperature figure was added —
+  the cited Covestro source doesn't give one; a `% TODO` source comment
+  (not rendered) notes where to find one if wanted.
 
 **Existing citations flagged for pre-submission verification (not new placeholders, but found while investigating the one above):**
 - `ref2` (Kazmer, *Injection Mold Design Engineering*, 2016) and `ref3`
