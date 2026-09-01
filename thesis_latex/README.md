@@ -80,16 +80,13 @@ happened the first time and how they were fixed:
 
 ## Known placeholders still in the text
 
-Regenerated 2026-08-26 from `grep -rn 'needsdone\|\[Insert\|TODO' thesis_latex/`
+Regenerated 2026-09-01 from `grep -rn 'needsdone\|\[Insert\|TODO' thesis_latex/`
 (excluding this file and the auto-generated `main.aux`; also excluding
 `preamble.tex`'s own definition of the `\needsdone{}` macro, which is not
 itself a placeholder). Placeholder text renders yellow-highlighted
 (`\needsdone{}`, defined in `preamble.tex`) so every one is visible on
-sight in the compiled PDF. This supersedes the 2026-08-25 version of this
-section, updated after the repair pass logged in `REMEDIATION_LOG.md`'s
-"Repair Pass" section corrected two stale facts here (see that log for
-detail) and added one new placeholder (the PMMA/polycarbonate citation
-below, itself added during that pass).
+sight in the compiled PDF. **17 remain**, down from 25 --- the eight
+Appendix F screenshots (see below) were closed since the prior count.
 
 **Needs the author's personal input (not sourceable from a repository artefact):**
 - Submission month/year — `frontmatter/titlepage.tex` (supervisor and
@@ -146,14 +143,27 @@ below, itself added during that pass).
   citation-fabrication incident makes that gap worth the author's
   attention before submission.
 
-**Needs a live screenshot from a running Streamlit session:**
-- **Eight** application-page screenshots — `appendices/appF.tex` (Model
-  Forge, XAI Lab, RCA Investigator, Digital Twin, Smart Reports, ISO 9001
-  Dashboard, Drift Monitor, Cycle History; see
-  `thesis_assets/figures/appendix/README.md`'s checklist, which already
-  correctly states 8). The previous version of this section said "Seven"
-  while listing all eight names beside it — corrected during the
-  2026-08-26 repair pass.
+**Screenshots — closed, but three show a different state than originally intended:**
+All eight `appendices/appF.tex` application screenshots are now placed
+(no `\needsdone{}` remains for any of them). Five show exactly what was
+asked (XAI Lab, RCA Investigator, Digital Twin, ISO 9001 Dashboard,
+Cycle History). Three were placed with captions rewritten to describe
+what the capture actually shows, per author instruction, rather than
+retaken:
+- **F.1 Model Forge** shows the Confusion Matrix tab; the six-algorithm
+  comparison view lives under that page's Experiment History tab.
+- **F.5 Smart Reports** shows the offline fallback report ("System
+  Optimal. No actions needed."), not a live Llama-3/Groq-generated
+  narrative — the LLM path was not reachable at capture time.
+- **F.7 Drift Monitor** shows the untriggered baseline (STABLE), not a
+  PSI alert produced via the sidebar's synthetic drift-injection control.
+
+If a truer capture is ever wanted: reopen Model Forge → Experiment
+History tab; configure a reachable Groq API key and rerun Smart Reports
+on a cycle with counterfactual output; and on Drift Monitor, shift one
+or more features by ≥1σ with the synthetic drift-injection control
+before capturing. See `REMEDIATION_LOG.md`'s two "Appendix F
+Screenshots" entries for the full per-figure reasoning.
 
 **Standing process reminders, not fill-in-blanks (left in place deliberately):**
 - `appendices/appG.tex` §G.1: instructs re-verifying the AI-declaration
