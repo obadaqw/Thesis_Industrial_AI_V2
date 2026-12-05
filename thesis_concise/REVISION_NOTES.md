@@ -451,3 +451,159 @@ into the Ch.4 commit rather than commit it separately.
 
 Next checkpoint: Chapters 1, 3, and 5 together (final checkpoint of this
 pass).
+
+## Phase 2d — Chapters 1, 3, 5; appendix restructure; Phase 3 (2026-12-05)
+
+Condensed `chapters/ch1.tex` and `chapters/ch5.tex` against their
+`REVISION_PLAN.md` §8.4/§8.8 budgets, and `chapters/ch3.tex` against §8.6
+(a lighter, 13–29% second-pass trim on an already-condensed chapter).
+Discovered along the way: ch1.tex and ch5.tex still carried hardcoded
+cross-references to the *pre-merge* Ch.4/Ch.5/Ch.6 numbering ("§5.1.3",
+"§6.4", "Chapters 1, 3, 4, 5 and 6", etc.) — these were apparently never
+converted when the Ch.4+5 merge happened earlier in this project. All were
+mapped to current `\ref` labels by theme/content (not by old position,
+since the merge changed which old section landed where) and fixed; ch5.tex's
+closing note ("the consolidated reference list [1]–[91] follows this
+chapter") was also corrected to [1]–[99] and reworded to self-reference
+("this chapter" rather than a hardcoded "Chapter 6", since this chapter
+is now the last one).
+
+**Results:** ch1.tex 2,892 combined (target 2,500, 392 over, 15.7%); ch3.tex
+8,992 combined (target 7,500, 1,492 over, 19.9%); ch5.tex 3,468 combined
+(target 2,500, 968 over, 38.7% — the largest proportional overage of this
+pass). All three stopped short of target for the same reason as the Ch.4
+checkpoint: further cuts began trading off against a number, a hedge, a
+cross-reference, or a citation. Full per-section tables in
+`REVISION_PLAN.md` §8.4b/§8.6b/§8.8b.
+
+**Appendix restructure**, per the table in `REVISION_PLAN.md` §3 ("Proposed
+new structure"): Appendix B (Hyperparameter Provenance and Deviation
+Analysis) deleted — confirmed orphaned first (`grep` for its own label,
+`hyperparameter-provenance-appendix`, found it nowhere else in the
+document; its content was already fully absorbed into ch3.tex §3.4.3 during
+an earlier phase). Appendices D (Artefact Index) and E (Selected Code
+Listings) merged into one appendix, keeping D's own chapter label
+(`artefact-index`) since ch4.tex already pointed `\ref{artefact-index}` at
+it; D's and E's own `\section`s demoted to `\subsection`s under two new
+top-level sections, "Artefact Index" (§C.1) and "Selected Code Listings"
+(§C.2). Found and fixed the 10-line `\cite{refN}` bug while merging E's
+code listings in: Python array-indexing syntax (`proba[0]`, `proba[1]`,
+`proba[2]`, etc.) inside `\begin{verbatim}` blocks had been corrupted at
+some earlier point to `\cite{ref0}`, `\cite{ref1}`, `\cite{ref2}` — since
+`\cite` is not interpreted inside `verbatim`, this would have rendered as
+the literal text `\cite{ref0}` in the printed code listing. All 10 lines
+(13 individual occurrences) restored to `[0]`/`[1]`/`[2]`. `main.tex`'s
+appendix `\input` list updated to drop B and E; re-lettering (A unchanged,
+old C → B, merged D+E → C, old F → D, old G → E) is automatic from `\input`
+order, so no `\label` string needed renaming anywhere — except 8
+manually-typed "Figure F.N" captions in old Appendix F (now D), which are
+plain text, not `\ref`-driven, and were hand-relabelled "Figure D.N".
+Appendix G gained one dated line (per the plan) noting this concise
+version's own preparation, under the same AI-tool-use disclosure standard
+as the rest of that appendix.
+
+All seven original appendix files turned out to carry hardcoded
+cross-references to the pre-merge chapter numbering (95 instances total,
+only `appA.tex` was already clean) — these were not part of the original
+per-checkpoint scope but surfaced during the restructure and were fixed
+the same way as Ch.1/Ch.5's: by theme, not position. One debugging note:
+a stray sed invocation briefly corrupted four `§\ref{...}` calls in
+`appG.tex` into literal carriage-return bytes (visible as `§<CR>ef{...}`
+in a hex dump) — PowerShell's `[System.IO.File]` byte-level replace fixed
+it where `sed`'s backslash handling in this shell kept failing; this is
+recorded here in case the same shell quirk appears again in a future
+session.
+
+**A real LaTeX bug, not a cross-reference typo:** the merged appendix's
+opening paragraph originally forward-referenced its own §C.1/§C.2 by
+`\ref{}` in the chapter's very first paragraph (before any `\section`).
+That specific pattern — a forward `\ref` to a same-chapter label, in the
+prose immediately after `\chapter{}` and before the first `\section` —
+rendered as `??` in the final PDF and stayed undefined across more than
+five consecutive xelatex passes and a fully clean aux/toc wipe, regardless
+of what the label was named (tested three different label strings). The
+identical "forward-ref to a later label in the same chapter" pattern
+works correctly elsewhere in this document (e.g. ch4.tex's opening
+paragraph references `independent-validation-and-the-circularity-finding`,
+defined far later in the same file, with no issue) — so the bug is
+specific to this pattern occurring inside an `\appendix`-lettered chapter's
+*opening paragraph* specifically, not to forward-references in general.
+Root cause not fully isolated given the time available; worked around by
+removing the forward-reference from that paragraph (it was not load-bearing
+--- the text reads fine describing the two parts without naming their
+section numbers). Flagged here so a future session doesn't waste time
+rediscovering this if the same pattern is tempting elsewhere in an appendix.
+
+**Phase 3a — citation renumbering, executed.** The script specified in
+§8.10 item 3 was written (PowerShell, not bash, for reliable backslash
+handling after repeated bash/sed backslash-escaping failures this
+session) and run: scans the body in reading order (ch1–ch5, then
+Appendix A, C, D, F, G) for every `{[}N{]}`, records first-appearance
+order excluding ch5.tex's one descriptive citation-range ("the
+consolidated reference list [1]–[99]", which names the list's span, not
+a citation of reference 1 and reference 99 specifically), reorders
+`references.tex`'s `\bibitem` blocks to match (block *content* moved; the
+`\bibitem{refN}` key strings were left as they were, since nothing in this
+document cites via `\cite{}` — only the rendered position matters), and
+rewrites every in-text `{[}N{]}` to its new number in a single mapped
+pass per file. Verified by re-scanning the renumbered body: the
+first-appearance sequence is now exactly 1, 2, 3, …, 99 with no gaps or
+repeats. `check_uncited_refs.sh` still reads 0 of 99 afterward.
+
+**Phase 3b — overfull-hbox cleanup, executed within the scope the plan
+specified ("using xurl/`\path{}`").** Added `\usepackage{xurl}` to
+`preamble.tex` (after `hyperref`, before `cleveref`). Converted the 62
+instances of `\texttt{...}` across chapters and appendices whose content
+contains at least one `/` (the reliable signal that it's a file path or
+URL, not a code identifier) to `\path{...}`, unescaping the `\_` sequences
+`\path` doesn't need since it is verbatim. One exception left as
+`\texttt{}`: `-\/-split`, a CLI-flag notation, not a path. This fixed the
+two worst overfull boxes in the document (302pt and 187pt, both long file
+paths in the merged appendix's asset-index tables) and brought the total
+overfull-hbox count from 452 to 405. The remainder are either inside
+`\begin{verbatim}` code listings (expected and acceptable for reproduced
+source code; `\path{}` doesn't apply inside `verbatim` anyway) or single
+long code identifiers with no `/`, `_`, or other break point, mostly in
+narrow table columns — both categories fall outside the specific
+"xurl/`\path{}`" remedy the plan named and are recorded here as a known,
+lower-priority, separate formatting issue rather than silently left
+unmentioned.
+
+**One new dropped-number candidate found and restored this checkpoint:**
+`3.565` and `3.606` — the unrounded intermediate values of
+`int(ln(13)+1)` and `int(√13)` in ch3.tex's "Equivalent 4 — features per
+split" discussion, present in the long version's prose but dropped when
+the condensed prose jumped straight to "= 3" for both formulae. Restored
+as `int(ln(13)+1) = int(3.565) = 3` and `int(√13) = int(3.606) = 3`. The
+other 7 candidates the script found are the same rounding variants
+already triaged at the Ch.4 checkpoint (exact values present elsewhere at
+higher precision) plus the one illustrative-hypothetical example from
+Ch.2 — none require further action.
+
+**Final build:** 3 consecutive clean xelatex passes from a fully wiped
+aux/toc state, 0 errors, 0 undefined/multiply-defined references,
+**209 pages** (projected ~185–190 at the start of this pass). `check_crossrefs.sh`
+(whole body): 0. `check_uncited_refs.sh`: 0 of 99. `check_dropped_numbers.sh`:
+7 candidates, all triaged, none requiring restoration.
+
+Second-pass body total: 35,387 words combined against a ~31,000 target
+(4,387 over, 14.2%) — see `REVISION_PLAN.md` §9 for the full chapter-by-
+chapter breakdown. This was the final checkpoint of the second condensing
+pass.
+
+**`thesis_latex/` check:** `git status --short -- thesis_latex/` on this
+branch is clean — nothing in this pass touched it. `git diff main
+concise-version -- thesis_latex/` is *not* empty, but for a reason
+unrelated to this pass: `main` received commit `1ceb8a5` (the
+user-approved long-version defect fix) fixing the same two defect
+families this checkpoint independently found and fixed in
+`thesis_concise/` — the `\cite{refN}` array-indexing corruption and a
+wrong "Appendix B"/"Chapter 4" cross-reference — and `concise-version`
+branched before that commit, so it never received it. This is pre-existing
+branch divergence, not something introduced here; merging `main` into
+`concise-version` (already flagged as a deferred Phase-3 task before this
+checkpoint started) would resolve it, but was not part of what was asked
+this round and has not been done.
+
+No further chapter edits are planned unless the user asks for a third pass
+to close the remaining word-count gap.

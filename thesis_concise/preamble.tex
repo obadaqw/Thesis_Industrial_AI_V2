@@ -94,6 +94,10 @@
   colorlinks=true, linkcolor=blue!50!black, citecolor=blue!50!black,
   urlcolor=blue!50!black, bookmarksnumbered=true
 }
+\usepackage{xurl}         % must load after hyperref: lets \url/\path break at
+                          % any character (slashes, underscores, dots) rather
+                          % than overflowing the line — used for long file
+                          % paths and URLs reproduced in \path{} below
 \usepackage{cleveref}      % \cref{}, \Cref{} — use instead of \ref{} everywhere
 
 % ---- Misc ------------------------------------------------------------------

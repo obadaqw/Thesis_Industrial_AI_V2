@@ -449,6 +449,20 @@ session's tree, not carried over from the Phase-1 baseline. Page-count goal:
 | Chapter header/intro | 2 | 10 | — |
 | **Total** | **3,470** | **2,500** | row sum checked |
 
+### 8.4b Chapter 1 checkpoint result (2026-12-05) — target not fully reached
+
+| Section | Planned | Actual | Over | Note |
+|---|---:|---:|---:|---|
+| Background and Motivation | 320 | 343 | 23 | — |
+| The Injection Molding Quality Problem | 180 | 214 | 34 | — |
+| Problem Statement | 420 | 562 | 142 | — |
+| Research Questions | 280 | 305 | 25 | all 5 RQs kept verbatim in substance, as planned |
+| Objectives and Scope | 560 | 691 | 131 | — |
+| Contributions | 480 | 502 | 22 | — |
+| Thesis Organization | 250 | 273 | 23 | rewritten for the 5-chapter structure; all cross-refs fixed |
+| Chapter header/intro | 10 | 2 | −8 | — |
+| **Total** | **2,500** | **2,892** | **392** | 15.7% over; see `REVISION_NOTES.md` Phase 2d |
+
 ### 8.5 Per-section budget, Chapter 2 (target ~6,500)
 
 Per your instruction: §2.7 and §2.8 condensed least; §2.2–§2.6 condensed
@@ -483,6 +497,23 @@ hardest; §2.1 (methodological, not a finding) condensed hard too.
 | Summary | 184 | 130 | 29% | — |
 | Chapter header | 5 | 20 | — | — |
 | **Total** | **9,088** | **7,500** | **17%** | row sum checked |
+
+### 8.6b Chapter 3 checkpoint result (2026-12-05) — target not fully reached
+
+| Section | Planned | Actual | Over | Note |
+|---|---:|---:|---:|---|
+| Research Design | 480 | 604 | 124 | — |
+| Dataset | 1,350 | 1,639 | 289 | all tables, all numbers kept; largely untouched this pass |
+| Preprocessing Pipeline | 300 | 360 | 60 | already a compact table |
+| Model Selection | 820 | 1,008 | 188 | all 5 deviations kept, incl. the restored 3.565/3.606 intermediate values |
+| Explanation Layer | 580 | 692 | 112 | — |
+| Counterfactual RCA Engine | 1,600 | 1,831 | 231 | every algorithm parameter kept |
+| Quality 4.0 Supporting Modules | 320 | 374 | 54 | the 3 load-bearing caveats kept |
+| Implementation | 650 | 789 | 139 | — |
+| Evaluation Design | 1,250 | 1,506 | 256 | — |
+| Summary | 130 | 184 | 54 | — |
+| Chapter header | 20 | 5 | −15 | — |
+| **Total** | **7,500** | **8,992** | **1,492** | 19.9% over; see `REVISION_NOTES.md` Phase 2d |
 
 ### 8.7 Per-section budget, Chapter 4 (target ~12,000; second pass, protection relaxed to prose-only)
 
@@ -532,6 +563,18 @@ hardest; §2.1 (methodological, not a finding) condensed hard too.
 | Chapter header | 5 | 20 | — | — |
 | **Total** | **4,318** | **2,500** | **42%** | row sum checked |
 
+### 8.8b Chapter 5 checkpoint result (2026-12-05) — target not fully reached
+
+| Section | Planned | Actual | Over | Note |
+|---|---:|---:|---:|---|
+| Summary of the Research | 200 | 324 | 124 | — |
+| Answers to the Research Questions | 750 | 1,143 | 393 | all 5 RQ answers kept, RQ4 kept fullest; largest remaining overage |
+| Contributions Revisited | 650 | 801 | 151 | all 8 contributions and their "not claimed" statements kept |
+| Future Work | 700 | 846 | 146 | all F1–F10 items kept |
+| Concluding Remarks | 180 | 349 | 169 | — |
+| Chapter header | 20 | 5 | −15 | — |
+| **Total** | **2,500** | **3,468** | **968** | 38.7% over, the largest proportional overage of this pass; see `REVISION_NOTES.md` Phase 2d |
+
 ### 8.9 Not yet authorised
 
 This section is the Phase-2b planning deliverable only. No chapter content
@@ -567,3 +610,99 @@ Three standing rules added, in force from here on:
    final text, verifying every `\bibitem` is cited in order. Not written yet.
 
 Not yet started: Ch.2's edit, the first checkpoint of this pass.
+
+---
+
+## 9. Final checkpoint and Phase 3 (2026-12-05)
+
+**Second-pass body total, projected vs. actual:**
+
+| Chapter | Target | Actual | Over |
+|---|---:|---:|---:|
+| 1. Introduction | 2,500 | 2,892 | 392 (15.7%) |
+| 2. Literature Review | 6,500 | 6,676 | 176 (2.7%) |
+| 3. Methodology | 7,500 | 8,992 | 1,492 (19.9%) |
+| 4. Results and Discussion | 12,000 | 13,359 | 1,359 (11.3%) |
+| 5. Conclusion and Future Work | 2,500 | 3,468 | 968 (38.7%) |
+| **Body total** | **31,000** | **35,387** | **4,387 (14.2%)** |
+
+Every chapter landed over its target; none was pushed further once the
+remaining cuts started trading off against a number, a hedge, a
+cross-reference, or a citation (the integrity rule's floor, not a word-count
+floor). **Page count: projected ~185–190 pages at 1.5 spacing; actual 209
+pages.** The gap is consistent with the word-count gap above — not a
+separate formatting regression — and the appendix restructure (§C below)
+and Phase 3 cleanup did not add pages net (the deleted Appendix B and the
+~10% trim from merging D+E roughly offset the two new sections of prose this
+checkpoint added to Appendix A/G).
+
+**Appendix restructure, executed exactly as the table in §3 above specified:**
+Appendix B deleted (content already fully absorbed into ch3.tex §3.4.3, confirmed
+orphaned — its own label `hyperparameter-provenance-appendix` was referenced
+nowhere else in the document before deletion). Appendices D (Artefact Index)
+and E (Selected Code Listings) merged into one chapter — kept at the old D's
+label `artefact-index` since that label was already cross-referenced from
+ch4.tex — with D's and E's own sections demoted to subsections under new
+top-level §C.1/§C.2 headers. The 10-line `\cite{refN}` bug in the merged-in
+code listings (Python array indexing `[0]`, `[1]`, `[2]` inside
+`\begin{verbatim}` blocks, corrupted to `\cite{ref0}` etc. by some earlier
+process, which would have rendered as literal `\cite{ref0}` text since
+`\cite` is not interpreted inside `verbatim`) is fixed. Appendices A, C
+(old), F, G keep their content unchanged apart from cross-reference repair;
+G gained the one dated line about this concise version's own preparation.
+Re-lettering (A unchanged, old C → B, merged D+E → C, old F → D, old G → E)
+is automatic from `\input` order in `main.tex` — no `\label` strings needed
+renaming — except for 8 manually-typed "Figure F.N" captions in the old
+Appendix F (now D), which had no `\ref` mechanism to update automatically and
+were hand-relabelled "Figure D.N".
+
+**Cross-reference repair.** Ch.1 and Ch.5 turned out to still carry the
+hardcoded old-numbering cross-references from before the Ch.4+5 merge
+(`§5.1.3`, `§6.4`, `Chapter 1, 3, 4, 5 and 6`, etc.) — apparently never
+converted when that merge happened. All appendices except the already-clean
+A had similar hardcoded references, mostly to the pre-merge Ch.4/Ch.5/Ch.6
+numbering (95 hardcoded references total across the 7 original appendix
+files). All mapped to their current `\ref` labels by content/theme, not by
+position, since the chapter merge changed which old section landed where.
+`check_crossrefs.sh` (whole body) now reports 0.
+
+**Phase 3a — citation renumbering (script written and run).** A one-off
+PowerShell script scanned the body in reading order (ch1–ch5, then
+Appendix A, C, D, F, G) for every `{[}N{]}` occurrence, recorded first-appearance
+order, reordered `references.tex`'s `\bibitem` blocks to match (the
+`\bibitem{refN}` key strings were left unchanged — nothing in this document
+cites via `\cite{}`, so the keys are not rendered or otherwise meaningful,
+only the blocks' sequence is), and rewrote every in-text `{[}N{]}` to its new
+number in one mapped pass. Verified: scanning the renumbered body again
+yields the sequence 1, 2, 3, …, 99 exactly, with no gaps or repeats, and
+`check_uncited_refs.sh` still reads 0 of 99. The one descriptive citation-range
+in ch5.tex ("the consolidated reference list [1]–[99]") was excluded from the
+first-appearance scan since it names the list's span, not a citation of
+reference 1 and reference 99 specifically.
+
+**Phase 3b — overfull-hbox cleanup.** `\usepackage{xurl}` added to
+`preamble.tex` (after `hyperref`, before `cleveref`) so `\path{}`/`\url{}`
+break at slashes, underscores, and dots instead of overflowing. The 62
+instances of `\texttt{file/path/with_underscores}` across chapters and
+appendices — the genuine file-path and URL references, matched by requiring
+at least one `/` in the texttt content — converted to `\path{file/path/with_underscores}`
+(unescaping the `\_` sequences `\path` doesn't need). One command-line flag
+notation, `\texttt{-\/-split}`, was deliberately left as `\texttt{}` since it
+is not a path. This fixed the two worst overfull boxes in the document (302pt
+and 187pt, both long file paths in Appendix C's asset-index tables) and
+reduced the total overfull-hbox count from 452 to 405. The remainder are
+either inside `\begin{verbatim}` code listings (expected for reproduced
+source code — long lines in real code are not a defect, and `\path{}` does
+not apply inside `verbatim`) or single-word code identifiers with no slash,
+underscore-run, or other break point for `\path{}`/`xurl` to use, concentrated
+in narrow table columns; both categories are outside the "xurl/`\path{}`"
+remedy this plan specified and were left as a lower-priority, separate
+formatting issue.
+
+**Final build:** 3 consecutive clean xelatex passes, 0 errors, 0
+undefined/multiply-defined references, 209 pages. `check_crossrefs.sh`,
+`check_uncited_refs.sh`, and `check_dropped_numbers.sh` all pass (0, 0/99,
+and 7 already-triaged non-drops respectively — see `REVISION_NOTES.md` Phase
+2d for the two new dropped-number candidates this checkpoint found and
+restored, `3.565`/`3.606`, the unrounded intermediate values in ch3.tex's
+features-per-split equivalence discussion).

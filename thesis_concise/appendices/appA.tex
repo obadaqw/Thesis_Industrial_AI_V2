@@ -16,7 +16,7 @@ This appendix gives the complete specification of the machine-native process par
   >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}@{}}
-\caption{Full specification of the thirteen process parameters. Units and physical descriptions from Polenta et al.~{[}5{]}, Table 1. Minimum and maximum are the observed extremes over the full raw dataset (n = 1,451); mean and standard deviation are computed over the same population.}\label{tab:a-1}\\
+\caption{Full specification of the thirteen process parameters. Units and physical descriptions from Polenta et al.~{[}8{]}, Table 1. Minimum and maximum are the observed extremes over the full raw dataset (n = 1,451); mean and standard deviation are computed over the same population.}\label{tab:a-1}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 \#
@@ -80,9 +80,9 @@ Std
 
 † See the unit-convention note in §A.3.
 
-All thirteen units are reproduced as published by the source {[}5{]}, and none --- not only the two flagged above --- has been verified against the injection molding machine's controller documentation. Eight of the thirteen parameters (closing force, clamping force peak value, both torque channels, back pressure, injection pressure, screw position, and shot volume) carry \texttt{"unit": "UNVERIFIED"} in \texttt{thesis\_assets/data/feature\_specification.json} for exactly this reason. §A.3 develops the deployment consequence for the two force channels, where the unverified unit convention is not merely undocumented but actively ambiguous between two readings that differ by three orders of magnitude.
+All thirteen units are reproduced as published by the source {[}8{]}, and none --- not only the two flagged above --- has been verified against the injection molding machine's controller documentation. Eight of the thirteen parameters (closing force, clamping force peak value, both torque channels, back pressure, injection pressure, screw position, and shot volume) carry \texttt{"unit": "UNVERIFIED"} in \path{thesis_assets/data/feature_specification.json} for exactly this reason. §A.3 develops the deployment consequence for the two force channels, where the unverified unit convention is not merely undocumented but actively ambiguous between two readings that differ by three orders of magnitude.
 
-Per-split medians and quartiles are exported to \texttt{thesis\_assets/data/feature\_specification.json}; the 13 × 13 Pearson correlation matrix computed on the training split is exported to \texttt{thesis\_assets/data/correlation\_matrix.csv} and rendered as a heatmap in \texttt{thesis\_assets/figures/ch3/fig\_ch3\_correlation\_heatmap}.
+Per-split medians and quartiles are exported to \path{thesis_assets/data/feature_specification.json}; the 13 × 13 Pearson correlation matrix computed on the training split is exported to \path{thesis_assets/data/correlation_matrix.csv} and rendered as a heatmap in \path{thesis_assets/figures/ch3/fig_ch3_correlation_heatmap}.
 
 \begin{figure}[htbp]
 \centering
@@ -94,13 +94,13 @@ Per-split medians and quartiles are exported to \texttt{thesis\_assets/data/feat
 \hypertarget{a.2-setpoint-versus-measured-outcome-classification}{%
 \section{Setpoint versus Measured-Outcome Classification}\label{a.2-setpoint-versus-measured-outcome-classification}}
 
-Section 5.1.3 established a distinction that has no consequence for classification but a substantial one for counterfactual recommendation: some of these quantities are values an operator sets on the machine controller, while others are values the machine measures as a consequence of the cycle. A recommendation to change a measured outcome is not directly executable, because there is no field on the control panel corresponding to it.
+§\ref{global-shap-feature-importance} established a distinction that has no consequence for classification but a substantial one for counterfactual recommendation: some of these quantities are values an operator sets on the machine controller, while others are values the machine measures as a consequence of the cycle. A recommendation to change a measured outcome is not directly executable, because there is no field on the control panel corresponding to it.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
-\caption{Provisional classification of the thirteen parameters by controllability. \needsdone{\textbf{This classification is inferred from the parameter descriptions and from general injection molding practice; it has not been verified against the Engel E-MAC 310/100 controller documentation and should be confirmed before being relied upon.}} It is the basis of the setpoint-restriction experiment proposed in §6.4 (F2).}\label{tab:a-2}\\
+\caption{Provisional classification of the thirteen parameters by controllability. \needsdone{\textbf{This classification is inferred from the parameter descriptions and from general injection molding practice; it has not been verified against the Engel E-MAC 310/100 controller documentation and should be confirmed before being relied upon.}} It is the basis of the setpoint-restriction experiment proposed in §\ref{future-work} (F2).}\label{tab:a-2}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Parameter
@@ -138,25 +138,25 @@ APVs -- Specific injection pressure peak & Measured & Peak of the realised injec
 CPn -- Screw position at end of hold & Measured & Realised screw position at hold-pressure cut-off \\
 \end{longtable}
 
-Four parameters are cleanly settable; the remaining nine are wholly or partly consequences of the cycle. The three parameters that dominate the SHAP ranking (§4.3.1) --- cycle time, plasticizing time and filling time --- all fall in the derived group.
+Four parameters are cleanly settable; the remaining nine are wholly or partly consequences of the cycle. The three parameters that dominate the SHAP ranking (§\ref{global-shap-feature-importance}) --- cycle time, plasticizing time and filling time --- all fall in the derived group.
 
 \hypertarget{a.3-note-on-unit-conventions}{%
 \section{Note on Unit Conventions}\label{a.3-note-on-unit-conventions}}
 
 Two of the recorded parameters carry values that appear inconsistent with typical engineering magnitudes for the units stated in the source publication. This is recorded here as a data-provenance observation, not as a claimed error in the source.
 
-\textbf{Closing and clamping force.} These are stated in newtons and recorded between 877 and 947. The machine identified in the source publication is an Engel E-MAC 310/100, whose designation indicates a clamping force in the region of 100 metric tonnes, or approximately 1,000 kN. Kilonewtons is the only physically plausible reading: at newtons, the recorded values would place the process at roughly 0.09\% of the machine's rated clamping force of 1,000 kN {[}93{]} --- a force too small to hold a mold shut against injection pressure, which no production process would run at. Read as \textbf{kilonewtons}, the same values place the process at 89--95\% of rated force (§3.2.6), an unremarkable operating point. This is an inference from the machine's rating, not a corroboration independent of it: §3.2.6 does not offer the fit as separate evidence for the reading, precisely because the reading is what produces the fit. Table 3.2 states the unit as kN on this basis.
+\textbf{Closing and clamping force.} These are stated in newtons and recorded between 877 and 947. The machine identified in the source publication is an Engel E-MAC 310/100, whose designation indicates a clamping force in the region of 100 metric tonnes, or approximately 1,000 kN. Kilonewtons is the only physically plausible reading: at newtons, the recorded values would place the process at roughly 0.09\% of the machine's rated clamping force of 1,000 kN {[}83{]} --- a force too small to hold a mold shut against injection pressure, which no production process would run at. Read as \textbf{kilonewtons}, the same values place the process at 89--95\% of rated force (§\ref{product-and-machine-context}), an unremarkable operating point. This is an inference from the machine's rating, not a corroboration independent of it: §\ref{product-and-machine-context} does not offer the fit as separate evidence for the reading, precisely because the reading is what produces the fit. Table 3.2 states the unit as kN on this basis.
 
-\textbf{Melt temperature.} This is stated in degrees Celsius and recorded with a mean of 106.9 °C. Melt temperatures for the thermoplastics used in optical components are far higher than this. The recorded quantity may therefore be a specific barrel zone, a controller-internal scaled value, or a differential rather than an absolute melt temperature. §3.2.7 gives the recorded melt and mold values rather than an independent range being restated here, and §5.1.4 develops the finding: the 25.6 °C mean differential between this channel and mold temperature is not merely low relative to typical practice but outside the range any thermoplastic is processed at, and three independent expert participants flagged the same pair unprompted in the sub-study of §4.8.8. The channel's physical identity remains unresolved, and no result in this thesis depends on it.
+\textbf{Melt temperature.} This is stated in degrees Celsius and recorded with a mean of 106.9 °C. Melt temperatures for the thermoplastics used in optical components are far higher than this. The recorded quantity may therefore be a specific barrel zone, a controller-internal scaled value, or a differential rather than an absolute melt temperature. §\ref{the-melt-and-mold-temperature-channels-as-recorded} gives the recorded melt and mold values rather than an independent range being restated here, and §\ref{a-channel-that-resists-physical-interpretation-discussion} develops the finding: the 25.6 °C mean differential between this channel and mold temperature is not merely low relative to typical practice but outside the range any thermoplastic is processed at, and three independent expert participants flagged the same pair unprompted in the sub-study of §\ref{free-text-responses}. The channel's physical identity remains unresolved, and no result in this thesis depends on it.
 
-\textbf{Consequence for this work: none, and this is worth being precise about.} Every method in this thesis operates on the values exactly as recorded, and every recommendation is expressed in the same units and on the same scale as the input. The counterfactual engine's bound enforcement (§3.6.5) clips to the observed range of the recorded values, so no recommendation departs from the range the machine was actually operated at, whatever the units of that range denote.
+\textbf{Consequence for this work: none, and this is worth being precise about.} Every method in this thesis operates on the values exactly as recorded, and every recommendation is expressed in the same units and on the same scale as the input. The counterfactual engine's bound enforcement (§\ref{physical-bound-enforcement}) clips to the observed range of the recorded values, so no recommendation departs from the range the machine was actually operated at, whatever the units of that range denote.
 
-\textbf{Consequence for deployment: material.} Before any recommendation produced by this framework is transferred to a physical machine, the unit convention of every parameter must be confirmed against the machine's own controller documentation. A recommendation to reduce closing force by 4.18 units is a 0.46\% adjustment if the unit is kN and a physically meaningless one if it is N. This is recorded as a precondition of the physical validation trial specified in §6.4 (F1).
+\textbf{Consequence for deployment: material.} Before any recommendation produced by this framework is transferred to a physical machine, the unit convention of every parameter must be confirmed against the machine's own controller documentation. A recommendation to reduce closing force by 4.18 units is a 0.46\% adjustment if the unit is kN and a physically meaningless one if it is N. This is recorded as a precondition of the physical validation trial specified in §\ref{future-work} (F1).
 
 \hypertarget{a.4-feature-name-consistency}{%
 \section{Feature Name Consistency}\label{a.4-feature-name-consistency}}
 
-The exact feature-name strings below are asserted in the test suite (\texttt{tests/test\_data.py}, \texttt{EXPECTED\_FEATURES}) and must match the dataset column headers, the persisted \texttt{feature\_names.pkl} artefact, and every reference in the source code. Any divergence causes a key-lookup failure at run time rather than a silent error.
+The exact feature-name strings below are asserted in the test suite (\path{tests/test_data.py}, \texttt{EXPECTED\_FEATURES}) and must match the dataset column headers, the persisted \texttt{feature\_names.pkl} artefact, and every reference in the source code. Any divergence causes a key-lookup failure at run time rather than a silent error.
 
 \begin{verbatim}
 Melt temperature

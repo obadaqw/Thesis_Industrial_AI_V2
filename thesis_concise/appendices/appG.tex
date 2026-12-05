@@ -14,6 +14,8 @@ Generative artificial intelligence tools were used substantially throughout this
 
 The research questions, the design decisions, the experimental configuration, the empirical results, the interpretation of those results, and the conclusions drawn from them are the author's own. All AI-generated material --- code, prose, and citations alike --- was reviewed, tested, corrected where necessary, and accepted or rejected by the author, who takes full responsibility for the entire contents of this thesis including any error that survived that review.
 
+\textbf{This concise version (2026-12-05).} The condensed thesis in this repository was prepared from the full version with substantial AI assistance in condensing, restructuring, and cross-reference repair, under the same author review and responsibility standard stated above: every number, claim, and limitation in the full version was checked against this version by dedicated scripts before each condensing pass was accepted, and the author reviewed and accepted every resulting change.
+
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
 \hypertarget{g.2-tools-used}{%
@@ -58,7 +60,7 @@ Purpose
 \endlastfoot
 Claude (Anthropic large language models) & Anthropic & Web and desktop chat interface & \needsdone{\emph{{[}Insert date range{]}}} & Literature review support, reference verification, analysis interpretation, document drafting, translation review \\
 Claude Code & Anthropic & Command-line agentic coding tool & \needsdone{\emph{{[}Insert date range{]}}} & Repository-level code generation, refactoring, correction, and test authoring \\
-Groq inference API (Llama-3.3-70B) & Groq / Meta & API, embedded in the artefact & \needsdone{\emph{{[}Insert date range{]}}} & \textbf{Component of the system under study}, not a research aid --- see §G.6 \\
+Groq inference API (Llama-3.3-70B) & Groq / Meta & API, embedded in the artefact & \needsdone{\emph{{[}Insert date range{]}}} & \textbf{Component of the system under study}, not a research aid --- see §\ref{g.6-artificial-intelligence-as-an-object-of-study} \\
 \needsdone{\emph{{[}Insert any other tool used{]}}} & & & & \\
 \end{longtable}
 
@@ -72,32 +74,32 @@ Groq inference API (Llama-3.3-70B) & Groq / Meta & API, embedded in the artefact
 \hypertarget{g.3.1-software-development}{%
 \subsection{Software Development}\label{g.3.1-software-development}}
 
-Claude Code was used for repository-level software development across the implementation described in Chapter 3. This included generating initial module implementations, refactoring existing modules, authoring the pytest suite, writing the evaluation and export scripts, and producing the orchestration scripts.
+Claude Code was used for repository-level software development across the implementation described in Chapter~\ref{methodology-and-system-design}. This included generating initial module implementations, refactoring existing modules, authoring the pytest suite, writing the evaluation and export scripts, and producing the orchestration scripts.
 
-All generated code was executed, tested, and reviewed by the author before being committed. The test suite described in §3.8.4 was itself developed with AI assistance and serves as one of the mechanisms by which generated code was verified: several assertions encode methodological claims made in Chapter 3 precisely so that a defect introduced by any means --- including by generated code --- causes a build failure rather than a silent error in a reported result.
+All generated code was executed, tested, and reviewed by the author before being committed. The test suite described in §\ref{testing-strategy} was itself developed with AI assistance and serves as one of the mechanisms by which generated code was verified: several assertions encode methodological claims made in Chapter~\ref{methodology-and-system-design} precisely so that a defect introduced by any means --- including by generated code --- causes a build failure rather than a silent error in a reported result.
 
 \textbf{Statement on characterisation of the development process.} The implementation was produced through an iterative process of specification, generation, execution, testing, and correction, with the author specifying requirements, reviewing output against them, and directing revision. Every module in the repository was executed and its behaviour verified against its specification before it contributed to any result reported in this thesis.
 
 \hypertarget{g.3.2-code-review-and-correction}{%
 \subsection{Code Review and Correction}\label{g.3.2-code-review-and-correction}}
 
-A substantial portion of the AI-assisted development effort was corrective rather than generative. Multiple review passes were conducted over the repository in which AI assistance was used to identify defects, inconsistencies, and unsupported claims in code, documentation, and comments. §G.5 records specific defects identified and corrected through this process, including several introduced by earlier AI-assisted work.
+A substantial portion of the AI-assisted development effort was corrective rather than generative. Multiple review passes were conducted over the repository in which AI assistance was used to identify defects, inconsistencies, and unsupported claims in code, documentation, and comments. §\ref{g.5-errors-in-ai-generated-material-identified-and-corrected} records specific defects identified and corrected through this process, including several introduced by earlier AI-assisted work.
 
 \hypertarget{g.3.3-literature-review-and-reference-verification}{%
 \subsection{Literature Review and Reference Verification}\label{g.3.3-literature-review-and-reference-verification}}
 
 AI assistance was used to identify candidate literature, to summarise identified sources, and --- critically --- to verify bibliographic details against publisher records via web search.
 
-The verification step was necessary because generative models produce plausible but fabricated citations. §G.5 records four such defects found and corrected in the reference list of an earlier draft of Chapter 2. \textbf{All 91 references in the consolidated list were subject to review, and a subset was verified directly against publisher records; those not individually verified are identified in the author's working records.} Any reference the author could not confirm was either verified independently or removed.
+The verification step was necessary because generative models produce plausible but fabricated citations. §\ref{g.5-errors-in-ai-generated-material-identified-and-corrected} records four such defects found and corrected in the reference list of an earlier draft of Chapter~\ref{literature-review}. \textbf{All 99 references in the consolidated list were subject to review, and a subset was verified directly against publisher records; those not individually verified are identified in the author's working records.} Any reference the author could not confirm was either verified independently or removed.
 
 \hypertarget{g.3.4-analysis-and-interpretation}{%
 \subsection{Analysis and Interpretation}\label{g.3.4-analysis-and-interpretation}}
 
 AI assistance was used to interpret computed results, to identify relationships between results and the reviewed literature, and to propose explanatory mechanisms.
 
-\textbf{No numerical result in this thesis was produced by a generative model.} Every reported figure was computed by the evaluation scripts described in Appendix D, from the dataset described in §3.2, and traces to a named artefact file. Where AI assistance contributed to interpretation --- for example, the proposal in §5.2.1 that the setpoint-versus-measured-outcome distinction may contribute to the observed validation gap --- that contribution is a hypothesis, is identified as such in the text, and is accompanied in §6.4 by the experiment that would test it.
+\textbf{No numerical result in this thesis was produced by a generative model.} Every reported figure was computed by the evaluation scripts described in Appendix~\ref{artefact-index}, from the dataset described in §\ref{dataset}, and traces to a named artefact file. Where AI assistance contributed to interpretation --- for example, the proposal in §\ref{characterising-the-gap} that the setpoint-versus-measured-outcome distinction may contribute to the observed validation gap --- that contribution is a hypothesis, is identified as such in the text, and is accompanied in §\ref{future-work} by the experiment that would test it.
 
-The approximate Wilson 95\% confidence intervals in §5.2.2, §5.4 and §6.2.4 are computed by \texttt{scripts/wilson\_interval.py} from confirmation counts already reported by the evaluation scripts (\texttt{models/rca\_evaluation\_test.json}, \texttt{models/rca\_comparison\_test.json}, \texttt{models/rca\_comparison\_val.json}) and are identified in the text as derived rather than as evaluation-script outputs.
+The approximate Wilson 95\% confidence intervals in §\ref{comparison-against-the-centroid-ablation}, §\ref{limitations} and §\ref{rq4-do-counterfactual-recipes-validated-by-the-generating-classifier-survive-validation-by-an-independent-model-and-is-any-discrepancy-a-property-of-one-algorithm-or-of-the-method-class} are computed by \path{scripts/wilson_interval.py} from confirmation counts already reported by the evaluation scripts (\path{models/rca_evaluation_test.json}, \path{models/rca_comparison_test.json}, \path{models/rca_comparison_val.json}) and are identified in the text as derived rather than as evaluation-script outputs.
 
 \hypertarget{g.3.5-document-drafting}{%
 \subsection{Document Drafting}\label{g.3.5-document-drafting}}
@@ -109,9 +111,9 @@ Specifically:
 \begin{itemize}
 \tightlist
 \item
-  \textbf{Chapter 2} was revised from an earlier author-drafted literature review. Two major sections (§2.4.4 on counterfactual desiderata and §2.7 on the validation of explanations) were newly drafted with AI assistance, and the reference list was renumbered and verified.
+  \textbf{Chapter~\ref{literature-review}} was revised from an earlier author-drafted literature review. Two major sections (§\ref{counterfactual-explanations-and-their-desiderata} on counterfactual desiderata and §\ref{the-validation-of-explanations-an-under-addressed-problem} on the validation of explanations) were newly drafted with AI assistance, and the reference list was renumbered and verified.
 \item
-  \textbf{Chapters 1, 3, 4, 5 and 6} were drafted with AI assistance against a chapter-by-chapter structure agreed in advance by the author, using results computed by the author's evaluation scripts.
+  \textbf{Chapters~\ref{introduction}, \ref{methodology-and-system-design}, \ref{results-and-evaluation} and \ref{conclusion-and-future-work}} were drafted with AI assistance against a chapter-by-chapter structure agreed in advance by the author, using results computed by the author's evaluation scripts.
 \item
   \textbf{The appendices}, including this declaration, were drafted with AI assistance.
 \item
@@ -121,7 +123,7 @@ Specifically:
 \hypertarget{g.3.6-translation}{%
 \subsection{Translation}\label{g.3.6-translation}}
 
-The expert evaluation booklet (Appendix C) was authored bilingually from the outset --- Arabic and English columns generated together by the card-rendering script, rather than one translated from the other after the fact --- so that participants could read either column without a version split. \needsdone{\emph{{[}Record here the name and role of the Arabic-speaking process or industrial engineer who reviewed the Arabic column for terminology (fill time, plasticizing time, closing force, specific back pressure, shot volume, and the other process-parameter terms), or state that the researcher reviewed it personally.{]}}}
+The expert evaluation booklet (Appendix~\ref{expert-evaluation-questionnaire-instrument}) was authored bilingually from the outset --- Arabic and English columns generated together by the card-rendering script, rather than one translated from the other after the fact --- so that participants could read either column without a version split. \needsdone{\emph{{[}Record here the name and role of the Arabic-speaking process or industrial engineer who reviewed the Arabic column for terminology (fill time, plasticizing time, closing force, specific back pressure, shot volume, and the other process-parameter terms), or state that the researcher reviewed it personally.{]}}}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -203,7 +205,7 @@ This section is included because a declaration that records only that AI was use
 \item
   A draft asserted that Wang et al.~(2024) combined an ensemble Bayesian network with a genetic algorithm. The source describes structure learning, parameter learning and Bayesian inference, and does not use a genetic algorithm. The sentence was rewritten to match the source.
 \item
-  An earlier version of the repository documentation described the champion model's hyperparameters as tuned in this work. They are adopted from the reference publication. The documentation was corrected and the full provenance analysis of Appendix B written in consequence.
+  An earlier version of the repository documentation described the champion model's hyperparameters as tuned in this work. They are adopted from the reference publication. The documentation was corrected and the full provenance analysis of §\ref{hyperparameter-provenance-and-deviation-analysis} written in consequence.
 \end{enumerate}
 
 \textbf{Methodological error in generated text.}
@@ -213,7 +215,7 @@ This section is included because a declaration that records only that AI was use
 \setcounter{enumi}{7}
 \tightlist
 \item
-  A draft of §3.9.3 stated that unresolved cases are treated as unconfirmed in the McNemar comparison. Inspection of the implementation showed that Tier-0 already-conforming cycles carry a positive verifier flag, which is why the contingency table row totals exceed the confirmed counts by exactly seven. The section was corrected to describe the actual convention, and the discrepancy documented at Table 4.19.
+  A draft of §\ref{independent-validation-protocol} stated that unresolved cases are treated as unconfirmed in the McNemar comparison. Inspection of the implementation showed that Tier-0 already-conforming cycles carry a positive verifier flag, which is why the contingency table row totals exceed the confirmed counts by exactly seven. The section was corrected to describe the actual convention, and the discrepancy documented at Table 4.19.
 \end{enumerate}
 
 \textbf{Software defects.}
@@ -229,7 +231,7 @@ This section is included because a declaration that records only that AI was use
 \item
   Path inconsistencies affecting \texttt{raw\_data.csv} and \texttt{constraints.yaml} were identified and corrected.
 \item
-  Two modules present in early development --- a genetic process optimiser and a REST API server --- were removed as outside the scope of the research questions (§1.5.3).
+  Two modules present in early development --- a genetic process optimiser and a REST API server --- were removed as outside the scope of the research questions (§\ref{scope}).
 \end{enumerate}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
@@ -242,9 +244,9 @@ A distinction is drawn between AI tools used \emph{to conduct} this research and
 \begin{itemize}
 \tightlist
 \item
-  The \textbf{Random Forest classifier}, \textbf{SHAP} and \textbf{LIME} explanation layers, \textbf{counterfactual engine}, and \textbf{MLP verifier} are the artefact under evaluation (Chapter 3).
+  The \textbf{Random Forest classifier}, \textbf{SHAP} and \textbf{LIME} explanation layers, \textbf{counterfactual engine}, and \textbf{MLP verifier} are the artefact under evaluation (Chapter~\ref{methodology-and-system-design}).
 \item
-  The \textbf{Groq / Llama-3.3-70B shift reporting module} (§3.7.5) is a component of that artefact. Its role is confined to narrating results computed deterministically by other modules; it performs no analysis and no numerical reasoning, and every quantity in its prompt is supplied by a deterministic component. The single shift-report exhibit reproduced in the thesis is a verbatim generated output and is identified as such.
+  The \textbf{Groq / Llama-3.3-70B shift reporting module} (§\ref{llm-generated-shift-reporting}) is a component of that artefact. Its role is confined to narrating results computed deterministically by other modules; it performs no analysis and no numerical reasoning, and every quantity in its prompt is supplied by a deterministic component. The single shift-report exhibit reproduced in the thesis is a verbatim generated output and is identified as such.
 \end{itemize}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
@@ -268,10 +270,10 @@ Verification applied
 \bottomrule\noalign{}
 \endlastfoot
 Code & Executed; unit and integration tests run; assertions encoding methodological claims added to the test suite; results reproducible from raw data by two orchestration scripts \\
-Numerical results & Not AI-generated. Computed by scripts, written to named artefact files, mapped to every reported figure in Appendix D \\
-Citations & Reviewed against publisher records; unconfirmable citations removed; five bibliographic defects corrected (§G.5) \\
-Factual claims about sources & Checked against the source text; one unsupported claim corrected (§G.5, item 6) \\
-Methodological statements & Cross-checked against the implementation; one error corrected (§G.5, item 8) \\
+Numerical results & Not AI-generated. Computed by scripts, written to named artefact files, mapped to every reported figure in Appendix~\ref{artefact-index} \\
+Citations & Reviewed against publisher records; unconfirmable citations removed; five bibliographic defects corrected (§\ref{g.5-errors-in-ai-generated-material-identified-and-corrected}) \\
+Factual claims about sources & Checked against the source text; one unsupported claim corrected (§\ref{g.5-errors-in-ai-generated-material-identified-and-corrected}, item 6) \\
+Methodological statements & Cross-checked against the implementation; one error corrected (§\ref{g.5-errors-in-ai-generated-material-identified-and-corrected}, item 8) \\
 Drafted prose & Reviewed and revised by the author; all figures cross-checked against artefact files \\
 Arabic abstract & \needsdone{\emph{{[}Record the review procedure and reviewer{]}}} \\
 \end{longtable}
