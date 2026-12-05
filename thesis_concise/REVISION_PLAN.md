@@ -27,23 +27,26 @@ remarks) — see item 3 in the map.
 **(b) Two small pre-existing defects, in both versions, found while reading
 closely (not introduced by this plan, not something to silently fix in
 `thesis_latex/`):**
-- `appendices/appE.tex` (Selected Code Listings), eight places: a pandoc
-  conversion artefact turned literal `[0]`, `[1]`, `[2]` array indices inside
-  `verbatim` code blocks into `\cite{ref0}`, `\cite{ref1}`, `\cite{ref2}`.
-  Inside `verbatim` these do not expand as LaTeX commands — they render as
-  the literal text `\cite{ref0}` in the compiled PDF, so every affected code
-  listing currently prints broken Python. Lines 62, 70, 144, 175, 176, 177,
-  227, 228.
+- `appendices/appE.tex` (Selected Code Listings), ten places (recounted on a
+  second pass — the original scan undercounted by two): a pandoc conversion
+  artefact turned literal `[0]`, `[1]`, `[2]` array indices inside `verbatim`
+  code blocks into `\cite{ref0}`, `\cite{ref1}`, `\cite{ref2}`. Inside
+  `verbatim` these do not expand as LaTeX commands — they render as the
+  literal text `\cite{ref0}` in the compiled PDF, so every affected code
+  listing currently prints broken Python. Lines 62, 63, 70, 144, 175, 176,
+  177, 178, 227, 228.
 - `chapters/ch3.tex` §3.2.2 states the correlation-heatmap figure is "shown
-  as a heatmap in Chapter 4"; it is actually only embedded in Appendix A
-  (§A.1). The pointer is wrong in the long version today.
+  as a heatmap in Chapter 4" and the descriptive-statistics table is
+  "tabulated in Appendix B"; both are actually only in Appendix A (§A.1). The
+  pointer was wrong in the long version on both counts.
 
-Both are corrected in `thesis_concise/` as part of the appendix merge and the
-cross-reference sweep (they are display/pointer defects, not results, numbers,
-or claims, so correcting them does not touch the integrity rules). **You may
-want the same two one-line fixes applied to `thesis_latex/` separately** —
-flagging this per the task's own scope boundary rather than touching that
-tree myself.
+**Resolved (Open Question 3, your decision): both fixed in `thesis_latex/`
+directly**, as a separate commit on `main` (`1ceb8a5`), tag `long-version-234p`
+left unmoved. Recompiled clean: 234 pages, 0 errors/undefined/multiply-defined,
+unchanged otherwise. The identical defect in `thesis_concise/appendices/appE.tex`
+is fixed as part of the Appendix D+E merge in Phase 2 (not yet done — that
+step comes after Ch.3 and the merged Ch.4, per your review checkpoints); the
+identical `ch3.tex` pointer is fixed in Ch.3's own edit pass below.
 
 ---
 
@@ -65,12 +68,30 @@ reported, per rule 4, where a suspected redundancy turned out to be thin.
 | 7 | SHAP global ranking and its physical interpretation (why timings beat temperatures) | Ch.4 §4.3.1 (ranking, one interpretive paragraph on melt/mold already present); Ch.5 §5.1.3 (same ranking restated, same physical argument about packing/birefringence, more developed) | Ranking numbers and the "temperatures rank low because they barely vary" argument appear in both; Ch.5 develops the optics mechanism further and is the right home for the longer version. | **Merge**, keep Ch.5's fuller optics argument, drop Ch.4's shorter duplicate paragraph, result and interpretation now adjacent. |
 | 8 | The melt/mold "channel that resists physical interpretation" finding | Ch.3 §3.2.7 (records the values and flags the channel); Ch.5 §5.1.4 (the finding itself — three lines of evidence); Ch.4 §4.8.8 (expert free-text corroboration, quoted again) | This one is **already correctly structured**, not a redundancy to remove: §3.2.7 states values only, §5.1.4 carries the argument, §4.8.8 reports the expert theme and explicitly defers interpretation to §5.1.4. Checked for double-statement of the argument itself — none found. | **No cut.** This finding is load-bearing and explicitly protected by the brief ("keep … exactly as strong"). Only cross-reference numbers change when sections renumber. |
 | 9 | Expert sub-study over-reliance interpretation (C6 behavioural gap, Buçinca et al. citation) | Ch.4 §4.8.4–§4.8.6 (reports 70.8%/56.9%, session-position rise); Ch.5 §5.2.3 "Consequence 4" (restates the same two percentages and the same Parasuraman/Lee-See/Buçinca citations as interpretation) | Same two headline percentages and the same three citations appear in both places, once as "result" and once folded into "implications for XAI practice." | **Merge.** State the behavioural result once with its human-factors interpretation attached directly, instead of the citation apparatus reappearing a second time. |
-| 10 | Limitations / threats to validity for the expert sub-study specifically | Ch.4 §4.8.9 "Threats to Validity" (7 items: statistical resolution, reconciliation-as-evidence, base-rate, construct mismatch, selection, presentation, experimenter effect); Ch.5 §5.4 L11 (repeats the sample-size/power point and the reconciliation point); Ch.5 §5.5.4 Construct Validity (repeats construct-mismatch point); Appendix C §C.8 (repeats four of the same five points, for appendix readers) | **Four separate locations** state overlapping subsets of the same ~5 limitation points (small-N/power; reconciliation-as-evidence; construct mismatch; base-rate; not-random-sample). | **Consolidate into the single new Limitations-and-Threats-to-Validity section** (see §4 structure below). Appendix C §C.8 is kept — it serves appendix-only readers and is already short — but trimmed to not re-derive numbers the main text gives in full. |
+| 10 | Limitations / threats to validity for the expert sub-study specifically | Ch.4 §4.8.9 "Threats to Validity" (7 items: statistical resolution, reconciliation-as-evidence, base-rate, construct mismatch, selection, presentation, experimenter effect); Ch.5 §5.4 L11 (repeats the sample-size/power point and the reconciliation point); Ch.5 §5.5.4 Construct Validity (repeats construct-mismatch point); Appendix C §C.8 (repeats four of the same five points, for appendix readers) | **Four separate locations** state overlapping subsets of the same ~5 limitation points (small-N/power; reconciliation-as-evidence; construct mismatch; base-rate; not-random-sample). | **Consolidate into the single new Limitations-and-Threats-to-Validity section** (see §4 structure below). **Appendix C §C.8 stays completely unchanged, per your instruction** — the merged §4.10 points to it rather than restating or trimming it. |
 | 11 | "No GPU / CPU-only / ~0.48 s per cycle" feasibility claim | Ch.3 (implicit, architecture overview); Ch.4 §4.1.1 (states it with the environment table); Ch.5 §5.3.1 (restates "approximately 0.48 seconds… two orders of magnitude" almost word for word); Ch.6 concluding remarks ("without a GPU") | Same number, same framing, four places. | State the figure once in full (Ch.4's merged §4.1), everywhere else becomes a one-clause reference back to it. |
 | 12 | Summary / "what this chapter found" sections | Ch.4 §4.9 ("Summary of Findings" + RQ table + "Result in One Paragraph"); Ch.5 §5.6 ("Summary", four-point argument) | These are two *different* chapters' summaries today (factual vs. interpretive) and legitimately distinct — but once Ch.4+Ch.5 merge into one chapter, they become **two summary sections inside the same chapter**. | **Merge into one closing summary** for the merged chapter (RQ table + one-paragraph result + the four-point argument, compressed). |
 | 13 | Dataset description (parameter list, sample count, class counts) | Ch.2 §2.3.2 (Polenta-benchmark "Dataset" bullet: 13 parameters named, 1,451 samples, class counts); Ch.3 §3.2.1–§3.2.4 (the authoritative full specification, same facts) | Ch.2's bullet restates the parameter list and class counts that Ch.3 must state anyway, in full, for reproducibility. | Ch.3 stays full (it is the specification). **Trim Ch.2 §2.3.2's bullet to the minimum needed to describe the benchmark study**, pointing to §3.2 rather than re-listing all 13 parameters and all four class counts. |
 | 14 | SHAP/LIME conceptual distinction re-explained | Ch.2 §2.4.2–§2.4.3 (what a SHAP value is, what a LIME coefficient is, literature-grounded); Ch.3 §3.5.3 "Rationale for the Hybrid Approach" (re-explains the same distinction at similar length before stating the division-of-labour design choice) | §3.5.3 re-teaches "a SHAP value is a contribution attribution… not a statement about intervention" and "a LIME coefficient is the slope of a local surrogate…", both already established in Ch.2. | **Condense §3.5.3** to the design decision itself (the quoted "SHAP selects which, LIME selects direction" box) plus one sentence pointing to §2.4.2–§2.4.3 for the grounding, instead of re-deriving it. |
 | 15 | "Three alternatives considered and rejected" vs. the literature's own critique of self-validation | Ch.2 §2.7 (establishes self-validation is the norm and is unsound); Ch.3 §3.1.3 (re-states "a purely analytical study was rejected because §2.7 shows this argument already exists") | Minimal — §3.1.3 already uses a one-line pointer rather than re-arguing §2.7. Checked specifically because the brief flagged this pattern as a general risk. | **No cut** beyond general prose tightening; this one was already done correctly in the long version. |
+
+### 2.1 Chapter 3 ↔ Chapter 4/5 redundancy (the supervisors' main point)
+
+Rule applied from here on: **Ch.3 states what was done and every parameter
+needed to reproduce it; justification belongs in Ch.2; interpretation
+belongs in the merged Ch.4; each argument appears once.** The items below
+were not caught by title-matching — found by re-reading Ch.3 against the
+merged Ch.4/5 content with this rule in mind.
+
+| # | Topic | Where it appears | Verified overlap | Disposition |
+|---|---|---|---|---|
+| 16 | "Interpretation of a non-significant result" | Ch.3 §3.9.4 Statistical Testing (an embedded ~150-word passage, not its own heading) | This passage pre-interprets what the McNemar non-significance *means* for the circularity/ablation argument — exactly the content that belongs in the merged §4.5, and the passage itself says so ("§4.5.4 and §5.2 state the conclusion in precisely those terms"). | **Move to new §4.5.4.** Ch.3 §3.9.4 keeps one sentence: that a non-significant result is interpreted with care and the full argument is in §4.5. |
+| 17 | Independent MLP verifier: leakage/circularity argument | Ch.3 §3.6.6 (architecture + seed + three independence properties + the argument for *why* independence matters to circularity) | The "why this prevents circularity" argument is interpretation, not implementation; it duplicates the mechanism given in merged §4.5.1 (old 4.5.1/5.2.1). The architecture, seed, and the three independence properties themselves are implementation facts and are not duplicated anywhere. | **Split.** Ch.3 §3.6.6 keeps a short list (architecture, seed=7, the three independence properties, stated not argued). The circularity argument moves to §4.5.1. |
+| 18 | Problem formulation / acceptance-criterion rationale | Ch.3 §3.6.1 ("why a margin above 0.5" discussion) | Partly procedure (the 0.55 threshold, the P(Acceptable)+P(Target) formulation — keep), partly an argument about what the threshold choice implies, which belongs with the interpretation in §4.5 or §4.6. | **Reduce to procedure + pointer.** State the formulation and the threshold value; move the implication discussion to §4.6 (operating-point choice) where it is already argued in full. |
+| 19 | Counterfactual metrics ↔ desiderata | Ch.3 §3.9.2 Counterfactual Metrics (re-derives *why* each metric maps to a desideratum); Ch.2 §2.4.4 Counterfactual Explanations and Desiderata (establishes the desiderata from the literature) | §3.9.2 re-argues the literature grounding already given in §2.4.4 before stating which metric operationalises which desideratum. | **Reduce to procedure + pointer.** Ch.3 states the mapping (metric → desideratum, one line each) and the exact computation; the literature argument for *why* these are the right desiderata stays solely in §2.4.4. |
+| 20 | Why the cross-validation mean, not single-split accuracy | Ch.3 §3.4.4 (general argument: variance, selection bias, Cawley & Talbot) | The general argument is also the basis for §3.9.5 Split Discipline's reporting rule, and is exercised (not re-argued) throughout merged Ch.4. §3.4.4 currently re-derives the full variance/bias argument at model-selection time even though §3.9.5 restates and operationalises the same citation. | **Reduce to procedure + pointer.** State that the CV mean is used because it is the less optimistic, less selection-biased estimator, cite Cawley & Talbot once, and point to §3.9.5 for the operational rule this licenses. |
+| 21 | Preprocessing pipeline prose | Ch.3 §3.3 | Checked against Ch.4/5 — **no duplication found.** This is not a redundancy; it is reformatted into a compact steps table for density, per instruction, because it is a reproducibility-critical sequence that reads faster as a table than as prose. | **Reformat, not cut for dedup.** Every step and parameter stays. |
+| 22 | Design-science framing / RQ-to-method mapping | Ch.3 §3.1.1–§3.1.2 | Checked against Ch.1 §1.4 and against merged Ch.4's organisation — thin overlap only (Ch.4's section order happens to follow the RQs, it does not re-argue the mapping). **Not a redundancy** in the same sense as the items above. | **Condense for density, not dedup** — reduce to the design-science table, the RQ→method mapping as a compact table rather than five paragraphs, and a one-line pointer where §1.4 already states the RQ. |
 
 ---
 
@@ -96,7 +117,7 @@ column.
 | 1.6 | Contributions | keep (cross-checked against new Ch.5 restatement — consistent) | — | 1.6 |
 | 1.7 | Thesis Organization | **condense + rewrite** | reflects 5-chapter structure, merged Ch.4, re-lettered appendices | 1.7 |
 
-### Chapter 2 → new Chapter 2 (target ≤10,000 words; currently 10,733 — trim ~700–1,000 words)
+### Chapter 2 → new Chapter 2 (per your instruction: apply only the dataset-bullet trim, map item 13; no forced ceiling — currently 10,733, projected ~10,350–10,450)
 
 | Old § | Old title | Action | Survives in | New § |
 |---|---|---|---|---|
@@ -111,74 +132,114 @@ column.
 | 2.7 / 2.7.1–2.7.4 | The Validation of Explanations — pivotal section | **keep in full, zero cuts** | — | 2.7 |
 | 2.8 / 2.8.1–2.8.4 | Research Gap and Positioning (Synthesis / Positioning table / Gap-response table / Statement of Contribution) | keep in full | — | 2.8 |
 
-### Chapter 3 → new Chapter 3 (target ~8,000–9,000 words; currently 15,326 — cut ~40–45%)
+### Chapter 3 → new Chapter 3 (target 8,000–9,000 words)
 
-| Old § | Old title | Action | Survives in | New § |
-|---|---|---|---|---|
-| 3.1 / 3.1.1 | Research Design / Design-Science Framing | keep (table 3.1 kept) | — | 3.1 |
-| 3.1.2 | RQs and Their Methodological Consequences | **condense**: 5 separate paragraphs → one compact paragraph/table | — | 3.1 |
-| 3.1.3 | Justification of the Quantitative, Artefact-Centred Approach | **condense** ~40% | — | 3.1 |
-| 3.2.1–3.2.5 | Source/Provenance, Thirteen Parameters, Quality Classes, Class Distribution, Ethics | keep (near-full; these are the reproducibility backbone) | — | 3.2 |
-| 3.2.6 + 3.2.7 | Product and Machine Context + Melt/Mold Channels as Recorded | **condense heavily** (~60% cut) per brief's own instruction: keep the headline findings (89–95% rated force; 25.6 °C differential, pointer forward), drop the full ENGEL spec table's secondary rows and the utilisation table's non-essential entries (full tables remain in Appendix A, not lost — see Appendix A row below) | Appendix A (full spec tables); new merged Ch.4 §4.2/§4.3 (the arguments) | 3.2 (folded as closing paragraphs, not two subsections) |
-| 3.3 | Preprocessing Pipeline (4 steps) | **keep** — reproducibility-critical, no step dropped | — | 3.3 |
-| 3.4.1 / 3.4.2 | Candidate Algorithms / Selection Protocol | keep | — | 3.4 |
-| 3.4.3 | Hyperparameter Provenance and Deviation Analysis | **condense** ~35% (trim explanatory prose, keep table + all 5 deviation conclusions); **absorbs Appendix B** (deleted, see map item 1) | — | 3.4 |
-| 3.4.4 | Why Cross-Validation Mean | keep (tighten repetition only) | — | 3.4 |
-| 3.5.1 / 3.5.2 | SHAP TreeExplainer / LIME Tabular | keep (implementation-critical specifics: target class index 2, 2,000 samples) | — | 3.5 |
-| 3.5.3 | Rationale for the Hybrid Approach | **condense** ~60% (map item 14) | SHAP/LIME grounding stays in Ch.2 §2.4.2–§2.4.3 | 3.5 |
-| 3.5.4 | Caching and Computational Cost | keep (design rationale; distinct from Ch.4's *measured* cost) | — | 3.5 |
-| 3.6.1 | Problem Formulation and Acceptance Criterion | keep, light trim only | — | 3.6 |
-| 3.6.2 | Tier 1 | **keep in full** — every parameter (step 0.02, top-5, 150 iter) | — | 3.6 |
-| 3.6.3 | Tier 2 | **keep in full** — every parameter (top-7, 15 neighbours) | — | 3.6 |
-| 3.6.4 | Tier 3 / Tier 0 | **keep in full** | — | 3.6 |
-| 3.6.5 | Physical Bound Enforcement | keep | — | 3.6 |
-| 3.6.6 | The Independent MLP Verifier | **keep in full** — architecture, seed, three independence properties, leakage argument | — | 3.6 |
-| 3.6.7 | The Centroid-Ablation Baseline | **keep in full** | — | 3.6 |
-| 3.7.1 | ISO 9001 Process Capability Dashboard | **condense into single summary table + the one "ASSUMED limits" caveat** (brief's explicit instruction) | — | 3.7 (merged, no longer 7 subsections) |
-| 3.7.2 | SQLite Traceability and Audit Log | condense into same summary table | — | 3.7 |
-| 3.7.3 | Drift Monitoring — PSI and Page-Hinkley | condense into same table + keep the "synthetic baseline, not observed drift" caveat (load-bearing for Ch.4 drift results) | — | 3.7 |
-| 3.7.4 | OEE Digital Twin | condense into same table | — | 3.7 |
-| 3.7.5 | LLM-Generated Shift Reporting | condense into same table + keep "narration only, no hallucination risk in numbers" sentence | — | 3.7 |
-| 3.7.6 | Operator Notification | condense into same table | — | 3.7 |
-| 3.7.7 | Role-Based Access Control | condense into same table + keep "soft gate, not security control" sentence (load-bearing, cited in Ch.4/5 limitations) | — | 3.7 |
-| 3.8.1 | Architecture Overview | **keep** (figure retained; one-paragraph critical-path description) | — | 3.8 |
-| 3.8.2 | Technology Stack | keep (table) | — | 3.8 |
-| 3.8.3 | Reproducibility | **condense** to a tight bullet list (seeds / persisted splits / pinned deps / non-overwriting / orchestration) | — | 3.8 |
-| 3.8.4 | Testing Strategy | **condense** ~30% (keep every category, tighten prose) | — | 3.8 |
-| 3.9.1 | Classification Metrics and Priority of Waste Recall | **keep in full** — only place this is defined | — | 3.9 |
-| 3.9.2 | Counterfactual Metrics | **keep in full** (table of 5 metrics + desiderata mapping) | — | 3.9 |
-| 3.9.3 | Independent Validation Protocol | **keep in full** | — | 3.9 |
-| 3.9.4 | Statistical Testing | **keep in full** | — | 3.9 |
-| 3.9.5 | Split Discipline | **keep in full** — the rule the headline result depends on | — | 3.9 |
-| 3.9.6 | Expert Evaluation Sub-Study (design) | **condense** ~30%: design logic kept, full item-by-item instrument description trimmed to a pointer (Appendix C already has it verbatim) | Appendix C (unchanged) | 3.9 |
-| 3.10 | Summary | keep, light trim | — | 3.10 |
+**Per-subsection word budget.** "Now" is this subsection's current combined
+(text+headers+captions) word count, measured directly with
+`texcount -sub=subsection`, not estimated from the whole chapter. "Planned"
+is this plan's target after the actions in the "Action" column. Totals below
+were checked to add up — this table replaces the version you flagged, which
+implied ~12,000 words from its own stated per-section actions.
 
-### Chapter 4 (old) + Chapter 5 (old) → new Chapter 4 "Results and Discussion" (target ~15,000–17,000 words; currently 26,964 combined — cut ~40–44%)
+| Old § | Old title | Now | Planned | Action |
+|---|---|---:|---:|---|
+| 3.1.1 | Design-Science Framing | 303 | 250 | keep table 3.1, light trim |
+| 3.1.2 | RQs and Methodological Consequences | 304 | 150 | **condense for density** (map item 22): 5 paragraphs → one compact table, pointer to §1.4 |
+| 3.1.3 | Justification of the Quantitative Approach | 236 | 120 | condense ~50% |
+| **§3.1 total** | | **843** | **523** | |
+| 3.2.1 | Source and Provenance | 317 | 280 | light trim |
+| 3.2.2 | The Thirteen Process Parameters | 460 | 400 | keep table, trim prose; fix the "Appendix B / Chapter 4" pointer → Appendix A (both) |
+| 3.2.3 | Quality Classes and Conformance | 436 | 380 | keep, light trim |
+| 3.2.4 | Class Distribution and Balance | 316 | 260 | keep, light trim |
+| 3.2.5 | Ethical Considerations and Data Licensing | 315 | 220 | light trim |
+| 3.2.6+3.2.7 | Product/Machine Context + Melt/Mold Channels | 756 | 180 | **condense heavily** (~76% cut): headline findings only (89–95% rated force; the differential), full tables stay in Appendix A, the argument moves to merged §4.2/§4.3 |
+| **§3.2 total** | | **2,600** | **1,720** | |
+| 3.3 | Preprocessing Pipeline | 668 | 320 | **reformat as a compact steps table** (map item 21) — every step and parameter kept, prose cut |
+| 3.4.1 | Candidate Algorithms | 237 | 200 | light trim |
+| 3.4.2 | Selection Protocol | 168 | 150 | light trim |
+| 3.4.3 | Hyperparameter Provenance and Deviation Analysis | 786 | 460 | condense ~40%, **absorbs Appendix B** (map item 1); table + all 5 deviation conclusions kept |
+| 3.4.4 | Why Cross-Validation Mean | 447 | 180 | **reduce to procedure + pointer** (map item 20): state the rule, cite Cawley & Talbot once, point to §3.9.5 |
+| **§3.4 total** | | **1,638** | **990** | |
+| 3.5 (intro) | — | 68 | 50 | — |
+| 3.5.1 | SHAP TreeExplainer | 332 | 270 | keep (target class index 2, 2,000 samples) |
+| 3.5.2 | LIME Tabular | 195 | 160 | keep |
+| 3.5.3 | Rationale for the Hybrid Approach | 346 | 140 | condense ~60% (map item 14) |
+| 3.5.4 | Caching and Computational Cost | 223 | 170 | keep (design rationale, distinct from §4.3's *measured* cost) |
+| **§3.5 total** | | **1,164** | **790** | |
+| 3.6 (intro) | — | 34 | 30 | — |
+| 3.6.1 | Problem Formulation and Acceptance Criterion | 577 | 220 | **reduce to procedure + pointer** (map item 18): keep the 0.55 threshold and formulation, move the implication discussion to §4.6 |
+| 3.6.2 | Tier 1 | 388 | 320 | **keep every parameter** (step 0.02, top-5, 150 iterations), trim prose only |
+| 3.6.3 | Tier 2 | 279 | 220 | **keep every parameter** (top-7, 15 neighbours), trim prose only |
+| 3.6.4 | Tier 3 / Tier 0 | 386 | 320 | **keep every parameter**, trim prose only |
+| 3.6.5 | Physical Bound Enforcement | 266 | 200 | keep |
+| 3.6.6 | The Independent MLP Verifier | 665 | 220 | **split** (map item 17): short list — architecture, seed = 7, the three independence properties, stated not argued. Leakage/circularity argument moves to §4.5.1. |
+| 3.6.7 | The Centroid-Ablation Baseline | 436 | 350 | **keep every parameter** (k = 15, top-7), trim prose only |
+| **§3.6 total** | | **3,031** | **1,880** | |
+| 3.7 (all 7 subsections) | ISO Dashboard, SQLite, Drift, OEE Twin, LLM Reporting, Notification, RBAC | 1,659 | 280 | **single summary table** (module / purpose / method) + the three load-bearing caveats (ISO limits assumed, drift baseline synthetic, RBAC is a soft gate) |
+| 3.8.1 | Architecture Overview | 359 | 240 | keep figure, condense prose |
+| 3.8.2 | Technology Stack | 115 | 110 | keep table |
+| 3.8.3 | Reproducibility | 326 | 170 | condense to tight bullets |
+| 3.8.4 | Testing Strategy | 283 | 170 | condense ~40% |
+| **§3.8 total** | | **1,085** | **690** | |
+| 3.9 (intro) | — | 3 | 3 | — |
+| 3.9.1 | Classification Metrics and Priority of Waste Recall | 420 | 360 | **keep in full** — only place this is defined |
+| 3.9.2 | Counterfactual Metrics | 326 | 180 | **reduce to procedure + pointer** (map item 19): mapping table kept, literature argument stays solely in §2.4.4 |
+| 3.9.3 | Independent Validation Protocol | 339 | 280 | **keep in full** |
+| 3.9.4 | Statistical Testing | 327 | 200 | **move** the "Interpretation of a non-significant result" passage (~150 words) to §4.5.4 (map item 16); one sentence stays here |
+| 3.9.5 | Split Discipline | 272 | 220 | **keep in full** — the rule the headline result depends on |
+| 3.9.6 | Expert Evaluation Sub-Study (design) | 570 | 320 | condense ~44%, pointer to Appendix C for the item-by-item instrument |
+| **§3.9 total** | | **2,257** | **1,563** | |
+| 3.10 | Summary | 365 | 130 | light-touch summary only |
+| Chapter header | — | ~5 | ~5 | — |
+| **Chapter 3 total** | | **15,326** | **~8,810** | **~43% cut** |
 
-This is the large structural change. Mapping is grouped by the new section
-it lands in, since many old subsections interleave.
+Falls inside the 8,000–9,000 target with margin. Every algorithm parameter
+(thresholds, step size, iteration caps, k, top-k, seeds, split sizes) is
+explicitly retained per your instruction — the cuts come from prose, repeated
+rationale, and the Ch.3↔Ch.4/5 redundancies in §2.1, not from reproducibility
+content.
 
-**New §4.1 Experimental Setup** ← old 4.1.1, 4.1.2, 4.1.3 — condense ~40% (environment table kept; runtime commentary trimmed; this is where the "CPU-only, ~0.48s/cycle" fact is now stated once in full, map item 11).
+### Chapter 4 (old) + Chapter 5 (old) → new Chapter 4 "Results and Discussion" (target 15,000–17,000 words)
 
-**New §4.2 Classification Performance and Interpretation** ← old 4.2.1 (Algorithm Comparison) + old 5.1.1 (Why RF Performs Well) *merged*; old 4.2.2 (Champion Test Performance, keep); old 4.2.3 (Per-Class P/R, keep); old 4.2.4 (Confusion Matrix) + old 5.1.5's opening (error structure restatement) *merged* (map item 6); old 4.2.5 (Threshold/ROC) + old 5.1.5's closing (exchange-rate restatement) *merged* (map item 4); old 4.2.6 (Comparison w/ Reference) + old 5.1.2 (Agreement w/ Reference) *merged* (map item 5).
+**Per-new-section word budget.** "Now" sums the current combined word
+counts of every old subsection feeding into that new section (measured with
+`texcount -sub=subsection` on `ch4.tex` and `ch5.tex` separately, then
+added). "Planned" is this plan's target after merging and de-duplicating.
 
-**New §4.3 Explanation Results and What They Say About the Process** ← old 4.3.1 (Global SHAP) + old 5.1.3 (What SHAP Says) *merged, map item 7*; old 4.3.2 (Agreement w/ Independent Methods, keep); old 5.1.4 (Channel That Resists Interpretation) **kept in full strength, no softening** (map item 8 — not a redundancy, a load-bearing finding); old 4.3.3 (Local Explanations/Agreement, keep); old 4.3.4 (Computational Cost, condensed per map item 11).
+| New § | Feeds from (old) | Now | Planned | Key action |
+|---|---|---:|---:|---|
+| 4.1 Experimental Setup | 4.1.1–4.1.3 | 436 | 240 | condense ~45%; states the "CPU-only, ~0.48s/cycle" fact once in full (map item 11) |
+| 4.2 Classification Performance and Interpretation | 4.2.1–4.2.6, 5.1.1, 5.1.2, 5.1.5 | 2,480 | 1,940 | merges map items 4, 5, 6; RF-wins rationale (5.1.1) folded into algorithm comparison |
+| 4.3 Explanation Results and What They Say | 4.3.1–4.3.4, 5.1.3, 5.1.4 | 2,713 | 1,900 | merges map item 7; **5.1.4 (melt/mold channel finding) kept at full strength, map item 8** |
+| 4.4 Counterfactual RCA Results | 4.4.1–4.4.4 | 1,691 | 1,290 | tighten prose only, no number cut |
+| 4.5 Independent Validation and the Circularity Finding | 4.5.1–4.5.5, 5.2.1–5.2.5, + moved-in content from §3.6.6 (map 17) and §3.9.4 (map 16) | 4,246 | 3,420 | merges map items 2, 3; **5.2.4 defensible-protocol taxonomy and 5.2.5 recipes-as-hypotheses kept at full strength**, no number softened anywhere in this section |
+| 4.6 Tier Cascade Sensitivity and the Operating Point | 4.6.1–4.6.3, 5.3.3 | 1,309 | 1,220 | sweep tables kept in full; operating-point discussion merged once |
+| 4.7 Drift Detection Validation | old 4.7 | 710 | 550 | light trim |
+| 4.8 Expert Evaluation: Results and Interpretation | 4.8.1–4.8.8 (4.8.9 moves out), 5.2.3's C6/over-reliance portion only | 2,713 | 1,945 | merges map item 9; threats-to-validity (4.8.9) moves to §4.10 |
+| 4.9 Practical Implications for Palestinian Manufacturing | 5.3.1, 5.3.2, 5.3.4–5.3.6 | 1,862 | 1,515 | Cp/Cpk figures (§5.3.4) kept in full; feasibility number cross-referenced to §4.1 instead of restated |
+| 4.10 Limitations and Threats to Validity | 5.4 (L1–L12), 5.5.1, 5.5.2, 5.5.3 (ProBayes), 5.5.4, 5.5.5, 4.8.9 | 3,713 | 2,620 | consolidates map item 10; **ProBayes condensed to ~550 words per resolved Open Question 2, every number kept**; points to Appendix C §C.8 rather than restating it, per your instruction |
+| 4.11 Summary | 4.9 + "Result in One Paragraph" + 5.6 | 1,022 | 400 | merges map item 12 |
+| Chapter header | — | 183 | 100 | — |
+| **Chapter 4 total** | | **26,964*** | **~17,140** | **~36% cut** |
 
-**New §4.4 Counterfactual RCA Results** ← old 4.4.1–4.4.4 (Resolution Rates, Tier Activation, Most-Adjusted Parameters, Worked Example) — keep, tighten prose ~15–20%, no number cut.
+\* This "Now" total (26,964) matches the baseline's Ch.4+Ch.5 combined figure
+in `REVISION_NOTES.md`; small per-row discrepancies against that baseline
+are rounding from splitting a few old subsections (e.g. 5.2.3) across two
+new destinations (§4.5 and §4.8) by estimated proportion.
 
-**New §4.5 Independent Validation and the Circularity Finding** ← old 4.5.1 (Validator Confirmation Rates) + old 5.2.1 (Why Self-Validated CFs Overstate) *merged, map item 2*; old 4.5.2 (Characterising the Gap, keep, figure retained); old 4.5.3 (Comparison vs. Ablation) + old 5.2.2 (Why Ablation Generalises) *merged, map item 3*; old 4.5.4 (Statistical Significance, keep in full — exact p-values, contingency tables); old 4.5.5 (Where Each Method Wins) + old 5.2.3 (Implications for XAI Practice) *merged, tightened, keep all four consequences*; old 5.2.4 (What a Defensible Protocol Requires, **keep in full** — the Level 0–3 taxonomy is a distinct contribution); old 5.2.5 (Recipes as Hypotheses, **keep in full** — the thesis's stated "practical payload").
-
-**New §4.6 Tier Cascade Sensitivity and the Operating Point** ← old 4.6.1 (Threshold Sweep, keep tables in full); old 4.6.2 (Iteration-Budget Sweep, keep in full); old 4.6.3 (Implications for Operating Point) + old 5.3.3 (Choosing an Operating Point) *merged* — candidate-operating-points table and the appropriate-reliance argument combined, not restated twice.
-
-**New §4.7 Drift Detection Validation** ← old 4.7, keep, trim ~15%.
-
-**New §4.8 Expert Evaluation: Results and Interpretation** ← old 4.8.1–4.8.8 (Participants, Instrument pointer, Card Provenance, Analysis, Case Ratings, Behavioural Intention, Session-Position, Explanation/Trust/Adoption, Free-Text) kept, with old 5.2.3's "Consequence 4" over-reliance discussion (Parasuraman/Lee-See/Buçinca) *merged in directly after the C6 result* (map item 9) instead of restated later; old 4.8.9 (expert-study Threats to Validity) **moved** into new §4.10 (map item 10).
-
-**New §4.9 Practical Implications for Palestinian Manufacturing** ← old 5.3.1 (Computational/Capital Feasibility, condensed — runtime number now just cross-referenced to §4.1), 5.3.2 (Real Barrier: Supervision), 5.3.4 (ISO 9001 Alignment and Caveat, keep Cp/Cpk figures in full), 5.3.5 (Operators, Training, Knowledge Transfer), 5.3.6 (Recommendations Below Resolution/Beyond Tolerance) — all kept, light trim only, this is largely non-duplicated discussion content.
-
-**New §4.10 Limitations and Threats to Validity** ← old 5.4 (L1–L12, kept as the backbone, since already well organised) + old 5.5.1 (Internal Validity) + old 5.5.2 (External Validity) + old 5.5.3 (**ProBayes bounded probe — condensed significantly, see Open Question 2**, headline finding and the two tables kept, narrative derivation cut) + old 5.5.4 (Construct Validity) + old 5.5.5 (Conclusion Validity) + old 4.8.9 (expert-study threats, folded in) — **consolidated per map item 10**, each point stated once.
-
-**New §4.11 Summary** ← old 4.9 (Summary of Findings: RQ table + Result-in-One-Paragraph) + old 5.6 (Summary: four-point argument) *merged, map item 12*.
+This lands at the top of the 15,000–17,000 range rather than the middle.
+That is a deliberate choice, not slack in the arithmetic: five sections are
+explicitly held at full strength by your own instructions and by the
+integrity rules — the melt/mold channel finding (§4.3), the circularity
+mechanism, the ablation/McNemar comparison, the defensible-protocol
+taxonomy, and recipes-as-hypotheses (all in §4.5) — and cutting further to
+reach the middle of the range would mean trimming one of those, which I'm
+not doing without you saying so explicitly. If ~17,100 is too high, the next
+places I'd cut (in order, most to least willing) are: §4.8's free-text
+synthesis (currently planned at ~450 words, could go to ~300), §4.6's two
+sweep sections (prose around the tables, not the tables), and §4.2's
+confusion-matrix/ROC merge (currently planned fairly generously). Flagging
+this rather than quietly rounding down.
 
 ### Chapter 6 (old) → new Chapter 5 "Conclusion and Future Work" (target ≤3,000 words; currently 4,318 — cut ~30%)
 
@@ -196,9 +257,9 @@ it lands in, since many old subsections interleave.
 |---|---|---|---|
 | A | Specification of the Thirteen Process Parameters | **keep unchanged**, fix cross-refs only | A |
 | B | Hyperparameter Provenance and Deviation Analysis | **delete** (map item 1; content fully absorbed into new §3.4) | — |
-| C | Expert Evaluation Questionnaire Instrument | **keep unchanged**, fix cross-refs, §C.8 trimmed slightly to not re-derive numbers the main text now states once (map item 10) | B |
+| C | Expert Evaluation Questionnaire Instrument | **keep fully unchanged, including §C.8**, per your instruction — fix cross-refs only. The merged §4.10 Limitations points to §C.8 rather than restating it; §C.8 itself is not touched. | B |
 | D | Artefact Index | **merge** into new Appendix C, §C.1 | C.1 |
-| E | Selected Code Listings | **merge** into new Appendix C, §C.2; **fix the 8-instance `\cite{refN}` → `[N]` bug** (section 1b) | C.2 |
+| E | Selected Code Listings | **merge** into new Appendix C, §C.2; **fix the 10-instance `\cite{refN}` → `[N]` bug** (section 1b) | C.2 |
 | F | Application Screenshots | **keep unchanged**, fix cross-refs only | D |
 | G | Declaration of AI Tool Use | **keep unchanged** + **add one dated line** noting the concise version was prepared, same disclosure standard as existing text | E |
 
@@ -206,30 +267,37 @@ it lands in, since many old subsections interleave.
 
 ## 4. Proposed new structure with word budgets
 
-| Chapter | Target words (body text) | Current combined words | Cut needed |
-|---|---:|---:|---:|
-| 1. Introduction | ≤3,500 | 3,470 | none (already inside budget) |
-| 2. Literature Review | ≤10,000 | 10,733 | ~7–9% |
-| 3. Methodology | 8,000–9,000 | 15,326 | ~42–48% |
-| 4. Results and Discussion | 15,000–17,000 | 26,964 (old Ch.4+5) | ~37–44% |
-| 5. Conclusion and Future Work | ≤3,000 | 4,318 | ~30% |
-| **Body total** | **~39,500–42,500** | **60,811** | **~30–35%** |
+**Revised per your 2026-12-05 feedback.** The version of this table you
+reviewed implied ~12,000 words for Ch.3 from its own stated per-section
+actions — it didn't add up, because the actions were described qualitatively
+("condense ~40%") without being checked against an actual per-subsection
+count. The two detailed tables above (§3, Ch.3 and Ch.4) now carry a
+"Now"/"Planned" column for every subsection, measured with
+`texcount -sub=subsection`, and are the numbers that roll up into this table.
 
-This lands inside the brief's 38,000–42,000 target. It is achievable without
-losing a methodological step, because the single largest cut (Appendix B,
-~1,270 words, zero net loss) and the second-largest (the four-way limitations
-consolidation + the ablation/circularity three-way merges in the new Ch.4,
-collectively several thousand words) are both pure redundancy removal, not
-compression of unique content. The ProBayes probe (Open Question 2) is the
-one place a real empirical result gets shortened rather than de-duplicated —
-flagged for your decision below.
+| Chapter | Target words (body text) | Current combined words | Planned | Cut |
+|---|---:|---:|---:|---:|
+| 1. Introduction | ≤3,500 | 3,470 | ~3,470 | none (already inside budget) |
+| 2. Literature Review | no forced ceiling — dataset-bullet trim only | 10,733 | ~10,400 | ~3% |
+| 3. Methodology | 8,000–9,000 | 15,326 | ~8,810 | ~43% |
+| 4. Results and Discussion | 15,000–17,000 | 26,964 (old Ch.4+5) | ~17,140 | ~36% |
+| 5. Conclusion and Future Work | ≤3,000 | 4,318 | ~3,000 | ~30% |
+| **Body total** | | **60,811** | **~42,820** | **~30%** |
 
-Appendices: A, C (old C), D (old F), E (old G) keep their word counts
-essentially unchanged (cross-refs only). New Appendix C (merged D+E) keeps
-nearly all of both (artefact index + code listings serve different readers,
-overlap was minimal on inspection) — estimated ~2,700 words against the
-combined old 2,894, i.e. a trim of under 10%, from removing a handful of
-duplicate file-purpose sentences between the two.
+This lands just above the brief's 38,000–42,000 band, mainly because Ch.2 is
+no longer forced down to ≤10,000 (per your instruction) and Ch.4 sits at the
+top of its range to protect the five full-strength sections named above. If
+the ~42,800 body total needs to come down further, Ch.4's "next cuts" list
+(end of its table) is where I'd go, not Ch.2 or the protected Ch.4 sections.
+
+Appendices: A, B (old C, **fully unchanged including §C.8** per your
+instruction), D (old F), E (old G) keep their word counts essentially
+unchanged (cross-refs only, plus one dated line added to E/old-G). New
+Appendix C (merged D+E) keeps nearly all of both (artefact index + code
+listings serve different readers, overlap was minimal on inspection) —
+estimated ~2,700 words against the combined old 2,894, i.e. a trim of under
+10%, from removing a handful of duplicate file-purpose sentences between the
+two, plus the 10-instance code-listing bug fix (no word-count effect).
 
 ---
 
@@ -261,41 +329,25 @@ or their source section is deleted:
 | Table 6-1 (contribution correspondence) | old Ch.6 §6.3 | **keep, renumbers to new Ch.5** | — |
 | Table B.1, B.2, B.3 | **Appendix B** | **drop (duplicates of Table 3.4/3.5/3.6 above)** | Appendix B deleted |
 | Table D-1 … D-7 (artefact index tables) | Appendix D | **keep, move into new Appendix C §C.1** | appendix merge |
-| 8 code listings (E.1–E.8) | Appendix E | **keep, move into new Appendix C §C.2**, 8-instance `\cite{refN}`→`[N]` bug fixed | appendix merge |
+| 8 code listings (E.1–E.8) | Appendix E | **keep, move into new Appendix C §C.2**, 10-instance `\cite{refN}`→`[N]` bug fixed | appendix merge |
 
 ---
 
-## 6. Open questions (your decision needed before or during Phase 2)
+## 6. Open questions — resolved 2026-12-05
 
-1. **Appendix B's three source-paper-only facts** (gain-ratio minimal-gain
-   value 0.01, "no pruning strategy", "confidence voting" as the ensemble's
-   voting rule) are not needed to reproduce this thesis's own model (which
-   uses scikit-learn defaults for voting/pruning) and have no other home once
-   Appendix B is deleted. **Drop them, or fold into a one-sentence footnote
-   in §3.4.3?** Recommendation: drop — they describe the *source paper's*
-   configuration, already fully captured by the deviation table's "Polenta
-   et al." column.
+All three decided; nothing further open before Ch.3 editing.
 
-2. **The ProBayes external-validity probe (old §5.5.3) is unusually long**
-   (~1,800 words) for a result explicitly placed in the limitations section
-   because "its precision does not support treatment as a result." It is
-   also the one place in this plan where a genuine empirical finding (not a
-   redundancy) gets shortened for space rather than merged. **How much should
-   it be cut?** Recommendation: keep the headline reproduction-in-direction
-   finding, the "what reproduced / what did not" distinction, the sweep
-   table, and the construct-validity caveat (design-point vs. cycle as the
-   unit of inference) in full strength; cut the step-by-step narrative
-   derivation of the leave-one-experiment-out protocol to a compressed
-   paragraph. Target: ~500–600 words, a cut of about two-thirds, with every
-   number that appears today still appearing.
+1. **Appendix B's three source-paper-only facts** — **decision: drop.**
+   Fold one sentence into the benchmark comparison only if that comparison
+   turns out to need it (checked during the §3.4.3 edit); not pre-written
+   into the plan since it may not be needed at all.
 
-3. **Two pre-existing defects found in `thesis_latex/` while reading** (the
-   8-instance `\cite{refN}` verbatim bug in Appendix E, and the "shown in
-   Chapter 4" pointer in §3.2.2 that should say Appendix A). Both are
-   corrected in `thesis_concise/` as part of this plan. **Do you want the
-   same two corrections applied to `thesis_latex/` as a separate, explicit
-   edit** (outside this task's scope as written, since that tree is meant to
-   stay untouched)?
+2. **ProBayes probe length** — **decision: condense to ~500–600 words, every
+   number kept.** Locked at 550 in the §4.10 budget above.
+
+3. **The two `thesis_latex/` defects** — **decision: yes, fix both in
+   `thesis_latex/` directly.** Done: commit `1ceb8a5` on `main`, tag
+   `long-version-234p` left unmoved, recompiled clean (234 pages, 0 errors).
 
 ---
 

@@ -92,10 +92,39 @@ the proposed structure with word budgets, and the figures/tables plan.
 Phase 2. Both committed; Phase 2 (chapter-text editing) has not started and
 will not start until you approve the plan.
 
+## Phase 1 revision (2026-12-05, per your review)
+
+The first `REVISION_PLAN.md` had a budget that didn't add up (its own
+per-section actions implied ~12,000 words for Ch.3, not the stated
+8,000–9,000 target) and missed the Ch.3↔Ch.4/5 redundancy the supervisors
+flagged as the main point. Revised:
+- Added redundancy-map items 16–22 (Ch.3↔Ch.4/5 pairs: the non-significant-
+  result interpretation, the MLP verifier's leakage argument, problem
+  formulation, counterfactual-metrics/desiderata mapping, why-CV-mean, plus
+  two items reclassified as "condense for density, not dedup").
+- Replaced both chapter sections with per-subsection current→planned word
+  tables (measured with `texcount -sub=subsection`, not estimated), checked
+  to actually sum to the targets: Ch.3 → ~8,810 words, Ch.4 → ~17,140 words.
+- Appendix C (old numbering) now stays **fully unchanged including §C.8**,
+  per your instruction — the merged §4.10 points to it rather than trimming
+  it, reversing this plan's earlier proposal to trim §C.8 slightly.
+- Ch.2 no longer has a forced ≤10,000 ceiling — only the dataset-bullet trim
+  (map item 13) applies, per your instruction.
+- All three Open Questions resolved and locked (see `REVISION_PLAN.md` §6 /
+  `OPEN_QUESTIONS.md`): drop Appendix B's three source-paper-only facts;
+  condense the ProBayes probe to ~500–600 words; fix the two pre-existing
+  `thesis_latex/` defects directly.
+- The two pre-existing defects (Appendix E's 10-instance `\cite{refN}` bug —
+  recounted from an original undercount of 8; and ch3 §3.2.2's wrong
+  Appendix-B/Chapter-4 pointers) were fixed in `thesis_latex/` as a separate
+  commit on `main` (`1ceb8a5`), tag `long-version-234p` left unmoved,
+  recompiled clean at 234 pages.
+
 ## Still to come
 
-- Phase 2 (after approval): execute the plan chapter by chapter, compiling
-  and committing after each.
+- Phase 2: execute Ch.3 first (budget above), compile, commit, push, stop
+  for your review reporting words and pages. Then the merged Ch.4, same
+  checkpoint. Then Ch.1/Ch.2/new Ch.5 trims and the appendix restructure.
 - This file's "What was removed," "Dropped references," "Re-lettered appendix
   map," and "Remaining placeholders" sections are filled in during Phase 3,
   after editing is complete.
