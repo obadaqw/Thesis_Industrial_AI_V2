@@ -189,13 +189,86 @@ Cross-reference check across the whole body after this commit: 432 hard-coded
 references remain (was 593), all in chapters/appendices not yet edited —
 expected, and tracked at every future checkpoint.
 
+## Phase 2 — citation and reference-check fixes (2026-12-05)
+
+The Ch.3 condensing pass had dropped citation [85] (E. S. Page, 1954, the
+Page-Hinkley test's own source) from the drift-monitoring summary-table row
+in `ch3.tex` §3.7, leaving it uncited in the body. Restored. Added
+`check_uncited_refs.sh`, parallel to `check_crossrefs.sh`: scans every
+`\bibitem{refN}` in `references.tex` against the body and fails if any has
+zero citations remaining (99 references total; 0 uncited after the fix).
+Rule going forward, per instruction: no entry is ever removed from
+`references.tex`.
+
+## Phase 2 — Chapter 4 merge (2026-12-05)
+
+Merged old `ch4.tex` (Results and Evaluation) and `ch5.tex` (Discussion)
+into one new `chapters/ch4.tex`, "Results and Discussion", per the budget in
+`REVISION_PLAN.md`. Old `ch5.tex` deleted; old `ch6.tex` renamed to
+`ch5.tex` (LaTeX's automatic chapter numbering absorbs the shift — no label
+changes needed for chapters not yet converted). `main.tex`'s include list
+updated to match.
+
+Content moved out of Ch.3 for Ch.4 to carry, retrieved verbatim from
+`thesis_latex/chapters/ch3.tex` at tag `long-version-234p` and integrated:
+
+| Moved from Ch.3 | New location in Ch.4 |
+|---|---|
+| §3.6.1's "why a margin above 0.5" implication discussion (the threshold is a designed, swept parameter) | §4.6 "Tier Cascade Sensitivity", opening paragraph, directly motivating the threshold sweep |
+| §3.6.6's verifier leakage argument and "what the verifier does and does not establish" | §4.5.1 "Validator Confirmation Rates", the independence/leakage paragraph immediately following the circularity mechanism |
+| §3.9.4's "Interpretation of a non-significant result" | §4.5.4 "Statistical Significance", the paragraph beginning "This was prepared for in advance" |
+
+Every pre-existing label from old `ch4.tex`/`ch5.tex` that other chapters
+(chiefly the already-converted `ch3.tex`) reference by name was preserved
+at its new location rather than dropped — found by grepping `ch3.tex` for
+every `\ref{}` target and cross-checking against both old files' label
+lists before deleting `ch5.tex`. Four were missed on the first compile
+(`what-the-shap-attributions-say-about-the-process`,
+`why-the-ablation-comparison-generalises-the-finding`,
+`implications-for-xai-practice-in-manufacturing`, and one label
+(`why-self-validated-counterfactuals-overstate-resolution`) the merged
+prose itself came to depend on) and surfaced immediately as "undefined
+reference" warnings on the first full compile — each was added back as an
+inline anchor at the paragraph now carrying that content, and a second
+compile confirmed zero undefined references. The `threats-to-validity`
+section-level label (merged into the combined Limitations section) needed
+the same fix, added as an unnumbered `\subsection*` anchor.
+
+**Results:** `ch4.tex` word count 19,229 combined (text 17,786 + headers 222
++ captions 1,221) — above the ~17,190 projected in the revised budget table.
+The overage is concentrated in sections carrying protected content
+(Independent Validation and the Circularity Finding alone is ~4,000 words,
+against a 3,650 projection) plus three sections (Classification Performance,
+Explanation Results, Tier Cascade Sensitivity) where the per-subsection
+projection was simply too tight given the tabular/numeric content each
+genuinely requires — a projection miss on these three, not scope creep in
+the protected sections. One real cut was made to bring the total down
+partway: the closing Summary section, which had drifted to 912 words against
+a 400-word target by re-arguing points the chapter had already made in full,
+was tightened to a single paragraph restating only the RQ table and the
+one-paragraph result, at no loss of content since every point it used to
+re-argue is stated in full earlier in the same chapter. `check_crossrefs.sh
+ch4.tex`: 0 remaining (every hard-coded reference drawn from either old
+file, or introduced by the merge itself, converted). Whole-document
+compile: 0 errors, 0 undefined/multiply-defined references. **Page count:
+208** (was 223 after Ch.3 alone, 234 at the Phase-0 baseline).
+
+Cross-reference check across the whole body: 162 hard-coded references
+remain (was 432 before this checkpoint, 593 at Ch.3's checkpoint), all in
+`ch1.tex`, `ch2.tex`, `ch5.tex` (old `ch6.tex`), and the appendices — not yet
+edited, tracked at every future checkpoint. Uncited-reference check: 0 of 99.
+
 ## Still to come
 
-- Phase 2: the merged Chapter 4 next, same checkpoint (compile, commit, push,
-  report words/pages and the cross-reference count). Then Ch.1/Ch.2/new Ch.5
-  trims and the appendix restructure (which will also convert Appendix D/E's
-  references and fix the identical `\cite{refN}` bug already fixed in
-  `thesis_latex/` for this tree's copy of `appendices/appE.tex`).
+- Phase 2: Ch.1/Ch.2/new Ch.5 trims next, then the appendix restructure
+  (which will also convert Appendix D/E's references and fix the identical
+  `\cite{refN}` bug already fixed in `thesis_latex/` for this tree's copy of
+  `appendices/appE.tex`).
+- Merge `main` into `concise-version` before Phase 3, per instruction, so the
+  Phase-3 diff against `thesis_latex/` is against `main` (which carries fix
+  `1ceb8a5`) rather than showing that commit as a spurious difference.
+- Overfull-hbox cleanup (deferred to Phase 3 per instruction, using `xurl`
+  and `\path{}` for long file paths — not exempted by being pre-existing).
 - This file's "What was removed," "Dropped references," "Re-lettered appendix
   map," and "Remaining placeholders" sections are filled in during Phase 3,
   after editing is complete.
