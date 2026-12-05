@@ -27,25 +27,35 @@
 %  numeric value added here.
 % ============================================================
 \documentclass[12pt]{article}
-\usepackage[paperwidth=8.5in,paperheight=11in,margin=1in]{geometry}
-% Letter page size to match the ORIGINAL abstract_ar.pdf this replaces
-% (the main thesis is A4, but \includepdf scales the embedded page to fit
-% automatically, exactly as it already did before this rebuild).
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,right=2.5cm,left=3.5cm]{geometry}
+% A4 with the thesis's own PPU margins, so \includepdf embeds the page at
+% 1:1 and the thesis's bottom-centre page number falls in the empty margin.
+\usepackage{setspace}
+\setstretch{1.25}  % 1.5 is specified for the English abstract; this keeps the Arabic on one page
 
 \usepackage{fontspec}
 \usepackage{polyglossia}
 \setdefaultlanguage{arabic}
 \setotherlanguage{english}
-\newfontfamily\arabicfont[Script=Arabic,Scale=1.05]{Amiri}
+\newfontfamily\arabicfont[Script=Arabic,Scale=1.0]{Amiri}
 
 \usepackage{xcolor}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{1em}
+\setlength{\parskip}{0.4em}
 
 \begin{document}
 
-{\Huge\bfseries\raggedleft الملخص\par}
+% PPU template: Arabic title, Arabic name, then the heading ملخص.
+% The Arabic title is a translation prepared for this version; the author
+% should confirm the wording before submission.
+\begin{center}
+{\fontsize{16}{26}\selectfont\bfseries الذكاء الاصطناعي القابل للتفسير لضبط الجودة وتحليل الأسباب الجذرية في آلات الحقن البلاستيكي\par}
+\vspace{0.6em}
+{\fontsize{14}{22}\selectfont إعداد: عبادة كمال القواسمه\par}
+\vspace{1em}
+{\fontsize{16}{26}\selectfont\bfseries ملخص\par}
+\end{center}
 \vspace{1.5em}
 
 \begin{Arabic}

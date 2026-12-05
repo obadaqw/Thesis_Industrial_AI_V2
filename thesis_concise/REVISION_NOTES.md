@@ -607,3 +607,194 @@ this round and has not been done.
 
 No further chapter edits are planned unless the user asks for a third pass
 to close the remaining word-count gap.
+
+## Phase 3c — undefined reference, PPU template, Ch.3 third pass, overfull boxes (2026-12-05)
+
+**Correction to Phase 2d.** The Phase 2d report of "0 undefined references"
+was wrong. That build reused stale `.aux` content still holding the label
+`what-the-shap-attributions-say-about-the-process`; a build from a fully
+wiped state printed "??" at ch3.tex:297, ch4.tex:752 and ch4.tex:1583. All
+three now point at `global-shap-feature-importance`. The "??" in the merged
+appendix's opening paragraph described in Phase 2d was most likely the same
+stale-aux effect, not a LaTeX bug specific to appendices. From now on every
+build uses `build_clean.sh`: delete all .aux/.toc/.lof/.lot/.out, three
+XeLaTeX passes, then grep the log for "undefined" (and report errors,
+multiply-defined labels, overfull boxes > 10 pt and the page count).
+
+**PPU template (§6 of the brief), applied.**
+- Front matter in template order: title page → approval page → English
+  abstract → Arabic abstract → declaration → statement of permission to use
+  → dedication → acknowledgement → list of abbreviations → list of figures →
+  list of tables → table of contents. New files: `frontmatter/approval.tex`,
+  `permission.tex`, `dedication.tex`. The title page counts as page i,
+  unnumbered; front matter runs i–xxi.
+- Title page in the four-area layout: (I) Palestine Polytechnic University /
+  Deanship of Graduate Studies and Scientific Research / Master Program of
+  Intelligent Systems, 12 pt; (II) title, 16 pt bold; (III) "By" and the
+  name, 14 pt; (IV) supervisor, co-supervisor, the template's degree
+  statement and `[Month, Year]`, 12 pt, at the bottom. No joint-program
+  content.
+- English abstract: thesis title and "by Obadah AlQawasema" above the heading
+  "ABSTRACT"; one paragraph of **350 words** (was 378 words of body text in
+  four paragraphs; the baseline's 391 is texcount including the keywords).
+  Every number in the old abstract is still there (checked by extracting the
+  number sets of both versions); the cuts are prose only. Nothing was
+  strengthened (e.g. "confirms 6.43%" was not changed to "confirms only").
+- Arabic abstract: rebuilt from `abstract_ar_source.tex` on A4 with the
+  thesis margins, now carrying the Arabic title, the Arabic name
+  (عبادة كمال القواسمه) and the heading ملخص, on one page at 1.25 line
+  stretch (the 1.5 rule is stated for the English abstract only). The Arabic
+  title is a new translation and is listed as a placeholder for review.
+- Body layout: A4; margins 2.5 cm with a 3.5 cm left binding margin; Times
+  New Roman 12 pt (TeX Gyre Termes fallback if not installed); 1.5 spacing,
+  single-spaced tables, captions and references; tables set in 11 pt.
+- Headings via `titlesec`: "CHAPTER n" / "APPENDIX X" on its own line, then
+  the title, centred, 14 pt bold, new page; sections and subsections 12 pt
+  bold; numbering depth limited to three levels (no `\subsubsection` exists
+  in the body).
+- ToC titled "Table of Contents", entries "CHAPTER n: Title" and
+  "APPENDIX X: Title" (`tocloft`); LoF and LoT each with a
+  "Figure | Description | Page" / "Table | Description | Page" header row.
+- Page numbers bottom centre; running headers removed.
+- Reference list headed "References" (was "Bibliography"). 84 entries had
+  Markdown `*italics*` left from conversion, printing literal asterisks;
+  converted to `\emph{}`. Two "FAT\*" venue names printed without their
+  asterisk; fixed.
+- Times New Roman lacks the "∈" glyph used once in ch4.tex; replaced with
+  math-mode `$\in$`. The log now reports no missing characters.
+
+**Stale references found and fixed in this phase.** In the front matter,
+outside the checker's old scope: "Appendix G" (declaration), "§4.8" and
+"Appendix C" (acknowledgement). Hard-coded table numbers left by pandoc, also
+outside the checker's patterns: 21 "Table N.M" references across ch2, ch3,
+ch4, appA, appD, appF and appG, plus one in a ch4 caption, now `\ref`.
+These had drifted: e.g. ch3's "Table 3.1b" renders as Table 3.2, and
+Appendix A's "Table 3.2" (the parameter table) renders as Table 3.3.
+`check_crossrefs.sh` now scans `frontmatter/` too and flags hard-coded
+"Table/Figure N.M". The eight screenshots in Appendix D (old F) had
+hand-typed "Figure D.N." paragraphs instead of captions, so they were
+missing from the List of Figures; they now use `\captionof{figure}` with the
+page name as the LoF entry. Their text is unchanged.
+
+**One wording fix in Ch.4.** Ch.4 was approved as-is, but its one-paragraph
+summary read "confirms 10.00%, indistinguishable from chance by McNemar".
+That says the 10.00% rate is indistinguishable from chance, which is not
+what the test shows. The long version says "a difference McNemar's exact
+test cannot distinguish from chance"; restored verbatim.
+
+**Ch.3 third pass.** 8,992 → **7,484** words against the §8.6 target of
+7,500, with every algorithm parameter kept. The per-section table is in
+`REVISION_PLAN.md` §8.6c. The chapter's number, citation and `\ref` sets
+were diffed against the committed version: nothing lost.
+
+**Overfull boxes: 286 over 10 pt → 0.** (A clean build of the Phase 2d
+state showed 286 over 10 pt and 402 in total; now 44 in total, the largest
+5.8 pt.) Steps:
+1. Appendix C's code listings use `fvextra`'s `Verbatim` with
+   `breaklines`, `breakanywhere` and `\footnotesize` (set once with
+   `\fvset`). The locally installed fancyvrb 5.0 (2026/12/01) is newer than
+   the LaTeX kernel (2025-11-01) and fails on its new tagged-PDF hooks
+   ("You can't use \relax after \the"), even in a minimal document. The
+   preamble resets those hooks to fancyvrb's own no-op defaults, which is
+   what fancyvrb does on a kernel without tagging support. This document
+   does not produce a tagged PDF, so nothing is lost; the shim is
+   documented in `preamble.tex` and can be deleted once the TeX
+   installation is updated.
+2. 223 identifier-like `\texttt{}` (file names, `key=value`, long class
+   names) → `\path{}`, so `xurl` can break them (`texttt_to_path.py`).
+   Captions, headings, figure environments and verbatim blocks were skipped.
+3. `\emergencystretch=3em` for prose lines.
+4. Column widths rebalanced by content in tables C.2–C.5, A.1, 4.4, 4.22,
+   4.23 and the RQ summary table 4.29 (the ~100 pt one); column padding
+   reduced to 3 pt in the three 8- and 9-column numeric tables (4.13, 4.22,
+   4.23); "Non-conformance" headers and "RandomForestClassifier" given
+   break points; three stacked headers in the ProBayes table; `\slash` in
+   three slash-compounds; the questionnaire tables' 0.08 + 0.92 linewidth
+   columns (12 pt over by construction) → 0.08 + 0.89.
+
+**Check results (clean build).** 0 errors; 0 undefined references; 0
+multiply-defined labels; 0 overfull boxes > 10 pt; **189 pages**.
+`check_crossrefs.sh`: 0 (scope now includes front matter and Table/Figure
+numbers). `check_uncited_refs.sh`: 0 of 99 uncited.
+`check_dropped_numbers.sh`: 10 candidates. The 7 triaged earlier, plus 3
+that are markup, not data: `4.21` and `4.23` (the typed "Tables 4.21 and
+4.23" now a `\ref`) and `0.92` (the questionnaire column width, now 0.89).
+`thesis_latex/`: untouched on this branch (`git status -- thesis_latex/`
+clean).
+
+## Final state against the baseline
+
+| | Long version | Concise version | Change |
+|---|---:|---:|---:|
+| PDF pages (each in its own layout) | 234 | 189 | −45 |
+| PDF pages at the long version's layout (single spacing, its margins and font) | 234 | 172 | −62 (−26%) |
+| Body pages (Ch. 1 to the last body chapter) | 154 | 113 | −41 |
+| Ch. 1 Introduction | 3,470 | 2,893 | −17% |
+| Ch. 2 Literature Review | 10,733 | 6,686 | −38% |
+| Ch. 3 Methodology | 15,326 | 7,484 | −51% |
+| Ch. 4 Results and Discussion (old Ch. 4 + Ch. 5) | 26,964 | 13,359 | −50% |
+| Ch. 5 Conclusion and Future Work (old Ch. 6) | 4,318 | 3,469 | −20% |
+| **Body total** | **60,811** | **33,891** | **−44%** |
+| English abstract body (plain word count) | 378, in 4 paragraphs | 350, in 1 paragraph | |
+| References | 99 | 99 | none dropped |
+
+Words are `texcount -brief -1` text+headers+captions. The 1.5 spacing and
+PPU margins required by the template add pages, which is why the
+like-for-like row is given.
+
+## What was removed, and why
+
+Nothing that carries a result, a number, a claim or a limitation. Removed:
+- **Appendix B** (Hyperparameter Provenance and Deviation Analysis), per
+  supervisor note 5. Its content was already in §3.4.3 (the hyperparameter
+  table, the five deviations, the measured tree depth). Three facts about
+  the *source paper's* configuration only (gain-ratio minimal gain 0.01, no
+  pruning, confidence voting) were dropped with your approval
+  (`OPEN_QUESTIONS.md` item 1); none describes this thesis's model.
+- **Repeated passages** listed in the `REVISION_PLAN.md` §2 redundancy map:
+  evaluation design repeated as "experimental setup"; hyperparameter
+  provenance narrated twice; computational-cost text in both Ch.3 and Ch.4;
+  two threats-to-validity sections; three successive summaries ("Summary of
+  findings", the Ch.5 summary, the Ch.6 conclusions); the circularity
+  explanation given in Ch.3, Ch.4 and Ch.5; Ch.3 rationale that repeated the
+  literature review. Each now appears once, with pointers elsewhere.
+- **Results and interpretation in Ch.3**, which now appear only in Ch.4.
+- **Connective prose and signposting** throughout ("As discussed in…",
+  "stated in advance", restated framing), per the brief's editing rules.
+- **The ProBayes probe narrative** shortened to ~500–600 words, every
+  number kept (`OPEN_QUESTIONS.md` item 2).
+The section-by-section destination of every old section is the traceability
+matrix in `REVISION_PLAN.md` §3.
+
+## Dropped references
+
+None. All 99 references of the long version remain, each cited at least
+once, numbered in order of first citation.
+
+## Re-lettered appendix map
+
+| Long version | Concise version |
+|---|---|
+| A — Specification of the Thirteen Process Parameters | A (unchanged) |
+| B — Hyperparameter Provenance and Deviation Analysis | removed (content in §3.4.3) |
+| C — Expert Evaluation Questionnaire Instrument | B |
+| D — Artefact Index | C.1 (in C — Artefact Index and Code Listings) |
+| E — Selected Code Listings | C.2 |
+| F — Application Screenshots | D |
+| G — Declaration of AI Tool Use | E |
+
+## Remaining placeholders (author to fill in; highlighted yellow in the PDF)
+
+- Title page: `[Month, Year]`.
+- Approval page: internal and external examiner names and universities;
+  defence date; name of the Dean of Graduate Studies and Scientific Research.
+- Dedication text.
+- Arabic abstract: the Arabic title is a new translation; confirm wording.
+  Its source is `frontmatter/abstract_ar_source.tex`; rebuild with XeLaTeX
+  and copy the PDF to `frontmatter/abstract_ar.pdf`.
+- Acknowledgement: optional personal additions.
+- Carried over from the long version: Table 4.1 operating system and
+  version; Appendix A provisional controllability classification note;
+  Appendix B researcher contact e-mail; Appendix E policy-text check, tool
+  date ranges, additional tools, further prompts, and the Arabic-abstract
+  review record.

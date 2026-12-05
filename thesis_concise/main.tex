@@ -14,17 +14,24 @@
 \begin{document}
 
 % ---------------- FRONT MATTER (roman numerals) ----------------
+% PPU template order: title -> approval -> English abstract -> Arabic
+% abstract -> declaration -> permission to use -> dedication ->
+% acknowledgement -> abbreviations -> list of figures -> list of tables ->
+% table of contents. The title page counts as page i, unnumbered.
 \frontmatter
+\ppulofheader   % "Figure | Description | Page" / "Table | ..." header rows
 \input{frontmatter/titlepage}
-\input{frontmatter/declaration}
-\input{frontmatter/acknowledgements}
+\input{frontmatter/approval}
 \input{frontmatter/abstract_en}
 \input{frontmatter/abstract_ar}
-
-\tableofcontents
+\input{frontmatter/declaration}
+\input{frontmatter/permission}
+\input{frontmatter/dedication}
+\input{frontmatter/acknowledgements}
+\input{frontmatter/abbreviations}
 \listoffigures
 \listoftables
-\input{frontmatter/abbreviations}
+\tableofcontents
 
 % ---------------- MAIN MATTER (arabic numerals) ----------------
 \mainmatter
@@ -36,8 +43,9 @@
 
 % ---------------- REFERENCES ----------------
 % Uses plain LaTeX thebibliography (see references.tex) so the numbering
-% [1]-[91] you already proofread is reproduced exactly, with no bib-tool
+% [1]-[99] (in order of first citation) is reproduced exactly, with no bib-tool
 % parsing risk. See the chat message for the biblatex upgrade path.
+\renewcommand{\bibname}{References}
 \input{references}
 
 % ---------------- APPENDICES (A, B, C, D, E) ----------------
@@ -46,6 +54,7 @@
 % appendix (file appD.tex now carries both). Re-lettering is automatic:
 % LaTeX assigns A-E in \input order below.
 \appendix
+\ppuappendixtoc   % ToC entries from here on read "APPENDIX X: Title"
 \input{appendices/appA}
 \input{appendices/appC}
 \input{appendices/appD}

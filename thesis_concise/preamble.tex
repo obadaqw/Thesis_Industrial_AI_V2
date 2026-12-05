@@ -8,20 +8,26 @@
 % ============================================================
 
 % ---- Page geometry -------------------------------------------------------
-\usepackage[a4paper,margin=1in,bindingoffset=0.5in]{geometry}
+% PPU template: A4, 2.5 cm margins, wider binding margin on the left (3.5 cm).
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,right=2.5cm,left=3.5cm]{geometry}
 
 % ---- Line spacing (PPU template: 1.5 body, single-spaced tables/captions/
 % references) -----------------------------------------------------------
 \usepackage{setspace}
 \usepackage{etoolbox}
 \onehalfspacing
-\AtBeginEnvironment{longtable}{\singlespacing}
+\AtBeginEnvironment{longtable}{\singlespacing\small}  % tables in 11 pt: keeps
+                                                       % multi-column numeric tables inside the margins
 \AtBeginEnvironment{tabular}{\singlespacing}
 \AtBeginEnvironment{thebibliography}{\singlespacing}
 
 % ---- Fonts (XeLaTeX) ------------------------------------------------------
 \usepackage{fontspec}
-\setmainfont{TeX Gyre Termes}      % wide Unicode coverage, Times-like
+% PPU template: Times New Roman 12 pt. TeX Gyre Termes is the fallback
+% where Times New Roman is not installed (e.g. some Overleaf/Linux setups).
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\setmainfont{TeX Gyre Termes}}
 \setsansfont{TeX Gyre Heros}
 \setmonofont{DejaVu Sans Mono}[Scale=0.85]
 % DejaVu Sans Mono (not TeX Gyre Cursor) specifically because the code
@@ -30,6 +36,10 @@
 % TeX Gyre Cursor is missing those glyphs, DejaVu covers them.
 % If TeX Gyre fonts are unavailable in your Overleaf/local install, also swap:
 %   \setmainfont{DejaVu Serif}    (very broad symbol coverage, safest fallback)
+
+% Let TeX stretch inter-word space a little further before giving up on a
+% line, instead of letting a long unbreakable token run into the margin.
+\setlength{\emergencystretch}{3em}
 
 % ---- Maths -----------------------------------------------------------------
 \usepackage{amsmath,amssymb}
@@ -70,7 +80,68 @@
 \usepackage{subcaption}
 \usepackage{float}
 
-% ---- Code listings (Appendix E) --------------------------------------------
+% ---- Verbatim code listings (Appendix C) -----------------------------------
+% fvextra's Verbatim breaks long source lines instead of overflowing the
+% margin; continuation lines are marked with a small hook arrow.
+\usepackage{fvextra}
+\fvset{breaklines=true,breakanywhere=true,fontsize=\footnotesize}
+% Compatibility shim: fancyvrb 5.0 (2026/12/01) wires its verbatim
+% environments into the LaTeX tagging-project sockets, which fails with
+% "You can't use \relax after \the" on the LaTeX 2025-11-01 kernel used for
+% this build. This document does not produce a tagged PDF, so the hooks are
+% reset to fancyvrb's own no-op defaults -- exactly what fancyvrb itself uses
+% on a kernel without tagging sockets. Harmless (and removable) on a TeX
+% installation where fancyvrb and the kernel agree.
+\makeatletter
+\def\FV@tag@vmode{}\def\FV@tag@para{}%
+\def\FV@tag@listbegin{}\def\FV@tag@listend{}%
+\def\FV@tag@linebegin{}\def\FV@tag@lineend{}%
+\def\FV@tag@line#1{#1}\def\FV@tag@number#1{#1}%
+\def\FV@tag@artifact#1{#1}\def\FV@tag@label#1{#1}%
+\def\FV@tag@inlinebegin{}\def\FV@tag@inlineend{}%
+\def\FV@tag@boxbegin{}\def\FV@tag@boxend{}\def\FV@tag@boxline#1{#1}%
+\makeatother
+
+% ---- PPU heading layout ------------------------------------------------------
+% Chapters: "CHAPTER n" (or "APPENDIX X") on its own line, then the title,
+% centred, 14 pt bold, new page. Sections/subsections: 12 pt bold, numbered.
+\usepackage{titlesec}
+\newcommand{\ppuchapfont}{\fontsize{14}{18}\selectfont\bfseries}
+\titleformat{\chapter}[display]
+  {\centering\ppuchapfont}
+  {\MakeUppercase{\chaptertitlename}\ \thechapter}{0.6em}{}
+\titleformat{name=\chapter,numberless}[block]
+  {\centering\ppuchapfont}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{0pt}{1.5em}
+\titleformat{\section}{\normalsize\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{1em}{}
+\setcounter{secnumdepth}{2}   % at most three numbering levels (e.g. 4.5.2)
+
+% ---- PPU table of contents / lists ------------------------------------------
+% ToC entries read "CHAPTER n: Title" (main matter) and "APPENDIX X: Title"
+% (after \appendix, switched by \ppuappendixtoc in main.tex). The LoF/LoT
+% get a "Figure | Description | Page" header row (\ppulofheader below,
+% written into the .lof/.lot before any figure by main.tex).
+\usepackage[titles]{tocloft}
+\renewcommand{\contentsname}{Table of Contents}
+\renewcommand{\cftchappresnum}{CHAPTER }
+\renewcommand{\cftchapaftersnum}{:}
+\setlength{\cftchapnumwidth}{7.2em}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\newcommand{\ppuappendixtoc}{%
+  \addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{APPENDIX }}}
+\setlength{\cftfigindent}{0pt}
+\setlength{\cfttabindent}{0pt}
+\setlength{\cftfignumwidth}{4.2em}
+\setlength{\cfttabnumwidth}{4.2em}
+\newcommand{\ppulistheader}[1]{%
+  \noindent\makebox[4.2em][l]{\textbf{#1}}\textbf{Description}\hfill\textbf{Page}\par
+  \vspace{0.3em}\hrule\vspace{0.6em}}
+\newcommand{\ppulofheader}{%
+  \addtocontents{lof}{\protect\ppulistheader{Figure}}%
+  \addtocontents{lot}{\protect\ppulistheader{Table}}}
+
+% ---- Code listings (Appendix C) --------------------------------------------
 \usepackage{listings}
 \usepackage{xcolor}
 \lstdefinestyle{pythonstyle}{
@@ -103,14 +174,13 @@
 % ---- Misc ------------------------------------------------------------------
 \usepackage{csquotes}
 \usepackage[nottoc]{tocbibind}   % puts Bibliography in the ToC automatically
+% PPU template: page numbers bottom centre, no running headers.
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[LE,RO]{\thepage}
-\fancyhead[RE]{\nouppercase{\leftmark}}
-\fancyhead[LO]{\nouppercase{\rightmark}}
-\renewcommand{\headrulewidth}{0.4pt}
-\setlength{\headheight}{15pt}   % silences fancyhdr's "headheight too small" warning
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
 
 % ---- Pandoc compatibility --------------------------------------------------
 % Pandoc emits \tightlist inside compact (no-blank-line) markdown lists.

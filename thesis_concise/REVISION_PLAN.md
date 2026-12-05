@@ -706,3 +706,56 @@ and 7 already-triaged non-drops respectively — see `REVISION_NOTES.md` Phase
 2d for the two new dropped-number candidates this checkpoint found and
 restored, `3.565`/`3.606`, the unrounded intermediate values in ch3.tex's
 features-per-split equivalence discussion).
+
+**Correction (2026-12-05, Phase 3c):** the "0 undefined references" above
+was wrong. That build reused stale `.aux` content in which the label
+`what-the-shap-attributions-say-about-the-process` still existed; a build
+from a fully wiped state printed "??" at ch3.tex:297, ch4.tex:752 and
+ch4.tex:1583. Fixed in Phase 3c (below) by pointing all three at
+`global-shap-feature-importance`. Every build since uses `build_clean.sh`
+(delete all .aux/.toc/.lof/.lot/.out, three passes, grep for "undefined").
+
+### 8.6c Chapter 3 third pass (2026-12-05, Phase 3c) — target reached
+
+Applied the §8.6 budget to the chapter as it stood after §8.6b, with every
+algorithm parameter kept. Measured with `texcount -sub=section`
+(text+headers+captions):
+
+| Section | Planned (§8.6) | After §8.6b | Now | vs plan |
+|---|---:|---:|---:|---:|
+| Research Design | 480 | 604 | 502 | +22 |
+| Dataset | 1,350 | 1,639 | 1,340 | −10 |
+| Preprocessing Pipeline | 300 | 360 | 291 | −9 |
+| Model Selection | 820 | 1,008 | 886 | +66 |
+| Explanation Layer | 580 | 692 | 538 | −42 |
+| Counterfactual RCA Engine | 1,600 | 1,831 | 1,473 | −127 |
+| Quality 4.0 Supporting Modules | 320 | 374 | 342 | +22 |
+| Implementation | 650 | 789 | 681 | +31 |
+| Evaluation Design | 1,250 | 1,506 | 1,270 | +20 |
+| Summary | 130 | 184 | 155 | +25 |
+| Chapter header | 20 | 5 | 5 | −15 |
+| **Total** | **7,500** | **8,992** | **7,484** | **−16** |
+
+(The section rows sum to 7,483; the whole-file `texcount -brief -1` total is
+7,484. The one-word difference is texcount's section split, not an edit.)
+
+How the cut was made: connective prose and repeated framing removed in every
+section; the Evaluation Design paragraph "What this establishes and what it
+does not", a near-verbatim repeat of the verifier subsection's closing
+paragraph, reduced to one sentence pointing there (claim strength kept:
+"substantial strengthening over self-report, substantial weakening relative
+to physical trial"); the architecture paragraph, which restated its own
+figure caption, reduced to the layering plus the one point the argument needs
+(the verifier judges every counterfactual before any output); the
+architecture caption tightened (−32 words). Integrity checked by diffing the
+chapter against the committed version: **no number, citation or
+cross-reference was lost** (the only label change is the deliberate
+SHAP-label repoint above).
+
+## 10. Phase 3c — PPU template, Ch.3 third pass, overfull boxes (2026-12-05)
+
+Final state: **189 pages** from a clean build (172 at the long version's
+own single-spaced layout, for a like-for-like comparison with its 234).
+Body 33,891 words against the 60,811 baseline (−44%). 0 errors, 0 undefined
+references, 0 overfull boxes wider than 10 pt. Details in `REVISION_NOTES.md`
+Phase 3c; supervisor-facing summary in `SUPERVISOR_RESPONSE.md`.

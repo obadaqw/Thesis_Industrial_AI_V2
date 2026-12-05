@@ -7,15 +7,15 @@ This appendix gives the complete specification of the machine-native process par
 \section{Parameter Definitions and Descriptive Statistics}\label{a.1-parameter-definitions-and-descriptive-statistics}}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.04}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.16}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.06}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.16}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.15}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.10}}@{}}
 \caption{Full specification of the thirteen process parameters. Units and physical descriptions from Polenta et al.~{[}8{]}, Table 1. Minimum and maximum are the observed extremes over the full raw dataset (n = 1,451); mean and standard deviation are computed over the same population.}\label{tab:a-1}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
@@ -145,7 +145,7 @@ Four parameters are cleanly settable; the remaining nine are wholly or partly co
 
 Two of the recorded parameters carry values that appear inconsistent with typical engineering magnitudes for the units stated in the source publication. This is recorded here as a data-provenance observation, not as a claimed error in the source.
 
-\textbf{Closing and clamping force.} These are stated in newtons and recorded between 877 and 947. The machine identified in the source publication is an Engel E-MAC 310/100, whose designation indicates a clamping force in the region of 100 metric tonnes, or approximately 1,000 kN. Kilonewtons is the only physically plausible reading: at newtons, the recorded values would place the process at roughly 0.09\% of the machine's rated clamping force of 1,000 kN {[}83{]} --- a force too small to hold a mold shut against injection pressure, which no production process would run at. Read as \textbf{kilonewtons}, the same values place the process at 89--95\% of rated force (§\ref{product-and-machine-context}), an unremarkable operating point. This is an inference from the machine's rating, not a corroboration independent of it: §\ref{product-and-machine-context} does not offer the fit as separate evidence for the reading, precisely because the reading is what produces the fit. Table 3.2 states the unit as kN on this basis.
+\textbf{Closing and clamping force.} These are stated in newtons and recorded between 877 and 947. The machine identified in the source publication is an Engel E-MAC 310/100, whose designation indicates a clamping force in the region of 100 metric tonnes, or approximately 1,000 kN. Kilonewtons is the only physically plausible reading: at newtons, the recorded values would place the process at roughly 0.09\% of the machine's rated clamping force of 1,000 kN {[}83{]} --- a force too small to hold a mold shut against injection pressure, which no production process would run at. Read as \textbf{kilonewtons}, the same values place the process at 89--95\% of rated force (§\ref{product-and-machine-context}), an unremarkable operating point. This is an inference from the machine's rating, not a corroboration independent of it: §\ref{product-and-machine-context} does not offer the fit as separate evidence for the reading, precisely because the reading is what produces the fit. Table~\ref{tab:3-2} states the unit as kN on this basis.
 
 \textbf{Melt temperature.} This is stated in degrees Celsius and recorded with a mean of 106.9 °C. Melt temperatures for the thermoplastics used in optical components are far higher than this. The recorded quantity may therefore be a specific barrel zone, a controller-internal scaled value, or a differential rather than an absolute melt temperature. §\ref{the-melt-and-mold-temperature-channels-as-recorded} gives the recorded melt and mold values rather than an independent range being restated here, and §\ref{a-channel-that-resists-physical-interpretation-discussion} develops the finding: the 25.6 °C mean differential between this channel and mold temperature is not merely low relative to typical practice but outside the range any thermoplastic is processed at, and three independent expert participants flagged the same pair unprompted in the sub-study of §\ref{free-text-responses}. The channel's physical identity remains unresolved, and no result in this thesis depends on it.
 
@@ -156,9 +156,9 @@ Two of the recorded parameters carry values that appear inconsistent with typica
 \hypertarget{a.4-feature-name-consistency}{%
 \section{Feature Name Consistency}\label{a.4-feature-name-consistency}}
 
-The exact feature-name strings below are asserted in the test suite (\path{tests/test_data.py}, \texttt{EXPECTED\_FEATURES}) and must match the dataset column headers, the persisted \texttt{feature\_names.pkl} artefact, and every reference in the source code. Any divergence causes a key-lookup failure at run time rather than a silent error.
+The exact feature-name strings below are asserted in the test suite (\path{tests/test_data.py}, \path{EXPECTED_FEATURES}) and must match the dataset column headers, the persisted \path{feature_names.pkl} artefact, and every reference in the source code. Any divergence causes a key-lookup failure at run time rather than a silent error.
 
-\begin{verbatim}
+\begin{Verbatim}
 Melt temperature
 Mold temperature
 time_to_fill
@@ -172,6 +172,6 @@ APSs - Specific back pressure peak value
 APVs - Specific injection pressure peak value
 CPn - Screw position at the end of hold pressure
 SVo - Shot volume
-\end{verbatim}
+\end{Verbatim}
 
-Note the inconsistent naming convention inherited from the source dataset: \texttt{time\_to\_fill} uses lowercase snake case while the remaining twelve use the machine's abbreviation code followed by a hyphen-separated description, and two use plain English. The names are reproduced unmodified rather than normalised, so that the dataset as published and the dataset as consumed remain byte-identical.
+Note the inconsistent naming convention inherited from the source dataset: \path{time_to_fill} uses lowercase snake case while the remaining twelve use the machine's abbreviation code followed by a hyphen-separated description, and two use plain English. The names are reproduced unmodified rather than normalised, so that the dataset as published and the dataset as consumed remain byte-identical.

@@ -14,7 +14,11 @@
 % from Word/LibreOffice with RTL set, and overwrite abstract_ar.pdf; no
 % change to this file is needed).
 
-\includepdf[pages=-,pagecommand={
-  \thispagestyle{empty}
+% abstract_ar.pdf is A4 with the thesis's own margins (rebuilt from
+% abstract_ar_source.tex), so it embeds 1:1 and the page keeps its roman
+% page number at the bottom centre like every other front-matter page.
+\includepdf[pages=1,pagecommand={
+  \thispagestyle{plain}
+  \phantomsection
   \addcontentsline{toc}{chapter}{Arabic Abstract}
 }]{frontmatter/abstract_ar.pdf}

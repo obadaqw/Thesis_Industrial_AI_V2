@@ -13,13 +13,13 @@ Every quantitative claim in this thesis traces to a file in the project reposito
 
 The complete result set regenerates from raw data in two stages:
 
-\begin{verbatim}
+\begin{Verbatim}
 # Stage 1 — all evaluation artefacts (~3–4 h on CPU)
 bash scripts/run_all_evaluations.sh
 
 # Stage 2 — all thesis figures and tables
 bash scripts/build_thesis_assets.sh
-\end{verbatim}
+\end{Verbatim}
 
 Stage 1 executes, in dependency order: the data pipeline; training of all six candidate algorithms; the tree-depth verification; test-set evaluation; RCA batch evaluation on the validation and test splits; the tier sensitivity sweep on both splits; the method comparison on both splits; and the drift validation sweep. Stage 2 executes: dataset statistics export; XAI batch export; RCA worked-case export; Quality 4.0 module export; figure generation; and table export.
 
@@ -79,17 +79,17 @@ Realised maximum tree depth (configured 79) & 20 & \path{models/tree_depth.json}
 All ten figures below are conceptual/explainer diagrams: structural or
 taxonomic illustrations of material already argued in the surrounding prose,
 carrying no measured values, in the same convention as
-\texttt{fig\_ch3\_system\_architecture} (§\ref{d.3-chapter-3-assets}). Both scripts draw on the
+\path{fig_ch3_system_architecture} (§\ref{d.3-chapter-3-assets}). Both scripts draw on the
 same house style (serif, 300 DPI, Okabe--Ito-derived palette) so that, if
 one is revised, the others are unaffected.
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.25}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.08}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.25}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.22}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.12}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.08}}@{}}
 \caption{Chapter~\ref{introduction} and Chapter~\ref{literature-review} figures.}\label{tab:d-1b}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
@@ -125,28 +125,28 @@ Split
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\texttt{fig\_ch1\_circularity\_loop} & Figure & Self-validation loop vs.~independent verification (structural) & \texttt{generate\_conceptual\_figures.py} & n/a & n/a \\
-\texttt{fig\_ch1\_rq\_map} & Figure & RQ1--RQ5 map, RQ4 highlighted (structural) & \texttt{generate\_conceptual\_figures.py} & n/a & n/a \\
-\texttt{fig\_ch2\_process\_cycle} & Figure & 5-stage injection molding cycle (structural) & \texttt{generate\_ch2\_extra\_figures.py} & n/a & n/a \\
-\texttt{fig\_ch2\_quality\_classes} & Figure & Four quality classes on the U0 scale (structural) & \texttt{generate\_ch2\_extra\_figures.py} & n/a & n/a \\
-\texttt{fig\_ch2\_xai\_taxonomy} & Figure & SHAP/LIME/counterfactual on three taxonomy axes (structural) & \texttt{generate\_ch2\_extra\_figures.py} & n/a & n/a \\
-\texttt{fig\_ch2\_cf\_desiderata} & Figure & Pentagon of counterfactual desiderata tensions (structural) & \texttt{generate\_ch2\_extra\_figures.py} & n/a & n/a \\
-\texttt{fig\_ch2\_positioning\_ladder} & Figure & Precedent staircase, Lee et al.~to this thesis (structural) & \texttt{generate\_ch2\_extra\_figures.py} & n/a & n/a \\
-\texttt{fig\_ch2\_muaz\_comparison} & Figure & Two-column comparison vs.~Muaz et al.~(structural) & \texttt{generate\_ch2\_extra\_figures.py} & n/a & n/a \\
-\texttt{fig\_ch2\_concept\_drift} & Figure & Four concept-drift pattern sketches (structural) & \texttt{generate\_ch2\_extra\_figures.py} & n/a & n/a \\
-\texttt{fig\_ch2\_validation\_levels} & Figure & Three levels of independence in validation (structural) & \texttt{generate\_conceptual\_figures.py} & n/a & n/a \\
+\path{fig_ch1_circularity_loop} & Figure & Self-validation loop vs.~independent verification (structural) & \path{generate_conceptual_figures.py} & n/a & n/a \\
+\path{fig_ch1_rq_map} & Figure & RQ1--RQ5 map, RQ4 highlighted (structural) & \path{generate_conceptual_figures.py} & n/a & n/a \\
+\path{fig_ch2_process_cycle} & Figure & 5-stage injection molding cycle (structural) & \path{generate_ch2_extra_figures.py} & n/a & n/a \\
+\path{fig_ch2_quality_classes} & Figure & Four quality classes on the U0 scale (structural) & \path{generate_ch2_extra_figures.py} & n/a & n/a \\
+\path{fig_ch2_xai_taxonomy} & Figure & SHAP\slash LIME\slash counterfactual on three taxonomy axes (structural) & \path{generate_ch2_extra_figures.py} & n/a & n/a \\
+\path{fig_ch2_cf_desiderata} & Figure & Pentagon of counterfactual desiderata tensions (structural) & \path{generate_ch2_extra_figures.py} & n/a & n/a \\
+\path{fig_ch2_positioning_ladder} & Figure & Precedent staircase, Lee et al.~to this thesis (structural) & \path{generate_ch2_extra_figures.py} & n/a & n/a \\
+\path{fig_ch2_muaz_comparison} & Figure & Two-column comparison vs.~Muaz et al.~(structural) & \path{generate_ch2_extra_figures.py} & n/a & n/a \\
+\path{fig_ch2_concept_drift} & Figure & Four concept-drift pattern sketches (structural) & \path{generate_ch2_extra_figures.py} & n/a & n/a \\
+\path{fig_ch2_validation_levels} & Figure & Three levels of independence in validation (structural) & \path{generate_conceptual_figures.py} & n/a & n/a \\
 \end{longtable}
 
 \hypertarget{d.3-chapter-3-assets}{%
 \subsection{Chapter~\ref{methodology-and-system-design} Assets}\label{d.3-chapter-3-assets}}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.25}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.08}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.25}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.22}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.12}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.08}}@{}}
 \caption{Chapter~\ref{methodology-and-system-design} figures and tables.}\label{tab:d-2}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
@@ -182,28 +182,28 @@ Split
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\texttt{fig\_ch3\_class\_distribution} & Figure & Class counts across train/val/test & \texttt{generate\_thesis\_figures.py} & \texttt{class\_distribution.json} & all \\
-\texttt{fig\_ch3\_correlation\_heatmap} & Figure & 13 × 13 Pearson correlation & \texttt{generate\_thesis\_figures.py} & \texttt{correlation\_matrix.csv} & train \\
-\texttt{fig\_ch3\_feature\_ranges} & Figure & Standardised box plot, 13 parameters & \texttt{generate\_thesis\_figures.py} & \texttt{raw\_data.csv} & full \\
-\texttt{fig\_ch3\_shap\_lime\_division} & Figure & SHAP selects which, LIME selects direction (structural) & \texttt{generate\_conceptual\_figures.py} & n/a & n/a \\
-\texttt{fig\_ch3\_tier\_cascade\_algorithm} & Figure & Full Tier 0--3 cascade schematic (structural) & \texttt{generate\_conceptual\_figures.py} & n/a & n/a \\
-\texttt{fig\_ch3\_system\_architecture} & Figure & Layered application and RCA critical path (structural, no measured values) & \texttt{generate\_architecture\_figure.py} & n/a & n/a \\
-\texttt{fig\_ch3\_expert\_study\_design} & Figure & 12-card, 6-pair, 3-deck expert study design (structural) & \texttt{generate\_conceptual\_figures.py} & n/a & n/a \\
-\texttt{tbl\_ch3\_feature\_specification} & Table & 13 parameters: unit, min/max/mean/median/std & \texttt{export\_thesis\_tables.py} & \texttt{feature\_specification.json} & full (raw) \\
-\texttt{tbl\_ch3\_class\_distribution} & Table & Class counts and percentages, full + per split & \texttt{export\_thesis\_tables.py} & \texttt{class\_distribution.json} & all \\
-\texttt{tbl\_ch3\_split\_summary} & Table & Split sizes, proportions, seed, stratification check & \texttt{export\_thesis\_tables.py} & \texttt{split\_summary.json} & all \\
-\texttt{tbl\_ch3\_hyperparameter\_provenance} & Table & RF hyperparameter mapping vs.~reference & \texttt{export\_thesis\_tables.py} & \path{docs/hyperparameter_provenance.md} & n/a \\
-\texttt{tbl\_ch3\_tree\_depth} & Table & Configured vs.~realised RF tree depth & \texttt{export\_thesis\_tables.py} & \path{models/tree_depth.json} & train \\
+\path{fig_ch3_class_distribution} & Figure & Class counts across train/val/test & \path{generate_thesis_figures.py} & \path{class_distribution.json} & all \\
+\path{fig_ch3_correlation_heatmap} & Figure & 13 × 13 Pearson correlation & \path{generate_thesis_figures.py} & \path{correlation_matrix.csv} & train \\
+\path{fig_ch3_feature_ranges} & Figure & Standardised box plot, 13 parameters & \path{generate_thesis_figures.py} & \path{raw_data.csv} & full \\
+\path{fig_ch3_shap_lime_division} & Figure & SHAP selects which, LIME selects direction (structural) & \path{generate_conceptual_figures.py} & n/a & n/a \\
+\path{fig_ch3_tier_cascade_algorithm} & Figure & Full Tier 0--3 cascade schematic (structural) & \path{generate_conceptual_figures.py} & n/a & n/a \\
+\path{fig_ch3_system_architecture} & Figure & Layered application and RCA critical path (structural, no measured values) & \path{generate_architecture_figure.py} & n/a & n/a \\
+\path{fig_ch3_expert_study_design} & Figure & 12-card, 6-pair, 3-deck expert study design (structural) & \path{generate_conceptual_figures.py} & n/a & n/a \\
+\path{tbl_ch3_feature_specification} & Table & 13 parameters: unit, min\slash max\slash mean\slash median\slash std & \path{export_thesis_tables.py} & \path{feature_specification.json} & full (raw) \\
+\path{tbl_ch3_class_distribution} & Table & Class counts and percentages, full + per split & \path{export_thesis_tables.py} & \path{class_distribution.json} & all \\
+\path{tbl_ch3_split_summary} & Table & Split sizes, proportions, seed, stratification check & \path{export_thesis_tables.py} & \path{split_summary.json} & all \\
+\path{tbl_ch3_hyperparameter_provenance} & Table & RF hyperparameter mapping vs.~reference & \path{export_thesis_tables.py} & \path{docs/hyperparameter_provenance.md} & n/a \\
+\path{tbl_ch3_tree_depth} & Table & Configured vs.~realised RF tree depth & \path{export_thesis_tables.py} & \path{models/tree_depth.json} & train \\
 \end{longtable}
 
 \hypertarget{d.4-chapter-4-assets}{%
 \subsection{Chapter~\ref{results-and-evaluation} Assets}\label{d.4-chapter-4-assets}}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.30}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.12}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.33}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.25}}@{}}
 \caption{Chapter~\ref{results-and-evaluation} figures.}\label{tab:d-3}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
@@ -231,32 +231,32 @@ Source
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\texttt{fig\_ch4\_algorithm\_comparison} & 4.2.1 & Six-algorithm CV mean ± std & \texttt{experiments.json} \\
-\texttt{fig\_ch4\_confusion\_matrix\_test} & 4.2.4 & 4 × 4 confusion matrix, counts + row \% & \texttt{test\_evaluation.json} \\
-\texttt{fig\_ch4\_per\_class\_vs\_baseline} & 4.2.6 & Per-class metrics vs.~reference RF row & \texttt{test\_evaluation.json} + \texttt{POLENTA\_TABLE10\_RF} \\
-\texttt{fig\_ch4\_roc\_curves} & 4.2.5 & ROC curves, classifier and verifier, binary non-conformance collapse & \texttt{roc\_analysis.json} \\
-\texttt{fig\_ch4\_shap\_global\_bar} & 4.3.1 & Mean \textbar SHAP\textbar{} per parameter & \texttt{shap\_global\_importance.json} \\
-\texttt{fig\_ch4\_shap\_beeswarm} & 4.3.1 & SHAP summary, \emph{Target} class, 200-sample draw & \texttt{shap\_global\_importance.json} \\
-\texttt{fig\_ch4\_shap\_local\_waterfall} & 4.3.3 & Local SHAP, test indices 8, 5, 0 & \texttt{local\_explanations.json} \\
-\texttt{fig\_ch4\_lime\_local} & 4.3.3 & LIME coefficients, same three cases & \texttt{local\_explanations.json} \\
-\texttt{fig\_ch4\_importance\_method\_comparison} & 4.3.2 & SHAP vs.~Relief vs.~ANOVA ranks & \texttt{shap\_vs\_filters.json} \\
-\texttt{fig\_ch4\_top\_adjusted\_features} & 4.4.3 & Adjustment frequency, top five & \texttt{rca\_evaluation\_test.json} \\
-\texttt{fig\_ch4\_method\_comparison\_metrics} & 4.5.3 & Proximity, sparsity, NN distance by method & \texttt{rca\_comparison\_test.json} \\
-\texttt{fig\_ch4\_validator\_by\_split\_method} & 4.5.3 & Validator rate, both methods × both splits & \texttt{rca\_comparison\_\{val,test\}.json} \\
-\texttt{fig\_ch4\_tier\_distribution} & 4.6.1 & RCA outcomes across five thresholds & \texttt{tier\_sensitivity\_test.json} \\
-\textbf{\texttt{fig\_ch4\_tradeoff\_resolution\_validator}} & \textbf{4.6.1} & \textbf{Central result figure: resolution vs.~validator agreement across thresholds} & \texttt{tier\_sensitivity\_test.json} \\
-\texttt{fig\_ch4\_tradeoff\_maxiter} & 4.6.2 & Same trade-off across iteration budgets & \texttt{tier\_sensitivity\_test.json} \\
-\texttt{fig\_ch4\_psi\_sensitivity} & 4.7 & PSI vs.~k·σ shift, 13 parameters & \texttt{drift\_validation.csv} \\
-\textbf{\texttt{fig\_ch4\_expert\_c1c5\_diverging}} & \textbf{4.8.4} & \textbf{C1--C5 diverging bars by reconciled verifier status} & \texttt{table\_items\_by\_status\_RECONCILED.csv} \\
-\texttt{fig\_ch4\_expert\_c6\_behavioural} & 4.8.5 & Behavioural intention (C6) by reconciled status & \texttt{results\_RECONCILED.json} \\
-\texttt{fig\_ch4\_expert\_scale\_distributions} & 4.8.7 & Explanation/trust/adoption diverging bars & \texttt{results.json} \\
+\path{fig_ch4_algorithm_comparison} & 4.2.1 & Six-algorithm CV mean ± std & \path{experiments.json} \\
+\path{fig_ch4_confusion_matrix_test} & 4.2.4 & 4 × 4 confusion matrix, counts + row \% & \path{test_evaluation.json} \\
+\path{fig_ch4_per_class_vs_baseline} & 4.2.6 & Per-class metrics vs.~reference RF row & \path{test_evaluation.json} + \path{POLENTA_TABLE10_RF} \\
+\path{fig_ch4_roc_curves} & 4.2.5 & ROC curves, classifier and verifier, binary non-conformance collapse & \path{roc_analysis.json} \\
+\path{fig_ch4_shap_global_bar} & 4.3.1 & Mean \textbar SHAP\textbar{} per parameter & \path{shap_global_importance.json} \\
+\path{fig_ch4_shap_beeswarm} & 4.3.1 & SHAP summary, \emph{Target} class, 200-sample draw & \path{shap_global_importance.json} \\
+\path{fig_ch4_shap_local_waterfall} & 4.3.3 & Local SHAP, test indices 8, 5, 0 & \path{local_explanations.json} \\
+\path{fig_ch4_lime_local} & 4.3.3 & LIME coefficients, same three cases & \path{local_explanations.json} \\
+\path{fig_ch4_importance_method_comparison} & 4.3.2 & SHAP vs.~Relief vs.~ANOVA ranks & \path{shap_vs_filters.json} \\
+\path{fig_ch4_top_adjusted_features} & 4.4.3 & Adjustment frequency, top five & \path{rca_evaluation_test.json} \\
+\path{fig_ch4_method_comparison_metrics} & 4.5.3 & Proximity, sparsity, NN distance by method & \path{rca_comparison_test.json} \\
+\path{fig_ch4_validator_by_split_method} & 4.5.3 & Validator rate, both methods × both splits & \path{rca_comparison_{val,test}.json} \\
+\path{fig_ch4_tier_distribution} & 4.6.1 & RCA outcomes across five thresholds & \path{tier_sensitivity_test.json} \\
+\textbf{\path{fig_ch4_tradeoff_resolution_validator}} & \textbf{4.6.1} & \textbf{Central result figure: resolution vs.~validator agreement across thresholds} & \path{tier_sensitivity_test.json} \\
+\path{fig_ch4_tradeoff_maxiter} & 4.6.2 & Same trade-off across iteration budgets & \path{tier_sensitivity_test.json} \\
+\path{fig_ch4_psi_sensitivity} & 4.7 & PSI vs.~k·σ shift, 13 parameters & \path{drift_validation.csv} \\
+\textbf{\path{fig_ch4_expert_c1c5_diverging}} & \textbf{4.8.4} & \textbf{C1--C5 diverging bars by reconciled verifier status} & \path{table_items_by_status_RECONCILED.csv} \\
+\path{fig_ch4_expert_c6_behavioural} & 4.8.5 & Behavioural intention (C6) by reconciled status & \path{results_RECONCILED.json} \\
+\path{fig_ch4_expert_scale_distributions} & 4.8.7 & Explanation/trust/adoption diverging bars & \path{results.json} \\
 \end{longtable}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.30}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.12}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.33}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.25}}@{}}
 \caption{Chapter~\ref{results-and-evaluation} tables.}\label{tab:d-4}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
@@ -284,20 +284,20 @@ Source
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\texttt{tbl\_ch4\_algorithm\_comparison} & 4.2.1 & Six algorithms: CV mean/std, val acc/F1 & \texttt{experiments.json} \\
-\texttt{tbl\_ch4\_test\_performance} & 4.2.2 & Headline test metrics & \texttt{test\_evaluation.json} \\
-\texttt{tbl\_ch4\_per\_class\_metrics} & 4.2.3 & Precision/recall/support per class & \texttt{test\_evaluation.json} \\
-\texttt{tbl\_ch4\_confusion\_matrix} & 4.2.4 & 4 × 4 matrix with totals & \texttt{test\_evaluation.json} \\
-\texttt{tbl\_ch4\_baseline\_comparison} & 4.2.6 & This work vs.~reference, with protocol note & \texttt{test\_evaluation.json} \\
-\texttt{tbl\_ch4\_threshold\_tradeoff} & 4.2.5 & Nine-point threshold sweep, escapes/false alarms/exchange rate & \texttt{roc\_analysis.json} \\
-\texttt{tbl\_ch4\_shap\_global\_ranking} & 4.3.1 & 13 parameters by mean \textbar SHAP\textbar{} & \texttt{shap\_global\_importance.json} \\
-\texttt{tbl\_ch4\_importance\_method\_comparison} & 4.3.2 & SHAP/impurity/Relief/ANOVA + Spearman r & \texttt{shap\_vs\_impurity.json}, \texttt{shap\_vs\_filters.json} \\
-\texttt{tbl\_ch4\_rca\_summary} & 4.4.1 & Tier counts, resolution, validator rate, both splits & \texttt{rca\_evaluation\_\{val,test\}.json} \\
-\texttt{tbl\_ch4\_counterfactual\_case} & 4.4.4 & Confirmed worked case, engineering units & \texttt{counterfactual\_case\_table.csv} \\
-\texttt{tbl\_ch4\_method\_comparison} & 4.5.3 & All five metrics, both methods, both splits, McNemar p & \texttt{rca\_comparison\_\{val,test\}.json} \\
-\texttt{tbl\_ch4\_tier\_sensitivity} & 4.6 & All eight sweep configurations, both splits & \texttt{tier\_sensitivity\_\{val,test\}.json} \\
-\texttt{tbl\_ch4\_drift\_sensitivity} & 4.7 & PSI at each k·σ per parameter & \texttt{drift\_validation.csv} \\
-\textbf{\texttt{tbl\_ch4\_expert\_items\_by\_status}} & \textbf{4.8.4} & \textbf{C1--C5 Likert distributions by reconciled verifier status} & \texttt{responses.xlsx} + \texttt{verifier\_reconciliation.csv} \\
+\path{tbl_ch4_algorithm_comparison} & 4.2.1 & Six algorithms: CV mean/std, val acc/F1 & \path{experiments.json} \\
+\path{tbl_ch4_test_performance} & 4.2.2 & Headline test metrics & \path{test_evaluation.json} \\
+\path{tbl_ch4_per_class_metrics} & 4.2.3 & Precision/recall/support per class & \path{test_evaluation.json} \\
+\path{tbl_ch4_confusion_matrix} & 4.2.4 & 4 × 4 matrix with totals & \path{test_evaluation.json} \\
+\path{tbl_ch4_baseline_comparison} & 4.2.6 & This work vs.~reference, with protocol note & \path{test_evaluation.json} \\
+\path{tbl_ch4_threshold_tradeoff} & 4.2.5 & Nine-point threshold sweep, escapes/false alarms/exchange rate & \path{roc_analysis.json} \\
+\path{tbl_ch4_shap_global_ranking} & 4.3.1 & 13 parameters by mean \textbar SHAP\textbar{} & \path{shap_global_importance.json} \\
+\path{tbl_ch4_importance_method_comparison} & 4.3.2 & SHAP\slash impurity\slash Relief\slash ANOVA + Spearman r & \path{shap_vs_impurity.json}, \path{shap_vs_filters.json} \\
+\path{tbl_ch4_rca_summary} & 4.4.1 & Tier counts, resolution, validator rate, both splits & \path{rca_evaluation_{val,test}.json} \\
+\path{tbl_ch4_counterfactual_case} & 4.4.4 & Confirmed worked case, engineering units & \path{counterfactual_case_table.csv} \\
+\path{tbl_ch4_method_comparison} & 4.5.3 & All five metrics, both methods, both splits, McNemar p & \path{rca_comparison_{val,test}.json} \\
+\path{tbl_ch4_tier_sensitivity} & 4.6 & All eight sweep configurations, both splits & \path{tier_sensitivity_{val,test}.json} \\
+\path{tbl_ch4_drift_sensitivity} & 4.7 & PSI at each k·σ per parameter & \path{drift_validation.csv} \\
+\textbf{\path{tbl_ch4_expert_items_by_status}} & \textbf{4.8.4} & \textbf{C1--C5 Likert distributions by reconciled verifier status} & \path{responses.xlsx} + \path{verifier_reconciliation.csv} \\
 \end{longtable}
 
 \hypertarget{d.5-supporting-data-exhibits}{%
@@ -335,24 +335,24 @@ Split
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\texttt{feature\_specification.json} & App. A & Per-parameter units and descriptive statistics & raw \\
-\texttt{class\_distribution.json} & Ch3 & Class counts and percentages, full and per split & all \\
-\texttt{correlation\_matrix.csv} & Ch3 & 13 × 13 Pearson correlation & train \\
-\texttt{split\_summary.json} & Ch3 & Split sizes, proportions, seed, stratification check & all \\
-\texttt{shap\_global\_importance.json} & Ch4 & Mean \textbar SHAP\textbar, aggregated and per class & train \\
-\texttt{shap\_vs\_impurity.json} & Ch4 & SHAP vs.~RF impurity, Spearman r = 1.000 & train \\
-\texttt{shap\_vs\_filters.json} & Ch4 & SHAP vs.~Relief (r = 0.659) and ANOVA (r = 0.604) & train / reference \\
-\texttt{local\_explanations.json} & Ch4 & Three worked cases: values, probabilities, SHAP, LIME & test \\
-\texttt{shap\_lime\_agreement.json} & §\ref{local-explanations-and-shaplime-agreement} & SHAP--LIME rank agreement, 50 test cycles & test \\
-\texttt{lime\_stability.json} & §\ref{local-explanations-and-shaplime-agreement} & LIME repeatability, 10 runs on one fixed cycle & test \\
-\texttt{xai\_timing.json} & §\ref{computational-cost} & SHAP/LIME wall-clock timing, cache hit rate & test \\
-\texttt{counterfactual\_cases.json} & §\ref{worked-counterfactual-example} & Three worked RCA cases: confirmed, unconfirmed, Tier-0 & test \\
-\texttt{counterfactual\_case\_table.csv} & Table 4.16 & Confirmed case, flattened to engineering units & test \\
-\texttt{unresolved\_analysis.json} & §\ref{resolution-rates} & The 7 excluded cases compared against the 140 resolved & test \\
-\texttt{process\_capability.json} & §\ref{iso-9001-alignment-and-an-important-caveat} & Cp/Cpk per parameter --- \textbf{limits ASSUMED, see file header} & full (raw) \\
-\texttt{oee\_simulation.json} & §\ref{oee-digital-twin} & One representative OEE scenario & test (replayed) \\
-\texttt{traceability\_sample.json} & §\ref{sqlite-traceability-and-audit-log} & Five audit-trail records --- \textbf{see provenance note in file} & test \\
-\texttt{llm\_report\_sample.md} & §\ref{llm-generated-shift-reporting} & One verbatim shift-report exhibit (test index 39) & test \\
+\path{feature_specification.json} & App. A & Per-parameter units and descriptive statistics & raw \\
+\path{class_distribution.json} & Ch3 & Class counts and percentages, full and per split & all \\
+\path{correlation_matrix.csv} & Ch3 & 13 × 13 Pearson correlation & train \\
+\path{split_summary.json} & Ch3 & Split sizes, proportions, seed, stratification check & all \\
+\path{shap_global_importance.json} & Ch4 & Mean \textbar SHAP\textbar, aggregated and per class & train \\
+\path{shap_vs_impurity.json} & Ch4 & SHAP vs.~RF impurity, Spearman r = 1.000 & train \\
+\path{shap_vs_filters.json} & Ch4 & SHAP vs.~Relief (r = 0.659) and ANOVA (r = 0.604) & train / reference \\
+\path{local_explanations.json} & Ch4 & Three worked cases: values, probabilities, SHAP, LIME & test \\
+\path{shap_lime_agreement.json} & §\ref{local-explanations-and-shaplime-agreement} & SHAP--LIME rank agreement, 50 test cycles & test \\
+\path{lime_stability.json} & §\ref{local-explanations-and-shaplime-agreement} & LIME repeatability, 10 runs on one fixed cycle & test \\
+\path{xai_timing.json} & §\ref{computational-cost} & SHAP/LIME wall-clock timing, cache hit rate & test \\
+\path{counterfactual_cases.json} & §\ref{worked-counterfactual-example} & Three worked RCA cases: confirmed, unconfirmed, Tier-0 & test \\
+\path{counterfactual_case_table.csv} & Table~\ref{tab:4-16} & Confirmed case, flattened to engineering units & test \\
+\path{unresolved_analysis.json} & §\ref{resolution-rates} & The 7 excluded cases compared against the 140 resolved & test \\
+\path{process_capability.json} & §\ref{iso-9001-alignment-and-an-important-caveat} & Cp/Cpk per parameter --- \textbf{limits ASSUMED, see file header} & full (raw) \\
+\path{oee_simulation.json} & §\ref{oee-digital-twin} & One representative OEE scenario & test (replayed) \\
+\path{traceability_sample.json} & §\ref{sqlite-traceability-and-audit-log} & Five audit-trail records --- \textbf{see provenance note in file} & test \\
+\path{llm_report_sample.md} & §\ref{llm-generated-shift-reporting} & One verbatim shift-report exhibit (test index 39) & test \\
 \end{longtable}
 
 \hypertarget{d.6-provenance-notes-attached-to-specific-artefacts}{%
@@ -360,22 +360,22 @@ Split
 
 Three artefacts carry provenance qualifications recorded in the files themselves and reproduced here, because a reader consulting the repository should encounter them at the same time as the data.
 
-\textbf{\texttt{process\_capability.json} --- assumed specification limits.} The USL and LSL values are read from \path{config/constraints.yaml}, whose own header records that it was auto-generated from \texttt{raw\_data.csv}. They are therefore the \textbf{observed minimum and maximum of the historical dataset, not sourced customer or engineering specification limits.} Cp and Cpk computed against them are statistics about distribution shape, not capability assessments. See §\ref{iso-9001-alignment-and-an-important-caveat}.
+\textbf{\path{process_capability.json} --- assumed specification limits.} The USL and LSL values are read from \path{config/constraints.yaml}, whose own header records that it was auto-generated from \path{raw_data.csv}. They are therefore the \textbf{observed minimum and maximum of the historical dataset, not sourced customer or engineering specification limits.} Cp and Cpk computed against them are statistics about distribution shape, not capability assessments. See §\ref{iso-9001-alignment-and-an-important-caveat}.
 
-\textbf{\texttt{traceability\_sample.json} --- replayed, not logged.} No interactive session had populated \path{data/cycle_history.db} at export time. Rather than fabricate audit records, the export script replayed five genuine, already-computed RCA outcomes from \path{models/rca_results_test.csv} through the real \texttt{cycle\_store.log\_cycle()} and \texttt{get\_recent()} functions against a throwaway SQLite file. The production database was not written to. No fields required anonymisation: the schema records only timestamp and outcome fields, no operator or personal data.
+\textbf{\path{traceability_sample.json} --- replayed, not logged.} No interactive session had populated \path{data/cycle_history.db} at export time. Rather than fabricate audit records, the export script replayed five genuine, already-computed RCA outcomes from \path{models/rca_results_test.csv} through the real \texttt{cycle\_store.log\_cycle()} and \texttt{get\_recent()} functions against a throwaway SQLite file. The production database was not written to. No fields required anonymisation: the schema records only timestamp and outcome fields, no operator or personal data.
 
-\textbf{\texttt{fig\_ch4\_per\_class\_vs\_baseline} and \texttt{tbl\_ch4\_baseline\_comparison} --- protocol mismatch.} These compare against the Random Forest row of Polenta et al.~{[}8{]}, Table 10, transcribed verbatim into the \texttt{POLENTA\_TABLE10\_RF} constant in both the figure and table scripts. The reference's values are summed across the five folds of stratified cross-validation over the full 1,451-sample dataset; this work's are from a single held-out split of 291. The comparison is directionally indicative only, and both outputs carry the caveat in their own captions.
+\textbf{\path{fig_ch4_per_class_vs_baseline} and \path{tbl_ch4_baseline_comparison} --- protocol mismatch.} These compare against the Random Forest row of Polenta et al.~{[}8{]}, Table 10, transcribed verbatim into the \path{POLENTA_TABLE10_RF} constant in both the figure and table scripts. The reference's values are summed across the five folds of stratified cross-validation over the full 1,451-sample dataset; this work's are from a single held-out split of 291. The comparison is directionally indicative only, and both outputs carry the caveat in their own captions.
 
 \hypertarget{d.7-assets-requiring-manual-production}{%
 \subsection{Assets Requiring Manual Production}\label{d.7-assets-requiring-manual-production}}
 
-\path{thesis_assets/figures/appendix/} contains a checklist rather than rendered figures. The eight application screenshots of Appendix~\ref{application-screenshots} require an interactive session and cannot be produced by a script. \texttt{MANIFEST.md}, \texttt{CAPTIONS.md}, and the appendix README are hand-authored and are \textbf{not} regenerated by \texttt{build\_thesis\_assets.sh}; they must not be deleted when regenerating.
+\path{thesis_assets/figures/appendix/} contains a checklist rather than rendered figures. The eight application screenshots of Appendix~\ref{application-screenshots} require an interactive session and cannot be produced by a script. \path{MANIFEST.md}, \path{CAPTIONS.md}, and the appendix README are hand-authored and are \textbf{not} regenerated by \path{build_thesis_assets.sh}; they must not be deleted when regenerating.
 
 \hypertarget{d.7b-chapter-5-discussion-assets}{%
 \subsection{Chapter~\ref{results-and-evaluation} Discussion Assets}\label{d.7b-chapter-5-discussion-assets}}
 
-\texttt{fig\_ch5\_unjustified\_counterfactual}, generated by
-\texttt{generate\_conceptual\_figures.py}, is a conceptual schematic (not to
+\path{fig_ch5_unjustified_counterfactual}, generated by
+\path{generate_conceptual_figures.py}, is a conceptual schematic (not to
 scale) illustrating the unjustified-counterfactual pattern of Laugel et
 al.~{[}65{]}. It carries one real, reported value --- the 0.829 scaled-unit
 mean nearest-neighbour distance of §\ref{characterising-the-gap} --- annotated on an illustrative,
@@ -417,8 +417,8 @@ Writes
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\texttt{replicate\_probayes.py} & Leave-one-experiment-out probe using the repository's real champion (\path{src/model_factory.py}), independent verifier, three-tier engine and centroid-ablation baseline (\path{src/counterfactual_rca.py}, \path{src/greedy_rca.py}), refit per held-out design point & \path{data/external/probayes/dataset.parquet} & \path{thesis_assets/data/probayes_replication.json}, \path{thesis_assets/data/probayes_records.csv} \\
-\texttt{generate\_probayes\_figures.py} & Renders Figures~\ref{fig:probayes-structure}--\ref{fig:probayes-design-points} at 300 DPI in the thesis's existing house style (serif, Okabe-Ito accents, PNG+PDF) & \path{thesis_assets/data/probayes_replication.json}, \path{models/tier_sensitivity_test.json} & \path{thesis_assets/figures/fig_probayes_*.{png,pdf}} \\
+\path{replicate_probayes.py} & Leave-one-experiment-out probe using the repository's real champion (\path{src/model_factory.py}), independent verifier, three-tier engine and centroid-ablation baseline (\path{src/counterfactual_rca.py}, \path{src/greedy_rca.py}), refit per held-out design point & \path{data/external/probayes/dataset.parquet} & \path{thesis_assets/data/probayes_replication.json}, \path{thesis_assets/data/probayes_records.csv} \\
+\path{generate_probayes_figures.py} & Renders Figures~\ref{fig:probayes-structure}--\ref{fig:probayes-design-points} at 300 DPI in the thesis's existing house style (serif, Okabe-Ito accents, PNG+PDF) & \path{thesis_assets/data/probayes_replication.json}, \path{models/tier_sensitivity_test.json} & \path{thesis_assets/figures/fig_probayes_*.{png,pdf}} \\
 \end{longtable}
 
 \textbf{Second dataset.} The probe of §\ref{a-bounded-probe-on-a-second-process} uses a dataset external to this thesis, not vendored in the repository:
@@ -442,7 +442,7 @@ Name & ProBayes (``Injection-Molding Production Data with Quality Labels'') & \\
 Source & SKZ German Plastics Centre and Fraunhofer IPA (Lambers, Schüder, Krauß), 2022 & \\
 DOI & \url{https://doi.org/10.23728/b2share.03133fb279294389a15baefd55e4257a} & \\
 Licence & CC-BY 4.0 & \\
-Vendored in repository & No --- place at \path{data/external/probayes/dataset.parquet} (gitignored) before running \texttt{replicate\_probayes.py} & \\
+Vendored in repository & No --- place at \path{data/external/probayes/dataset.parquet} (gitignored) before running \path{replicate_probayes.py} & \\
 \end{longtable}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
@@ -459,7 +459,7 @@ Peripheral modules --- the Streamlit pages, the LLM wrapper, the notification tr
 
 \path{src/counterfactual_rca.py}, module header and hyperparameters.
 
-\begin{verbatim}
+\begin{Verbatim}
 """
 counterfactual_rca.py — Counterfactual RCA: 3-Tier parameter-correction engine.
 
@@ -492,9 +492,9 @@ T2_N_NEIGHBORS       = 15       # centroid of 15 nearest good samples
 STEP                 = 0.02     # per-iteration step in scaled [-1,1] space
 MAX_ITER             = 150      # max iterations per tier
 LIME_SAMPLES         = 2000     # LIME perturbation budget
-\end{verbatim}
+\end{Verbatim}
 
-\texttt{TARGET\_CLASSES} is the single definition of conformance (§\ref{quality-classes-and-the-conformance-definition}). It is imported by \texttt{evaluate\_rca.py}, \texttt{compare\_rca\_methods.py}, \texttt{tier\_sensitivity.py} and \texttt{greedy\_rca.py}, so that one constant governs the entire system.
+\path{TARGET_CLASSES} is the single definition of conformance (§\ref{quality-classes-and-the-conformance-definition}). It is imported by \path{evaluate_rca.py}, \path{compare_rca_methods.py}, \path{tier_sensitivity.py} and \path{greedy_rca.py}, so that one constant governs the entire system.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -503,7 +503,7 @@ LIME_SAMPLES         = 2000     # LIME perturbation budget
 
 \path{src/counterfactual_rca.py}, acceptance and verification helpers.
 
-\begin{verbatim}
+\begin{Verbatim}
     def _confidence(self, x_scaled):
         """P(Acceptable) + P(Target) for a single scaled vector."""
         proba = self.model.predict_proba(x_scaled.reshape(1, -1))[0]
@@ -516,11 +516,11 @@ LIME_SAMPLES         = 2000     # LIME perturbation budget
         """Independent MLP validator: True if it also predicts {Acceptable, Target}."""
         pred = int(self.validator.predict(x_scaled.reshape(1, -1))[0])
         return pred in TARGET_CLASSES
-\end{verbatim}
+\end{Verbatim}
 
-Verifier construction, from \texttt{CounterfactualRCA.\_\_init\_\_}:
+Verifier construction, from \path{CounterfactualRCA.__init__}:
 
-\begin{verbatim}
+\begin{Verbatim}
         # Good samples for Tier-2 anchor (Acceptable=1 or Target=2 in 0-based)
         good_mask = np.isin(self.y_train, list(TARGET_CLASSES))
         self.good_samples = self.X_train[good_mask]
@@ -531,9 +531,9 @@ Verifier construction, from \texttt{CounterfactualRCA.\_\_init\_\_}:
             random_state=7, early_stopping=True, n_iter_no_change=20
         )
         self.validator.fit(self.X_train, self.y_train)
-\end{verbatim}
+\end{Verbatim}
 
-\textbf{Three independence properties are visible in these eight lines} and are asserted in the test suite (§\ref{e.8-tests-encoding-methodological-claims}): the verifier is an \texttt{MLPClassifier} and the champion is a \texttt{RandomForestClassifier}; its seed is 7 while the champion's and the split's is 42; and it is fitted on \texttt{X\_train} only. \texttt{\_validate} is called only after a search has terminated --- it contributes nothing to \texttt{\_is\_accepted}, to feature selection, to direction assignment, or to the termination condition.
+\textbf{Three independence properties are visible in these eight lines} and are asserted in the test suite (§\ref{e.8-tests-encoding-methodological-claims}): the verifier is an \path{MLPClassifier} and the champion is a \path{RandomForestClassifier}; its seed is 7 while the champion's and the split's is 42; and it is fitted on \path{X_train} only. \path{_validate} is called only after a search has terminated --- it contributes nothing to \path{_is_accepted}, to feature selection, to direction assignment, or to the termination condition.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -542,7 +542,7 @@ Verifier construction, from \texttt{CounterfactualRCA.\_\_init\_\_}:
 
 \path{src/counterfactual_rca.py}.
 
-\begin{verbatim}
+\begin{Verbatim}
     def _tier1(self, x_scaled):
         x    = x_scaled.copy()
         x_df = pd.DataFrame([x], columns=self.feature_names)
@@ -575,7 +575,7 @@ Verifier construction, from \texttt{CounterfactualRCA.\_\_init\_\_}:
                         "feature_indices": top_idx.tolist()}
 
         return {"success": False}
-\end{verbatim}
+\end{Verbatim}
 
 Three design decisions from §\ref{tier-1-shap-selected-lime-directed-local-search} are visible. Feature selection is by absolute SHAP magnitude and is a \textbf{hard structural constraint} --- only five indices ever enter \texttt{directions}, which is where the sparsity objective enters the design. Direction assignment uses the LIME \textbf{sign} only, with a documented fallback chain to the SHAP sign and then to +1. And \texttt{np.clip(x,\ -1.0,\ 1.0)} executes \textbf{inside} the loop, so bound enforcement applies at every iteration rather than to the final result.
 
@@ -586,7 +586,7 @@ Three design decisions from §\ref{tier-1-shap-selected-lime-directed-local-sear
 
 \path{src/counterfactual_rca.py}.
 
-\begin{verbatim}
+\begin{Verbatim}
     def _tier2(self, x_scaled):
         dists    = euclidean_distances([x_scaled], self.good_samples)[0]
         nn_idx   = np.argsort(dists)[:self.t2_n_neighbors]
@@ -606,7 +606,7 @@ Three design decisions from §\ref{tier-1-shap-selected-lime-directed-local-sear
                         "feature_indices": top_idx.tolist()}
 
         return {"success": False}
-\end{verbatim}
+\end{Verbatim}
 
 The anchor is the mean of the fifteen nearest \textbf{real conforming training samples}, not a synthetic optimum --- which is why the tier's target lies on the observed conforming manifold by construction (§\ref{tier-2-nearest-neighbour-anchored-search}).
 
@@ -617,7 +617,7 @@ The anchor is the mean of the fifteen nearest \textbf{real conforming training s
 
 \path{src/counterfactual_rca.py}, \texttt{analyze()}, abridged: the Tier-1 and Tier-2 result branches are structurally identical and only Tier 1 is shown.
 
-\begin{verbatim}
+\begin{Verbatim}
     def analyze(self, x_real_df):
         x_scaled = self.scaler.transform(x_real_df)[0]
         proba    = self.model.predict_proba(x_scaled.reshape(1, -1))[0]
@@ -663,13 +663,13 @@ The anchor is the mean of the fifteen nearest \textbf{real conforming training s
                         "physical bounds. Structural root cause — "
                         "manual inspection required.")
         }
-\end{verbatim}
+\end{Verbatim}
 
-\textbf{Note on the Tier-0 return value.} \texttt{validator\_ok} is \texttt{True} for an already-conforming cycle that the engine declines to modify. This is why the McNemar contingency table of §\ref{statistical-significance} carries row totals exceeding the confirmed counts by exactly seven, and it is documented at that table. The flag therefore carries two meanings --- \emph{this recommendation was corroborated} and \emph{no recommendation was needed} --- which is recorded as a construct-validity limitation in §\ref{construct-validity}.
+\textbf{Note on the Tier-0 return value.} \path{validator_ok} is \texttt{True} for an already-conforming cycle that the engine declines to modify. This is why the McNemar contingency table of §\ref{statistical-significance} carries row totals exceeding the confirmed counts by exactly seven, and it is documented at that table. The flag therefore carries two meanings --- \emph{this recommendation was corroborated} and \emph{no recommendation was needed} --- which is recorded as a construct-validity limitation in §\ref{construct-validity}.
 
 Adjustments are converted back to engineering units before return:
 
-\begin{verbatim}
+\begin{Verbatim}
     def _build_adjustments(self, x_real_df, cf_scaled, feature_indices):
         cf_real = self.scaler.inverse_transform(cf_scaled.reshape(1, -1))[0]
         x_real  = x_real_df.values[0]
@@ -687,7 +687,7 @@ Adjustments are converted back to engineering units before return:
                 "direction": "↑" if delta > 0 else ("↓" if delta < 0 else "—"),
             })
         return sorted(result, key=lambda r: abs(r["delta"]), reverse=True)
-\end{verbatim}
+\end{Verbatim}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -696,7 +696,7 @@ Adjustments are converted back to engineering units before return:
 
 \path{src/greedy_rca.py}, module header.
 
-\begin{verbatim}
+\begin{Verbatim}
 """
 greedy_rca.py — Centroid-ablation baseline for comparison with 3-tier RCA.
 
@@ -724,7 +724,7 @@ TARGET_CLASSES       = {1, 2}
 CONFIDENCE_THRESHOLD = 0.55
 MAX_ITER             = 150
 STEP                 = 0.02
-\end{verbatim}
+\end{Verbatim}
 
 The matched constants are the experimental control (§\ref{the-centroid-ablation-baseline}): identical acceptance criterion, step size, iteration budget and bound enforcement, with only feature selection and direction assignment removed. Any difference in outcome is therefore attributable to those two components --- and §\ref{comparison-against-the-centroid-ablation} reports that the confirmation rate is not.
 
@@ -735,7 +735,7 @@ The matched constants are the experimental control (§\ref{the-centroid-ablation
 
 \path{scripts/compare_rca_methods.py}, metric definitions and the paired test.
 
-\begin{verbatim}
+\begin{Verbatim}
 def compute_proximity(orig_scaled, cf_scaled):
     return float(np.linalg.norm(orig_scaled - cf_scaled))
 
@@ -768,12 +768,12 @@ def run_mcnemar(df_rca, df_greedy):
         "mcnemar_statistic": float(result.statistic),
         "mcnemar_p": float(result.pvalue),
     }
-\end{verbatim}
+\end{Verbatim}
 
 The leakage guarantee is stated in the script header and holds for every result in Chapter~\ref{results-and-evaluation}:
 
 \begin{quote}
-Leakage guarantee: the MLP validator, the Tier-2 good-sample pool, and the greedy centroid are all derived from \texttt{X\_train} exclusively. The specified split is used only as the evaluation target, not for any training step.
+Leakage guarantee: the MLP validator, the Tier-2 good-sample pool, and the greedy centroid are all derived from \path{X_train} exclusively. The specified split is used only as the evaluation target, not for any training step.
 \end{quote}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
@@ -783,7 +783,7 @@ Leakage guarantee: the MLP validator, the Tier-2 good-sample pool, and the greed
 
 Selected assertions from \path{tests/}. These exist so that a change violating a claim made in Chapter~\ref{methodology-and-system-design} fails the build rather than silently invalidating a reported result.
 
-\begin{verbatim}
+\begin{Verbatim}
 # tests/test_counterfactual.py
 class TestValidatorIndependence:
     def test_validator_is_mlp(self, cf_rca):
@@ -819,6 +819,6 @@ class TestSHAP:
         sv_good   = xai_engine._get_shap_values(good_scaled_row)
         assert not np.allclose(sv_defect, sv_good), \
             "SHAP values identical for defect and golden — explainer is broken"
-\end{verbatim}
+\end{Verbatim}
 
 The last assertion is a guard against a silently broken explainer returning constants --- a failure mode that would leave every reported attribution meaningless while producing no error.

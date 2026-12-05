@@ -41,7 +41,7 @@ Graphics & Intel Iris Xe, integrated; not used for computation (see note below) 
 System type & 64-bit (x64) \\
 Operating system & \needsdone{\emph{{[}Insert OS and version{]}}} \\
 Python & 3.11 (as pinned in \texttt{Dockerfile}) \\
-scikit-learn, XGBoost, SHAP, LIME, statsmodels & Versions pinned in \texttt{requirements.txt}; reproduced in Appendix~\ref{artefact-index} \\
+scikit-learn, XGBoost, SHAP, LIME, statsmodels & Versions pinned in \path{requirements.txt}; reproduced in Appendix~\ref{artefact-index} \\
 \end{longtable}
 
 The Iris Xe graphics unit is the CPU's integrated GPU, not invoked for computation; listed for completeness only.
@@ -139,13 +139,13 @@ k-Nearest Neighbours & 0.8839 & 0.0043 & 0.8828 \\
 \subsection{Champion Performance on the Held-Out Test Split}\label{champion-performance-on-the-held-out-test-split}}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.25}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.09}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.12}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.16}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.16}}@{}}
 \caption{Champion model performance on the held-out test split.}\label{tab:4-4}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
@@ -185,7 +185,7 @@ Non-conformance recall
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-RandomForestClassifier & 291 & 0.9381 & 0.9381 & 0.9369 & 0.9329 & 0.9456 \\
+Random\-Forest\-Classifier & 291 & 0.9381 & 0.9381 & 0.9369 & 0.9329 & 0.9456 \\
 \end{longtable}
 
 Headline test accuracy is \textbf{93.81\%} on 291 held-out samples. Weighted and macro F1 (0.9381, 0.9369) are near-equal, reflecting the balanced class distribution (§\ref{class-distribution-and-balance}). Test accuracy sits 0.90 points below the CV mean (94.71\%) and 0.71 above validation accuracy (93.10\%), unremarkable for a well-behaved model on a modest dataset. \textbf{Non-conformance recall is 94.56\%} (§\ref{classification-metrics-and-the-priority-of-waste-recall}), precision 93.29\% --- a roughly symmetric screening function.
@@ -294,7 +294,7 @@ Over the test split, $s$ gives a ROC-AUC of \textbf{0.9644} (95\% bootstrap CI [
 
 \textbf{The deployed rule and the thresholded score $s$ do not land in the same place.} The deployed argmax rule sits at FPR = 0.0694, TPR = 0.9456 (8 escapes, 10 false alarms), and \textbf{this falls below the ROC curve for $s$}: at the identical false-positive rate, thresholding $s$ reaches TPR = 0.9524 --- one fewer escape (7 rather than 8) at no additional cost. The deployed rule is not the best available operating point at its own false-alarm rate, though the gap is small and knowable.
 
-Three rows of the full nine-point sweep (\texttt{tbl\_ch4\_threshold\_tradeoff.csv}) show the trade-off's shape. At $s \geq 0.50$: 8 escapes, 10 false alarms. Loosening to $s \geq 0.45$ prevents one escape (7) \textbf{at zero additional cost}. Tightening to $s \geq 0.65$: 11 escapes against 8 false alarms. \textbf{The exchange rate is not constant}: some steps are free, others cost several false alarms per escape prevented.
+Three rows of the full nine-point sweep (\path{tbl_ch4_threshold_tradeoff.csv}) show the trade-off's shape. At $s \geq 0.50$: 8 escapes, 10 false alarms. Loosening to $s \geq 0.45$ prevents one escape (7) \textbf{at zero additional cost}. Tightening to $s \geq 0.65$: 11 escapes against 8 false alarms. \textbf{The exchange rate is not constant}: some steps are free, others cost several false alarms per escape prevented.
 
 The sweep fixes what the exchange rate \emph{is}, not what it \emph{should be} --- the cost ratio between a scrapped compliant lens and a delivered non-compliant one varies by customer contract, and this thesis has no data to set it. \textbf{Shifting the threshold is cheap} (a decision rule over the existing probability vector, no retraining) and should be a configurable business decision rather than an inherited accident --- the same argument §\ref{implications-for-the-operating-point} makes for the counterfactual layer.
 
@@ -410,7 +410,7 @@ The ranking is dominated by \textbf{time-domain parameters}: cycle time (0.09987
 
 \textbf{This is a substantive statement about the process, not an artefact of the model.} The label, general uniformity U\textsubscript{0}, is governed principally by packing uniformity (local density/refractive index) and by residual stress/molecular orientation (birefringence, surface distortion), both dominated by the melt's \emph{thermal and pressure history} --- and the time-domain parameters are the most direct summary of that history. Filling time governs shear rate and skin-layer orientation; plasticizing time reflects barrel residence/shear history; cycle time integrates cooling and holding, governing shrinkage under packing pressure versus after gate freeze.
 
-\textbf{Melt and mold temperature ranking below the timings is initially counter-intuitive.} Two reconciling considerations: the temperatures here have a very narrow observed spread (mold temperature's standard deviation is 0.43°C over a 3.75°C range, §\ref{a-channel-that-resists-physical-interpretation-discussion}, §\ref{iso-9001-alignment-and-an-important-caveat}), and attribution measures explanatory power over the \emph{observed} distribution, not physical significance in general; and both Relief and ANOVA assign melt temperature exactly zero while SHAP places it eighth (Table 4.9), suggesting an interactive rather than univariate contribution invisible to a univariate filter. \textbf{A caveat central to §\ref{independent-validation-and-the-circularity-finding}}: this ranking establishes which parameters are \emph{informative}, not \emph{manipulable}. Several top-ranked quantities --- cycle time, plasticizing time, the torque and clamping-force peaks, screw position at end of hold --- are \emph{measured outcomes}, not setpoints: no consequence for classification, a large one for counterfactual recommendation (§\ref{why-self-validated-counterfactuals-overstate-resolution}).
+\textbf{Melt and mold temperature ranking below the timings is initially counter-intuitive.} Two reconciling considerations: the temperatures here have a very narrow observed spread (mold temperature's standard deviation is 0.43°C over a 3.75°C range, §\ref{a-channel-that-resists-physical-interpretation-discussion}, §\ref{iso-9001-alignment-and-an-important-caveat}), and attribution measures explanatory power over the \emph{observed} distribution, not physical significance in general; and both Relief and ANOVA assign melt temperature exactly zero while SHAP places it eighth (Table~\ref{tab:4-9}), suggesting an interactive rather than univariate contribution invisible to a univariate filter. \textbf{A caveat central to §\ref{independent-validation-and-the-circularity-finding}}: this ranking establishes which parameters are \emph{informative}, not \emph{manipulable}. Several top-ranked quantities --- cycle time, plasticizing time, the torque and clamping-force peaks, screw position at end of hold --- are \emph{measured outcomes}, not setpoints: no consequence for classification, a large one for counterfactual recommendation (§\ref{why-self-validated-counterfactuals-overstate-resolution}).
 
 \hypertarget{agreement-with-independent-importance-methods}{%
 \subsection{Agreement with Independent Importance Methods}\label{agreement-with-independent-importance-methods}}
@@ -579,7 +579,7 @@ Mean top-5 overlap with first run (of 5) & 5.0 \\
 Largest per-feature coefficient standard deviation & 0.004470 (CPn -- Screw position at end of hold pressure) \\
 \end{longtable}
 
-\textbf{The stability of the top-five \emph{set} is what the engine depends on}, not coefficient-magnitude stability, since Tier 1 uses LIME only for \emph{sign}. \texttt{top5\_overlap\_with\_first\_run} is 5 of 5 on every run, the same five features recurring in all ten; sign stability on that set is not separately verified or claimed. \textbf{TreeSHAP contributes no stochastic variation}: exact Shapley values repeat bit-identically, so all explanation-layer variability originates in LIME --- \emph{which} parameters is deterministic, only \emph{which way} is stochastic.
+\textbf{The stability of the top-five \emph{set} is what the engine depends on}, not coefficient-magnitude stability, since Tier 1 uses LIME only for \emph{sign}. \path{top5_overlap_with_first_run} is 5 of 5 on every run, the same five features recurring in all ten; sign stability on that set is not separately verified or claimed. \textbf{TreeSHAP contributes no stochastic variation}: exact Shapley values repeat bit-identically, so all explanation-layer variability originates in LIME --- \emph{which} parameters is deterministic, only \emph{which way} is stochastic.
 
 \hypertarget{computational-cost}{%
 \subsection{Computational Cost}\label{computational-cost}}
@@ -616,6 +616,7 @@ This section reports what the engine does at its default operating point (accept
 \hypertarget{resolution-rates}{%
 \subsection{Resolution Rates}\label{resolution-rates}}
 
+{\setlength{\tabcolsep}{3pt}% nine/eight numeric columns
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
@@ -670,7 +671,7 @@ Validator rate
 \endlastfoot
 val & 147 & 144 & 0 & 0 & 0.9796 & 16 & 0.1111 \\
 \textbf{test} & \textbf{147} & \textbf{140} & \textbf{0} & \textbf{0} & \textbf{0.9524} & \textbf{9} & \textbf{0.0643} \\
-\end{longtable}
+\end{longtable}}
 
 The engine produces a counterfactual for \textbf{140 of 147 non-conforming cycles --- a resolution rate of 95.24\%} (97.96\%, 144/147, validation): read alone, a conventional study's headline, 95\% of defective cycles given a concrete adjustment set moving them into the conforming region as far as the champion is concerned.
 
@@ -749,14 +750,14 @@ Mm -- Torque mean value current cycle & 1 \\
 Mold temperature & 1 \\
 \end{longtable}
 
-\textbf{The distribution does not track the global SHAP ranking (§\ref{global-shap-feature-importance}).} Melt temperature, selected most often (66 of 140), ranks eighth in mean \textbar SHAP\textbar; cycle time and plasticizing time, heading the global ranking, do not appear among the five most-adjusted at all. This table measures \emph{largest adjustment in real units}, not \textbar SHAP\textbar: Tier 1 moves features by the same standardised step, so converting to real units multiplies by each feature's raw standard deviation, and melt temperature/specific injection pressure carry two of the three largest (5.62°C, 25.52, against 0.43 s for cycle time and 0.34 s for plasticizing time), hence a far larger real-unit adjustment whenever selected. §\ref{what-the-shap-attributions-say-about-the-process} takes up the sharper question of whether these are parameters a process engineer would reach for.
+\textbf{The distribution does not track the global SHAP ranking (§\ref{global-shap-feature-importance}).} Melt temperature, selected most often (66 of 140), ranks eighth in mean \textbar SHAP\textbar; cycle time and plasticizing time, heading the global ranking, do not appear among the five most-adjusted at all. This table measures \emph{largest adjustment in real units}, not \textbar SHAP\textbar: Tier 1 moves features by the same standardised step, so converting to real units multiplies by each feature's raw standard deviation, and melt temperature/specific injection pressure carry two of the three largest (5.62°C, 25.52, against 0.43 s for cycle time and 0.34 s for plasticizing time), hence a far larger real-unit adjustment whenever selected. §\ref{global-shap-feature-importance} takes up the sharper question of whether these are parameters a process engineer would reach for.
 
 Mean sparsity is \textbf{4.88 features} of a possible five (§\ref{comparison-against-the-centroid-ablation}): nearly the full Tier-1 budget on almost every cycle.
 
 \hypertarget{worked-counterfactual-example}{%
 \subsection{Worked Counterfactual Example}\label{worked-counterfactual-example}}
 
-Table 4.16: test-split index 39, ground-truth \emph{Waste}, resolved at Tier 1 \textbf{and confirmed by the verifier} --- one of nine confirmed test-split cases.
+Table~\ref{tab:4-16}: test-split index 39, ground-truth \emph{Waste}, resolved at Tier 1 \textbf{and confirmed by the verifier} --- one of nine confirmed test-split cases.
 
 \begin{longtable}[]{@{}lllll@{}}
 \caption{Validator-confirmed worked counterfactual case, test-split index 39, in engineering units.}\label{tab:4-16}\\
@@ -806,7 +807,7 @@ Independent verifier & --- & \textbf{\checkmark Confirmed} \\
 
 The recipe adjusts five parameters, lifting conforming confidence from 15.67\% to 74.29\%. \textbf{The adjustments are small} (largest: 4.18 N reduction in closing force on 908.6 N, a 0.46\% change) and \textbf{coherent} (filling faster, plasticizing longer, mold marginally cooler; near-zero cycle-time change). \textbf{Yet smallness is what makes it hard to interpret}: a 0.46\% input change producing an 83.66\%-\emph{Waste}-to-62.93\%-\emph{Target} shift is disproportionate, consistent either with a genuine process boundary or --- the reading §\ref{the-circularity-of-model-referential-validation} anticipates --- a \emph{model} boundary reflecting training-data idiosyncrasy. The two are indistinguishable from within the model, which is why the verifier exists and why §\ref{independent-validation-and-the-circularity-finding} reports the population-wide consultation rather than a case chosen for having passed.
 
-A second worked case, index 5 (\texttt{counterfactual\_cases.json}): an \emph{Inefficient} cycle also resolved at Tier 1, reaching 58.01\% confidence, but \textbf{not} confirmed. Comparably small and coherent, indistinguishable on its face from the confirmed case --- the finding of the next section.
+A second worked case, index 5 (\path{counterfactual_cases.json}): an \emph{Inefficient} cycle also resolved at Tier 1, reaching 58.01\% confidence, but \textbf{not} confirmed. Comparably small and coherent, indistinguishable on its face from the confirmed case --- the finding of the next section.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -866,13 +867,13 @@ val & 147 & 144 & \textbf{97.96\%} & 16 & \textbf{11.11\%} \\
 
 On test, the engine resolves 140 of 147 non-conforming cycles and the verifier confirms \textbf{9 of those 140 --- a confirmation rate of 6.43\%}, describing the same 140 recommendations: the first is the engine's self-report, the second what a differently-seeded model of a different family, with no part in the search, says about the same counterfactuals. \textbf{The gap is 88.81 percentage points}: 131 of 140 recommendations carry no independent corroboration.
 
-\textbf{The validation--test difference is itself informative.} Validation's confirmation rate (11.11\%, 16/144) is materially higher than test's (6.43\%, 9/140) --- unsurprising, since validation participated in selecting the champion and its higher rate is exactly the optimism §\ref{why-cross-validation-mean-rather-than-single-split-accuracy} and Cawley and Talbot {[}89{]} predict. \textbf{The 6.43\% test figure is the reported result}, per §\ref{split-discipline}. The verifier's own competence is not the explanation: it reached 0.9218 CV mean and 0.8931 validation accuracy standalone (Table 4.3), so a model classifying real cycles at roughly 90\% is declining to accept these particular ones, not failing to recognise conforming vectors generally.
+\textbf{The validation--test difference is itself informative.} Validation's confirmation rate (11.11\%, 16/144) is materially higher than test's (6.43\%, 9/140) --- unsurprising, since validation participated in selecting the champion and its higher rate is exactly the optimism §\ref{why-cross-validation-mean-rather-than-single-split-accuracy} and Cawley and Talbot {[}89{]} predict. \textbf{The 6.43\% test figure is the reported result}, per §\ref{split-discipline}. The verifier's own competence is not the explanation: it reached 0.9218 CV mean and 0.8931 validation accuracy standalone (Table~\ref{tab:4-3}), so a model classifying real cycles at roughly 90\% is declining to accept these particular ones, not failing to recognise conforming vectors generally.
 
 \hypertarget{why-self-validated-counterfactuals-overstate-resolution}{}\label{why-self-validated-counterfactuals-overstate-resolution}\textbf{Why this happens, stated without hedging.} A counterfactual search terminates when the champion model is satisfied, so its resolution rate measures the search's competence at satisfying that model, not whether the recommendation is right: the criterion and the objective are the same object (P(Acceptable)+P(Target) ≥ 0.55, evaluated by the same inequality), so it cannot fail except through search failure. This is a harmless tautology only if trained models faithfully represent the processes they model; §\ref{the-circularity-of-model-referential-validation}'s evidence says they do not {[}27{]}, {[}65{]}, {[}74{]}, {[}75{]}, {[}76{]}, {[}77{]}, and the result above makes it concrete: a differently-biased, differently-seeded model with no role in the search endorses nine of the same 140.
 
 \textbf{A mechanism specific to process data compounds this.} Several heavily attributed parameters --- cycle time, plasticizing time, the torque peaks, clamping-force peak (§\ref{global-shap-feature-importance}) --- are measured outcomes, not independently settable quantities, yet Tier 1 moves its five selected parameters \emph{independently}: the worked recipe (§\ref{worked-counterfactual-example}) may specify a jointly unreachable combination, since no machine setting produces exactly that triple. This is Karimi et al.~{[}38{]}'s objection to treating counterfactual explanation as intervention: causal dependencies mean downstream features move too. §\ref{physical-bound-enforcement} anticipated the residual risk --- the clip bounds each parameter individually but not the \emph{combination}. A second model trained on real cycles has only seen jointly reachable combinations, so a vector plausible per-coordinate but jointly unobserved has no particular reason to be classified conforming, and mostly is not.
 
-\textbf{The verifier's independence is what makes this visible rather than assumed.} The verifier, Tier-2 anchor pool, ablation centroid, and scaler are each fitted on \texttt{X\_train} only (§\ref{the-independent-mlp-verifier}, §\ref{the-centroid-ablation-baseline}), a guarantee holding for every result here. Confirmation is therefore evidence a counterfactual satisfies a model that did not construct it; it is \emph{not} evidence the recommendation works on the machine, since both models share the same 870 samples' biases --- agreement bounds model-specific artefact risk but cannot exclude a shared one. In §\ref{toward-independent-verification}'s taxonomy, this is second-model verification: stronger than self-report, weaker than process verification.
+\textbf{The verifier's independence is what makes this visible rather than assumed.} The verifier, Tier-2 anchor pool, ablation centroid, and scaler are each fitted on \path{X_train} only (§\ref{the-independent-mlp-verifier}, §\ref{the-centroid-ablation-baseline}), a guarantee holding for every result here. Confirmation is therefore evidence a counterfactual satisfies a model that did not construct it; it is \emph{not} evidence the recommendation works on the machine, since both models share the same 870 samples' biases --- agreement bounds model-specific artefact risk but cannot exclude a shared one. In §\ref{toward-independent-verification}'s taxonomy, this is second-model verification: stronger than self-report, weaker than process verification.
 
 \hypertarget{characterising-the-gap}{%
 \subsection{Characterising the Gap}\label{characterising-the-gap}}
@@ -1128,16 +1129,17 @@ This position --- hypothesis with explicit epistemic status, human decision reta
 \hypertarget{threshold-sweep}{%
 \subsection{Threshold Sweep}\label{threshold-sweep}}
 
+{\setlength{\tabcolsep}{3pt}% nine/eight numeric columns
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.09}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.09}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.09}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.10}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.14}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.14}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.13}}@{}}
 \caption{Acceptance-threshold sweep, test split (n = 147 non-conforming cycles per configuration), iteration budget fixed at 150.}\label{tab:4-21}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
@@ -1190,18 +1192,19 @@ Runtime (s)
 0.75 & 89 & 21 & 33 & 110 & 74.83\% & 24 & 21.82\% & 477 \\
 0.85 & 21 & 24 & 98 & 45 & 30.61\% & 20 & 44.44\% & 904 \\
 0.95 & 1 & 6 & 137 & 7 & \textbf{4.76\%} & 6 & \textbf{85.71\%} & 1,084 \\
-\end{longtable}
+\end{longtable}}
 
+{\setlength{\tabcolsep}{3pt}% nine/eight numeric columns
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.09}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.09}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.09}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.10}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.14}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.11}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.14}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.13}}@{}}
 \caption{Acceptance-threshold sweep, validation split (n = 147), iteration budget fixed at 150.}\label{tab:4-22}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
@@ -1254,7 +1257,7 @@ Runtime (s)
 0.75 & 99 & 13 & 33 & 112 & 76.19\% & 25 & 22.32\% & 463 \\
 0.85 & 25 & 18 & 102 & 43 & 29.25\% & 24 & 55.81\% & 945 \\
 0.95 & 0 & 4 & 142 & 4 & 2.72\% & 4 & \textbf{100.00\%} & 1,448 \\
-\end{longtable}
+\end{longtable}}
 
 \begin{figure}[htbp]
 \centering
@@ -1358,7 +1361,7 @@ The two sweeps show a \textbf{two-dimensional operating envelope}, the default a
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
-\caption{Candidate operating points on the test-split envelope, with their characteristics. Derived from Tables 4.21 and 4.23.}\label{tab:5-1}\\
+\caption{Candidate operating points on the test-split envelope, with their characteristics. Derived from Tables~\ref{tab:4-21} and~\ref{tab:4-23}.}\label{tab:5-1}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
 Configuration
@@ -1580,7 +1583,7 @@ On card U2, two participants challenged the values as implausible on their face:
 \emph{``the melt temp and mold temp dosent make sense''} --- P11
 \end{quote}
 
-Convergent testimony, reached independently of §\ref{a-channel-that-resists-physical-interpretation-discussion}'s analysis and treated there as corroboration. \textbf{One judgement here does not survive scrutiny, which matters as much as the ones that do}: the same participants called the ~75 s cycle for an 18.7 cm³ shot excessive, but thick-section optical parts require extended cooling for residual stress and birefringence (§\ref{what-the-shap-attributions-say-about-the-process}) --- blinded to the product, the experts could not weigh this. \textbf{Blinded judgement detects violations of general physics, not part-specific questions}; expert review cannot substitute for independent validation, but the constraint is context, not expertise.
+Convergent testimony, reached independently of §\ref{a-channel-that-resists-physical-interpretation-discussion}'s analysis and treated there as corroboration. \textbf{One judgement here does not survive scrutiny, which matters as much as the ones that do}: the same participants called the ~75 s cycle for an 18.7 cm³ shot excessive, but thick-section optical parts require extended cooling for residual stress and birefringence (§\ref{global-shap-feature-importance}) --- blinded to the product, the experts could not weigh this. \textbf{Blinded judgement detects violations of general physics, not part-specific questions}; expert review cannot substitute for independent validation, but the constraint is context, not expertise.
 
 \textbf{A construct-validity note on card U2, declared rather than corrected for.} Under the reconciled status (§\ref{instrument-design}), U2 is one of the four flipped cards and is \textbf{confirmed}, not unconfirmed; its aggregate ratings (mean C1--C5 = 3.70, C6 = 75.0\%) sit above the confirmed-group average (§\ref{sec:case-ratings-central}, §\ref{sec:behavioural-c6}) despite the two plausibility challenges above, so the data give no evidence those challenges depressed its standing either way.
 
@@ -1618,7 +1621,7 @@ On cost, favourable --- this framework's clearest practical strength. \textbf{No
 \hypertarget{recommendations-below-the-resolution-and-beyond-the-tolerance}{%
 \subsection{Recommendations Below the Resolution and Beyond the Tolerance}\label{recommendations-below-the-resolution-and-beyond-the-tolerance}}
 
-§\ref{global-shap-feature-importance}/§\ref{operators-training-and-knowledge-transfer} established several adjusted parameters are measured outcomes, not setpoints. A distinct, compounding problem: the search has no notion of a meaningful change magnitude. C3 is the lowest-rated confirmed item, \textbf{3.486} (Table 4.25), and free text says what the number does not, in opposite directions.
+§\ref{global-shap-feature-importance}/§\ref{operators-training-and-knowledge-transfer} established several adjusted parameters are measured outcomes, not setpoints. A distinct, compounding problem: the search has no notion of a meaningful change magnitude. C3 is the lowest-rated confirmed item, \textbf{3.486} (Table~\ref{tab:4-25}), and free text says what the number does not, in opposite directions.
 
 \begin{center}
 \small
@@ -1711,7 +1714,7 @@ Generality requires replication across manufacturing datasets, which this thesis
   \label{fig:probayes-structure}
 \end{figure}
 
-\textbf{What reproduced.} At default the engine resolves \textbf{100.0\%} and the verifier confirms \textbf{50.0\%} --- a \textbf{50.0-point gap} against 88.81 on the reference dataset (Figure~\ref{fig:probayes-gap}): direction survives, magnitude smaller. The ablation comparison reproduces \textbf{more sharply}: the centroid baseline confirms more often at \emph{every} threshold, 59.4\% against 50.0\% at default to 80.0\% against 45.7\% at the strictest (Table~\ref{tab:probayes-sweep}), McNemar significant at four of five (\emph{p} = 0.035 default; \emph{p} \textless{} 0.001 at τ ∈ \{0.75, 0.85, 0.95\}; n.s. only at τ = 0.65, \emph{p} = 0.625) --- reported for comparability only, since the cycle is not this probe's valid independent unit (below). This strengthens the non-attribution-to-explanation-components claim; it does \emph{not} strengthen indistinguishability, since here the two are distinguishable and the explanation-guided search is weaker.
+\textbf{What reproduced.} At default the engine resolves \textbf{100.0\%} and the verifier confirms \textbf{50.0\%} --- a \textbf{50.0-point gap} against 88.81 on the reference dataset (Figure~\ref{fig:probayes-gap}): direction survives, magnitude smaller. The ablation comparison reproduces \textbf{more sharply}: the centroid baseline confirms more often at \emph{every} threshold, 59.4\% against 50.0\% at default to 80.0\% against 45.7\% at the strictest (Table~\ref{tab:probayes-sweep}), McNemar significant at four of five (\emph{p} = 0.035 default; \emph{p} \textless{} 0.001 at τ~$\in$~\{0.75, 0.85, 0.95\}; n.s. only at τ = 0.65, \emph{p} = 0.625) --- reported for comparability only, since the cycle is not this probe's valid independent unit (below). This strengthens the non-attribution-to-explanation-components claim; it does \emph{not} strengthen indistinguishability, since here the two are distinguishable and the explanation-guided search is weaker.
 
 \begin{figure}[htbp]
   \centering
@@ -1747,7 +1750,7 @@ Generality requires replication across manufacturing datasets, which this thesis
   \label{tab:probayes-sweep}
   \begin{tabular}{lrrrrr}
     \toprule
-    $\tau$ & Resolution & Confirmation & Ablation conf. & McNemar $p$ (cycle-level) & Design points \\
+    $\tau$ & Resolution & Confirmation & \shortstack{Ablation\\conf.} & \shortstack{McNemar $p$\\(cycle-level)} & \shortstack{Design\\points} \\
     \midrule
     0.55 & 100.0\% & 50.0\% & 59.4\% & 0.035 & 5/8 \\
     0.65 & 94.8\%  & 59.3\% & 58.3\% & 0.625 & 5/8 \\
@@ -1786,10 +1789,10 @@ Generality requires replication across manufacturing datasets, which this thesis
 \section{Summary}\label{summary-of-findings}}
 
 \begin{longtable}[]{@{}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
-  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.13}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.21}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.41}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.25}}@{}}
 \caption{Research questions mapped to results and supporting artefacts. All headline figures are test-split unless stated.}\label{tab:4-26}\\
 \toprule\noalign{}
 \begin{minipage}[b]{\linewidth}\raggedright
@@ -1817,18 +1820,18 @@ Supporting artefact
 \endhead
 \bottomrule\noalign{}
 \endlastfoot
-\textbf{RQ1} & How accurately can injection-molding quality be classified from machine-native parameters alone? & \textbf{93.81\%} test accuracy (n = 291); macro F1 0.9369; \emph{Waste} recall \textbf{94.59\%}; non-conformance recall \textbf{94.56\%}; all errors between adjacent photometric bands & \texttt{test\_evaluation.json}, \texttt{experiments.json} \\
-\textbf{RQ2} & Can post-hoc explanation identify which parameters drive individual outcomes, usably? & Global SHAP ranking led by cycle time, plasticizing time, filling time; rank agreement r = 1.000 with impurity, \textbf{r = 0.659} with Relief and \textbf{r = 0.604} with ANOVA, all three ranking cycle time first; attribution in \textbf{1.8 ms}, local explanation in \textbf{20 ms} & \texttt{shap\_global\_importance.json}, \texttt{shap\_vs\_filters.json}, \texttt{xai\_timing.json} \\
-\textbf{RQ3} & Can explanations be converted into bounded, executable corrective recommendations? & \textbf{95.24\%} resolution (140/147); mean \textbf{4.88} parameters per recipe; mean proximity \textbf{0.5161}; all recommendations within observed operating range by construction; zero Tier-3 escalations at default & \texttt{rca\_evaluation\_test.json}, \texttt{rca\_comparison\_test.json} \\
-\textbf{RQ4a} & What is the discrepancy between self-reported and independently confirmed resolution? & \textbf{95.24\% self-reported against 6.43\% independently confirmed} --- a gap of \textbf{88.81 percentage points}. 131 of 140 recommendations carry no corroboration & \texttt{rca\_evaluation\_test.json} \\
-\textbf{RQ4b} & Is the discrepancy a property of one algorithm or of the method class? & Centroid ablation, with SHAP and LIME removed, confirms at \textbf{10.00\%} --- statistically indistinguishable (McNemar exact, \emph{p} = 0.180 test, \emph{p} = 0.625 val). Consistent with a property of the shared approach; reproduces more sharply on an independent second dataset (§\ref{a-bounded-probe-on-a-second-process}) & \texttt{rca\_comparison\_\{val,test\}.json} \\
-\textbf{RQ4c} & Is the discrepancy fixed or configurable? & \textbf{Tunable and near-monotonic.} Threshold 0.55 → 0.95 moves resolution 95.24\% → 4.76\% and confirmation 6.43\% → 85.71\%. Iteration budget 150 → 10 moves resolution 95.24\% → 61.22\% and confirmation 6.43\% → 13.33\% & \texttt{tier\_sensitivity\_\{val,test\}.json} \\
-\textbf{RQ5} & Do the artefacts integrate into a Quality 4.0 framework aligned with ISO 9001? & Traceability records prediction, recommendation \textbf{and verification status} per cycle; PSI drift detection operates without labels and triggers at \textbf{k = 1σ}; capability module functional but computed against \textbf{assumed} limits, so no capability claim about the real process is supported & \texttt{process\_capability.json}, \texttt{traceability\_sample.json}, \texttt{drift\_validation.json}, \texttt{oee\_simulation.json} \\
-\textbf{Supporting} & Does the tier cascade function as designed? & Active operating envelope: Tier 2 activates from threshold 0.65 (val) / 0.75 (test); Tier 3 reaches 137/147 at threshold 0.95 & \texttt{tier\_sensitivity\_\{val,test\}.json} \\
-\textbf{Supporting} & Is drift detection sensitive? & PSI triggers critical at \textbf{k = 1σ for all 13 parameters}; stable at k = 0; saturates above trigger due to bound clipping. Synthetic study only & \texttt{drift\_validation.json} \\
+\textbf{RQ1} & How accurately can injection-molding quality be classified from machine-native parameters alone? & \textbf{93.81\%} test accuracy (n = 291); macro F1 0.9369; \emph{Waste} recall \textbf{94.59\%}; non-conformance recall \textbf{94.56\%}; all errors between adjacent photometric bands & \path{test_evaluation.json}, \path{experiments.json} \\
+\textbf{RQ2} & Can post-hoc explanation identify which parameters drive individual outcomes, usably? & Global SHAP ranking led by cycle time, plasticizing time, filling time; rank agreement r = 1.000 with impurity, \textbf{r = 0.659} with Relief and \textbf{r = 0.604} with ANOVA, all three ranking cycle time first; attribution in \textbf{1.8 ms}, local explanation in \textbf{20 ms} & \path{shap_global_importance.json}, \path{shap_vs_filters.json}, \path{xai_timing.json} \\
+\textbf{RQ3} & Can explanations be converted into bounded, executable corrective recommendations? & \textbf{95.24\%} resolution (140/147); mean \textbf{4.88} parameters per recipe; mean proximity \textbf{0.5161}; all recommendations within observed operating range by construction; zero Tier-3 escalations at default & \path{rca_evaluation_test.json}, \path{rca_comparison_test.json} \\
+\textbf{RQ4a} & What is the discrepancy between self-reported and independently confirmed resolution? & \textbf{95.24\% self-reported against 6.43\% independently confirmed} --- a gap of \textbf{88.81 percentage points}. 131 of 140 recommendations carry no corroboration & \path{rca_evaluation_test.json} \\
+\textbf{RQ4b} & Is the discrepancy a property of one algorithm or of the method class? & Centroid ablation, with SHAP and LIME removed, confirms at \textbf{10.00\%} --- statistically indistinguishable (McNemar exact, \emph{p} = 0.180 test, \emph{p} = 0.625 val). Consistent with a property of the shared approach; reproduces more sharply on an independent second dataset (§\ref{a-bounded-probe-on-a-second-process}) & \path{rca_comparison_{val,test}.json} \\
+\textbf{RQ4c} & Is the discrepancy fixed or configurable? & \textbf{Tunable and near-monotonic.} Threshold 0.55 → 0.95 moves resolution 95.24\% → 4.76\% and confirmation 6.43\% → 85.71\%. Iteration budget 150 → 10 moves resolution 95.24\% → 61.22\% and confirmation 6.43\% → 13.33\% & \path{tier_sensitivity_{val,test}.json} \\
+\textbf{RQ5} & Do the artefacts integrate into a Quality 4.0 framework aligned with ISO 9001? & Traceability records prediction, recommendation \textbf{and verification status} per cycle; PSI drift detection operates without labels and triggers at \textbf{k = 1σ}; capability module functional but computed against \textbf{assumed} limits, so no capability claim about the real process is supported & \path{process_capability.json}, \path{traceability_sample.json}, \path{drift_validation.json}, \path{oee_simulation.json} \\
+\textbf{Supporting} & Does the tier cascade function as designed? & Active operating envelope: Tier 2 activates from threshold 0.65 (val) / 0.75 (test); Tier 3 reaches 137/147 at threshold 0.95 & \path{tier_sensitivity_{val,test}.json} \\
+\textbf{Supporting} & Is drift detection sensitive? & PSI triggers critical at \textbf{k = 1σ for all 13 parameters}; stable at k = 0; saturates above trigger due to bound clipping. Synthetic study only & \path{drift_validation.json} \\
 \end{longtable}
 
-\textbf{In one paragraph.} On 291 held-out cycles, a Random Forest classifies at 93.81\% accuracy with 94.59\% \emph{Waste} recall, explained by attributions three independent methods corroborate. A three-tier engine resolves 95.24\% of non-conforming cycles, averaging 4.88 adjustments within observed range. An independently trained, differently-seeded MLP confirms only \textbf{6.43\%}; a structurally different search with the explanation components removed confirms 10.00\%, indistinguishable from chance by McNemar, and the gap reproduces --- more sharply --- on an independent second dataset. Raising the threshold to 0.95 lifts confirmation to 85.71\% but collapses coverage to 4.76\%.
+\textbf{In one paragraph.} On 291 held-out cycles, a Random Forest classifies at 93.81\% accuracy with 94.59\% \emph{Waste} recall, explained by attributions three independent methods corroborate. A three-tier engine resolves 95.24\% of non-conforming cycles, averaging 4.88 adjustments within observed range. An independently trained, differently-seeded MLP confirms only \textbf{6.43\%}; a structurally different search with the explanation components removed confirms 10.00\%, a difference McNemar's exact test cannot distinguish from chance, and the gap reproduces --- more sharply --- on an independent second dataset. Raising the threshold to 0.95 lifts confirmation to 85.71\% but collapses coverage to 4.76\%.
 
 The predictive and explanatory substrate is sound; the circularity finding is a property of how counterfactual explanations are validated, not a defect of that substrate; it bounds what may be claimed rather than invalidating the method, so recipes are presented as hypotheses rather than verified actions; and deployment is feasible but supervision-limited, bottlenecked on labelled data rather than compute. No recipe generated here was ever executed on a machine, and the independent check the central finding rests on is itself a second learned model rather than the process. Chapter~\ref{conclusion-and-future-work} states what this evidence supports and what would strengthen it.
 

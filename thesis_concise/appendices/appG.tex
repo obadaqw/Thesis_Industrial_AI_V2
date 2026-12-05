@@ -135,7 +135,7 @@ The following are representative of the prompts issued during the project. The c
 \textbf{Software development and correction:}
 
 \begin{quote}
-``Add a \texttt{-\/-split} flag to \texttt{evaluate\_rca.py} and \texttt{compare\_rca\_methods.py} so both can be run against the held-out test split rather than validation only. Outputs must be written to split-suffixed filenames and must not overwrite existing files.''
+``Add a \texttt{-\/-split} flag to \path{evaluate_rca.py} and \path{compare_rca_methods.py} so both can be run against the held-out test split rather than validation only. Outputs must be written to split-suffixed filenames and must not overwrite existing files.''
 \end{quote}
 
 \begin{quote}
@@ -215,7 +215,7 @@ This section is included because a declaration that records only that AI was use
 \setcounter{enumi}{7}
 \tightlist
 \item
-  A draft of §\ref{independent-validation-protocol} stated that unresolved cases are treated as unconfirmed in the McNemar comparison. Inspection of the implementation showed that Tier-0 already-conforming cycles carry a positive verifier flag, which is why the contingency table row totals exceed the confirmed counts by exactly seven. The section was corrected to describe the actual convention, and the discrepancy documented at Table 4.19.
+  A draft of §\ref{independent-validation-protocol} stated that unresolved cases are treated as unconfirmed in the McNemar comparison. Inspection of the implementation showed that Tier-0 already-conforming cycles carry a positive verifier flag, which is why the contingency table row totals exceed the confirmed counts by exactly seven. The section was corrected to describe the actual convention, and the discrepancy documented at Table~\ref{tab:4-19}.
 \end{enumerate}
 
 \textbf{Software defects.}
@@ -229,7 +229,7 @@ This section is included because a declaration that records only that AI was use
 \item
   Evaluation scripts initially supported only the validation split, which would have caused the thesis's central figures to be reported on data that had participated in model selection. A \texttt{-\/-split} flag was added and all headline results recomputed on the held-out test split.
 \item
-  Path inconsistencies affecting \texttt{raw\_data.csv} and \texttt{constraints.yaml} were identified and corrected.
+  Path inconsistencies affecting \path{raw_data.csv} and \path{constraints.yaml} were identified and corrected.
 \item
   Two modules present in early development --- a genetic process optimiser and a REST API server --- were removed as outside the scope of the research questions (§\ref{scope}).
 \end{enumerate}

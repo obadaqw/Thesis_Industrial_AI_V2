@@ -1,43 +1,46 @@
+% ============================================================
+%  Title page — PPU graduate thesis template (non-joint program).
+%  Four centred areas: (I) university, deanship, program — 12 pt, single
+%  spacing; (II) title — 16 pt bold, capital initials; (III) "By" and the
+%  student's name — 14 pt; (IV) supervisors, degree statement and date —
+%  12 pt, at the bottom. Counts as page i but shows no number.
+% ============================================================
 \begin{titlepage}
 \centering
+\singlespacing
 
-{\large\bfseries PALESTINE POLYTECHNIC UNIVERSITY\par}
-\vspace{0.3em}
-{\normalsize College of Graduate Studies and Scientific Research\par}
-\vspace{0.3em}
-{\normalsize Intelligent Systems Master Program\par}
+% (I) Institution
+{\fontsize{12}{14.5}\selectfont\bfseries
+Palestine Polytechnic University\\
+Deanship of Graduate Studies and Scientific Research\\
+Master Program of Intelligent Systems\par}
 
-\vspace{3cm}
+\vspace*{\fill}
 
-{\Large\bfseries Explainable AI for Quality Control and\\[0.3em]
-Root-Cause Analysis in Injection Molding Machines\par}
+% (II) Title
+{\fontsize{16}{22}\selectfont\bfseries
+Explainable AI for Quality Control and Root-Cause Analysis\\
+in Injection Molding Machines\par}
 
-\vspace{3cm}
+\vspace*{\fill}
 
-{\normalsize By\par}
-\vspace{0.3em}
-{\large Obadah AlQawasema\par}
+% (III) Author
+{\fontsize{14}{18}\selectfont
+By\\[0.4em]
+Obadah AlQawasema\par}
 
-\vspace{2cm}
+\vspace*{\fill}
 
-{\normalsize Supervisor\par}
-\vspace{0.3em}
-{\large \textit{Dr. Hussain Amro}\par}
-
-\vspace{1cm}
-
-{\normalsize Co-Supervisor\par}
-\vspace{0.3em}
-{\large \textit{Dr. Ahmad Qudaimat}\par}
-
-\vfill
-
-{\normalsize Submitted in partial fulfilment of the requirements for the\\
-degree of Master of Science in Intelligent Systems\par}
-
-\vspace{1.5cm}
-
-{\normalsize Hebron, Palestine\par}
-{\normalsize \textit{\needsdone{[Insert month and year of submission]}}\par}
+% (IV) Supervision, degree statement, date
+{\fontsize{12}{15}\selectfont
+Supervisor: Dr. Hussain Amro\\[0.2em]
+Co-supervisor: Dr. Ahmad Qudaimat\\[1.6em]
+Thesis submitted in partial fulfillment of requirements of the degree\\
+Master of Science in Intelligent Systems\\[1.6em]
+\needsdone{[Month, Year]}\par}
 
 \end{titlepage}
+% LaTeX's titlepage resets the counter to 1 for the next page in oneside
+% mode; the PPU template counts the title page as page i, so the page after
+% it is ii.
+\setcounter{page}{2}
