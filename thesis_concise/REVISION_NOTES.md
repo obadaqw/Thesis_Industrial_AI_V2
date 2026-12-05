@@ -346,3 +346,36 @@ errors, 0 undefined/multiply-defined references, 236 pages. `ch3.tex` now
 pass; the per-section budget in `REVISION_PLAN.md` §8 was written against
 the pre-remediation baseline and is not re-derived, since the actual
 post-pass numbers will be measured fresh at each checkpoint regardless.
+
+## Phase 2b — Chapter 2, first checkpoint of the second pass (2026-12-05)
+
+Rewrote `chapters/ch2.tex` to the budget in `REVISION_PLAN.md` §8.5: §2.7
+(Validation of Explanations) and §2.8 (Research Gap and Positioning) cut
+least (16%, 15%); §2.1 and §2.2–§2.6 cut hardest (41–49%), with §2.4
+(Explainable AI) given more room than the rest of that range since Ch.3/
+Ch.4 depend on its SHAP/LIME/counterfactual-desiderata definitions. Every
+one of the 76 distinct citations in the chapter was tracked individually
+while condensing to confirm none went uncited — `check_uncited_refs.sh`
+confirms 0 of 99. All 13 of the chapter's hard-coded cross-references
+converted to `\ref`, including one inside a figure caption.
+
+Running `check_dropped_numbers.sh` against the result found two gaps in
+the script itself (not in the chapter): it stripped the `§` symbol but not
+the spelled-out word "Section" before a number, and didn't handle
+"Sections 2.4.5--2.4.6"-style plural ranges — both fixed, now stripping
+`Section(s) N(.N)*(--N(.N)*)?` alongside `§N`. After the fix, one new
+genuine candidate: "0.3" from an illustrative hypothetical example
+("reduce mold temperature by 0.3°C") in the counterfactual-formulation
+discussion — not a result value, and marked intentionally removed on that
+basis (the sentence was cut for length; nothing it illustrated was a
+measured result). The six candidates already triaged at the previous
+checkpoint (rounded restatements with exact values surviving elsewhere)
+remain the same and need no new action.
+
+**Results:** `ch2.tex` 6,676 words combined (text 6,197 + headers 199 +
+captions 280) — target was 6,500, 176 over (2.7%). Whole-document compile:
+0 errors, 0 undefined/multiply-defined references, **227 pages** (was 236).
+Whole-body cross-reference count: 149 (was 162). Uncited: 0 of 99.
+Dropped-number candidates: 7, all triaged, none requiring restoration.
+
+Next checkpoint: Chapter 4 alone.
