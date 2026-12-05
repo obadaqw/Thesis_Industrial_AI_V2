@@ -517,7 +517,35 @@ hardest; §2.1 (methodological, not a finding) condensed hard too.
 ### 8.9 Not yet authorised
 
 This section is the Phase-2b planning deliverable only. No chapter content
-is edited under it. Waiting for approval before starting — Ch.1 first, per
-the established one-chapter-at-a-time, compile-commit-push-review
-checkpoint pattern, unless you'd rather sequence it differently for this
-pass.
+is edited under it.
+
+### 8.10 Approved, with standing rules added (2026-12-05)
+
+Checkpoint order for this pass, per instruction: **Ch.2 alone, then Ch.4
+alone, then Ch.1, Ch.3 and Ch.5 together.** Each checkpoint reports words,
+pages, cross-reference count, uncited-reference count, and the
+dropped-number list.
+
+Three standing rules added, in force from here on:
+
+1. **Dropped-number check at every checkpoint**, via `check_dropped_numbers.sh`
+   (added this session): every decimal/percentage/count/p-value present in
+   `thesis_latex/`'s chapters and absent from `thesis_concise/`'s chapters
+   and appendices is listed and triaged by hand as "restored" or
+   "intentionally removed (reason)" — a result value is never marked
+   intentionally removed. Run once already, against the first-pass state
+   (Ch.3, Ch.4): 27 candidates found, 17 genuine drops restored (full
+   remediation log in `REVISION_NOTES.md`), 10 confirmed as rounded
+   restatements of values that remain exactly elsewhere.
+2. **Citations move with their sentence.** When a sentence is cut, its
+   citation(s) must land in a remaining sentence if that citation would
+   otherwise go uncited. `check_uncited_refs.sh` must read 0 at every
+   checkpoint — it already does (0 of 99).
+3. **Citation reordering is a Phase-3 task, not done per-checkpoint.** Because
+   citations here are typed numerals, cutting a reference's first mention
+   can break IEEE first-appearance order within the body even while the
+   uncited check stays at 0. Phase 3 will write a script to renumber the
+   typed citations and reorder `references.tex` by first appearance in the
+   final text, verifying every `\bibitem` is cited in order. Not written yet.
+
+Not yet started: Ch.2's edit, the first checkpoint of this pass.

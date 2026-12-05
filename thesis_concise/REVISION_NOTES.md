@@ -301,6 +301,48 @@ approval before starting with Ch.1.
   `1ceb8a5`) rather than showing that commit as a spurious difference.
 - Overfull-hbox cleanup (deferred to Phase 3 per instruction, using `xurl`
   and `\path{}` for long file paths — not exempted by being pre-existing).
+- Citation-reordering script (Phase 3, per instruction): renumber typed
+  citations and reorder `references.tex` by first appearance in the final
+  text, verifying every `\bibitem` is cited in order. Not written yet —
+  explicitly scoped to Phase 3.
 - This file's "What was removed," "Dropped references," "Re-lettered appendix
   map," and "Remaining placeholders" sections are filled in during Phase 3,
   after editing is complete.
+
+## Phase 2 — dropped-number check and remediation (2026-12-05)
+
+Added `check_dropped_numbers.sh`: extracts every decimal, percentage, and
+count from `thesis_latex/`'s chapters and from `thesis_concise/`'s chapters
+and appendices (after stripping section/table/chapter/appendix numbers,
+`\label`/`\ref`/`\cite`/`\hypertarget`/`\includegraphics` arguments, and
+LaTeX table column-width markup), and reports the set difference as a
+candidate list for manual triage — a result value may never be marked
+intentionally removed. Run before starting the second condensing pass, as
+a correctness check on the first pass (Ch.3, Ch.4):
+
+**27 candidates found, triaged one by one:**
+
+| Value | Disposition |
+|---|---|
+| 0.0092 (RF/XGB/GB CV-mean range) | **Restored** — §4.2 Algorithm Comparison |
+| 0.34 (plasticizing time's raw σ, vs. 0.43 for cycle time) | **Restored** — §4.3 Most Frequently Adjusted Parameters |
+| 3.70, 75.0 (card U2's reconciled aggregate ratings) | **Restored** — a full construct-validity paragraph on card U2 had been cut from §4.8; added back |
+| 1.4, 113, 154, 14.7, 22.1, 350, 400\*, 410, 420, 450, 460, 600, 650, 800, 29, 74.78, 75.79 (ENGEL machine specification and the machine-envelope utilisation table) | **Restored** — the full specification table and the full utilisation table had been cut from Ch.3 §3.2.6, replaced with a sentence that incorrectly claimed they were "reproduced in Appendix A" (they were not — a factual error, also fixed). Both tables are back in §3.2.6 in full. |
+| 0.019, 0.020 (rounded CV-std aside) | Intentionally removed — exact values 0.0190/0.0202 remain in Table 3.6 |
+| 0.22 (rounded plasticizing-time delta) | Intentionally removed — exact value +0.2232 remains in Table 4.16 |
+| 0.516, 0.678 (rounded proximity comparison) | Intentionally removed — exact values 0.5161/0.6783 remain in Table 4.18/4.20 and in the actionability paragraph |
+| 8.288 (rounded PSI saturation value) | Intentionally removed — exact value 8.2883 remains in Table 4.24 and in prose |
+
+\* "400" was an extraction artefact (comma-separated "2,400" split by the
+check's own regex), not an independent missing value — covered by the
+ENGEL table's restoration regardless.
+
+After remediation: 6 candidates remain, all in the "intentionally removed,
+exact value present elsewhere" category above — re-running the script
+after each fix confirmed no new drops were introduced. Rebuilt clean: 0
+errors, 0 undefined/multiply-defined references, 236 pages. `ch3.tex` now
+9,116 words combined (was 9,088 before this remediation), `ch4.tex` now
+19,358 (was 19,229) — both baselines shift slightly going into the second
+pass; the per-section budget in `REVISION_PLAN.md` §8 was written against
+the pre-remediation baseline and is not re-derived, since the actual
+post-pass numbers will be measured fresh at each checkpoint regardless.

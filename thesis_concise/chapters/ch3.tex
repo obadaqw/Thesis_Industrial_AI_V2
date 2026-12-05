@@ -238,7 +238,58 @@ The expert evaluation sub-study (§\ref{expert-evaluation-sub-study}) does invol
 
 The reference study identifies the part only as a \emph{road lens} and the equipment only by model designation; no part number, polymer grade, mass, or geometry is disclosed anywhere public. \textbf{No statement in this thesis depends on the geometry or material of the part}, and every counterfactual recommendation is expressed entirely in the machine's own parameter space.
 
-The machine is identifiable: an ENGEL \texttt{e-mac} 100 clamping unit with injection unit 310, whose published specification {[}93{]} rates clamping force at 1,000 kN. Against that rating, the dataset's closing/clamping-force channel runs at \textbf{89--95\% of rated force} across all 1,451 cycles --- a real constraint on the recommendation space, since a counterfactual proposing more than a few per cent increase in clamping force proposes an operating point the machine cannot reach (§\ref{recommendations-below-the-resolution-and-beyond-the-tolerance}). Torque, injection pressure, shot volume and screw position each fall inside the published envelope at 12--47\% utilisation; three channels (closing force, cycle time, mold temperature) carry no published rating. Full observed ranges, the rating table, and the utilisation table are reproduced in Appendix~\ref{specification-of-the-thirteen-process-parameters}. The utilisation figures are computed against \emph{machine capability} limits, not engineering specification limits for the part, and do not resolve the specification-limit circularity of §\ref{iso-9001-alignment-and-an-important-caveat}.
+The machine is identifiable: an ENGEL \texttt{e-mac} 100 clamping unit with injection unit 310, whose published specification is reproduced below.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Value \\
+\midrule
+Clamping force & 1,000 kN \\
+Opening force & 100 kN \\
+Maximum opening stroke & 350 mm \\
+Mold installation height, min/max & 150 / 450 mm \\
+Maximum platen distance & 800 mm \\
+Tie-bar gap & 460 × 410 mm \\
+Mold fixing platen & 650 × 600 mm \\
+Maximum mold weight & 1,000 kg \\
+Dry cycle time & 1.4 s \\
+Screw diameter & 30 / 35 mm \\
+Screw stroke & 160 mm \\
+Stroke volume & 113 / 154 cm³ \\
+Maximum injection pressure & 2,400 / 2,000 bar \\
+Maximum screw torque & 450 N·m \\
+Maximum screw speed & 420 min$^{-1}$ \\
+Plasticising capacity & 14.7 / 22.1 g·s$^{-1}$ \\
+Heating zones & 4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\emph{Published specification of the ENGEL \texttt{e-mac} 100 clamping unit with injection unit 310 {[}93{]}. Where two values appear they correspond to the 30 mm and 35 mm screw options; which was fitted is not documented in the reference study.}
+
+Against that rating, the dataset's closing/clamping-force channel runs at \textbf{89--95\% of rated force} across all 1,451 cycles --- a real constraint on the recommendation space, since a counterfactual proposing more than a few per cent increase in clamping force proposes an operating point the machine cannot reach (§\ref{recommendations-below-the-resolution-and-beyond-the-tolerance}). Torque, injection pressure, shot volume and screw position each fall inside the published envelope too:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll l@{}}
+\toprule
+Parameter & Observed range & Rating & Utilisation \\
+\midrule
+Clamping force peak & 894.8 -- 946.5 kN & 1,000 kN & 89 -- 95\% \\
+Closing force & 876.7 -- 930.6 kN & --- & --- \\
+Torque peak, current cycle & 94.2 -- 130.3 N·m & 450 N·m & 21 -- 29\% \\
+Specific injection pressure peak & 780.5 -- 943.0 bar & 2,400 / 2,000 bar & 33 -- 47\% \\
+Shot volume & 18.51 -- 19.23 cm³ & 113 / 154 cm³ & 12 -- 17\% \\
+Screw position, end of hold pressure & 8.33 -- 9.06 cm & 16 cm stroke & mid-stroke \\
+Cycle time & 74.78 -- 75.79 s & --- & --- \\
+Mold temperature & 78.409 -- 82.159 °C & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\emph{Observed parameter ranges over all 1,451 cycles against the machine rating. Three channels (closing force, cycle time, mold temperature) carry no published rating.}
+
+These figures are computed against \emph{machine capability} limits, not engineering specification limits for the part, and do not resolve the specification-limit circularity of §\ref{iso-9001-alignment-and-an-important-caveat}.
 
 \hypertarget{the-melt-and-mold-temperature-channels-as-recorded}{%
 \subsection{The Melt and Mold Temperature Channels as Recorded}\label{the-melt-and-mold-temperature-channels-as-recorded}}
