@@ -37,3 +37,19 @@ papers_latex/*.blg
 thesis_latex/frontmatter/*.aux
 thesis_latex/frontmatter/*.log
 thesis_latex/frontmatter/abstract_ar_source.pdf
+
+# thesis_concise/main.pdf is committed as the compiled reference copy
+thesis_concise/*.aux
+thesis_concise/*.log
+thesis_concise/*.out
+thesis_concise/*.toc
+thesis_concise/*.lof
+thesis_concise/*.lot
+thesis_concise/*.fls
+thesis_concise/*.fdb_latexmk
+thesis_concise/*.synctex.gz
+thesis_concise/*.bbl
+thesis_concise/*.blg
+thesis_concise/frontmatter/*.aux
+thesis_concise/frontmatter/*.log
+thesis_concise/frontmatter/abstract_ar_source.pdf

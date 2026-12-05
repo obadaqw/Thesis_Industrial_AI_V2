@@ -5,6 +5,15 @@ A production-grade Streamlit application that applies Explainable AI (XAI) to in
 
 ---
 
+## Thesis document — two versions
+
+This repository contains two independent LaTeX builds of the written thesis. They share no files; edits to one never affect the other.
+
+- **`thesis_latex/`** — the long version (234 pages), reviewed by both supervisors. Preserved exactly as reviewed and tagged in git as `long-version-234p`.
+- **`thesis_concise/`** — the supervisor-revised, shorter version, built on branch `concise-version` per the supervisors' request to cut length and cross-chapter redundancy. See `thesis_concise/REVISION_NOTES.md` and `thesis_concise/REVISION_PLAN.md` for what changed and why.
+
+---
+
 ## Architecture
 
 ```

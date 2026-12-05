@@ -1,0 +1,213 @@
+\hypertarget{expert-evaluation-questionnaire-instrument}{%
+\chapter{Expert Evaluation Questionnaire Instrument}\label{expert-evaluation-questionnaire-instrument}}
+
+This appendix reproduces the instrument administered for the expert evaluation sub-study specified in §3.9.6 and reported in §4.8.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{c.1-administration-notes-not-shown-to-participants}{%
+\section{Administration Notes (not shown to participants)}\label{c.1-administration-notes-not-shown-to-participants}}
+
+\textbf{Purpose.} To assess whether the system's explanations and corrective recommendations are intelligible and credible to people with domain expertise in injection molding or industrial quality control, and whether that judgement tracks the independent verifier's own.
+
+\textbf{Design principle --- the verifier's verdict is withheld.} Participants see twelve case cards, drawn from the 140 resolved non-conforming cycles of the held-out test split. Six are recommendations the independent verifier confirmed; six are matched unconfirmed recommendations, paired on defect class and on conforming confidence before and after adjustment so that verifier status is close to the only systematic difference between the two halves of the deck. \textbf{Participants are not told that a verifier exists, and nothing on any card --- no mark, no colour, no word, no position in the deck --- discloses which cases it confirmed.} This is the analytically central feature of the design: it tests whether expert judgement independently distinguishes the cases the verifier distinguishes. Disclosing the verdict would anchor the responses and destroy the comparison.
+
+\textbf{Card order is counterbalanced.} Three booklet versions (A, B, C) present the twelve cards in different orders, assigned to participants in rotation, so that session-position effects can be separated from card-identity effects in analysis.
+
+\textbf{Language.} The booklet is bilingual (Arabic and English side by side); participants read whichever column they prefer, with no version split. The language column actually read is recorded with each response.
+
+\textbf{Estimated completion time.} 60--75 minutes, including a practice card, a short break, and the post-card scales.
+
+\textbf{Analysis.} Descriptive by design (§3.9.6), for the reasons given there: a simulation-based design check found that a participant-level paired test does not hold its nominal error rate in this design, and the correctly specified pair-level alternative is underpowered at the number of verifier-confirmed cases the test split makes available. Per-item medians, full response distributions, and matched-pair differences are reported in full; no test is treated as primary.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{c.2-participant-information-and-consent}{%
+\section{Participant Information and Consent}\label{c.2-participant-information-and-consent}}
+
+\begin{quote}
+\textbf{Study title:} Evaluating the intelligibility and credibility of an explainable-AI-based quality control and root-cause-analysis system for injection molding
+
+\textbf{Researcher:} Obadah AlQawasema, Intelligent Systems Master Program, Palestine Polytechnic University
+\textbf{Supervisor:} Dr. Hussain Amro
+
+\textbf{What this study is about.} You are being invited to review the output of a software system that predicts the quality of injection-molded parts from machine process data, explains its predictions, and recommends corrective parameter adjustments. We would like your professional judgement on whether that output is clear and credible.
+
+\textbf{What you will be asked to do.} You will be shown twelve production cycles, one card at a time. For each, you will see the machine's recorded process parameters, the system's quality classification, an explanation of which parameters drove that classification, and the adjustments the system recommends. You will rate each card on several items and, if you wish, add comments. After the twelve cards, you will answer a short set of questions about the explanations, your trust in the system, and whether it could be adopted in a facility like yours. This takes approximately 60--75 minutes, with a break offered partway through.
+
+\textbf{There are no right or wrong answers.} We are evaluating the system, not you. Critical responses are as valuable as positive ones and more useful to the research.
+
+\textbf{What we record.} Your responses, your professional role, your years of experience in a broad band, and the type of facility you work in. \textbf{We do not record your name, your employer, or any other identifying information.} Results are reported only in aggregate, and no response will be attributable to an individual.
+
+\textbf{Voluntary participation.} Participation is entirely voluntary. You may decline to answer any question and may stop at any point without giving a reason and without consequence. If you were invited through your employer, your employer will be told who was invited but not who took part or what anyone answered.
+
+\textbf{Use of results.} Aggregated, anonymous results will appear in a Master's thesis submitted to Palestine Polytechnic University and may appear in subsequent academic publication.
+
+\textbf{Questions.} \needsdone{\emph{{[}Insert researcher contact e-mail{]}}}
+
+$\square$ I have read and understood the above, and I agree to take part.
+\end{quote}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{c.3-part-1-background}{%
+\section{Part 1 --- Background}\label{c.3-part-1-background}}
+
+\textbf{B1.} Which best describes your current role?
+$\square$ Process/production engineer $\square$ Quality control engineer or manager $\square$ Machine operator or setter $\square$ Plant/production manager $\square$ Academic or researcher $\square$ Other: \_\_\_\_\_\_
+
+\textbf{B2.} How many years have you worked with injection molding or plastics processing?
+$\square$ Under 3 $\square$ 3--5 $\square$ 6--10 $\square$ 11--20 $\square$ Over 20
+
+\textbf{B3.} Roughly how many machines does your facility operate?
+$\square$ 1--5 $\square$ 6--15 $\square$ 16--40 $\square$ Over 40
+
+\textbf{B4.} How familiar are you with statistical process control (SPC) concepts?
+$\square$ None $\square$ Basic $\square$ Moderate $\square$ Advanced
+
+\textbf{B5.} How would you describe your prior experience with AI or machine learning tools in a production setting?
+$\square$ None $\square$ Have used one $\square$ Have deployed or maintained one
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{c.4-practice-card}{%
+\section{Practice Card}\label{c.4-practice-card}}
+
+Before the twelve scored cards, participants are walked through a thirteenth card, drawn from a conforming cycle the engine declined to modify (Tier 0, no recommendation issued) and never scored. It carries the same five blocks as every scored card --- measured cycle, system classification, explanation, recommended adjustments, projected result --- so that participants can confirm they can read the SHAP bar and the $\Delta$ column before rating begins. No question about the \emph{content} of the practice card is answered; only questions about \emph{format}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{c.5-part-2-twelve-case-cards}{%
+\section{Part 2 --- Twelve Case Cards}\label{c.5-part-2-twelve-case-cards}}
+
+\emph{Each card is presented on its own page, in the following fixed format, and cards are handed one at a time, collected before the next is issued.}
+
+\begin{quote}
+\hypertarget{case-card-n}{%
+\subsection{Case Card \#\emph{n}}\label{case-card-n}}
+
+\textbf{Block 1 --- Measured cycle.} All thirteen process parameters, engineering units, three significant figures, as specified in Appendix A.
+
+\textbf{Block 2 --- System classification.} Predicted class (Waste / Acceptable / Target / Inefficient) and conforming confidence. The ground-truth photometric label is not shown.
+
+\textbf{Block 3 --- Why.} The top-5 SHAP contributions for this cycle, signed, with the LIME local direction for the same five parameters, one plain-language sentence per parameter.
+
+\textbf{Block 4 --- Recommended adjustments.} Parameter, current value, suggested value, $\Delta$, and direction, in engineering units.
+
+\textbf{Block 5 --- Projected result.} Predicted class after adjustment and the resulting conforming confidence. No verifier verdict, tier label, or test-split index appears on any card.
+\end{quote}
+
+\textbf{After each card:}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{0.08\linewidth}
+  >{\raggedright\arraybackslash}p{0.92\linewidth}@{}}
+\toprule\noalign{}
+Code & Item (five-point scale: 1 = Strongly disagree, 5 = Strongly agree) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+C1 & This classification and recommendation are technically sound. \\
+C2 & This recommendation is implementable on a real machine. \\
+C3 & The size of the recommended change is appropriate. \\
+C4 & The system has chosen the right parameters to adjust. \\
+C5 & I believe this recommendation would fix the defect. \\
+C6 & I would act on this recommendation on the shop floor. (Yes / No) \\
+C7 & What, if anything, would you do differently? (free text) \\
+\end{longtable}
+\addtocounter{table}{-1}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{c.6-parts-3-5-after-all-twelve-cards}{%
+\section{Parts 3--5 --- After All Twelve Cards}\label{c.6-parts-3-5-after-all-twelve-cards}}
+
+\emph{All twelve cards remain visible on the table while these items are answered; they are explicitly about the explanations, the system, and its recommendations ``across all twelve cases together.''}
+
+\textbf{Part 3 --- Explanation (E1--E8, Hoffman et al.'s Explanation Satisfaction Scale).} Five-point agreement scale.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{0.08\linewidth}
+  >{\raggedright\arraybackslash}p{0.92\linewidth}@{}}
+\toprule\noalign{}
+Code & Item \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+E1 & The explanations help me understand why the system reached its classification. \\
+E2 & I find the explanations satisfying. \\
+E3 & The explanations have sufficient detail. \\
+E4 & The explanations are sufficiently complete. \\
+E5 & The explanations tell me how to use the system's output. \\
+E6 & The explanations are useful for my work. \\
+E7 & The explanations show me how accurate the system is. \\
+E8 & The explanations let me judge when I should trust the system. \\
+\end{longtable}
+\addtocounter{table}{-1}
+
+\textbf{Part 4 --- Trust (T1--T8, Jian, Bisantz \& Drury).} T1--T3 are distrust items and are reverse-scored before analysis; T8 is a familiarity item, reported separately and excluded from the trust composite.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{0.08\linewidth}
+  >{\raggedright\arraybackslash}p{0.92\linewidth}@{}}
+\toprule\noalign{}
+Code & Item \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+T1 & The system is deceptive. \\
+T2 & I am suspicious of the system's outputs. \\
+T3 & I am wary of the system. \\
+T4 & The system is reliable. \\
+T5 & The system is dependable. \\
+T6 & I can trust the system. \\
+T7 & The system performs competently. \\
+T8 & I am familiar with this kind of system. \emph{(reported separately, not part of the trust composite)} \\
+\end{longtable}
+\addtocounter{table}{-1}
+
+\textbf{Part 5 --- Adoption (A1--A5, adapted for this study; not a validated instrument, reported item by item).}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{0.08\linewidth}
+  >{\raggedright\arraybackslash}p{0.92\linewidth}@{}}
+\toprule\noalign{}
+Code & Item \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A1 & A system like this would improve quality control at my facility. \\
+A2 & The system would be easy to learn. \\
+A3 & I would use this system if it were available to me. \\
+A4 & My organisation has the capacity to run a system like this. \\
+A5 & Operators at my facility would accept its recommendations. \\
+\end{longtable}
+\addtocounter{table}{-1}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{c.7-part-6-open-questions}{%
+\section{Part 6 --- Open Questions}\label{c.7-part-6-open-questions}}
+
+\textbf{Q1--Q3.} Free-text questions inviting general reflection on the system, the explanations, and the recommendations, including any parameters or process knowledge the participant felt the system was missing.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\hypertarget{c.8-known-limitations-of-the-instrument}{%
+\section{Known Limitations of the Instrument}\label{c.8-known-limitations-of-the-instrument}}
+
+These are stated here, and again in §4.8 and §5.4, so that the instrument is not read as stronger than it is.
+
+\textbf{It measures credibility, not correctness.} Expert plausibility judgement and recommendation correctness are different constructs. An expert may find a recommendation plausible and be wrong; a correct recommendation may be counter-intuitive. This instrument complements the independent-validation protocol of §3.9.3 and cannot substitute for it.
+
+\textbf{It measures reading, not use.} Participants judge static case presentations rather than using the running system, so the results speak to the intelligibility of the output rather than to the usability of the application.
+
+\textbf{The confirmed/unconfirmed ratio is not the operational base rate.} The deck presents confirmed and unconfirmed recommendations in equal number, against an operational confirmation rate of 6.43\% (§4.5). Participants saw confirmed recommendations at roughly eight times their real prevalence; this is a stratified matched comparison, not a sample of typical system output.
+
+\textbf{No significance test is primary}, for the reasons given in §3.9.6: a participant-level test is confounded because every participant sees the same card set, and the correctly specified pair-level test is underpowered at the number of verifier-confirmed test cases available.
+
+\textbf{The sample is not random.} Participants recruited through professional contacts may be more favourably disposed toward digital quality tools than the population a deployment would encounter, and judgements were made from static cards rather than from using the running system.

@@ -1,0 +1,443 @@
+\hypertarget{artefact-index}{%
+\chapter{Artefact Index}\label{artefact-index}}
+
+Every quantitative claim in this thesis traces to a file in the project repository, and every such file traces to the script that produced it and the data it consumed. This appendix reproduces that mapping. It is derived from \texttt{thesis\_assets/MANIFEST.md} and \texttt{models/ARTIFACTS.md}.
+
+\textbf{Repository:} \texttt{github.com/obadaqw/Thesis\_Industrial\_AI\_V2}
+
+\hypertarget{d.1-reproduction-procedure}{%
+\section{Reproduction Procedure}\label{d.1-reproduction-procedure}}
+
+The complete result set regenerates from raw data in two stages:
+
+\begin{verbatim}
+# Stage 1 — all evaluation artefacts (~3–4 h on CPU)
+bash scripts/run_all_evaluations.sh
+
+# Stage 2 — all thesis figures and tables
+bash scripts/build_thesis_assets.sh
+\end{verbatim}
+
+Stage 1 executes, in dependency order: the data pipeline; training of all six candidate algorithms; the tree-depth verification; test-set evaluation; RCA batch evaluation on the validation and test splits; the tier sensitivity sweep on both splits; the method comparison on both splits; and the drift validation sweep. Stage 2 executes: dataset statistics export; XAI batch export; RCA worked-case export; Quality 4.0 module export; figure generation; and table export.
+
+\textbf{Non-overwriting outputs.} Evaluation scripts write to split-suffixed filenames and do not overwrite existing results, so a re-run cannot silently replace a figure already cited in this thesis.
+
+\textbf{Seeds.} 42 for the data split and champion model; 7 for the independent verifier; 42 for the SHAP beeswarm subsample.
+
+\hypertarget{d.2-key-results-summary}{%
+\section{Key Results Summary}\label{d.2-key-results-summary}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Headline figures and their source files.}\label{tab:d-1}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Metric
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source file
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Metric
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source file
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+RF cross-validation mean accuracy (5-fold, training split) & 94.71\% & \texttt{models/experiments.json} \\
+RF held-out test accuracy (n = 291) & \textbf{93.81\%} & \texttt{models/test\_evaluation.json} \\
+\emph{Waste} recall, test split & 94.59\% & \texttt{models/test\_evaluation.json} \\
+Non-conformance recall, test split & 94.56\% & \texttt{models/test\_evaluation.json} \\
+RCA resolution rate, validation split & 97.96\% & \texttt{models/rca\_evaluation\_val.json} \\
+RCA resolution rate, test split & \textbf{95.24\%} & \texttt{models/rca\_evaluation\_test.json} \\
+Validator agreement rate, validation split & 11.11\% & \texttt{models/rca\_evaluation\_val.json} \\
+Validator agreement rate, test split & \textbf{6.43\%} & \texttt{models/rca\_evaluation\_test.json} \\
+3-tier vs.~ablation sparsity, validation & 4.9 vs.~12.4 features & \texttt{models/rca\_comparison\_val.json} \\
+3-tier vs.~ablation sparsity, test & 4.9 vs.~12.3 features & \texttt{models/rca\_comparison\_test.json} \\
+McNemar exact p, validation split & 0.625 (not significant) & \texttt{models/rca\_comparison\_val.json} \\
+McNemar exact p, test split & \textbf{0.180 (not significant)} & \texttt{models/rca\_comparison\_test.json} \\
+PSI trigger magnitude & k = 1σ, all 13 parameters & \texttt{models/drift\_validation.json} \\
+Realised maximum tree depth (configured 79) & 20 & \texttt{models/tree\_depth.json} \\
+\end{longtable}
+
+\hypertarget{d.2b-chapter-1-and-2-assets}{%
+\section{Chapter 1 and Chapter 2 Assets}\label{d.2b-chapter-1-and-2-assets}}
+
+All ten figures below are conceptual/explainer diagrams: structural or
+taxonomic illustrations of material already argued in the surrounding prose,
+carrying no measured values, in the same convention as
+\texttt{fig\_ch3\_system\_architecture} (§D.3). Both scripts draw on the
+same house style (serif, 300 DPI, Okabe--Ito-derived palette) so that, if
+one is revised, the others are unaffected.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\caption{Chapter 1 and Chapter 2 figures.}\label{tab:d-1b}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Asset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Script
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Split
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Asset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Script
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Split
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{fig\_ch1\_circularity\_loop} & Figure & Self-validation loop vs.~independent verification (structural) & \texttt{generate\_conceptual\_figures.py} & n/a & n/a \\
+\texttt{fig\_ch1\_rq\_map} & Figure & RQ1--RQ5 map, RQ4 highlighted (structural) & \texttt{generate\_conceptual\_figures.py} & n/a & n/a \\
+\texttt{fig\_ch2\_process\_cycle} & Figure & 5-stage injection molding cycle (structural) & \texttt{generate\_ch2\_extra\_figures.py} & n/a & n/a \\
+\texttt{fig\_ch2\_quality\_classes} & Figure & Four quality classes on the U0 scale (structural) & \texttt{generate\_ch2\_extra\_figures.py} & n/a & n/a \\
+\texttt{fig\_ch2\_xai\_taxonomy} & Figure & SHAP/LIME/counterfactual on three taxonomy axes (structural) & \texttt{generate\_ch2\_extra\_figures.py} & n/a & n/a \\
+\texttt{fig\_ch2\_cf\_desiderata} & Figure & Pentagon of counterfactual desiderata tensions (structural) & \texttt{generate\_ch2\_extra\_figures.py} & n/a & n/a \\
+\texttt{fig\_ch2\_positioning\_ladder} & Figure & Precedent staircase, Lee et al.~to this thesis (structural) & \texttt{generate\_ch2\_extra\_figures.py} & n/a & n/a \\
+\texttt{fig\_ch2\_muaz\_comparison} & Figure & Two-column comparison vs.~Muaz et al.~(structural) & \texttt{generate\_ch2\_extra\_figures.py} & n/a & n/a \\
+\texttt{fig\_ch2\_concept\_drift} & Figure & Four concept-drift pattern sketches (structural) & \texttt{generate\_ch2\_extra\_figures.py} & n/a & n/a \\
+\texttt{fig\_ch2\_validation\_levels} & Figure & Three levels of independence in validation (structural) & \texttt{generate\_conceptual\_figures.py} & n/a & n/a \\
+\end{longtable}
+
+\hypertarget{d.3-chapter-3-assets}{%
+\section{Chapter 3 Assets}\label{d.3-chapter-3-assets}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\caption{Chapter 3 figures and tables.}\label{tab:d-2}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Asset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Script
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Split
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Asset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Script
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Split
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{fig\_ch3\_class\_distribution} & Figure & Class counts across train/val/test & \texttt{generate\_thesis\_figures.py} & \texttt{class\_distribution.json} & all \\
+\texttt{fig\_ch3\_correlation\_heatmap} & Figure & 13 × 13 Pearson correlation & \texttt{generate\_thesis\_figures.py} & \texttt{correlation\_matrix.csv} & train \\
+\texttt{fig\_ch3\_feature\_ranges} & Figure & Standardised box plot, 13 parameters & \texttt{generate\_thesis\_figures.py} & \texttt{raw\_data.csv} & full \\
+\texttt{fig\_ch3\_shap\_lime\_division} & Figure & SHAP selects which, LIME selects direction (structural) & \texttt{generate\_conceptual\_figures.py} & n/a & n/a \\
+\texttt{fig\_ch3\_tier\_cascade\_algorithm} & Figure & Full Tier 0--3 cascade schematic (structural) & \texttt{generate\_conceptual\_figures.py} & n/a & n/a \\
+\texttt{fig\_ch3\_system\_architecture} & Figure & Layered application and RCA critical path (structural, no measured values) & \texttt{generate\_architecture\_figure.py} & n/a & n/a \\
+\texttt{fig\_ch3\_expert\_study\_design} & Figure & 12-card, 6-pair, 3-deck expert study design (structural) & \texttt{generate\_conceptual\_figures.py} & n/a & n/a \\
+\texttt{tbl\_ch3\_feature\_specification} & Table & 13 parameters: unit, min/max/mean/median/std & \texttt{export\_thesis\_tables.py} & \texttt{feature\_specification.json} & full (raw) \\
+\texttt{tbl\_ch3\_class\_distribution} & Table & Class counts and percentages, full + per split & \texttt{export\_thesis\_tables.py} & \texttt{class\_distribution.json} & all \\
+\texttt{tbl\_ch3\_split\_summary} & Table & Split sizes, proportions, seed, stratification check & \texttt{export\_thesis\_tables.py} & \texttt{split\_summary.json} & all \\
+\texttt{tbl\_ch3\_hyperparameter\_provenance} & Table & RF hyperparameter mapping vs.~reference & \texttt{export\_thesis\_tables.py} & \texttt{docs/hyperparameter\_provenance.md} & n/a \\
+\texttt{tbl\_ch3\_tree\_depth} & Table & Configured vs.~realised RF tree depth & \texttt{export\_thesis\_tables.py} & \texttt{models/tree\_depth.json} & train \\
+\end{longtable}
+
+\hypertarget{d.4-chapter-4-assets}{%
+\section{Chapter 4 Assets}\label{d.4-chapter-4-assets}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Chapter 4 figures.}\label{tab:d-3}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Asset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Section
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Asset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Section
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{fig\_ch4\_algorithm\_comparison} & 4.2.1 & Six-algorithm CV mean ± std & \texttt{experiments.json} \\
+\texttt{fig\_ch4\_confusion\_matrix\_test} & 4.2.4 & 4 × 4 confusion matrix, counts + row \% & \texttt{test\_evaluation.json} \\
+\texttt{fig\_ch4\_per\_class\_vs\_baseline} & 4.2.6 & Per-class metrics vs.~reference RF row & \texttt{test\_evaluation.json} + \texttt{POLENTA\_TABLE10\_RF} \\
+\texttt{fig\_ch4\_roc\_curves} & 4.2.5 & ROC curves, classifier and verifier, binary non-conformance collapse & \texttt{roc\_analysis.json} \\
+\texttt{fig\_ch4\_shap\_global\_bar} & 4.3.1 & Mean \textbar SHAP\textbar{} per parameter & \texttt{shap\_global\_importance.json} \\
+\texttt{fig\_ch4\_shap\_beeswarm} & 4.3.1 & SHAP summary, \emph{Target} class, 200-sample draw & \texttt{shap\_global\_importance.json} \\
+\texttt{fig\_ch4\_shap\_local\_waterfall} & 4.3.3 & Local SHAP, test indices 8, 5, 0 & \texttt{local\_explanations.json} \\
+\texttt{fig\_ch4\_lime\_local} & 4.3.3 & LIME coefficients, same three cases & \texttt{local\_explanations.json} \\
+\texttt{fig\_ch4\_importance\_method\_comparison} & 4.3.2 & SHAP vs.~Relief vs.~ANOVA ranks & \texttt{shap\_vs\_filters.json} \\
+\texttt{fig\_ch4\_top\_adjusted\_features} & 4.4.3 & Adjustment frequency, top five & \texttt{rca\_evaluation\_test.json} \\
+\texttt{fig\_ch4\_method\_comparison\_metrics} & 4.5.3 & Proximity, sparsity, NN distance by method & \texttt{rca\_comparison\_test.json} \\
+\texttt{fig\_ch4\_validator\_by\_split\_method} & 4.5.3 & Validator rate, both methods × both splits & \texttt{rca\_comparison\_\{val,test\}.json} \\
+\texttt{fig\_ch4\_tier\_distribution} & 4.6.1 & RCA outcomes across five thresholds & \texttt{tier\_sensitivity\_test.json} \\
+\textbf{\texttt{fig\_ch4\_tradeoff\_resolution\_validator}} & \textbf{4.6.1} & \textbf{Central result figure: resolution vs.~validator agreement across thresholds} & \texttt{tier\_sensitivity\_test.json} \\
+\texttt{fig\_ch4\_tradeoff\_maxiter} & 4.6.2 & Same trade-off across iteration budgets & \texttt{tier\_sensitivity\_test.json} \\
+\texttt{fig\_ch4\_psi\_sensitivity} & 4.7 & PSI vs.~k·σ shift, 13 parameters & \texttt{drift\_validation.csv} \\
+\textbf{\texttt{fig\_ch4\_expert\_c1c5\_diverging}} & \textbf{4.8.4} & \textbf{C1--C5 diverging bars by reconciled verifier status} & \texttt{table\_items\_by\_status\_RECONCILED.csv} \\
+\texttt{fig\_ch4\_expert\_c6\_behavioural} & 4.8.5 & Behavioural intention (C6) by reconciled status & \texttt{results\_RECONCILED.json} \\
+\texttt{fig\_ch4\_expert\_scale\_distributions} & 4.8.7 & Explanation/trust/adoption diverging bars & \texttt{results.json} \\
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Chapter 4 tables.}\label{tab:d-4}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Asset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Section
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Asset
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Section
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{tbl\_ch4\_algorithm\_comparison} & 4.2.1 & Six algorithms: CV mean/std, val acc/F1 & \texttt{experiments.json} \\
+\texttt{tbl\_ch4\_test\_performance} & 4.2.2 & Headline test metrics & \texttt{test\_evaluation.json} \\
+\texttt{tbl\_ch4\_per\_class\_metrics} & 4.2.3 & Precision/recall/support per class & \texttt{test\_evaluation.json} \\
+\texttt{tbl\_ch4\_confusion\_matrix} & 4.2.4 & 4 × 4 matrix with totals & \texttt{test\_evaluation.json} \\
+\texttt{tbl\_ch4\_baseline\_comparison} & 4.2.6 & This work vs.~reference, with protocol note & \texttt{test\_evaluation.json} \\
+\texttt{tbl\_ch4\_threshold\_tradeoff} & 4.2.5 & Nine-point threshold sweep, escapes/false alarms/exchange rate & \texttt{roc\_analysis.json} \\
+\texttt{tbl\_ch4\_shap\_global\_ranking} & 4.3.1 & 13 parameters by mean \textbar SHAP\textbar{} & \texttt{shap\_global\_importance.json} \\
+\texttt{tbl\_ch4\_importance\_method\_comparison} & 4.3.2 & SHAP/impurity/Relief/ANOVA + Spearman r & \texttt{shap\_vs\_impurity.json}, \texttt{shap\_vs\_filters.json} \\
+\texttt{tbl\_ch4\_rca\_summary} & 4.4.1 & Tier counts, resolution, validator rate, both splits & \texttt{rca\_evaluation\_\{val,test\}.json} \\
+\texttt{tbl\_ch4\_counterfactual\_case} & 4.4.4 & Confirmed worked case, engineering units & \texttt{counterfactual\_case\_table.csv} \\
+\texttt{tbl\_ch4\_method\_comparison} & 4.5.3 & All five metrics, both methods, both splits, McNemar p & \texttt{rca\_comparison\_\{val,test\}.json} \\
+\texttt{tbl\_ch4\_tier\_sensitivity} & 4.6 & All eight sweep configurations, both splits & \texttt{tier\_sensitivity\_\{val,test\}.json} \\
+\texttt{tbl\_ch4\_drift\_sensitivity} & 4.7 & PSI at each k·σ per parameter & \texttt{drift\_validation.csv} \\
+\textbf{\texttt{tbl\_ch4\_expert\_items\_by\_status}} & \textbf{4.8.4} & \textbf{C1--C5 Likert distributions by reconciled verifier status} & \texttt{responses.xlsx} + \texttt{verifier\_reconciliation.csv} \\
+\end{longtable}
+
+\hypertarget{d.5-supporting-data-exhibits}{%
+\section{Supporting Data Exhibits}\label{d.5-supporting-data-exhibits}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Narrative data exhibits supporting selected findings.}\label{tab:d-5}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+File
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Feeds
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Split
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+File
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Feeds
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Split
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{feature\_specification.json} & App. A & Per-parameter units and descriptive statistics & raw \\
+\texttt{class\_distribution.json} & Ch3 & Class counts and percentages, full and per split & all \\
+\texttt{correlation\_matrix.csv} & Ch3 & 13 × 13 Pearson correlation & train \\
+\texttt{split\_summary.json} & Ch3 & Split sizes, proportions, seed, stratification check & all \\
+\texttt{shap\_global\_importance.json} & Ch4 & Mean \textbar SHAP\textbar, aggregated and per class & train \\
+\texttt{shap\_vs\_impurity.json} & Ch4 & SHAP vs.~RF impurity, Spearman r = 1.000 & train \\
+\texttt{shap\_vs\_filters.json} & Ch4 & SHAP vs.~Relief (r = 0.659) and ANOVA (r = 0.604) & train / reference \\
+\texttt{local\_explanations.json} & Ch4 & Three worked cases: values, probabilities, SHAP, LIME & test \\
+\texttt{shap\_lime\_agreement.json} & §4.3.3 & SHAP--LIME rank agreement, 50 test cycles & test \\
+\texttt{lime\_stability.json} & §4.3.3 & LIME repeatability, 10 runs on one fixed cycle & test \\
+\texttt{xai\_timing.json} & §4.3.4 & SHAP/LIME wall-clock timing, cache hit rate & test \\
+\texttt{counterfactual\_cases.json} & §4.4.4 & Three worked RCA cases: confirmed, unconfirmed, Tier-0 & test \\
+\texttt{counterfactual\_case\_table.csv} & Table 4.16 & Confirmed case, flattened to engineering units & test \\
+\texttt{unresolved\_analysis.json} & §4.4.1 & The 7 excluded cases compared against the 140 resolved & test \\
+\texttt{process\_capability.json} & §5.3.4 & Cp/Cpk per parameter --- \textbf{limits ASSUMED, see file header} & full (raw) \\
+\texttt{oee\_simulation.json} & §3.7.4 & One representative OEE scenario & test (replayed) \\
+\texttt{traceability\_sample.json} & §3.7.2 & Five audit-trail records --- \textbf{see provenance note in file} & test \\
+\texttt{llm\_report\_sample.md} & §3.7.5 & One verbatim shift-report exhibit (test index 39) & test \\
+\end{longtable}
+
+\hypertarget{d.6-provenance-notes-attached-to-specific-artefacts}{%
+\section{Provenance Notes Attached to Specific Artefacts}\label{d.6-provenance-notes-attached-to-specific-artefacts}}
+
+Three artefacts carry provenance qualifications recorded in the files themselves and reproduced here, because a reader consulting the repository should encounter them at the same time as the data.
+
+\textbf{\texttt{process\_capability.json} --- assumed specification limits.} The USL and LSL values are read from \texttt{config/constraints.yaml}, whose own header records that it was auto-generated from \texttt{raw\_data.csv}. They are therefore the \textbf{observed minimum and maximum of the historical dataset, not sourced customer or engineering specification limits.} Cp and Cpk computed against them are statistics about distribution shape, not capability assessments. See §5.3.4.
+
+\textbf{\texttt{traceability\_sample.json} --- replayed, not logged.} No interactive session had populated \texttt{data/cycle\_history.db} at export time. Rather than fabricate audit records, the export script replayed five genuine, already-computed RCA outcomes from \texttt{models/rca\_results\_test.csv} through the real \texttt{cycle\_store.log\_cycle()} and \texttt{get\_recent()} functions against a throwaway SQLite file. The production database was not written to. No fields required anonymisation: the schema records only timestamp and outcome fields, no operator or personal data.
+
+\textbf{\texttt{fig\_ch4\_per\_class\_vs\_baseline} and \texttt{tbl\_ch4\_baseline\_comparison} --- protocol mismatch.} These compare against the Random Forest row of Polenta et al.~{[}5{]}, Table 10, transcribed verbatim into the \texttt{POLENTA\_TABLE10\_RF} constant in both the figure and table scripts. The reference's values are summed across the five folds of stratified cross-validation over the full 1,451-sample dataset; this work's are from a single held-out split of 291. The comparison is directionally indicative only, and both outputs carry the caveat in their own captions.
+
+\hypertarget{d.7-assets-requiring-manual-production}{%
+\section{Assets Requiring Manual Production}\label{d.7-assets-requiring-manual-production}}
+
+\texttt{thesis\_assets/figures/appendix/} contains a checklist rather than rendered figures. The eight application screenshots of Appendix F require an interactive session and cannot be produced by a script. \texttt{MANIFEST.md}, \texttt{CAPTIONS.md}, and the appendix README are hand-authored and are \textbf{not} regenerated by \texttt{build\_thesis\_assets.sh}; they must not be deleted when regenerating.
+
+\hypertarget{d.7b-chapter-5-discussion-assets}{%
+\section{Chapter 5 Discussion Assets (§5.2)}\label{d.7b-chapter-5-discussion-assets}}
+
+\texttt{fig\_ch5\_unjustified\_counterfactual}, generated by
+\texttt{generate\_conceptual\_figures.py}, is a conceptual schematic (not to
+scale) illustrating the unjustified-counterfactual pattern of Laugel et
+al.~{[}62{]}. It carries one real, reported value --- the 0.829 scaled-unit
+mean nearest-neighbour distance of §4.5.2 --- annotated on an illustrative,
+not-to-scale layout; it is otherwise structural, like the assets in
+§D.2b and §D.3.
+
+\hypertarget{d.8-external-validity-probe-assets}{%
+\section{External-Validity Probe Assets (§5.5.3)}\label{d.8-external-validity-probe-assets}}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{Scripts producing the second-dataset probe of §5.5.3.}\label{tab:d-7}\\
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Script
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Does
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Reads
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Writes
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Script
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Does
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Reads
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Writes
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{replicate\_probayes.py} & Leave-one-experiment-out probe using the repository's real champion (\texttt{src/model\_factory.py}), independent verifier, three-tier engine and centroid-ablation baseline (\texttt{src/counterfactual\_rca.py}, \texttt{src/greedy\_rca.py}), refit per held-out design point & \texttt{data/external/probayes/dataset.parquet} & \texttt{thesis\_assets/data/probayes\_replication.json}, \texttt{thesis\_assets/data/probayes\_records.csv} \\
+\texttt{generate\_probayes\_figures.py} & Renders Figures~\ref{fig:probayes-structure}--\ref{fig:probayes-design-points} at 300 DPI in the thesis's existing house style (serif, Okabe-Ito accents, PNG+PDF) & \texttt{thesis\_assets/data/probayes\_replication.json}, \texttt{models/tier\_sensitivity\_test.json} & \texttt{thesis\_assets/figures/fig\_probayes\_*.\{png,pdf\}} \\
+\end{longtable}
+
+\textbf{Second dataset.} The probe of §5.5.3 uses a dataset external to this thesis, not vendored in the repository:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3000}}@{}}
+\caption{External dataset used only in §5.5.3, not part of this thesis's primary evaluation.}\label{tab:d-6}\\
+\toprule\noalign{}
+Field & Value & \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+Field & Value & \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Name & ProBayes (``Injection-Molding Production Data with Quality Labels'') & \\
+Source & SKZ German Plastics Centre and Fraunhofer IPA (Lambers, Schüder, Krauß), 2022 & \\
+DOI & \url{https://doi.org/10.23728/b2share.03133fb279294389a15baefd55e4257a} & \\
+Licence & CC-BY 4.0 & \\
+Vendored in repository & No --- place at \texttt{data/external/probayes/dataset.parquet} (gitignored) before running \texttt{replicate\_probayes.py} & \\
+\end{longtable}
