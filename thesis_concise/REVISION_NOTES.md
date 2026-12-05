@@ -722,19 +722,108 @@ that are markup, not data: `4.21` and `4.23` (the typed "Tables 4.21 and
 `thesis_latex/`: untouched on this branch (`git status -- thesis_latex/`
 clean).
 
+## Phase 3d — code listings replaced with pseudocode (2026-12-05)
+
+Supervisor direction: the appendix should present the method as pseudocode,
+not code, and the methodology should point to it.
+
+**What was converted.**
+- Appendix C is retitled "Artefact Index and Algorithms". Its C.2 section is
+  now "Algorithms". It replaces the 10 `Verbatim` code blocks of the old
+  C.2.1–C.2.8 with:
+  - a notation paragraph;
+  - a configuration table (Table C.9: parameter | value | where used), which
+    replaces the old C.2.1;
+  - seven numbered algorithms, typeset with `algorithm` + `algpseudocode`,
+    single-spaced, captioned "Algorithm C.n: …", with no list of algorithms;
+  - a table of tests (Table C.10: claim | test | file), which replaces the old
+    C.2.8.
+- The seven algorithms:
+  - C.1 three-tier cascade
+  - C.2 acceptance criterion and verifier
+  - C.3 Tier 1
+  - C.4 Tier 2
+  - C.5 physical bounds and recipe conversion
+  - C.6 centroid-ablation baseline
+  - C.7 comparison harness and McNemar test
+- Each algorithm names its implementing file and function on a plain-text
+  line beneath it.
+- The explanatory paragraphs of the old listings were kept: the Tier-0
+  validator-flag note, the three independence properties, the matched
+  constants, and the leakage guarantee. One false sentence went out with
+  them (see Q2 below).
+- The shell block in C.1 "Reproduction Procedure" stays, as does the Appendix
+  A `Verbatim` block. `fvextra` and its fancyvrb shim are therefore still
+  needed. The unused `listings` package and its Python style were removed.
+
+**Fidelity check.** Every line of each algorithm was read against `src/` and
+`scripts/` at commit 282c7ba, not against the old listings.
+- All constants match the code, the old listings and Ch. 3 §3.6:
+  - 0.55, 0.02, 150, 5, 7, 15, 2,000
+  - clip [−1, 1]
+  - MLP (100, 50), 1,000 iterations, early stopping with 20 iterations
+    without improvement
+  - seeds 7 and 42
+- Two code/text disagreements were found. Neither affects any reported
+  number. Both are recorded in `OPEN_QUESTIONS.md` and await a decision; the
+  pseudocode follows the code and Ch. 3 is unchanged on both points.
+  - **Q1.** The whole-vector clip can move a Tier-1 "frozen" feature that was
+    recorded outside the training range. The two affected evaluated cycles
+    had that feature among their selected five, so the clipped change is part
+    of the reported recipe.
+  - **Q2.** `greedy_rca.py` defines its own copy of `TARGET_CLASSES`. The old
+    listing text said it imports it.
+- The appendix sentence "only the five indices are ever moved" became "only
+  the five indices receive a direction and a step", which is what the code
+  guarantees.
+
+**Cross-references.**
+- **Ch. 3, at the first description of each step:**
+  - §3.6 intro → Appendix C.2
+  - acceptance criterion → C.2
+  - cascade figure → C.1
+  - Tier 1 → C.3
+  - Tier 2 → C.4
+  - Tier 3 → C.1
+  - physical bounds → C.5
+  - MLP verifier → C.2
+  - ablation → C.6
+  - §3.9.4 statistical testing → C.7
+  - §3.8.4 testing strategy → Table C.10
+- **Ch. 4, one `\ref` each, no new text:**
+  - §4.4 intro → C.1
+  - §4.5.1 verifier → C.2
+  - §4.5.3 ablation → C.6
+  - §4.5.4 McNemar → C.7
+- **Ch. 3 word count:** 7,484 → 7,484. The Tier-1 and Tier-2 "Search"
+  sentences were shortened to make room, keeping every constant (0.02, 150,
+  [−1, 1]).
+- **Ch. 1 roadmap and SUPERVISOR_RESPONSE row 6:** updated to the new title.
+
+**Pages.** The total is unchanged at 189. Appendix C is now pp. 136–151:
+16 pages, against 18 with the code listings. The text before it grew by one
+page.
+
+**Checks (clean build).**
+- 0 errors, 0 undefined references, 0 multiply-defined labels.
+- 0 overfull boxes over 10 pt.
+- `check_crossrefs.sh`: 0.
+- `check_uncited_refs.sh`: 0 of 99.
+- `check_dropped_numbers.sh`: the same 10 already-triaged candidates.
+
 ## Final state against the baseline
 
 | | Long version | Concise version | Change |
 |---|---:|---:|---:|
 | PDF pages (each in its own layout) | 234 | 189 | −45 |
 | PDF pages at the long version's layout (single spacing, its margins and font) | 234 | 172 | −62 (−26%) |
-| Body pages (Ch. 1 to the last body chapter) | 154 | 113 | −41 |
-| Ch. 1 Introduction | 3,470 | 2,893 | −17% |
+| Body pages (Ch. 1 to the last body chapter) | 154 | 114 | −40 |
+| Ch. 1 Introduction | 3,470 | 2,896 | −17% |
 | Ch. 2 Literature Review | 10,733 | 6,686 | −38% |
 | Ch. 3 Methodology | 15,326 | 7,484 | −51% |
-| Ch. 4 Results and Discussion (old Ch. 4 + Ch. 5) | 26,964 | 13,359 | −50% |
+| Ch. 4 Results and Discussion (old Ch. 4 + Ch. 5) | 26,964 | 13,363 | −50% |
 | Ch. 5 Conclusion and Future Work (old Ch. 6) | 4,318 | 3,469 | −20% |
-| **Body total** | **60,811** | **33,891** | **−44%** |
+| **Body total** | **60,811** | **33,898** | **−44%** |
 | English abstract body (plain word count) | 378, in 4 paragraphs | 350, in 1 paragraph | |
 | References | 99 | 99 | none dropped |
 
@@ -778,8 +867,8 @@ once, numbered in order of first citation.
 | A — Specification of the Thirteen Process Parameters | A (unchanged) |
 | B — Hyperparameter Provenance and Deviation Analysis | removed (content in §3.4.3) |
 | C — Expert Evaluation Questionnaire Instrument | B |
-| D — Artefact Index | C.1 (in C — Artefact Index and Code Listings) |
-| E — Selected Code Listings | C.2 |
+| D — Artefact Index | C.1 (in C — Artefact Index and Algorithms) |
+| E — Selected Code Listings | C.2 Algorithms (pseudocode; code stays in the repository) |
 | F — Application Screenshots | D |
 | G — Declaration of AI Tool Use | E |
 

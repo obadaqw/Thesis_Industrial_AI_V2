@@ -611,7 +611,7 @@ TreeSHAP attributes a cycle in under 2 ms; LIME averages 20 ms, with a standard 
 \hypertarget{counterfactual-root-cause-analysis-results}{%
 \section{Counterfactual Root-Cause Analysis Results}\label{counterfactual-root-cause-analysis-results}}
 
-This section reports what the engine does at its default operating point (acceptance threshold 0.55, iteration budget 150). §\ref{independent-validation-and-the-circularity-finding} then reports what happens when those results are independently checked.
+This section reports what the engine (Algorithm~\ref{alg:cascade}) does at its default operating point (acceptance threshold 0.55, iteration budget 150). §\ref{independent-validation-and-the-circularity-finding} then reports what happens when those results are independently checked.
 
 \hypertarget{resolution-rates}{%
 \subsection{Resolution Rates}\label{resolution-rates}}
@@ -865,7 +865,7 @@ val & 147 & 144 & \textbf{97.96\%} & 16 & \textbf{11.11\%} \\
 \textbf{test} & \textbf{147} & \textbf{140} & \textbf{95.24\%} & \textbf{9} & \textbf{6.43\%} \\
 \end{longtable}
 
-On test, the engine resolves 140 of 147 non-conforming cycles and the verifier confirms \textbf{9 of those 140 --- a confirmation rate of 6.43\%}, describing the same 140 recommendations: the first is the engine's self-report, the second what a differently-seeded model of a different family, with no part in the search, says about the same counterfactuals. \textbf{The gap is 88.81 percentage points}: 131 of 140 recommendations carry no independent corroboration.
+On test, the engine resolves 140 of 147 non-conforming cycles and the verifier (Algorithm~\ref{alg:acceptance}) confirms \textbf{9 of those 140 --- a confirmation rate of 6.43\%}, describing the same 140 recommendations: the first is the engine's self-report, the second what a differently-seeded model of a different family, with no part in the search, says about the same counterfactuals. \textbf{The gap is 88.81 percentage points}: 131 of 140 recommendations carry no independent corroboration.
 
 \textbf{The validation--test difference is itself informative.} Validation's confirmation rate (11.11\%, 16/144) is materially higher than test's (6.43\%, 9/140) --- unsurprising, since validation participated in selecting the champion and its higher rate is exactly the optimism §\ref{why-cross-validation-mean-rather-than-single-split-accuracy} and Cawley and Talbot {[}89{]} predict. \textbf{The 6.43\% test figure is the reported result}, per §\ref{split-discipline}. The verifier's own competence is not the explanation: it reached 0.9218 CV mean and 0.8931 validation accuracy standalone (Table~\ref{tab:4-3}), so a model classifying real cycles at roughly 90\% is declining to accept these particular ones, not failing to recognise conforming vectors generally.
 
@@ -901,7 +901,7 @@ Nearest-neighbour distances support this: mean NN distance is \textbf{0.829} sca
 \hypertarget{comparison-against-the-centroid-ablation}{%
 \subsection{Comparison Against the Centroid Ablation}\label{comparison-against-the-centroid-ablation}}
 
-A single engine's low confirmation rate is a fact about that engine. The ablation (§\ref{the-centroid-ablation-baseline}) tests generality by removing SHAP/LIME while holding everything else (criterion, step size, budget, model, verifier) constant.
+A single engine's low confirmation rate is a fact about that engine. The ablation (§\ref{the-centroid-ablation-baseline}, Algorithm~\ref{alg:ablation}) tests generality by removing SHAP/LIME while holding everything else (criterion, step size, budget, model, verifier) constant.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
@@ -984,7 +984,7 @@ val & Centroid ablation & 0.9796 & 0.1250 & 0.6583 & 12.40 & 0.6805 & 0.625 \\
 \hypertarget{statistical-significance}{%
 \subsection{Statistical Significance}\label{statistical-significance}}
 
-Each non-conforming cycle is analysed by both methods, each result confirmed or not: paired binary outcomes, so McNemar's exact two-sided test was applied, per §\ref{statistical-testing}.
+Each non-conforming cycle is analysed by both methods, each result confirmed or not: paired binary outcomes, so McNemar's exact two-sided test was applied, per §\ref{statistical-testing} (Algorithm~\ref{alg:mcnemar}).
 
 \begin{longtable}[]{@{}llll@{}}
 \caption{McNemar contingency table, test split, per-sample verifier outcomes for the two methods.}\label{tab:4-19}\\

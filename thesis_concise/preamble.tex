@@ -141,23 +141,22 @@
   \addtocontents{lof}{\protect\ppulistheader{Figure}}%
   \addtocontents{lot}{\protect\ppulistheader{Table}}}
 
-% ---- Code listings (Appendix C) --------------------------------------------
-\usepackage{listings}
 \usepackage{xcolor}
-\lstdefinestyle{pythonstyle}{
-  language=Python,
-  basicstyle=\ttfamily\small,
-  keywordstyle=\color{blue!70!black}\bfseries,
-  commentstyle=\color{gray}\itshape,
-  stringstyle=\color{orange!70!black},
-  numbers=left, numberstyle=\tiny\color{gray}, numbersep=8pt,
-  frame=single, breaklines=true, showstringspaces=false,
-  tabsize=4, columns=flexible
-}
-\lstset{style=pythonstyle}
-% (If you prefer real syntax-highlighting fidelity, switch to the `minted`
-%  package instead — needs -shell-escape, which Overleaf enables by default
-%  under Menu -> Settings, but `listings` above needs no extra setup.)
+
+% ---- Pseudocode (Appendix C.2) ---------------------------------------------
+% Numbered within the chapter, so appendix algorithms read "Algorithm C.n".
+% No list of algorithms is printed (the PPU template has none). Algorithm
+% blocks are single-spaced; the surrounding text keeps 1.5 spacing.
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\counterwithin{algorithm}{chapter}
+\AtEndPreamble{\captionsetup[ruled]{labelsep=colon}}  % "Algorithm C.n: Title"
+\AtBeginEnvironment{algorithmic}{\singlespacing\small}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+% One plain-text line under each algorithm naming the implementing source.
+\newcommand{\algimpl}[1]{\par\smallskip{\footnotesize\raggedright\noindent
+  Implemented in: \detokenize{#1}\par}}
 
 % ---- Cross-referencing ------------------------------------------------------
 \usepackage{hyperref}
