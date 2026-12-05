@@ -59,15 +59,15 @@ LIME_SAMPLES         = 2000     # LIME perturbation budget
 \begin{verbatim}
     def _confidence(self, x_scaled):
         """P(Acceptable) + P(Target) for a single scaled vector."""
-        proba = self.model.predict_proba(x_scaled.reshape(1, -1))\cite{ref0}
-        return float(proba\cite{ref1} + proba\cite{ref2})
+        proba = self.model.predict_proba(x_scaled.reshape(1, -1))[0]
+        return float(proba[1] + proba[2])
 
     def _is_accepted(self, x_scaled):
         return self._confidence(x_scaled) >= self.confidence_threshold
 
     def _validate(self, x_scaled):
         """Independent MLP validator: True if it also predicts {Acceptable, Target}."""
-        pred = int(self.validator.predict(x_scaled.reshape(1, -1))\cite{ref0})
+        pred = int(self.validator.predict(x_scaled.reshape(1, -1))[0])
         return pred in TARGET_CLASSES
 \end{verbatim}
 
@@ -141,7 +141,7 @@ Three design decisions from §3.6.2 are visible. Feature selection is by absolut
 
 \begin{verbatim}
     def _tier2(self, x_scaled):
-        dists    = euclidean_distances([x_scaled], self.good_samples)\cite{ref0}
+        dists    = euclidean_distances([x_scaled], self.good_samples)[0]
         nn_idx   = np.argsort(dists)[:self.t2_n_neighbors]
         centroid = self.good_samples[nn_idx].mean(axis=0)
 
@@ -172,10 +172,10 @@ The anchor is the mean of the fifteen nearest \textbf{real conforming training s
 
 \begin{verbatim}
     def analyze(self, x_real_df):
-        x_scaled = self.scaler.transform(x_real_df)\cite{ref0}
-        proba    = self.model.predict_proba(x_scaled.reshape(1, -1))\cite{ref0}
-        pred     = int(self.model.predict(x_scaled.reshape(1, -1))\cite{ref0})
-        conf     = float(proba\cite{ref1} + proba\cite{ref2})
+        x_scaled = self.scaler.transform(x_real_df)[0]
+        proba    = self.model.predict_proba(x_scaled.reshape(1, -1))[0]
+        pred     = int(self.model.predict(x_scaled.reshape(1, -1))[0])
+        conf     = float(proba[1] + proba[2])
 
         # ── Tier 0: already acceptable ────────────────────────────────────
         if self._is_accepted(x_scaled):
@@ -224,8 +224,8 @@ Adjustments are converted back to engineering units before return:
 
 \begin{verbatim}
     def _build_adjustments(self, x_real_df, cf_scaled, feature_indices):
-        cf_real = self.scaler.inverse_transform(cf_scaled.reshape(1, -1))\cite{ref0}
-        x_real  = x_real_df.values\cite{ref0}
+        cf_real = self.scaler.inverse_transform(cf_scaled.reshape(1, -1))[0]
+        x_real  = x_real_df.values[0]
         result  = []
         for idx in feature_indices:
             fname  = self.feature_names[idx]
