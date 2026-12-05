@@ -378,4 +378,76 @@ captions 280) — target was 6,500, 176 over (2.7%). Whole-document compile:
 Whole-body cross-reference count: 149 (was 162). Uncited: 0 of 99.
 Dropped-number candidates: 7, all triaged, none requiring restoration.
 
-Next checkpoint: Chapter 4 alone.
+One fix carried forward into the next commit per the user's instruction:
+in Ch.2's Statement of Contribution, the novelty claim's hedge and
+evidence link were restored — "To the best of the author's knowledge, and
+on the basis of the searches described in §\ref{search-protocol}, no
+existing study integrates..." (previously shortened to a bare "To the
+author's knowledge, no existing study integrates..."). New standing rule
+for the remaining chapters: claims of absence or novelty keep their full
+hedge and their evidence link; this was checked against `ch4.tex` below
+and found already intact.
+
+## Phase 2c — Chapter 4, second checkpoint of the second pass (2026-12-05)
+
+Condensed `chapters/ch4.tex` section by section against the per-section
+budget in `REVISION_PLAN.md` §8.7 (~12,000 words), under the relaxed rule
+that prose may be shortened anywhere as long as every number, claim,
+p-value, and limitation survives at full strength. Every section and
+subsection was edited: Experimental Setup; Classifier Performance
+(Algorithm Comparison, Champion Performance, Per-Class P/R, Confusion
+Matrix, Threshold Behaviour/ROC, Comparison with Reference); Explanation
+Layer Results (Global SHAP, the melt/mold channel finding, Local
+Explanations/SHAP-LIME Agreement, Computational Cost); Counterfactual RCA
+Results (Resolution Rates, Tier Activation, Most-Adjusted Parameters,
+Worked Example); Independent Validation and the Circularity Finding (left
+essentially untouched — already at budget and this is the thesis's
+central section); Tier Cascade Sensitivity; Drift Detection Validation;
+Expert Evaluation Sub-Study; Practical Implications; Limitations and
+Threats to Validity (left essentially untouched — already under budget);
+Summary.
+
+**The ~12,000-word target was not reached.** Final combined count is
+13,359 words (text 11,916 + headers 222 + captions 1,221), 1,359 over
+target (11.3%). This is reported rather than hidden: Independent
+Validation and the Circularity Finding (2,768), Limitations and Threats to
+Validity (1,737), and Practical Implications (842) were left alone because
+they were already at or under their own sub-budgets; every other section —
+Experimental Setup, Classifier Performance, Explanation Layer Results,
+Counterfactual RCA Results, Tier Cascade Sensitivity, Drift Detection
+Validation, Expert Evaluation Sub-Study, and Summary — was cut, but the
+chapter's density (every subsection carries multiple hard numbers that
+cannot be removed) meant each further cut yielded diminishing returns in
+words per edit while the risk of damaging a number, a hedge, or a
+cross-reference rose. Further cutting was stopped at this point rather
+than pushed to the exact target at that risk; the gap is available for a
+further pass if the user wants one.
+
+Checked specifically against the new hedge/evidence-link rule: every
+absence/novelty claim in `ch4.tex` ("no claim of parity or superiority is
+made," "no result here depends on its physical identity," "no result from
+it is claimed," "the magnitude's transfer is not claimed," etc.) retained
+its qualifying language and its supporting cross-reference through this
+round of trimming.
+
+Dropped-number check against the full old-vs-new corpus found 7
+candidates, all triaged as non-drops: 0.019/0.020, 0.22, 0.516/0.678, and
+8.288 are all rounded restatements with the exact value present at higher
+precision elsewhere in `ch4.tex` (0.0190/0.0202 in Table 4.3; 0.2232 in
+Table 4.16; 0.5161/0.6783 in Table 4.18/4.20; 8.2883 in Table 4.24 and
+prose); 0.3 is the same illustrative-hypothetical example from `ch2.tex`
+already triaged at the previous checkpoint. None require restoration.
+
+**Results:** `ch4.tex` 13,359 words combined (text 11,916 + headers 222 +
+captions 1,221) — target was 12,000, 1,359 over (11.3%). Whole-document
+compile: 0 errors, 0 undefined/multiply-defined references, **216 pages**
+(was 227). Whole-body cross-reference count: 0 hard-coded in `ch2.tex`/
+`ch4.tex`. Uncited: 0 of 99. Dropped-number candidates: 7, all triaged,
+none requiring restoration.
+
+Commit bundles this chapter's edits together with the Ch.2 Statement-of-
+Contribution hedge fix above, per the user's instruction to carry that fix
+into the Ch.4 commit rather than commit it separately.
+
+Next checkpoint: Chapters 1, 3, and 5 together (final checkpoint of this
+pass).

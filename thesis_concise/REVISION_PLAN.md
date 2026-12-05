@@ -502,6 +502,24 @@ hardest; §2.1 (methodological, not a finding) condensed hard too.
 | Chapter header/intro | 145 | 70 | — | signposting cut, chapter roadmap no longer needed given fewer sections |
 | **Total** | **19,231** | **12,000** | **38%** | row sum checked |
 
+### 8.7b Chapter 4 checkpoint result (2026-12-05) — target not fully reached
+
+| Section | Planned | Actual | Over | Note |
+|---|---:|---:|---:|---|
+| Experimental Setup | 280 | 350 | 70 | — |
+| Classifier Performance | 1,250 | 1,577 | 327 | — |
+| Explanation Layer Results | 1,300 | 1,726 | 426 | largest remaining overage |
+| Counterfactual RCA Results | 800 | 937 | 137 | — |
+| Independent Validation and the Circularity Finding | 2,800 | 2,768 | −32 | left alone, already at budget |
+| Tier Cascade Sensitivity | 950 | 1,082 | 132 | — |
+| Drift Detection Validation | 350 | 429 | 79 | — |
+| Expert Evaluation Sub-Study | 1,150 | 1,267 | 117 | — |
+| Practical Implications | 850 | 842 | −8 | left alone, already at budget |
+| Limitations and Threats to Validity | 1,850 | 1,737 | −113 | left alone, already under budget |
+| Summary | 350 | 611 | 261 | — |
+| Chapter header/intro | 70 | 63 | −7 | — |
+| **Total** | **12,000** | **13,359** | **1,359** | 11.3% over; stopped here rather than pushed further at risk to numbers/hedges/cross-refs — see `REVISION_NOTES.md` Phase 2c |
+
 ### 8.8 Per-section budget, Chapter 5 / old Chapter 6 (target ~2,500)
 
 | Section | Now | Planned | Cut | Note |
