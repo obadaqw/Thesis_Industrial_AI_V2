@@ -140,11 +140,62 @@ thesis as a whole), Planned = 17,190, both sums verified by hand. Ch.3's
 stated planned total was also a transcription error against its own row
 sums (8,810 stated vs 8,891 actual) — corrected to ~8,890.
 
+## Phase 2 — Chapter 3 (2026-12-05)
+
+Added `check_crossrefs.sh`: scans `chapters/*.tex` and `appendices/*.tex`
+(front matter excepted) for typed `§digit`, `Chapter digit` and
+`Appendix letter` references that bypass `\ref`/`\cref`. Baseline across the
+whole body: 593 hard-coded references, 161 of them in `ch3.tex` alone.
+
+Rewrote `chapters/ch3.tex` to the budget in `REVISION_PLAN.md`: every
+section/subsection condensed per its planned word count, §3.6.1's
+threshold-implication discussion and §3.6.6's leakage/circularity argument
+trimmed with the removed content's substance now expected in the merged
+Chapter 4 (not yet written — Ch.3 is edited standalone first per your
+checkpoint structure), §3.9.4's non-significant-result interpretation cut to
+one sentence, §3.9.2 and §3.4.4 reduced to procedure-plus-pointer, §3.2.6/
+§3.2.7 condensed into two short subsections (labels kept intact since
+`ch4.tex` cites `§3.2.7` directly), §3.3 reformatted as a compact table,
+§3.7's seven modules collapsed into one summary table with each module's
+original label preserved as a table-cell anchor (confirmed necessary: §3.7.3
+alone is cross-referenced by name three times from `ch4.tex`). Appendix B's
+removal is not yet executed (that is appendix-phase work) — §3.4.3 already
+carries the sole authoritative hyperparameter table.
+
+Every one of Ch.3's 161 hard-coded references converted to `§\ref{label}` /
+`Chapter~\ref{label}` / `Appendix~\ref{label}`, using the document's existing
+"§\ref{}" convention (not cleveref's auto-generated wording, to stay visually
+consistent with other already-correct examples in the long version). Five
+deviation-item markers ("Deviation §1"..."§5") were renamed to plain numbers
+once I confirmed they were a local enumeration reusing the § symbol, not
+actual section cross-references — a false positive the check script
+correctly flagged for inspection rather than silently accepting.
+
+**Results:** `ch3.tex` word count 9,068 combined (text 8,382 + headers 168 +
+captions 518) — inside the 8,000–9,000 target. `check_crossrefs.sh ch3.tex`:
+0 remaining. Whole-document compile: 0 errors, 0 undefined/multiply-defined
+references (one multiply-defined label was caught and fixed — a new table
+was missing `\endfirsthead`, so its caption reprocessed on a page break,
+alongside the same latent bug in three other new tables, now fixed in all
+four). Overfull-hbox check isolated to ch3.tex's own compile range: 19 boxes,
+largest 141.6pt — compared against the untouched long version's unedited
+`ch3.tex` compiling at 22 boxes with a larger worst case (147.0pt), so this
+is a pre-existing characteristic of the chapter's long `\texttt{}` file-path
+strings, not a regression. **Page count: 223** (was 234 at the Phase-0
+baseline; the full page-count change will be reported again after every
+chapter is edited, since later chapters still carry their own cuts).
+
+Cross-reference check across the whole body after this commit: 432 hard-coded
+references remain (was 593), all in chapters/appendices not yet edited —
+expected, and tracked at every future checkpoint.
+
 ## Still to come
 
-- Phase 2: execute Ch.3 first (budget above), compile, commit, push, stop
-  for your review reporting words and pages. Then the merged Ch.4, same
-  checkpoint. Then Ch.1/Ch.2/new Ch.5 trims and the appendix restructure.
+- Phase 2: the merged Chapter 4 next, same checkpoint (compile, commit, push,
+  report words/pages and the cross-reference count). Then Ch.1/Ch.2/new Ch.5
+  trims and the appendix restructure (which will also convert Appendix D/E's
+  references and fix the identical `\cite{refN}` bug already fixed in
+  `thesis_latex/` for this tree's copy of `appendices/appE.tex`).
 - This file's "What was removed," "Dropped references," "Re-lettered appendix
   map," and "Remaining placeholders" sections are filled in during Phase 3,
   after editing is complete.
