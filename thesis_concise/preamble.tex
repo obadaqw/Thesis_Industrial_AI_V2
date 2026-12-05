@@ -10,6 +10,15 @@
 % ---- Page geometry -------------------------------------------------------
 \usepackage[a4paper,margin=1in,bindingoffset=0.5in]{geometry}
 
+% ---- Line spacing (PPU template: 1.5 body, single-spaced tables/captions/
+% references) -----------------------------------------------------------
+\usepackage{setspace}
+\usepackage{etoolbox}
+\onehalfspacing
+\AtBeginEnvironment{longtable}{\singlespacing}
+\AtBeginEnvironment{tabular}{\singlespacing}
+\AtBeginEnvironment{thebibliography}{\singlespacing}
+
 % ---- Fonts (XeLaTeX) ------------------------------------------------------
 \usepackage{fontspec}
 \setmainfont{TeX Gyre Termes}      % wide Unicode coverage, Times-like
@@ -112,7 +121,7 @@
 
 % ---- Table caption style ----------------------------------------------------
 \usepackage{caption}
-\captionsetup{font=small,labelfont=bf,skip=6pt}
+\captionsetup{font={small,singlespacing},labelfont=bf,skip=6pt}
 
 % ---- Yellow highlight for outstanding pre-submission items -------------------
 % \needsdone{...} marks text that still needs author action before submission

@@ -389,3 +389,135 @@ remains cited after condensing stays cited; none is newly added. Nothing in
 `src/`, `data/`, `models/`, `scripts/`, or `thesis_assets/data/` is touched.
 `thesis_latex/` is not touched (confirmed again at the end of Phase 3 with
 `git diff --stat`).
+
+---
+
+## 8. Template spacing and the second condensing pass (2026-12-05)
+
+### 8.1 Line spacing
+
+The PPU template requires 1.5 line spacing in the body, single-spaced
+tables/captions/references. Added to `preamble.tex`: `setspace` with
+`\onehalfspacing` applied globally, `etoolbox`'s `\AtBeginEnvironment` hooks
+switching `longtable`, `tabular` and `thebibliography` back to
+`\singlespacing`, and `\captionsetup{font={small,singlespacing},...}` for
+captions. **Measured page count at this spacing, current state (Ch.3 and
+Ch.4 condensed once, Ch.1/Ch.2/Ch.5 still at their original length): 235
+pages.** This is 10 pages below the 245 you measured — likely a difference
+in which commit was compiled or how many passes were run; noting the
+discrepancy rather than asserting agreement. Page counts from here on are
+reported at this spacing.
+
+### 8.2 The integrity rule changes
+
+Previous rule: certain sections (the circularity mechanism, the
+ablation/McNemar comparison, the defensible-protocol taxonomy, recipes-as-
+hypotheses, the melt/mold channel finding) were held at near-full word
+count. **New rule, superseding that: every number, every claim, and every
+limitation stays, at the same strength — prose may be shortened anywhere,
+including in those sections.** This pass therefore cuts connective tissue,
+repeated framing ("as established in", "stated in advance"), and
+elaboration in previously-protected sections too, while keeping every
+figure, table, number, p-value, and claim intact.
+
+### 8.3 New body targets
+
+| Chapter | Current (combined) | Target | Cut |
+|---|---:|---:|---:|
+| 1. Introduction | 3,470 | **~2,500** | ~28% |
+| 2. Literature Review | 10,733 | **~6,500** | ~39% |
+| 3. Methodology | 9,088 | **~7,500** | ~17% |
+| 4. Results and Discussion | 19,231 | **~12,000** | ~38% |
+| 5. Conclusion and Future Work | 4,318 | **~2,500** | ~42% |
+| **Body total** | **46,840** | **~31,000** | **~34%** |
+
+Current figures are freshly measured (`texcount -brief -1`) on this
+session's tree, not carried over from the Phase-1 baseline. Page-count goal:
+~185–190 pages at 1.5 spacing (from 235 now, 234 at the Phase-0 baseline).
+
+### 8.4 Per-section budget, Chapter 1 (target ~2,500)
+
+| Section | Now | Planned | Note |
+|---|---:|---:|---|
+| Background and Motivation | 448 | 320 | trim prose |
+| The Injection Molding Quality Problem | 237 | 180 | trim prose |
+| Problem Statement | 609 | 420 | both problems kept, tighter |
+| Research Questions | 322 | 280 | all 5 RQs kept verbatim in substance, light trim only |
+| Objectives and Scope | 904 | 560 | all objectives/corrections/scope kept, heaviest trim in ch.1 |
+| Contributions | 639 | 480 | all 6 contributions kept, tighter wording |
+| Thesis Organization | 308 | 250 | rewritten for 5-chapter structure regardless |
+| Chapter header/intro | 2 | 10 | — |
+| **Total** | **3,470** | **2,500** | row sum checked |
+
+### 8.5 Per-section budget, Chapter 2 (target ~6,500)
+
+Per your instruction: §2.7 and §2.8 condensed least; §2.2–§2.6 condensed
+hardest; §2.1 (methodological, not a finding) condensed hard too.
+
+| Section | Now | Planned | Cut | Note |
+|---|---:|---:|---:|---|
+| §2.1 Review Approach | 722 | 380 | 47% | rationale/protocol/structure tightened; structure updated for new chapter numbers regardless |
+| §2.2 Injection Molding and Quality Challenges | 1,663 | 850 | 49% | every claim kept (defect modes, standards, Palestinian context), citation-dense prose cut |
+| §2.3 ML for Quality Prediction | 1,580 | 820 | 48% | Polenta benchmark detail stays (Ch.3 depends on it), survey prose cut |
+| §2.4 Explainable AI | 2,291 | 1,355 | 41% | largest section, most cross-referenced by Ch.3/Ch.4 (SHAP/LIME/counterfactual-desiderata definitions) — cut least of §2.2–§2.6 for that reason |
+| §2.5 RCA in Smart Manufacturing | 1,349 | 700 | 48% | every gap/limitation claim kept |
+| §2.6 Quality 4.0 | 801 | 420 | 48% | — |
+| §2.7 Validation of Explanations | 1,456 | 1,230 | 16% | kept strongest — the pivotal section, light trim only |
+| §2.8 Research Gap and Positioning | 867 | 735 | 15% | kept strongest — both positioning tables stay in full |
+| Chapter header/intro | 3 | 10 | — | — |
+| **Total** | **10,733** | **6,500** | **39%** | row sum checked |
+
+### 8.6 Per-section budget, Chapter 3 (target ~7,500; second pass on an already-condensed chapter)
+
+| Section | Now | Planned | Cut | Note |
+|---|---:|---:|---:|---|
+| Research Design | 626 | 480 | 23% | — |
+| Dataset | 1,639 | 1,350 | 18% | all tables, all numbers kept |
+| Preprocessing Pipeline | 360 | 300 | 17% | already a compact table |
+| Model Selection | 1,006 | 820 | 18% | all 5 deviations kept |
+| Explanation Layer | 723 | 580 | 20% | — |
+| Counterfactual RCA Engine | 1,847 | 1,600 | 13% | **every algorithm parameter kept**; smallest proportional cut, core contribution |
+| Quality 4.0 Supporting Modules | 390 | 320 | 18% | the 3 load-bearing caveats kept |
+| Implementation | 792 | 650 | 18% | — |
+| Evaluation Design | 1,515 | 1,250 | 17% | — |
+| Summary | 184 | 130 | 29% | — |
+| Chapter header | 5 | 20 | — | — |
+| **Total** | **9,088** | **7,500** | **17%** | row sum checked |
+
+### 8.7 Per-section budget, Chapter 4 (target ~12,000; second pass, protection relaxed to prose-only)
+
+| Section | Now | Planned | Cut | Note |
+|---|---:|---:|---:|---|
+| Experimental Setup | 408 | 280 | 31% | — |
+| Classifier Performance | 2,148 | 1,250 | 42% | all tables/figures kept |
+| Explanation Layer Results | 2,237 | 1,300 | 42% | melt/mold finding's evidence and conclusion kept in full, framing prose cut |
+| Counterfactual RCA Results | 1,297 | 800 | 38% | worked example kept in full |
+| Independent Validation and the Circularity Finding | 4,269 | 2,800 | 34% | smallest proportional cut — every number, every p-value, the defensible-protocol taxonomy and recipes-as-hypotheses all kept, only connective prose cut |
+| Tier Cascade Sensitivity | 1,517 | 950 | 37% | both sweep tables kept in full |
+| Drift Detection Validation | 557 | 350 | 37% | — |
+| Expert Evaluation Sub-Study | 1,839 | 1,150 | 37% | all Likert/behavioural results kept, free-text sample trimmed further |
+| Practical Implications | 1,484 | 850 | 43% | Cp/Cpk figures kept in full |
+| Limitations and Threats to Validity | 2,624 | 1,850 | 30% | **L1–L12 and every threat kept**, ProBayes stays at ~550 (already minimal), smallest proportional cut alongside Independent Validation |
+| Summary | 705 | 350 | 50% | RQ table kept, prose cut further |
+| Chapter header/intro | 145 | 70 | — | signposting cut, chapter roadmap no longer needed given fewer sections |
+| **Total** | **19,231** | **12,000** | **38%** | row sum checked |
+
+### 8.8 Per-section budget, Chapter 5 / old Chapter 6 (target ~2,500)
+
+| Section | Now | Planned | Cut | Note |
+|---|---:|---:|---:|---|
+| Summary of the Research | 434 | 200 | 54% | the detailed version now lives in Ch.4 §4.11; this is a brief recap only |
+| Answers to the Research Questions | 1,318 | 750 | 43% | all 5 RQ answers kept, RQ4 (the central finding) kept fullest |
+| Contributions Revisited | 923 | 650 | 30% | all 8 contributions and their "not claimed" statements kept |
+| Future Work | 1,201 | 700 | 42% | all F1–F10 items kept, stated more tersely |
+| Concluding Remarks | 436 | 180 | 59% | the rhetorical closer, shortened under the relaxed rule |
+| Chapter header | 5 | 20 | — | — |
+| **Total** | **4,318** | **2,500** | **42%** | row sum checked |
+
+### 8.9 Not yet authorised
+
+This section is the Phase-2b planning deliverable only. No chapter content
+is edited under it. Waiting for approval before starting — Ch.1 first, per
+the established one-chapter-at-a-time, compile-commit-push-review
+checkpoint pattern, unless you'd rather sequence it differently for this
+pass.

@@ -258,12 +258,44 @@ remain (was 432 before this checkpoint, 593 at Ch.3's checkpoint), all in
 `ch1.tex`, `ch2.tex`, `ch5.tex` (old `ch6.tex`), and the appendices — not yet
 edited, tracked at every future checkpoint. Uncited-reference check: 0 of 99.
 
+## Phase 2 — Ch.4 correction, template spacing, second condensing pass (2026-12-05)
+
+Restored two SHAP values (plasticizing time 0.0700, filling time 0.0522)
+dropped from the global-SHAP paragraph in `ch4.tex` during the merge.
+
+Added PPU template line spacing to `preamble.tex`: `setspace` with
+`\onehalfspacing` globally, `etoolbox` `\AtBeginEnvironment` hooks reverting
+`longtable`/`tabular`/`thebibliography` to `\singlespacing`, and
+`\captionsetup{font={small,singlespacing},...}` for captions. **Page count
+at this spacing, current state: 235** (you measured 245 on your end;
+discrepancy noted, not resolved — possibly a different commit or pass
+count). Page counts are reported at this spacing from here on.
+
+The integrity rule for condensing changes: no longer "certain sections
+stay near full length" but "every number, claim, and limitation stays at
+the same strength; prose may be shortened anywhere," including in the
+previously-protected sections of Ch.3 and Ch.4.
+
+New body targets for a second condensing pass: Ch.1 ~2,500 (was 3,470),
+Ch.2 ~6,500 (was 10,733), Ch.3 ~7,500 (was 9,088, already condensed once),
+Ch.4 ~12,000 (was 19,231, already condensed once), Ch.5 ~2,500 (was 4,318)
+— body total ~31,000 (was 46,840), targeting ~185–190 pages at 1.5 spacing.
+Ch.2 specifically: §2.7 (validation of explanations) and §2.8 (gap and
+positioning) condensed least; §2.1–§2.6 condensed hardest. Full per-section
+budget tables (every row sum checked by hand before writing, learning from
+the Ch.4-merge reconciliation correction earlier in this project) are in
+`REVISION_PLAN.md` §8.
+
+No chapter content has been edited under this pass yet. Waiting for
+approval before starting with Ch.1.
+
 ## Still to come
 
-- Phase 2: Ch.1/Ch.2/new Ch.5 trims next, then the appendix restructure
-  (which will also convert Appendix D/E's references and fix the identical
-  `\cite{refN}` bug already fixed in `thesis_latex/` for this tree's copy of
-  `appendices/appE.tex`).
+- Phase 2b (pending approval): second condensing pass, Ch.1 first, then
+  Ch.2, Ch.3, Ch.4, Ch.5, same one-chapter-at-a-time checkpoint pattern.
+- Phase 2: the appendix restructure (merge D+E, drop B, re-letter, fix the
+  identical `\cite{refN}` bug already fixed in `thesis_latex/` for this
+  tree's copy of `appendices/appE.tex`) — after the second condensing pass.
 - Merge `main` into `concise-version` before Phase 3, per instruction, so the
   Phase-3 diff against `thesis_latex/` is against `main` (which carries fix
   `1ceb8a5`) rather than showing that commit as a spurious difference.
