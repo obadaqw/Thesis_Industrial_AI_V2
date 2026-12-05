@@ -82,11 +82,20 @@ estimate (65,000 / 16,100 / 29,700) was produced.
    multiply-defined), establishing that the copy is faithful before any
    content edit is made.
 
+## Phase 1 — Audit and plan (complete)
+
+All six chapters and all seven appendices were read in full before planning.
+`REVISION_PLAN.md` contains the redundancy map, the complete section-by-
+section traceability matrix (every section/subsection of Ch.1–6 and App.A–G),
+the proposed structure with word budgets, and the figures/tables plan.
+`OPEN_QUESTIONS.md` lists three items needing your decision before or during
+Phase 2. Both committed; Phase 2 (chapter-text editing) has not started and
+will not start until you approve the plan.
+
 ## Still to come
 
-- `REVISION_PLAN.md` (Phase 1 deliverable): redundancy map, full section-by-
-  section traceability matrix, proposed structure with word budgets, figures/
-  tables plan.
+- Phase 2 (after approval): execute the plan chapter by chapter, compiling
+  and committing after each.
 - This file's "What was removed," "Dropped references," "Re-lettered appendix
   map," and "Remaining placeholders" sections are filled in during Phase 3,
   after editing is complete.

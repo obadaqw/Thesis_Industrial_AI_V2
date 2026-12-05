@@ -53,3 +53,4 @@ thesis_concise/*.blg
 thesis_concise/frontmatter/*.aux
 thesis_concise/frontmatter/*.log
 thesis_concise/frontmatter/abstract_ar_source.pdf
+.claude_scratch/
