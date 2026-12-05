@@ -104,7 +104,7 @@ flagged as the main point. Revised:
   two items reclassified as "condense for density, not dedup").
 - Replaced both chapter sections with per-subsection current→planned word
   tables (measured with `texcount -sub=subsection`, not estimated), checked
-  to actually sum to the targets: Ch.3 → ~8,810 words, Ch.4 → ~17,140 words.
+  to actually sum to the targets: Ch.3 → ~8,890 words, Ch.4 → ~17,190 words.
 - Appendix C (old numbering) now stays **fully unchanged including §C.8**,
   per your instruction — the merged §4.10 points to it rather than trimming
   it, reversing this plan's earlier proposal to trim §C.8 slightly.
@@ -119,6 +119,26 @@ flagged as the main point. Revised:
   Appendix-B/Chapter-4 pointers) were fixed in `thesis_latex/` as a separate
   commit on `main` (`1ceb8a5`), tag `long-version-234p` left unmoved,
   recompiled clean at 234 pages.
+
+## Phase 1 second revision (2026-12-05, per your review)
+
+The Ch.4 "Now" column summed to 23,078, not 26,964 — a 3,886-word gap, not
+rounding. Root cause, found by rebuilding the table from every raw
+`texcount -sub=subsection` row in `ch4.tex` and `ch5.tex` rather than
+re-estimating: (1) `ch5.tex`'s own 171-word chapter-opening transition
+paragraph was never assigned a row — cut, since the merge makes the
+chapter-to-chapter bridge it was written for obsolete; (2) §5.2.3 (918
+words) was described as split between §4.5 and §4.8 in prose but never
+actually added into either row's sum — read the subsection to find the real
+~365/~553 word boundary rather than guessing, now two explicit rows; (3)
+content moved out of Ch.3 (§3.6.1 → §4.6, §3.6.6 and §3.9.4 → §4.5) was
+named in Ch.3's "Action" column but never added into the receiving
+section's total — now explicit rows there too. Corrected Ch.4 table: Now =
+27,472 (higher than the 26,964 baseline because the ~510 words moved in
+from Ch.3 are shown in both chapters' tables, not double-counted in the
+thesis as a whole), Planned = 17,190, both sums verified by hand. Ch.3's
+stated planned total was also a transcription error against its own row
+sums (8,810 stated vs 8,891 actual) — corrected to ~8,890.
 
 ## Still to come
 

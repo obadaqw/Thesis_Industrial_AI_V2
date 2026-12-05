@@ -191,9 +191,12 @@ implied ~12,000 words from its own stated per-section actions.
 | **§3.9 total** | | **2,257** | **1,563** | |
 | 3.10 | Summary | 365 | 130 | light-touch summary only |
 | Chapter header | — | ~5 | ~5 | — |
-| **Chapter 3 total** | | **15,326** | **~8,810** | **~43% cut** |
+| **Chapter 3 total** | | **15,326** | **~8,890** | **~42% cut** |
 
-Falls inside the 8,000–9,000 target with margin. Every algorithm parameter
+Row sums checked by hand: 523+1,720+320+990+790+1,880+280+690+1,563+130+5 = **8,891**
+(the previous table stated 8,810, a transcription error against its own row
+sums — corrected). Falls inside the 8,000–9,000 target with margin. Every
+algorithm parameter
 (thresholds, step size, iteration caps, k, top-k, seeds, split sizes) is
 explicitly retained per your instruction — the cuts come from prose, repeated
 rationale, and the Ch.3↔Ch.4/5 redundancies in §2.1, not from reproducibility
@@ -201,45 +204,69 @@ content.
 
 ### Chapter 4 (old) + Chapter 5 (old) → new Chapter 4 "Results and Discussion" (target 15,000–17,000 words)
 
-**Per-new-section word budget.** "Now" sums the current combined word
-counts of every old subsection feeding into that new section (measured with
-`texcount -sub=subsection` on `ch4.tex` and `ch5.tex` separately, then
-added). "Planned" is this plan's target after merging and de-duplicating.
+**What was wrong with the previous table, found and fixed.** You were
+right that the "Now" column summed to 23,078, not 26,964 — a 3,886-word
+gap. Rebuilding it from the raw `texcount -sub=subsection` rows (every
+header and every subsection in both files, not re-estimated) found three
+causes:
+
+1. **`ch5.tex`'s own chapter-opening paragraph (171 words, lines 1–6)** —
+   "Chapter 4 reported what the system does. This chapter asks what those
+   results mean..." plus a roadmap of old §5.1–§5.5 — was never assigned to
+   any row. It is pure signposting made obsolete by the merge (there is no
+   longer a chapter boundary to bridge), so it is **cut**, not moved; a
+   short remnant (one sentence) folds into the new chapter's own opening.
+2. **§5.2.3 "Implications for XAI Practice" (918 words) was described as
+   split between §4.5 and §4.8 in the narrative but never actually added
+   into either row's total** — so its 918 words were missing from the sum
+   entirely. Reading the subsection (lines 147–163) to find the real
+   boundary rather than guessing: Consequences 1–3 (lines 147–153, resolution
+   rate/desiderata/operating-point — these generalise the ablation finding)
+   run to ~365 of the 918 words and belong with §4.5; the fourth consequence
+   (lines 155–163, the Parasuraman/Lee-See/Buçinca over-reliance argument
+   and the C6 figures) runs to ~553 words and belongs with §4.8. Both are
+   now explicit rows below.
+3. **Content moved out of Ch.3 was described in Ch.3's "Action" column but
+   never added into the receiving section's Ch.4 total** — specifically
+   §3.6.1's threshold-implication discussion (→ §4.6), §3.6.6's leakage/
+   circularity argument (→ §4.5.1, map item 17), and §3.9.4's
+   non-significant-result interpretation (→ §4.5.4, map item 16). These are
+   now explicit rows too.
+
+The remainder of the gap was plain arithmetic error in the first table's
+per-row sums, corrected by recomputing every row directly from the raw
+subsection counts below rather than estimating.
+
+**Now** sums the current combined word count of every old subsection (and,
+where flagged, the relevant fraction of a split subsection or moved-in Ch.3
+content) feeding that new section. **Planned** is this plan's target.
 
 | New § | Feeds from (old) | Now | Planned | Key action |
 |---|---|---:|---:|---|
-| 4.1 Experimental Setup | 4.1.1–4.1.3 | 436 | 240 | condense ~45%; states the "CPU-only, ~0.48s/cycle" fact once in full (map item 11) |
-| 4.2 Classification Performance and Interpretation | 4.2.1–4.2.6, 5.1.1, 5.1.2, 5.1.5 | 2,480 | 1,940 | merges map items 4, 5, 6; RF-wins rationale (5.1.1) folded into algorithm comparison |
-| 4.3 Explanation Results and What They Say | 4.3.1–4.3.4, 5.1.3, 5.1.4 | 2,713 | 1,900 | merges map item 7; **5.1.4 (melt/mold channel finding) kept at full strength, map item 8** |
-| 4.4 Counterfactual RCA Results | 4.4.1–4.4.4 | 1,691 | 1,290 | tighten prose only, no number cut |
-| 4.5 Independent Validation and the Circularity Finding | 4.5.1–4.5.5, 5.2.1–5.2.5, + moved-in content from §3.6.6 (map 17) and §3.9.4 (map 16) | 4,246 | 3,420 | merges map items 2, 3; **5.2.4 defensible-protocol taxonomy and 5.2.5 recipes-as-hypotheses kept at full strength**, no number softened anywhere in this section |
-| 4.6 Tier Cascade Sensitivity and the Operating Point | 4.6.1–4.6.3, 5.3.3 | 1,309 | 1,220 | sweep tables kept in full; operating-point discussion merged once |
+| 4.0 Chapter opening | ch4 ch.-opening (183) + ch5 ch.-opening (171, cut — see cause 1) | 354 | 100 | mostly cut; one sentence survives |
+| 4.1 Experimental Setup | 4.1.1–4.1.3 (+ header 3) | 437 | 240 | condense ~45%; states "CPU-only, ~0.48s/cycle" once in full (map item 11) |
+| 4.2 Classification Performance and Interpretation | 4.2.1–4.2.6 (+ header 3), 5.1.1, 5.1.2, 5.1.5 (+ header 5) | 3,445 | 1,850 | merges map items 4, 5, 6; RF-wins rationale (5.1.1) folded into algorithm comparison |
+| 4.3 Explanation Results and What They Say | 4.3.1–4.3.4 (+ header 4), 5.1.3, 5.1.4 | 2,983 | 1,900 | merges map item 7; **5.1.4 (melt/mold channel finding) kept at full strength, map item 8** |
+| 4.4 Counterfactual RCA Results | 4.4.1–4.4.4 (+ header 34) | 1,725 | 1,300 | tighten prose only, no number cut |
+| 4.5 Independent Validation and the Circularity Finding | 4.5.1–4.5.5 (+ header 51), 5.2.1, 5.2.2, 5.2.3-part-A (~365, cause 2), 5.2.4, 5.2.5 (+ header 4); **+ moved-in from §3.6.6 leakage argument (~200, map 17) and §3.9.4 non-sig. interpretation (~150, map 16)** | 5,643 | 3,650 | merges map items 2, 3; **5.2.4 defensible-protocol taxonomy (592→~540) and 5.2.5 recipes-as-hypotheses (595→~540) kept at full strength** |
+| 4.6 Tier Cascade Sensitivity and the Operating Point | 4.6.1–4.6.3 (+ header 94), 5.3.3; **+ moved-in from §3.6.1 threshold-implication discussion (~160, map 18)** | 1,982 | 1,250 | sweep tables kept in full; operating-point discussion merged once |
 | 4.7 Drift Detection Validation | old 4.7 | 710 | 550 | light trim |
-| 4.8 Expert Evaluation: Results and Interpretation | 4.8.1–4.8.8 (4.8.9 moves out), 5.2.3's C6/over-reliance portion only | 2,713 | 1,945 | merges map item 9; threats-to-validity (4.8.9) moves to §4.10 |
-| 4.9 Practical Implications for Palestinian Manufacturing | 5.3.1, 5.3.2, 5.3.4–5.3.6 | 1,862 | 1,515 | Cp/Cpk figures (§5.3.4) kept in full; feasibility number cross-referenced to §4.1 instead of restated |
-| 4.10 Limitations and Threats to Validity | 5.4 (L1–L12), 5.5.1, 5.5.2, 5.5.3 (ProBayes), 5.5.4, 5.5.5, 4.8.9 | 3,713 | 2,620 | consolidates map item 10; **ProBayes condensed to ~550 words per resolved Open Question 2, every number kept**; points to Appendix C §C.8 rather than restating it, per your instruction |
+| 4.8 Expert Evaluation: Results and Interpretation | 4.8.1–4.8.8 (+ header 69), 5.2.3-part-B (~553, cause 2) | 3,214 | 1,850 | merges map item 9 (C6/over-reliance now has its explicit 918-word source, not omitted); 4.8.9 moves to §4.10 |
+| 4.9 Practical Implications for Palestinian Manufacturing | 5.3.1, 5.3.2, 5.3.4–5.3.6 (+ header 73) | 1,935 | 1,450 | Cp/Cpk figures (§5.3.4) kept in full; feasibility number cross-referenced to §4.1 |
+| 4.10 Limitations and Threats to Validity | 5.4 (L1–L12), 5.5.1, 5.5.2, 5.5.3 (ProBayes), 5.5.4, 5.5.5 (+ header 4), 4.8.9 | 4,022 | 2,650 | consolidates map item 10; **ProBayes condensed to ~550 words per resolved Open Question 2, every number kept**; points to Appendix C §C.8 per your instruction |
 | 4.11 Summary | 4.9 + "Result in One Paragraph" + 5.6 | 1,022 | 400 | merges map item 12 |
-| Chapter header | — | 183 | 100 | — |
-| **Chapter 4 total** | | **26,964*** | **~17,140** | **~36% cut** |
+| **Chapter 4 total** | | **27,472** | **17,190** | **~37% cut** |
 
-\* This "Now" total (26,964) matches the baseline's Ch.4+Ch.5 combined figure
-in `REVISION_NOTES.md`; small per-row discrepancies against that baseline
-are rounding from splitting a few old subsections (e.g. 5.2.3) across two
-new destinations (§4.5 and §4.8) by estimated proportion.
+Row sums checked by hand: Now column = 354+437+3445+2983+1725+5643+1982+710+3214+1935+4022+1022 = **27,472**. This is higher than the 26,964 baseline because the Ch.3-moved-in content (~510 words: ~350 into §4.5, ~160 into §4.6) is source text that already belongs to Ch.3's own 15,326-word total — it is not double-counted in the thesis as a whole, only shown here twice (once in Ch.3's table, once here) so both receiving and donating sections are traceable, per your instruction. Planned column = 100+240+1850+1900+1300+3650+1250+550+1850+1450+2650+400 = **17,190**.
 
-This lands at the top of the 15,000–17,000 range rather than the middle.
-That is a deliberate choice, not slack in the arithmetic: five sections are
-explicitly held at full strength by your own instructions and by the
-integrity rules — the melt/mold channel finding (§4.3), the circularity
-mechanism, the ablation/McNemar comparison, the defensible-protocol
-taxonomy, and recipes-as-hypotheses (all in §4.5) — and cutting further to
-reach the middle of the range would mean trimming one of those, which I'm
-not doing without you saying so explicitly. If ~17,100 is too high, the next
-places I'd cut (in order, most to least willing) are: §4.8's free-text
-synthesis (currently planned at ~450 words, could go to ~300), §4.6's two
-sweep sections (prose around the tables, not the tables), and §4.2's
-confusion-matrix/ROC merge (currently planned fairly generously). Flagging
-this rather than quietly rounding down.
+This still lands at the top of the 15,000–17,000 range rather than the
+middle, for the same reason as before: the melt/mold channel finding
+(§4.3), the circularity mechanism and the ablation/McNemar comparison
+(§4.5), and the defensible-protocol taxonomy and recipes-as-hypotheses
+(also §4.5) are all held near full strength. If ~17,190 needs to come down,
+the next cuts in order of willingness are §4.8's free-text synthesis, §4.9's
+recommendations subsection, and §4.2's confusion-matrix/ROC merge — none of
+which touch a protected finding.
 
 ### Chapter 6 (old) → new Chapter 5 "Conclusion and Future Work" (target ≤3,000 words; currently 4,318 — cut ~30%)
 
@@ -279,15 +306,15 @@ count. The two detailed tables above (§3, Ch.3 and Ch.4) now carry a
 |---|---:|---:|---:|---:|
 | 1. Introduction | ≤3,500 | 3,470 | ~3,470 | none (already inside budget) |
 | 2. Literature Review | no forced ceiling — dataset-bullet trim only | 10,733 | ~10,400 | ~3% |
-| 3. Methodology | 8,000–9,000 | 15,326 | ~8,810 | ~43% |
-| 4. Results and Discussion | 15,000–17,000 | 26,964 (old Ch.4+5) | ~17,140 | ~36% |
+| 3. Methodology | 8,000–9,000 | 15,326 | ~8,890 | ~42% |
+| 4. Results and Discussion | 15,000–17,000 | 26,964 (old Ch.4+5) | ~17,190 | ~36% |
 | 5. Conclusion and Future Work | ≤3,000 | 4,318 | ~3,000 | ~30% |
-| **Body total** | | **60,811** | **~42,820** | **~30%** |
+| **Body total** | | **60,811** | **~42,950** | **~29%** |
 
 This lands just above the brief's 38,000–42,000 band, mainly because Ch.2 is
 no longer forced down to ≤10,000 (per your instruction) and Ch.4 sits at the
 top of its range to protect the five full-strength sections named above. If
-the ~42,800 body total needs to come down further, Ch.4's "next cuts" list
+the ~42,950 body total needs to come down further, Ch.4's "next cuts" list
 (end of its table) is where I'd go, not Ch.2 or the protected Ch.4 sections.
 
 Appendices: A, B (old C, **fully unchanged including §C.8** per your
