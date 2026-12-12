@@ -843,20 +843,75 @@ page.
 - **SUPERVISOR_RESPONSE page references refreshed** against the new build.
   Chapter 3 now starts on p. 34, so the later references move by one page.
 
+## Phase 3f — validation report findings F1–F12 (2026-12-12)
+
+Source: `claude/thesis_validation_report_908131a.md`. No number was changed;
+the only values added are ones already in the thesis body (the abstract now
+states 0.025, 0.153, 9 discordant pairs and ISO 9001).
+
+- **F1 (expert discrimination).** "Real but partial" removed everywhere it
+  appeared (English abstract, Ch. 1, Ch. 4, Ch. 5 contribution 8, Arabic
+  abstract). Each now says ratings were significantly higher ($p = 0.025$
+  after adjusting for participant and position) but willingness to act was
+  not significantly higher (70.8% against 56.9%, $p = 0.153$).
+- **F2.** §4.11 no longer says the second dataset "reproduces more
+  sharply": it reproduces the direction only, at a smaller magnitude (50.0
+  against 88.81). RQ4b row reworded the same way.
+- **F3.** Ch. 1 objective 4: "direction and approximate magnitude" →
+  "direction only".
+- **F4.** Abstract: "consistent with" the discrepancy belonging to the
+  method class, with "on 9 discordant pairs" added to the McNemar result.
+- **F5.** Every figure, table and algorithm is now referenced in the text:
+  52 insertions covering the 75 floats that had no `ef`, each placed at
+  the sentence the float supports (script check: 110 floats, 0
+  unreferenced). Appendix C's tables are named in its opening paragraph,
+  Appendix D's eight screenshots and its role table in its opening
+  sentence, Appendix E's tool table in its first sentence.
+- **F6.** Ch. 1 listed six contributions and Ch. 5 eight. Ch. 1 now states
+  the same eight, at the same strength as Ch. 5 (the mechanism as a
+  hypothesis; the graded protocol; reproducibility). The Ch. 5 mapping
+  table (old Table 5.1) was deleted as no longer needed.
+- **F7.** Abstract: one sentence on ISO 9001 integration and on no recipe
+  having been executed on a machine (physical validation is the principal
+  open step).
+- **F8.** Tier-0 counts made explicit (seven test, three validation).
+- **F9.** One clause in §4.2.3 reconciles the eight escapes with the seven
+  Tier-0 cycles.
+- **F10.** E6–E8 named where the explanation-satisfaction subscale is
+  reported.
+- **F11.** RQ column of the summary table relabelled "Question (short
+  form)".
+- **F12 (Arabic abstract).** "ع = 0.180" → "قيمة p = 0.180"; "نموذج أساس
+  مبتور" → "خط أساس بإزالة مكوّنَي SHAP وLIME". F1, F4 and F7 mirrored.
+  To keep the page to one A4 sheet, line stretch 1.25 → 1.1 and paragraph
+  skip 0.4em → 0.2em. The Arabic title is unchanged: the report finds it
+  acceptable, with "ماكينات القولبة بالحقن" as the more technical option;
+  left for an Arabic reviewer to confirm.
+- Not applied: F13 (not requested).
+
+**Check results (clean build).** 0 errors; 0 undefined; 0 multiply-defined;
+0 overfull > 10 pt; **188 pages**. `check_crossrefs.sh`: 0.
+`check_uncited_refs.sh`: 0 of 99. `check_dropped_numbers.sh`: 12
+candidates, the 10 triaged earlier plus `0.32` and `0.38`, which are the
+column widths (`p{0.32	extwidth}`, `p{0.38	extwidth}`) of the deleted
+mapping table, not data. Like-for-like layout re-measured: **173 pages**
+(was 172; the added contributions and references outweigh the deleted
+table).
+
 ## Final state against the baseline
 
 | | Long version | Concise version | Change |
 |---|---:|---:|---:|
-| PDF pages (each in its own layout) | 234 | 189 | −45 |
-| PDF pages at the long version's layout (single spacing, its margins and font; re-measured 2026-12-12) | 234 | 172 | −62 (−26%) |
+| PDF pages (each in its own layout) | 234 | 188 | −46 |
+| PDF pages at the long version's layout (single spacing, its margins and font; re-measured 2026-12-12) | 234 | 173 | −61 (−26%) |
 | Body pages (Ch. 1 to the last body chapter) | 154 | 114 | −40 |
-| Ch. 1 Introduction | 3,470 | 2,896 | −17% |
-| Ch. 2 Literature Review | 10,733 | 6,686 | −38% |
-| Ch. 3 Methodology | 15,326 | 7,531 | −51% |
-| Ch. 4 Results and Discussion (old Ch. 4 + Ch. 5) | 26,964 | 13,363 | −50% |
-| Ch. 5 Conclusion and Future Work (old Ch. 6) | 4,318 | 3,469 | −20% |
-| **Body total** | **60,811** | **33,945** | **−44%** |
-| English abstract body (plain word count) | 378, in 4 paragraphs | 341, in 1 paragraph | |
+| Ch. 1 Introduction | 3,470 | 3,001 | −14% |
+| Ch. 2 Literature Review | 10,733 | 6,697 | −38% |
+| Ch. 3 Methodology | 15,326 | 7,533 | −51% |
+| Ch. 4 Results and Discussion (old Ch. 4 + Ch. 5) | 26,964 | 13,481 | −50% |
+| Ch. 5 Conclusion and Future Work (old Ch. 6) | 4,318 | 3,437 | −20% |
+| **Body total** | **60,811** | **34,149** | **−44%** |
+| English abstract body (plain word count) | 378, in 4 paragraphs | 344, in 1 paragraph | |
 | References | 99 | 99 | none dropped |
 
 Words are `texcount -brief -1` text+headers+captions. The 1.5 spacing and

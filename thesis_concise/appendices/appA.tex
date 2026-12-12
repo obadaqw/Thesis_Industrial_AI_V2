@@ -1,7 +1,7 @@
 \hypertarget{specification-of-the-thirteen-process-parameters}{%
 \chapter{Specification of the Thirteen Process Parameters}\label{specification-of-the-thirteen-process-parameters}}
 
-This appendix gives the complete specification of the machine-native process parameters that constitute the feature vector used throughout this thesis. Column names are reproduced exactly as they appear in the dataset and in the implementation, because several use the machine manufacturer's abbreviation codes and consistency between thesis and code is required for reproducibility.
+This appendix gives the complete specification of the machine-native process parameters that constitute the feature vector used throughout this thesis (Table~\ref{tab:a-1}). Column names are reproduced exactly as they appear in the dataset and in the implementation, because several use the machine manufacturer's abbreviation codes and consistency between thesis and code is required for reproducibility.
 
 \hypertarget{a.1-parameter-definitions-and-descriptive-statistics}{%
 \section{Parameter Definitions and Descriptive Statistics}\label{a.1-parameter-definitions-and-descriptive-statistics}}
@@ -82,7 +82,7 @@ Std
 
 All thirteen units are reproduced as published by the source {[}8{]}, and none --- not only the two flagged above --- has been verified against the injection molding machine's controller documentation. Eight of the thirteen parameters (closing force, clamping force peak value, both torque channels, back pressure, injection pressure, screw position, and shot volume) carry \texttt{"unit": "UNVERIFIED"} in \path{thesis_assets/data/feature_specification.json} for exactly this reason. §A.3 develops the deployment consequence for the two force channels, where the unverified unit convention is not merely undocumented but actively ambiguous between two readings that differ by three orders of magnitude.
 
-Per-split medians and quartiles are exported to \path{thesis_assets/data/feature_specification.json}; the 13 × 13 Pearson correlation matrix computed on the training split is exported to \path{thesis_assets/data/correlation_matrix.csv} and rendered as a heatmap in \path{thesis_assets/figures/ch3/fig_ch3_correlation_heatmap}.
+Per-split medians and quartiles are exported to \path{thesis_assets/data/feature_specification.json}; the 13 × 13 Pearson correlation matrix computed on the training split is exported to \path{thesis_assets/data/correlation_matrix.csv} and rendered as a heatmap in \path{thesis_assets/figures/ch3/fig_ch3_correlation_heatmap} (Figure~\ref{fig:ch3-correlation-heatmap}).
 
 \begin{figure}[htbp]
 \centering
@@ -138,7 +138,7 @@ APVs -- Specific injection pressure peak & Measured & Peak of the realised injec
 CPn -- Screw position at end of hold & Measured & Realised screw position at hold-pressure cut-off \\
 \end{longtable}
 
-Four parameters are cleanly settable; the remaining nine are wholly or partly consequences of the cycle. The three parameters that dominate the SHAP ranking (§\ref{global-shap-feature-importance}) --- cycle time, plasticizing time and filling time --- all fall in the derived group.
+Four parameters are cleanly settable; the remaining nine are wholly or partly consequences of the cycle (Table~\ref{tab:a-2}). The three parameters that dominate the SHAP ranking (§\ref{global-shap-feature-importance}) --- cycle time, plasticizing time and filling time --- all fall in the derived group.
 
 \hypertarget{a.3-note-on-unit-conventions}{%
 \section{Note on Unit Conventions}\label{a.3-note-on-unit-conventions}}

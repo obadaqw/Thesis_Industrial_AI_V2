@@ -11,7 +11,7 @@ This chapter reports what the methodology of Chapter~\ref{methodology-and-system
 \hypertarget{computing-environment}{%
 \subsection{Computing Environment}\label{computing-environment}}
 
-All experiments ran on CPU; no GPU acceleration was used at any stage. Per §\ref{industrial-reality-in-palestine-and-comparable-ecosystems}, the entire pipeline, including both sensitivity sweeps, runs on commodity hardware a small manufacturer already owns.
+All experiments ran on CPU; no GPU acceleration was used at any stage (Table~\ref{tab:4-1}). Per §\ref{industrial-reality-in-palestine-and-comparable-ecosystems}, the entire pipeline, including both sensitivity sweeps, runs on commodity hardware a small manufacturer already owns.
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
@@ -87,7 +87,7 @@ Method comparison, both methods & val & \textasciitilde20 min \\
 Full pipeline, end to end & all & \textasciitilde3--4 h \\
 \end{longtable}
 
-\textbf{No specialised compute is required.} 147 non-conforming cycles are analysed in roughly 71 seconds --- \textbf{approximately 0.48 s per cycle} --- against a cycle time of roughly 75 seconds: two orders of magnitude of margin, enough for a single workstation to analyse every cycle of several machines in real time. Runtime rises steeply with the threshold, from 71 s at 0.55 to 1,084 s at 0.95 on test, as a stricter criterion forces more iterations and Tier-2 fallback.
+\textbf{No specialised compute is required.} 147 non-conforming cycles are analysed in roughly 71 seconds (Table~\ref{tab:4-2}) --- \textbf{approximately 0.48 s per cycle} --- against a cycle time of roughly 75 seconds: two orders of magnitude of margin, enough for a single workstation to analyse every cycle of several machines in real time. Runtime rises steeply with the threshold, from 71 s at 0.55 to 1,084 s at 0.95 on test, as a stricter criterion forces more iterations and Tier-2 fallback.
 
 \hypertarget{artefact-provenance}{%
 \subsection{Artefact Provenance}\label{artefact-provenance}}
@@ -102,7 +102,7 @@ An index mapping each result file to the table or figure it supports is maintain
 \hypertarget{algorithm-comparison}{%
 \subsection{Algorithm Comparison}\label{algorithm-comparison}}
 
-Six candidate algorithms were trained on the training split (n = 870) and evaluated by stratified five-fold cross-validation within that split, as specified in §\ref{selection-protocol}.
+Six candidate algorithms were trained on the training split (n = 870) and evaluated by stratified five-fold cross-validation within that split, as specified in §\ref{selection-protocol} (Figure~\ref{fig:ch4-algorithm-comparison}).
 
 \begin{longtable}[]{@{}llll@{}}
 \caption{Six-algorithm comparison, ranked by cross-validation mean accuracy. CV statistics from stratified five-fold cross-validation within the training split; validation accuracy and F1 on the validation split (n = 290).}\label{tab:4-3}\\
@@ -188,7 +188,7 @@ Non-conformance recall
 Random\-Forest\-Classifier & 291 & 0.9381 & 0.9381 & 0.9369 & 0.9329 & 0.9456 \\
 \end{longtable}
 
-Headline test accuracy is \textbf{93.81\%} on 291 held-out samples. Weighted and macro F1 (0.9381, 0.9369) are near-equal, reflecting the balanced class distribution (§\ref{class-distribution-and-balance}). Test accuracy sits 0.90 points below the CV mean (94.71\%) and 0.71 above validation accuracy (93.10\%), unremarkable for a well-behaved model on a modest dataset. \textbf{Non-conformance recall is 94.56\%} (§\ref{classification-metrics-and-the-priority-of-waste-recall}), precision 93.29\% --- a roughly symmetric screening function.
+Headline test accuracy is \textbf{93.81\%} on 291 held-out samples (Table~\ref{tab:4-4}). Weighted and macro F1 (0.9381, 0.9369) are near-equal, reflecting the balanced class distribution (§\ref{class-distribution-and-balance}). Test accuracy sits 0.90 points below the CV mean (94.71\%) and 0.71 above validation accuracy (93.10\%), unremarkable for a well-behaved model on a modest dataset. \textbf{Non-conformance recall is 94.56\%} (§\ref{classification-metrics-and-the-priority-of-waste-recall}), precision 93.29\% --- a roughly symmetric screening function.
 
 \hypertarget{per-class-precision-and-recall}{%
 \subsection{Per-Class Precision and Recall}\label{per-class-precision-and-recall}}
@@ -211,7 +211,7 @@ Target & 0.9333 & 0.9032 & 62 \\
 Inefficient & 0.9200 & 0.9452 & 73 \\
 \end{longtable}
 
-\textbf{Recall on the safety-critical \emph{Waste} class is 94.59\%} (70 of 74), precision identical at 94.59\%. The weakest cell is \textbf{recall on \emph{Target} (90.32\%)}: six of 62 missed, all six misclassified as \emph{Inefficient} --- both compliant with UNI EN 13201-2:2016, so the error costs a spurious efficiency signal, not a customer defect, matching the reference study's own conclusion on relative severity. Precision on \emph{Inefficient} (92.00\%) is the mirror image, absorbing the same six cycles.
+\textbf{Recall on the safety-critical \emph{Waste} class is 94.59\%} (70 of 74; Table~\ref{tab:4-5}), precision identical at 94.59\%. The weakest cell is \textbf{recall on \emph{Target} (90.32\%)}: six of 62 missed, all six misclassified as \emph{Inefficient} --- both compliant with UNI EN 13201-2:2016, so the error costs a spurious efficiency signal, not a customer defect, matching the reference study's own conclusion on relative severity. Precision on \emph{Inefficient} (92.00\%) is the mirror image, absorbing the same six cycles.
 
 \hypertarget{confusion-matrix}{%
 \subsection{Confusion Matrix}\label{confusion-matrix}}
@@ -272,9 +272,9 @@ Row total
 \label{fig:ch4-confusion-matrix-test}
 \end{figure}
 
-\textbf{The matrix is block-diagonal.} All 18 errors fall within \{\emph{Waste}, \emph{Acceptable}\} (8) or \{\emph{Target}, \emph{Inefficient}\} (10); no sample crosses between blocks, so every error is a confusion between adjacent photometric bands --- close to the best achievable error structure for quality control.
+\textbf{The matrix is block-diagonal} (Table~\ref{tab:4-6}, Figure~\ref{fig:ch4-confusion-matrix-test}). All 18 errors fall within \{\emph{Waste}, \emph{Acceptable}\} (8) or \{\emph{Target}, \emph{Inefficient}\} (10); no sample crosses between blocks, so every error is a confusion between adjacent photometric bands --- close to the best achievable error structure for quality control.
 
-The safety-critical cell, \emph{Waste}~→~\emph{Acceptable}, is \textbf{4 of 291 (1.37\%)}; the mirror cell, \emph{Acceptable}~→~\emph{Waste}, is also 4 --- a calibration artefact of a balanced dataset, not deliberate cost weighting. The full escape picture is two cells, not one: \emph{Inefficient}~→~\emph{Target} lets 4 more non-conforming cycles pass, so \textbf{8 of 147 (5.44\%) are classified as conforming}, the complement of the 94.56\% non-conformance recall above; the 4-cycle \emph{Waste} subset alone understates it by half.
+The safety-critical cell, \emph{Waste}~→~\emph{Acceptable}, is \textbf{4 of 291 (1.37\%)}; the mirror cell, \emph{Acceptable}~→~\emph{Waste}, is also 4 --- a calibration artefact of a balanced dataset, not deliberate cost weighting. The full escape picture is two cells, not one: \emph{Inefficient}~→~\emph{Target} lets 4 more non-conforming cycles pass, so \textbf{8 of 147 (5.44\%) are classified as conforming}, the complement of the 94.56\% non-conformance recall above (only seven reach Tier 0 in §\ref{resolution-rates}: the eighth is predicted \emph{Acceptable} by argmax, but its summed conforming probability falls below the 0.55 acceptance threshold, so Tier 1 handles it); the 4-cycle \emph{Waste} subset alone understates it by half.
 
 \textbf{Should a deployment shift this balance?} §\ref{classification-metrics-and-the-priority-of-waste-recall}'s asymmetry says yes in principle; §\ref{threshold-behaviour-of-the-non-conformance-decision} reports the exchange rate this would require.
 
@@ -283,7 +283,7 @@ The safety-critical cell, \emph{Waste}~→~\emph{Acceptable}, is \textbf{4 of 29
 
 The confusion matrix reports the deployed four-class argmax rule at one point. This section characterises the underlying binary decision across its full range, using the non-conformance score $s = P(\text{Waste}) + P(\text{Inefficient})$\footnote{Summing $P(\text{Waste})$ and $P(\text{Inefficient})$ projects a four-class probability vector onto a binary decision; it is not the score of a natively binary classifier and should not be read as one.}.
 
-Over the test split, $s$ gives a ROC-AUC of \textbf{0.9644} (95\% bootstrap CI [0.9392, 0.9860], 2,000 resamples, percentile method) and an average precision of \textbf{0.9447}.
+Over the test split, $s$ gives a ROC-AUC of \textbf{0.9644} (95\% bootstrap CI [0.9392, 0.9860], 2,000 resamples, percentile method) and an average precision of \textbf{0.9447} (Figure~\ref{fig:ch4-roc}).
 
 \begin{figure}[htbp]
 \centering
@@ -351,7 +351,7 @@ Inefficient & 0.9200 & 0.9342 & 0.9452 & 0.9736 \\
 \label{fig:ch4-per-class-vs-baseline}
 \end{figure}
 
-The reference reports 95.04\% ± 1.26\% mean accuracy from five-fold CV over all 1,451 samples; this work reports 93.81\% on a held-out split of 291. \textbf{These figures are not directly comparable, and no claim of parity or superiority is made} --- per §\ref{hyperparameter-provenance-and-deviation-analysis}'s Deviation 5, the reference averages five folds trained on 80\% of the data each, while this work's figure is one estimate trained on 60\%; the 1.23-point difference carries no interpretable meaning.
+The reference reports 95.04\% ± 1.26\% mean accuracy from five-fold CV over all 1,451 samples; this work reports 93.81\% on a held-out split of 291 (per class: Table~\ref{tab:4-7}, Figure~\ref{fig:ch4-per-class-vs-baseline}). \textbf{These figures are not directly comparable, and no claim of parity or superiority is made} --- per §\ref{hyperparameter-provenance-and-deviation-analysis}'s Deviation 5, the reference averages five folds trained on 80\% of the data each, while this work's figure is one estimate trained on 60\%; the 1.23-point difference carries no interpretable meaning.
 
 What the comparison does support: \textbf{the algorithm ranking reproduces} (§\ref{algorithm-comparison}) under a different protocol, stack and partition, and \textbf{the per-class profile matches closely} --- \emph{Waste} recall identical (0.9459 both); \emph{Acceptable} precision matching to four decimals (0.9512 against 0.9511); the reference uniformly slightly higher elsewhere, as its protocol advantage predicts; the largest divergence, \emph{Inefficient} recall (0.9452 against 0.9736), under three points on a class of 73. Nothing suggests the four documented deviations (§\ref{hyperparameter-provenance-and-deviation-analysis}) produced a materially different model, which licenses using the reimplementation as the substrate for the counterfactual work that follows.
 
@@ -363,7 +363,7 @@ What the comparison does support: \textbf{the algorithm ranking reproduces} (§\
 \hypertarget{global-shap-feature-importance}{%
 \subsection{Global SHAP Feature Importance}\label{global-shap-feature-importance}}
 
-Global attributions were computed by TreeSHAP over the full training split and aggregated as mean absolute SHAP value per feature across all four classes.
+Global attributions were computed by TreeSHAP over the full training split and aggregated as mean absolute SHAP value per feature across all four classes (Table~\ref{tab:4-8}, Figure~\ref{fig:ch4-shap-global-bar}).
 
 \begin{longtable}[]{@{}lll@{}}
 \caption{All 13 process parameters ranked by mean absolute SHAP value, aggregated across classes, training split.}\label{tab:4-8}\\
@@ -406,7 +406,7 @@ Rank & Parameter & Mean \textbar SHAP\textbar{} \\
 \label{fig:ch4-shap-beeswarm}
 \end{figure}
 
-The ranking is dominated by \textbf{time-domain parameters}: cycle time (0.09987), plasticizing time (0.0700) and filling time (0.0522) occupy the top three and together outweigh the remaining ten combined. Forces/pressures occupy ranks 4--6, temperatures 7--8, torque/back-pressure are near-irrelevant at 11--13. Tier-1 search, which selects the top five by local \textbar SHAP\textbar, therefore predominantly adjusts timings --- §\ref{most-frequently-adjusted-parameters}.
+The ranking is dominated by \textbf{time-domain parameters}: cycle time (0.09987), plasticizing time (0.0700) and filling time (0.0522) occupy the top three and together outweigh the remaining ten combined (per-cycle spread for the \emph{Target} class: Figure~\ref{fig:ch4-shap-beeswarm}). Forces/pressures occupy ranks 4--6, temperatures 7--8, torque/back-pressure are near-irrelevant at 11--13. Tier-1 search, which selects the top five by local \textbar SHAP\textbar, therefore predominantly adjusts timings --- §\ref{most-frequently-adjusted-parameters}.
 
 \textbf{This is a substantive statement about the process, not an artefact of the model.} The label, general uniformity U\textsubscript{0}, is governed principally by packing uniformity (local density/refractive index) and by residual stress/molecular orientation (birefringence, surface distortion), both dominated by the melt's \emph{thermal and pressure history} --- and the time-domain parameters are the most direct summary of that history. Filling time governs shear rate and skin-layer orientation; plasticizing time reflects barrel residence/shear history; cycle time integrates cooling and holding, governing shrinkage under packing pressure versus after gate freeze.
 
@@ -415,7 +415,7 @@ The ranking is dominated by \textbf{time-domain parameters}: cycle time (0.09987
 \hypertarget{agreement-with-independent-importance-methods}{%
 \subsection{Agreement with Independent Importance Methods}\label{agreement-with-independent-importance-methods}}
 
-Per §\ref{the-validation-of-explanations-an-under-addressed-problem}, a model's endorsement of its own explanation is weak evidence, so the global ranking was compared against the model's impurity-based importances and the reference study's Relief/ANOVA filter weights.
+Per §\ref{the-validation-of-explanations-an-under-addressed-problem}, a model's endorsement of its own explanation is weak evidence, so the global ranking was compared against the model's impurity-based importances and the reference study's Relief/ANOVA filter weights (Figure~\ref{fig:ch4-importance-method-comparison}).
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
@@ -504,7 +504,7 @@ What is \emph{not} claimed is that the data are erroneous --- a feed-zone, hoppe
 \hypertarget{local-explanations-and-shaplime-agreement}{%
 \subsection{Local Explanations and SHAP--LIME Agreement}\label{local-explanations-and-shaplime-agreement}}
 
-Local explanations were computed for three worked test-split cases, one correctly classified instance per outcome: \emph{Waste} (index 8), \emph{Inefficient} (index 5), \emph{Target} (index 0).
+Local explanations (Figures~\ref{fig:ch4-shap-local-waterfall} and~\ref{fig:ch4-lime-local}) were computed for three worked test-split cases, one correctly classified instance per outcome: \emph{Waste} (index 8), \emph{Inefficient} (index 5), \emph{Target} (index 0).
 
 \begin{figure}[htbp]
 \centering
@@ -520,7 +520,7 @@ Local explanations were computed for three worked test-split cases, one correctl
 \label{fig:ch4-lime-local}
 \end{figure}
 
-Because SHAP and LIME perform different jobs on the same cycle (§\ref{rationale-for-the-hybrid-approach}), their agreement is a precondition for coherence, measured over 50 randomly drawn test-split cycles by ranking all 13 parameters under each method and computing Spearman correlation and top-five overlap.
+Because SHAP and LIME perform different jobs on the same cycle (§\ref{rationale-for-the-hybrid-approach}), their agreement is a precondition for coherence, measured over 50 randomly drawn test-split cycles by ranking all 13 parameters under each method and computing Spearman correlation and top-five overlap (Table~\ref{tab:4-10}).
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
@@ -550,7 +550,7 @@ Mean top-5 overlap (of 5) & 4.02 \\
 Std. dev. of top-5 overlap & 0.6224 \\
 \end{longtable}
 
-LIME's repeatability was assessed by re-running the explainer ten times on one fixed cycle, bypassing the cache for fresh sampling each run.
+LIME's repeatability was assessed by re-running the explainer ten times on one fixed cycle, bypassing the cache for fresh sampling each run (Table~\ref{tab:4-11}).
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
@@ -604,7 +604,7 @@ Cache hits / misses & 15 / 15 \\
 Cache hit rate & 50.0\% \\
 \end{longtable}
 
-TreeSHAP attributes a cycle in under 2 ms; LIME averages 20 ms, with a standard deviation (0.02047 s) essentially equal to its mean --- bimodal, not noisy, since a miss runs the full regression while a hit returns in microseconds. The 50.0\% hit rate is an artefact of the protocol (each cycle queried exactly twice), not a production estimate. Even uncached, a full explanation costs tens of milliseconds against a cycle time of tens of seconds, not a bottleneck.
+TreeSHAP attributes a cycle in under 2 ms; LIME averages 20 ms (Table~\ref{tab:4-12}), with a standard deviation (0.02047 s) essentially equal to its mean --- bimodal, not noisy, since a miss runs the full regression while a hit returns in microseconds. The 50.0\% hit rate is an artefact of the protocol (each cycle queried exactly twice), not a production estimate. Even uncached, a full explanation costs tens of milliseconds against a cycle time of tens of seconds, not a bottleneck.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -673,9 +673,9 @@ val & 147 & 144 & 0 & 0 & 0.9796 & 16 & 0.1111 \\
 \textbf{test} & \textbf{147} & \textbf{140} & \textbf{0} & \textbf{0} & \textbf{0.9524} & \textbf{9} & \textbf{0.0643} \\
 \end{longtable}}
 
-The engine produces a counterfactual for \textbf{140 of 147 non-conforming cycles --- a resolution rate of 95.24\%} (97.96\%, 144/147, validation): read alone, a conventional study's headline, 95\% of defective cycles given a concrete adjustment set moving them into the conforming region as far as the champion is concerned.
+The engine produces a counterfactual for \textbf{140 of 147 non-conforming cycles --- a resolution rate of 95.24\%} (97.96\%, 144/147, validation; Table~\ref{tab:4-13}): read alone, a conventional study's headline, 95\% of defective cycles given a concrete adjustment set moving them into the conforming region as far as the champion is concerned.
 
-\textbf{The seven unresolved test-split cases are not search failures} --- worth stating precisely, since 140/147 naturally reads otherwise.
+\textbf{The seven unresolved test-split cases are not search failures} --- worth stating precisely, since 140/147 naturally reads otherwise (Table~\ref{tab:4-14}).
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
@@ -750,7 +750,7 @@ Mm -- Torque mean value current cycle & 1 \\
 Mold temperature & 1 \\
 \end{longtable}
 
-\textbf{The distribution does not track the global SHAP ranking (§\ref{global-shap-feature-importance}).} Melt temperature, selected most often (66 of 140), ranks eighth in mean \textbar SHAP\textbar; cycle time and plasticizing time, heading the global ranking, do not appear among the five most-adjusted at all. This table measures \emph{largest adjustment in real units}, not \textbar SHAP\textbar: Tier 1 moves features by the same standardised step, so converting to real units multiplies by each feature's raw standard deviation, and melt temperature/specific injection pressure carry two of the three largest (5.62°C, 25.52, against 0.43 s for cycle time and 0.34 s for plasticizing time), hence a far larger real-unit adjustment whenever selected. §\ref{global-shap-feature-importance} takes up the sharper question of whether these are parameters a process engineer would reach for.
+\textbf{The distribution does not track the global SHAP ranking (§\ref{global-shap-feature-importance}).} Melt temperature, selected most often (66 of 140; Table~\ref{tab:4-15}, Figure~\ref{fig:ch4-top-adjusted-features}), ranks eighth in mean \textbar SHAP\textbar; cycle time and plasticizing time, heading the global ranking, do not appear among the five most-adjusted at all. This table measures \emph{largest adjustment in real units}, not \textbar SHAP\textbar: Tier 1 moves features by the same standardised step, so converting to real units multiplies by each feature's raw standard deviation, and melt temperature/specific injection pressure carry two of the three largest (5.62°C, 25.52, against 0.43 s for cycle time and 0.34 s for plasticizing time), hence a far larger real-unit adjustment whenever selected. §\ref{global-shap-feature-importance} takes up the sharper question of whether these are parameters a process engineer would reach for.
 
 Mean sparsity is \textbf{4.88 features} of a possible five (§\ref{comparison-against-the-centroid-ablation}): nearly the full Tier-1 budget on almost every cycle.
 
@@ -865,7 +865,7 @@ val & 147 & 144 & \textbf{97.96\%} & 16 & \textbf{11.11\%} \\
 \textbf{test} & \textbf{147} & \textbf{140} & \textbf{95.24\%} & \textbf{9} & \textbf{6.43\%} \\
 \end{longtable}
 
-On test, the engine resolves 140 of 147 non-conforming cycles and the verifier (Algorithm~\ref{alg:acceptance}) confirms \textbf{9 of those 140 --- a confirmation rate of 6.43\%}, describing the same 140 recommendations: the first is the engine's self-report, the second what a differently-seeded model of a different family, with no part in the search, says about the same counterfactuals. \textbf{The gap is 88.81 percentage points}: 131 of 140 recommendations carry no independent corroboration.
+On test, the engine resolves 140 of 147 non-conforming cycles and the verifier (Algorithm~\ref{alg:acceptance}) confirms \textbf{9 of those 140 --- a confirmation rate of 6.43\%} (Table~\ref{tab:4-17}), describing the same 140 recommendations: the first is the engine's self-report, the second what a differently-seeded model of a different family, with no part in the search, says about the same counterfactuals. \textbf{The gap is 88.81 percentage points}: 131 of 140 recommendations carry no independent corroboration.
 
 \textbf{The validation--test difference is itself informative.} Validation's confirmation rate (11.11\%, 16/144) is materially higher than test's (6.43\%, 9/140) --- unsurprising, since validation participated in selecting the champion and its higher rate is exactly the optimism §\ref{why-cross-validation-mean-rather-than-single-split-accuracy} and Cawley and Talbot {[}89{]} predict. \textbf{The 6.43\% test figure is the reported result}, per §\ref{split-discipline}. The verifier's own competence is not the explanation: it reached 0.9218 CV mean and 0.8931 validation accuracy standalone (Table~\ref{tab:4-3}), so a model classifying real cycles at roughly 90\% is declining to accept these particular ones, not failing to recognise conforming vectors generally.
 
@@ -880,7 +880,7 @@ On test, the engine resolves 140 of 147 non-conforming cycles and the verifier (
 
 Available explanations are not equally supported. \textbf{Not the verifier being weak}: it classifies genuine cycles competently, with no accuracy deficit on the conforming test portion. \textbf{Not the counterfactuals being unbounded or extreme}: §\ref{physical-bound-enforcement} bounds every recommendation to the training range, and mean proximity is 0.5161 in scaled units across a width-2 space (§\ref{comparison-against-the-centroid-ablation}) --- close excursions, not distant ones. \textbf{Not the acceptance criterion being trivially permissive}: it requires ≥ 0.55, and the worked case (§\ref{worked-counterfactual-example}) reaches 74.29\%, comfortably clear --- yet most accepted counterfactuals at comparable confidence are rejected by the verifier.
 
-\textbf{The evidence is consistent with what §\ref{the-circularity-of-model-referential-validation} anticipates.} The search terminates at points satisfying the champion's geometry: where that reflects a genuine process regularity, a second model should tend to agree; where it reflects the training sample's particular arrangement, a differently-biased model has no reason to, and mostly does not. Laugel et al.~{[}65{]} call this an \emph{unjustified} counterfactual: connected to the model's favourable region but not to the data's.
+\textbf{The evidence is consistent with what §\ref{the-circularity-of-model-referential-validation} anticipates.} The search terminates at points satisfying the champion's geometry: where that reflects a genuine process regularity, a second model should tend to agree; where it reflects the training sample's particular arrangement, a differently-biased model has no reason to, and mostly does not. Laugel et al.~{[}65{]} call this an \emph{unjustified} counterfactual: connected to the model's favourable region but not to the data's (Figure~\ref{fig:ch5-unjustified-counterfactual}).
 
 \begin{figure}[htbp]
   \centering
@@ -975,9 +975,9 @@ val & Centroid ablation & 0.9796 & 0.1250 & 0.6583 & 12.40 & 0.6805 & 0.625 \\
 \label{fig:ch4-validator-by-split-method}
 \end{figure}
 
-\textbf{The two methods resolve identically}: 140/147 test, 144/147 validation, both --- the matched criterion and shared seven Tier-0 short-circuits, which depend on the champion not the search. With resolution held equal, the remaining four metrics isolate the ablated components cleanly.
+\textbf{The two methods resolve identically}: 140/147 test, 144/147 validation, both --- the matched criterion and shared Tier-0 short-circuits (seven on test, three on validation), which depend on the champion not the search. With resolution held equal, the remaining four metrics isolate the ablated components cleanly (Table~\ref{tab:4-18}, Figure~\ref{fig:ch4-method-comparison-metrics}).
 
-\textbf{The centroid ablation achieves a \emph{higher} confirmation rate than the three-tier engine, both splits}: 10.00\% against 6.43\% on test (14 against 9), 12.50\% against 11.11\% validation --- reported without softening: removing this work's own contribution produces recommendations endorsed \emph{more} often. §\ref{statistical-significance} shows the difference is not statistically distinguishable from chance; §\ref{where-each-method-wins} explains why unsurprisingly so. The direction is real and unfavourable to the proposed engine. \textbf{Both rates are low}: Wilson 95\% intervals are roughly 3.4\%--12\% (9/140) and 6\%--16\% (14/140), overlapping substantially --- the same information the McNemar result conveys.
+\textbf{The centroid ablation achieves a \emph{higher} confirmation rate than the three-tier engine, both splits}: 10.00\% against 6.43\% on test (14 against 9), 12.50\% against 11.11\% validation (Figure~\ref{fig:ch4-validator-by-split-method}) --- reported without softening: removing this work's own contribution produces recommendations endorsed \emph{more} often. §\ref{statistical-significance} shows the difference is not statistically distinguishable from chance; §\ref{where-each-method-wins} explains why unsurprisingly so. The direction is real and unfavourable to the proposed engine. \textbf{Both rates are low}: Wilson 95\% intervals are roughly 3.4\%--12\% (9/140) and 6\%--16\% (14/140), overlapping substantially --- the same information the McNemar result conveys.
 
 \hypertarget{why-the-ablation-comparison-generalises-the-finding}{}\label{why-the-ablation-comparison-generalises-the-finding}\textbf{Three readings, kept separate.} \emph{Reading 1 --- not attributable to the explanation components.} Removing SHAP/LIME entirely does not fix it, so whatever produces the gap is upstream, in the shared criterion/model/paradigm --- the argument generalising the finding to a method class, and the reason the ablation was built. \emph{Reading 2 --- the ablation is nominally better, unfavourably so.} Structural: the ablation moves \emph{all thirteen} parameters toward the conforming centroid, pulled continuously toward where real conforming cycles live, so its lower mean NN distance (0.686 against 0.829) is exactly what should make a second model agree more. \emph{Reading 3 --- both rates are low, the difference small relative to what they share.} \textbf{Neither approach is routinely endorsed by an independent model, and the difference between them is not resolvable at this sample size.}
 
@@ -1022,7 +1022,7 @@ Each non-conforming cycle is analysed by both methods, each result confirmed or 
 \textbf{Column total} & 21 & 126 & 147 \\
 \end{longtable}
 
-\textbf{McNemar exact test, validation split: statistic = 1.0, \emph{p} = 0.625.} Not significant. Validation has three Tier-0 cycles rather than test's seven, so the row/column totals exceed §\ref{validator-confirmation-rates}'s resolved-only counts (16, 18) by three rather than seven.
+\textbf{McNemar exact test, validation split: statistic = 1.0, \emph{p} = 0.625.} Not significant (Table~\ref{tab:4-19b}). Validation has three Tier-0 cycles rather than test's seven, so the row/column totals exceed §\ref{validator-confirmation-rates}'s resolved-only counts (16, 18) by three rather than seven.
 
 \textbf{Convention.} The test uses the raw per-sample flag; the seven Tier-0 cycles carry a positive flag for \textbf{both} methods (the engine returns \texttt{validator\_ok\ =\ True} for a cycle it declines to modify), landing in the concordant cell and having \textbf{no effect on the statistic}, which is why row totals here (16, 21) exceed §\ref{validator-confirmation-rates}'s confirmed counts (9, 14) by exactly seven.
 
@@ -1079,7 +1079,7 @@ Mean NN distance & 0.8290 & \textbf{0.6864} & \textbf{Ablation} & Ablation moves
 Validator rate & 0.0643 & \textbf{0.1000} & \textbf{Ablation} & --- \\
 \end{longtable}
 
-\textbf{The three-tier engine wins decisively on actionability}: \textbf{4.88 parameters against 12.32} (2.5-fold) and \textbf{24\% closer} to the originating cycle (0.5161 against 0.6783), both anticipated in §\ref{the-centroid-ablation-baseline}. Five adjustments an operator can execute; twelve is a wholesale reconfiguration whose components cannot be separately assessed. \textbf{The ablation wins on NN distance, which structurally favours it}: its search moves toward the conforming centroid, so the metric partly measures alignment with its own objective --- calling it ``more plausible'' would be close to circular; honestly, it terminates closer to observed conforming production by construction. \textbf{It also wins on validator rate, not structurally explained away}: the NN and confirmation results point the same way, a coherent and unfavourable story.
+\textbf{The three-tier engine wins decisively on actionability} (Table~\ref{tab:4-20}): \textbf{4.88 parameters against 12.32} (2.5-fold) and \textbf{24\% closer} to the originating cycle (0.5161 against 0.6783), both anticipated in §\ref{the-centroid-ablation-baseline}. Five adjustments an operator can execute; twelve is a wholesale reconfiguration whose components cannot be separately assessed. \textbf{The ablation wins on NN distance, which structurally favours it}: its search moves toward the conforming centroid, so the metric partly measures alignment with its own objective --- calling it ``more plausible'' would be close to circular; honestly, it terminates closer to observed conforming production by construction. \textbf{It also wins on validator rate, not structurally explained away}: the NN and confirmation results point the same way, a coherent and unfavourable story.
 
 \textbf{No configuration wins on everything} --- the desiderata conflict of §\ref{counterfactual-explanations-and-their-desiderata}, why §\ref{counterfactual-metrics} requires all five metrics rather than a favourable subset. Reporting only sparsity/proximity would favour the three-tier engine; only NN distance/validator rate would favour the ablation. Both would be selective reporting of the same experiment.
 
@@ -1273,9 +1273,9 @@ Runtime (s)
 \label{fig:ch4-tier-distribution}
 \end{figure}
 
-\textbf{Finding 1 --- tunable, near-monotonic.} As threshold rises 0.55→0.95 on test, resolution falls 95.24\%→4.76\% while confirmation rises 6.43\%→85.71\%; validation reaches 100\% at 0.95. §\ref{validator-confirmation-rates}'s 6.43\% is therefore an \textbf{operating characteristic}, not a fixed property. Counts at the tight end are small (6/7 = 85.71\% test; 4/4 = 100\% validation); the \emph{direction} is supported across ten configurations and two splits, the precise extreme values are not.
+\textbf{Finding 1 --- tunable, near-monotonic.} As threshold rises 0.55→0.95 on test, resolution falls 95.24\%→4.76\% while confirmation rises 6.43\%→85.71\% (Figure~\ref{fig:ch4-tradeoff-resolution-validator}); validation reaches 100\% at 0.95 (Table~\ref{tab:4-22}). §\ref{validator-confirmation-rates}'s 6.43\% is therefore an \textbf{operating characteristic}, not a fixed property. Counts at the tight end are small (6/7 = 85.71\% test; 4/4 = 100\% validation); the \emph{direction} is supported across ten configurations and two splits, the precise extreme values are not.
 
-\textbf{Finding 2 --- fallback at default, active envelope under stricter settings.} Tier 2 first activates at 0.65 validation (1 case), 0.75 test (21 cases), reaching 24 at 0.85 test; Tier 3 activates at 0.65 both splits, dominant above 0.75 (98/147 at 0.85, 137/147 at 0.95 test) --- invisible at default only because default is permissive. \textbf{Finding 3 --- escalation is correct behaviour, not failure.} At 0.95 the engine declines 137 of 147: the safety property of §\ref{tier-3-escalation-and-non-resolution-reporting} working, the 6 of 7 it does answer overwhelmingly endorsed. Cost: runtime rises 71 s to 1,084 s (15×) as failed Tier-1 searches exhaust budget before Tier 2 begins.
+\textbf{Finding 2 --- fallback at default, active envelope under stricter settings.} Tier 2 first activates at 0.65 validation (1 case), 0.75 test (21 cases), reaching 24 at 0.85 test; Tier 3 activates at 0.65 both splits, dominant above 0.75 (98/147 at 0.85, 137/147 at 0.95 test; Figure~\ref{fig:ch4-tier-distribution}) --- invisible at default only because default is permissive. \textbf{Finding 3 --- escalation is correct behaviour, not failure.} At 0.95 the engine declines 137 of 147: the safety property of §\ref{tier-3-escalation-and-non-resolution-reporting} working, the 6 of 7 it does answer overwhelmingly endorsed. Cost: runtime rises 71 s to 1,084 s (15×) as failed Tier-1 searches exhaust budget before Tier 2 begins.
 
 \hypertarget{iteration-budget-sweep}{%
 \subsection{Iteration-Budget Sweep}\label{iteration-budget-sweep}}
@@ -1349,12 +1349,12 @@ val & 150 & 144 & 0 & 0 & 97.96\% & 16 & 11.11\% \\
 \label{fig:ch4-tradeoff-maxiter}
 \end{figure}
 
-The iteration budget produces the same trade-off through a less expected mechanism. \textbf{A shorter search yields better-corroborated recommendations}: at budget 10 on test, resolution falls to 61.22\% but confirmation rises to 13.33\% (more than double default), 22.22\% on validation. Mechanism (§\ref{counterfactual-explanations-and-their-desiderata}, §\ref{the-circularity-of-model-referential-validation}): ten steps of 0.02 reach at most 0.2 scaled units; 150 steps may travel 3.0 units and saturate --- \textbf{search effort and independent trustworthiness are inversely related} here. \textbf{Saturation by 50 iterations}: results at 50 and 150 are identical on both splits, so the default 150 is three times larger than necessary.
+The iteration budget produces the same trade-off through a less expected mechanism. \textbf{A shorter search yields better-corroborated recommendations}: at budget 10 on test, resolution falls to 61.22\% but confirmation rises to 13.33\% (more than double default; Figure~\ref{fig:ch4-tradeoff-maxiter}), 22.22\% on validation. Mechanism (§\ref{counterfactual-explanations-and-their-desiderata}, §\ref{the-circularity-of-model-referential-validation}): ten steps of 0.02 reach at most 0.2 scaled units; 150 steps may travel 3.0 units and saturate --- \textbf{search effort and independent trustworthiness are inversely related} here. \textbf{Saturation by 50 iterations}: results at 50 and 150 are identical on both splits, so the default 150 is three times larger than necessary.
 
 \hypertarget{implications-for-the-operating-point}{%
 \subsection{Implications for the Operating Point and Choosing One}\label{implications-for-the-operating-point}}
 
-The two sweeps show a \textbf{two-dimensional operating envelope}, the default at its permissive corner (lowest threshold, budget three times past saturation): maximum coverage, minimum corroboration. Which point to choose depends on the relative cost of a wrong versus a declined recommendation in a particular plant, a question this thesis has no data to answer; what the sweeps establish is that \textbf{the choice exists, is continuous, and is measurable}.
+The two sweeps show a \textbf{two-dimensional operating envelope}, the default at its permissive corner (lowest threshold, budget three times past saturation): maximum coverage, minimum corroboration. Which point to choose depends on the relative cost of a wrong versus a declined recommendation in a particular plant, a question this thesis has no data to answer; what the sweeps establish is that \textbf{the choice exists, is continuous, and is measurable} (Table~\ref{tab:5-1}).
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
@@ -1402,7 +1402,7 @@ Threshold 0.95, 150 iter & 4.76\% & 85.71\% & Advisory only on near-certain case
 \hypertarget{drift-detection-validation}{%
 \section{Drift Detection Validation}\label{drift-detection-validation}}
 
-Per §\ref{quality-4.0-supporting-modules}, reference and current windows derive from the same stratified split, so no genuine drift is present; what is reported is \textbf{detector sensitivity to controlled synthetic perturbation}. For each of 13 parameters and each shift k $\in$ \{0, 1, 2, 3\}, the validation set was copied, shifted by k × σ\_train, clipped to scaled bounds, and PSI recomputed against the training reference.
+Per §\ref{quality-4.0-supporting-modules}, reference and current windows derive from the same stratified split, so no genuine drift is present; what is reported is \textbf{detector sensitivity to controlled synthetic perturbation}. For each of 13 parameters and each shift k $\in$ \{0, 1, 2, 3\}, the validation set was copied, shifted by k × σ\_train, clipped to scaled bounds, and PSI recomputed against the training reference (Table~\ref{tab:4-24}, Figure~\ref{fig:ch4-psi-sensitivity}).
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
@@ -1530,7 +1530,7 @@ C5 Would fix the defect    & Confirmed   & 4 & 3.514 & 0.949 & 1 & 9  & 25 & 37 
 \label{fig:4-16}
 \end{figure}
 
-\textbf{Every one of the five items runs in the expected direction.} Pooled, mean C1--C5 is \textbf{3.614} confirmed against \textbf{3.322} unconfirmed ($+0.292$), sharpest on C3 ($+0.53$), least on C1 ($+0.18$); restricted to the four pairs still carrying a contrast, $+0.283$ --- not an artefact of the two collapsed pairs. Controlling for participant/position, status moves ratings $-0.236$ Likert points for unconfirmed ($p = 0.025$, auxiliary, §\ref{threats-to-validity}). \textbf{Only four of six matched pairs retain a contrast}: two in the expected direction (pair 3: $+0.267$; pair 5: $+1.033$), two marginally against (pair 4: $-0.033$; pair 6: $-0.133$). With four pairs, a pair-level Wilcoxon cannot reach even its smallest attainable p-value and is not computed.
+\textbf{Every one of the five items runs in the expected direction} (Figure~\ref{fig:4-16}). Pooled, mean C1--C5 is \textbf{3.614} confirmed against \textbf{3.322} unconfirmed ($+0.292$), sharpest on C3 ($+0.53$), least on C1 ($+0.18$); restricted to the four pairs still carrying a contrast, $+0.283$ --- not an artefact of the two collapsed pairs. Controlling for participant/position, status moves ratings $-0.236$ Likert points for unconfirmed ($p = 0.025$, auxiliary, §\ref{threats-to-validity}). \textbf{Only four of six matched pairs retain a contrast}: two in the expected direction (pair 3: $+0.267$; pair 5: $+1.033$), two marginally against (pair 4: $-0.033$; pair 6: $-0.133$). With four pairs, a pair-level Wilcoxon cannot reach even its smallest attainable p-value and is not computed.
 
 \hypertarget{behavioural-intention-c6}{%
 \subsection{Behavioural Intention (C6) and the Over-Reliance Finding}\label{sec:behavioural-c6}}
@@ -1542,7 +1542,7 @@ C5 Would fix the defect    & Confirmed   & 4 & 3.514 & 0.949 & 1 & 9  & 25 & 37 
 \label{fig:4-17}
 \end{figure}
 
-\textbf{70.8\% (51/72)} of confirmed-card responses said they would act on the floor, against \textbf{56.9\% (41/72)} unconfirmed (overall 63.9\%, 92/144); odds of acting on unconfirmed are 0.558× confirmed ($p = 0.153$, n.s.). \textbf{The gap is real but partial}: discrimination the mislabelled analysis missed entirely, yet \textbf{57\% of unconfirmed recommendations were still accepted}. A system resolving 95.24\% and confirming 6.43\% (§\ref{validator-confirmation-rates}) is, on this evidence, handed to practitioners who discount the 93.57\% it cannot corroborate only incompletely.
+\textbf{70.8\% (51/72)} of confirmed-card responses said they would act on the floor, against \textbf{56.9\% (41/72)} unconfirmed (overall 63.9\%, 92/144; Figure~\ref{fig:4-17}); odds of acting on unconfirmed are 0.558× confirmed ($p = 0.153$, n.s.). \textbf{The discrimination is partial}: ratings differ significantly after adjustment ($p = 0.025$) but willingness to act does not ($p = 0.153$) --- a discrimination the mislabelled analysis missed entirely --- and \textbf{57\% of unconfirmed recommendations were still accepted}. A system resolving 95.24\% and confirming 6.43\% (§\ref{validator-confirmation-rates}) is, on this evidence, handed to practitioners who discount the 93.57\% it cannot corroborate only incompletely.
 
 \hypertarget{implications-for-xai-practice-in-manufacturing}{}\label{implications-for-xai-practice-in-manufacturing}\textbf{This converts §\ref{where-each-method-wins}'s fourth consequence from citation into measurement.} Parasuraman and Riley {[}96{]}'s misuse, Lee and See {[}97{]}'s \emph{appropriate reliance}: E7/E8 below show participants strongly agreed the system let them judge accuracy and trust, while accepting most uncorroborated recommendations --- precisely Buçinca et al.~{[}98{]}'s finding that explanations alone can increase over-reliance. Reproduced here in a working industrial population, plus a second independent instance below.
 
@@ -1561,7 +1561,7 @@ Unaffected by the reconciliation above. Mean C1--C5 rose from 3.20 (first six ca
 \label{fig:4-18}
 \end{figure}
 
-Explanation satisfaction (E1--E8) averaged \textbf{4.04} ($\alpha = 0.876$); highest E7/E8 (4.50 each), lowest E4 (3.33). Trust averaged \textbf{3.155} ($\alpha = 0.896$), median 4 on both wary/trust items. Adoption: A1 4.58, A2 4.50, A3 4.33, A5 3.83, A4 3.50 --- the two lowest organisational, not technical. Inter-rater ICC(2,k) = 0.592.
+Explanation satisfaction (E1--E8) averaged \textbf{4.04} ($\alpha = 0.876$; Figure~\ref{fig:4-18}); highest E6--E8 (4.50 each), lowest E4 (3.33). Trust averaged \textbf{3.155} ($\alpha = 0.896$), median 4 on both wary/trust items. Adoption: A1 4.58, A2 4.50, A3 4.33, A5 3.83, A4 3.50 --- the two lowest organisational, not technical. Inter-rater ICC(2,k) = 0.592.
 
 \hypertarget{free-text-responses}{%
 \subsection{Free-Text Responses}\label{free-text-responses}}
@@ -1797,7 +1797,7 @@ Generality requires replication across manufacturing datasets, which this thesis
 \begin{minipage}[b]{\linewidth}\raggedright
 RQ
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Question
+Question (short form)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Result
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -1809,7 +1809,7 @@ Supporting artefact
 \begin{minipage}[b]{\linewidth}\raggedright
 RQ
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
-Question
+Question (short form)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Result
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
@@ -1823,14 +1823,14 @@ Supporting artefact
 \textbf{RQ2} & Can post-hoc explanation identify which parameters drive individual outcomes, usably? & Global SHAP ranking led by cycle time, plasticizing time, filling time; rank agreement r = 1.000 with impurity, \textbf{r = 0.659} with Relief and \textbf{r = 0.604} with ANOVA, all three ranking cycle time first; attribution in \textbf{1.8 ms}, local explanation in \textbf{20 ms} & \path{shap_global_importance.json}, \path{shap_vs_filters.json}, \path{xai_timing.json} \\
 \textbf{RQ3} & Can explanations be converted into bounded, executable corrective recommendations? & \textbf{95.24\%} resolution (140/147); mean \textbf{4.88} parameters per recipe; mean proximity \textbf{0.5161}; all recommendations within observed operating range by construction; zero Tier-3 escalations at default & \path{rca_evaluation_test.json}, \path{rca_comparison_test.json} \\
 \textbf{RQ4a} & What is the discrepancy between self-reported and independently confirmed resolution? & \textbf{95.24\% self-reported against 6.43\% independently confirmed} --- a gap of \textbf{88.81 percentage points}. 131 of 140 recommendations carry no corroboration & \path{rca_evaluation_test.json} \\
-\textbf{RQ4b} & Is the discrepancy a property of one algorithm or of the method class? & Centroid ablation, with SHAP and LIME removed, confirms at \textbf{10.00\%} --- statistically indistinguishable (McNemar exact, \emph{p} = 0.180 test, \emph{p} = 0.625 val). Consistent with a property of the shared approach; reproduces more sharply on an independent second dataset (§\ref{a-bounded-probe-on-a-second-process}) & \path{rca_comparison_{val,test}.json} \\
+\textbf{RQ4b} & Is the discrepancy a property of one algorithm or of the method class? & Centroid ablation, with SHAP and LIME removed, confirms at \textbf{10.00\%} --- statistically indistinguishable (McNemar exact, \emph{p} = 0.180 test, \emph{p} = 0.625 val). Consistent with a property of the shared approach. On the second dataset the ablation again confirms at least as often (cycle-level, descriptive only; §\ref{a-bounded-probe-on-a-second-process}) & \path{rca_comparison_{val,test}.json} \\
 \textbf{RQ4c} & Is the discrepancy fixed or configurable? & \textbf{Tunable and near-monotonic.} Threshold 0.55 → 0.95 moves resolution 95.24\% → 4.76\% and confirmation 6.43\% → 85.71\%. Iteration budget 150 → 10 moves resolution 95.24\% → 61.22\% and confirmation 6.43\% → 13.33\% & \path{tier_sensitivity_{val,test}.json} \\
 \textbf{RQ5} & Do the artefacts integrate into a Quality 4.0 framework aligned with ISO 9001? & Traceability records prediction, recommendation \textbf{and verification status} per cycle; PSI drift detection operates without labels and triggers at \textbf{k = 1σ}; capability module functional but computed against \textbf{assumed} limits, so no capability claim about the real process is supported & \path{process_capability.json}, \path{traceability_sample.json}, \path{drift_validation.json}, \path{oee_simulation.json} \\
 \textbf{Supporting} & Does the tier cascade function as designed? & Active operating envelope: Tier 2 activates from threshold 0.65 (val) / 0.75 (test); Tier 3 reaches 137/147 at threshold 0.95 & \path{tier_sensitivity_{val,test}.json} \\
 \textbf{Supporting} & Is drift detection sensitive? & PSI triggers critical at \textbf{k = 1σ for all 13 parameters}; stable at k = 0; saturates above trigger due to bound clipping. Synthetic study only & \path{drift_validation.json} \\
 \end{longtable}
 
-\textbf{In one paragraph.} On 291 held-out cycles, a Random Forest classifies at 93.81\% accuracy with 94.59\% \emph{Waste} recall, explained by attributions three independent methods corroborate. A three-tier engine resolves 95.24\% of non-conforming cycles, averaging 4.88 adjustments within observed range. An independently trained, differently-seeded MLP confirms only \textbf{6.43\%}; a structurally different search with the explanation components removed confirms 10.00\%, a difference McNemar's exact test cannot distinguish from chance, and the gap reproduces --- more sharply --- on an independent second dataset. Raising the threshold to 0.95 lifts confirmation to 85.71\% but collapses coverage to 4.76\%.
+\textbf{In one paragraph} (Table~\ref{tab:4-26} maps each research question to its result). On 291 held-out cycles, a Random Forest classifies at 93.81\% accuracy with 94.59\% \emph{Waste} recall, explained by attributions three independent methods corroborate. A three-tier engine resolves 95.24\% of non-conforming cycles, averaging 4.88 adjustments within observed range. An independently trained, differently-seeded MLP confirms only \textbf{6.43\%}; a structurally different search with the explanation components removed confirms 10.00\%, a difference McNemar's exact test cannot distinguish from chance, and the gap's direction reproduces on an independent second dataset, at a smaller magnitude (50.0 against 88.81 points). Raising the threshold to 0.95 lifts confirmation to 85.71\% but collapses coverage to 4.76\%.
 
 The predictive and explanatory substrate is sound; the circularity finding is a property of how counterfactual explanations are validated, not a defect of that substrate; it bounds what may be claimed rather than invalidating the method, so recipes are presented as hypotheses rather than verified actions; and deployment is feasible but supervision-limited, bottlenecked on labelled data rather than compute. No recipe generated here was ever executed on a machine, and the independent check the central finding rests on is itself a second learned model rather than the process. Chapter~\ref{conclusion-and-future-work} states what this evidence supports and what would strengthen it.
 

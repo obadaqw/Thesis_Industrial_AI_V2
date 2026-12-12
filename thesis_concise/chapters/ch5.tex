@@ -67,28 +67,7 @@ The process-capability module is the exception: its specification limits are the
 \hypertarget{contributions-revisited}{%
 \section{Contributions Revisited}\label{contributions-revisited}}
 
-The contributions are stated at the strength the evidence supports, with what is \emph{not} claimed stated alongside them. §\ref{contributions} stated six contributions; the eight below restate, split, and extend them rather than mapping one for one. Table~\ref{tab:6-1} gives the correspondence before the items are restated in full.
-
-\begin{table}[htbp]
-\centering
-\caption{Correspondence between Chapter~\ref{introduction}'s contributions and this section's.}
-\label{tab:6-1}
-\small
-\begin{tabular}{@{}p{0.32\textwidth}p{0.2\textwidth}p{0.38\textwidth}@{}}
-\toprule
-\textbf{Chapter~\ref{introduction} contribution} & \textbf{This section's item(s)} & \textbf{Relationship} \\
-\midrule
-1 --- Quantifies the circularity gap & Contribution 1 & Restated directly \\
-2 --- Gap not attributable to search strategy & Contribution 2 & Restated directly \\
-3 --- Gap as a tunable operating envelope & Contribution 3 & Restated directly \\
-4 --- Hybrid SHAP-plus-LIME explanation layer & (folded into Contribution 5) & Not restated as its own item; the hybrid design is one of the individually-established components whose integration Contribution 5 claims as the engineering contribution \\
-5 --- Integrated Quality 4.0 framework with a reproducible pipeline & Contributions 5 and 7 & Split: the deployed application and its Quality 4.0 modules → Contribution 5; the reproducibility discipline specifically (provenance, non-overwriting outputs, orchestration scripts) → Contribution 7 \\
-6 --- Expert discrimination measurement and reconciliation & Contribution 8 & Restated directly \\
---- & Contribution 4 & No counterpart there --- the measured-outcome/setpoint mechanism was identified in the discussion (§\ref{characterising-the-gap}) after that chapter was drafted \\
---- & Contribution 6 & No counterpart there --- the graded validation protocol and hypothesis-framing consequence were derived in the discussion (§\ref{what-a-defensible-validation-protocol-would-require}, §\ref{recipes-as-hypotheses-the-practical-payload}) after that chapter was drafted \\
-\bottomrule
-\end{tabular}
-\end{table}
+The eight contributions of §\ref{contributions} are restated below at the strength the evidence supports, with what is \emph{not} claimed stated alongside them.
 
 \textbf{Contribution 1 --- The first quantification, on a real industrial process dataset, of the gap between self-reported and independently verified counterfactual resolution.} The critical literature establishes that model-referential validation is unsound in principle {[}39{]}, {[}65{]}, {[}73{]} and demonstrates specific failure modes {[}75{]}, {[}77{]}, but none measures the size of the resulting discrepancy in a manufacturing setting, across a complete held-out population, with a defined independent criterion. This thesis reports 95.24\% against 6.43\% and the protocol by which both were obtained.
 
@@ -112,7 +91,7 @@ The contributions are stated at the strength the evidence supports, with what is
 
 \textbf{Contribution 7 --- Full methodological disclosure as a reproducibility contribution.} The hyperparameter provenance record (§\ref{hyperparameter-provenance-and-deviation-analysis}) documents four deviations and resolves the depth ambiguity empirically; the artefact manifest maps every figure to the script and data that produced it; evaluation scripts write non-overwriting, split-suffixed filenames; and the entire result set regenerates from raw data by two orchestration scripts. Reporting an inherited configuration as inherited, and the test-split figure where validation was more favourable, are part of this contribution rather than incidental to it.
 
-\textbf{Contribution 8 --- A measurement of expert discrimination between verified and unverified recommendations, reconciled against the thesis's own verifier rather than a stand-in for it.} Twelve domain experts from Hebron's plastic-injection-molding sector, blind to verifier status, rated six confirmed and six matched unconfirmed recommendations higher on every case-quality item when confirmed (3.614 against 3.322 of 5), and would act on 70.8\% of confirmed recommendations against 56.9\% of unconfirmed --- more than half the recommendations an independent model had declined to corroborate still accepted. This is a direct empirical instance of Contribution 6: without an explicit epistemic-status signal, human evaluators do not supply the discrimination unverified output requires. The cards' generation pipeline predated the thesis's own verifier and initially carried status labels from a separate reimplementation; re-derived against the final verifier before analysis (§\ref{expert-evaluation-sub-study}), this reversed four of twelve cards' status and the finding's direction --- reported alongside the corrected result rather than silently substituted for it.
+\textbf{Contribution 8 --- A measurement of expert discrimination between verified and unverified recommendations, reconciled against the thesis's own verifier rather than a stand-in for it.} Twelve domain experts from Hebron's plastic-injection-molding sector, blind to verifier status, rated six confirmed and six matched unconfirmed recommendations higher on every case-quality item when confirmed (3.614 against 3.322 of 5), but were not significantly more willing to act on them (70.8\% against 56.9\%, $p = 0.153$) --- more than half the recommendations an independent model had declined to corroborate still accepted. This is a direct empirical instance of Contribution 6: without an explicit epistemic-status signal, human evaluators do not supply the discrimination unverified output requires. The cards' generation pipeline predated the thesis's own verifier and initially carried status labels from a separate reimplementation; re-derived against the final verifier before analysis (§\ref{expert-evaluation-sub-study}), this reversed four of twelve cards' status and the finding's direction --- reported alongside the corrected result rather than silently substituted for it.
 
 \emph{Not claimed:} that this sample of twelve, drawn from one industrial city, generalises to expert populations elsewhere, or that behavioural intention on a card-based instrument predicts shop-floor behaviour.
 
