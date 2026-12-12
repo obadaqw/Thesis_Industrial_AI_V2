@@ -811,20 +811,52 @@ page.
 - `check_uncited_refs.sh`: 0 of 99.
 - `check_dropped_numbers.sh`: the same 10 already-triaged candidates.
 
+## Phase 3e — open-question decisions and leftover items (2026-12-12)
+
+- **Q1 (decided: b).** One sentence was added to Ch. 3 §3.6.5. It says the
+  clip to [−1, 1] acts on the whole scaled vector, so a non-selected parameter
+  recorded outside the training range would also be moved onto its bound. In
+  the evaluated data this arose twice (validation cycle 75, test cycle 253),
+  both times on a selected parameter, changing no reported result.
+  Ch. 3: 7,484 → 7,531 words.
+- **Q2 (decided: a).** Ch. 3 is unchanged; Table C.9 states the copy.
+- **English abstract: 350 → 341 words** by plain count (342 if the em dash
+  is counted as a word). Every number is unchanged; this was checked by
+  diffing the abstract's extracted numbers against the previous commit. The
+  cuts:
+  - "methodological" and "systems'" dropped;
+  - "and an error structure confined entirely to" → "; errors were confined
+    entirely to";
+  - the dash-delimited aside about the verifier is now in parentheses;
+  - "LIME local surrogates" → "LIME";
+  - "is a property of the method class rather than of" → "belongs to the
+    method class, not to".
+- **Table of contents.** Removed the stray unnumbered "Threats to Validity"
+  entry (`\addcontentsline` in ch4.tex). The heading stays in the text, inside
+  the numbered §4.10 "Limitations and Threats to Validity". Making it a
+  numbered subsection would have demoted its child subsections (internal,
+  external, construct and conclusion validity) to its siblings.
+- **Like-for-like page count re-measured.** The current sources were copied
+  to a scratch folder and built with the long version's layout: 1-inch
+  margins with a 0.5-inch binding offset, single spacing, TeX Gyre Termes;
+  three passes, 0 errors. Result: **172 pages**, unchanged.
+- **SUPERVISOR_RESPONSE page references refreshed** against the new build.
+  Chapter 3 now starts on p. 34, so the later references move by one page.
+
 ## Final state against the baseline
 
 | | Long version | Concise version | Change |
 |---|---:|---:|---:|
 | PDF pages (each in its own layout) | 234 | 189 | −45 |
-| PDF pages at the long version's layout (single spacing, its margins and font) | 234 | 172 | −62 (−26%) |
+| PDF pages at the long version's layout (single spacing, its margins and font; re-measured 2026-12-12) | 234 | 172 | −62 (−26%) |
 | Body pages (Ch. 1 to the last body chapter) | 154 | 114 | −40 |
 | Ch. 1 Introduction | 3,470 | 2,896 | −17% |
 | Ch. 2 Literature Review | 10,733 | 6,686 | −38% |
-| Ch. 3 Methodology | 15,326 | 7,484 | −51% |
+| Ch. 3 Methodology | 15,326 | 7,531 | −51% |
 | Ch. 4 Results and Discussion (old Ch. 4 + Ch. 5) | 26,964 | 13,363 | −50% |
 | Ch. 5 Conclusion and Future Work (old Ch. 6) | 4,318 | 3,469 | −20% |
-| **Body total** | **60,811** | **33,898** | **−44%** |
-| English abstract body (plain word count) | 378, in 4 paragraphs | 350, in 1 paragraph | |
+| **Body total** | **60,811** | **33,945** | **−44%** |
+| English abstract body (plain word count) | 378, in 4 paragraphs | 341, in 1 paragraph | |
 | References | 99 | 99 | none dropped |
 
 Words are `texcount -brief -1` text+headers+captions. The 1.5 spacing and

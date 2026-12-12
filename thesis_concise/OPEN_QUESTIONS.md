@@ -10,9 +10,16 @@ code, the old listings and Ch. 3 §3.6:
 - seeds 7 and 42
 
 The two items below are places where the code, the old listing and Ch. 3 do
-not say the same thing. Neither changes any reported number. Neither has been
-resolved in the thesis text: the pseudocode follows the code, and Ch. 3 is
-unchanged on both points. A decision is needed on each.
+not say the same thing. Neither changes any reported number.
+
+**Both resolved 2026-12-12.**
+- **Q1: option (b).** One sentence was added to Ch. 3 §3.6.5. It says the clip
+  acts on the whole scaled vector, and that this arose for validation cycle 75
+  and test cycle 253, both times on a selected parameter, changing no
+  reported result.
+- **Q2: option (a).** Ch. 3 is unchanged; Table C.9 is sufficient.
+
+The original write-up is kept below for the record.
 
 ## Q1. Tier 1 "freezes" the eight unselected features, but the clip acts on the whole vector
 
